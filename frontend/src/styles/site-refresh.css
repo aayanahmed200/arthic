@@ -71,11 +71,16 @@ html body .site-header .brand:focus-visible {
   background: #4c7a22 !important;
 }
 
+/* The mark is a dark-green logo; on the green pill it needs the white chip
+   the old design gave it, or it disappears into the header. */
 html body .site-header .brand-mark {
   width: 28px !important;
   height: 28px !important;
   max-width: none !important;
   border-radius: 8px !important;
+  background: #ffffff !important;
+  padding: 3px !important;
+  box-sizing: border-box !important;
   object-fit: contain !important;
   display: block !important;
 }
@@ -129,7 +134,7 @@ html body .site-header .header-actions {
 
   /* A cream mobile header left white nav text and this toggle label sitting
      on cream, so the label read as stray page copy. */
-  html body .site-header .menu-toggle {
+  html body .site-header .menu-toggle.menu-toggle {
     display: flex !important;
     width: 38px !important;
     height: 38px !important;
