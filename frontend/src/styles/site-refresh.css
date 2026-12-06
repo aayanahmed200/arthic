@@ -27,9 +27,9 @@ html body .home-shell,
 html body main.home-page .home-shell,
 html body .content-container,
 html body main.content-main .content-container,
-html body .site-footer .footer-inner,
-html body .site-footer.footer-central .footer-inner,
-html body main.home-page .home-cta__inner {
+html body .site-footer .footer-inner.footer-inner,
+html body .site-footer.footer-central .footer-inner.footer-inner,
+html body main.home-page .home-cta__inner.home-cta__inner {
   width: min(var(--site-measure), 100% - 2 * var(--site-gutter)) !important;
   max-width: var(--site-measure) !important;
   margin-inline: auto !important;
@@ -46,7 +46,9 @@ html body main.home-page > section {
 
 /* ---------- 2. header: brand, nav, action in one pill ---------- */
 
-html body .site-header {
+/* Selectors repeat their own class (`.site-header.site-header`) so they outrank
+   the earlier passes no matter how the bundler orders the concatenated CSS. */
+html body .site-header.site-header {
   width: min(860px, calc(100vw - 32px)) !important;
   gap: 8px !important;
   padding: 0 10px 0 8px !important;
@@ -112,7 +114,7 @@ html body .site-header .header-actions {
 }
 
 @media (max-width: 760px) {
-  html body .site-header {
+  html body .site-header.site-header {
     position: fixed !important;
     width: calc(100vw - 20px) !important;
     height: 56px !important;
@@ -157,27 +159,27 @@ html body .site-header .header-actions {
 
 /* The hero heading sat right on the wrap point of the copy column, so a
    17px narrower shell turned three lines into four. Keep it three. */
-html body main.home-page .home-hero h1 {
+html body main.home-page .home-hero.home-hero h1 {
   font-size: clamp(44px, 6.3vw, 86px) !important;
 }
 
-html body main.home-page .home-hero {
+html body main.home-page .home-hero.home-hero {
   min-height: 0 !important;
   padding-block: clamp(120px, 13vh, 168px) clamp(56px, 6vw, 84px) !important;
 }
 
-html body main.home-page .home-approach,
-html body main.home-page .home-routes,
-html body main.home-page .home-available {
+html body main.home-page .home-approach.home-approach,
+html body main.home-page .home-routes.home-routes,
+html body main.home-page .home-available.home-available {
   padding-block: clamp(56px, 6vw, 92px) !important;
 }
 
-html body main.home-page .home-cta {
+html body main.home-page .home-cta.home-cta {
   padding-block: clamp(56px, 6vw, 88px) !important;
 }
 
 /* The exam-track grid sat 90px in from the heading above it. */
-html body main.home-page .home-route-list {
+html body main.home-page .home-route-list.home-route-list {
   width: 100% !important;
   max-width: none !important;
   margin: 28px 0 0 !important;
@@ -220,12 +222,12 @@ html body .exam-prep-note > a { grid-area: action !important; justify-self: star
    zero, so page text ran to the screen edge. Restore one gutter (the practice
    workspace screens are full-bleed and stay as they are). */
 @media (max-width: 760px) {
-  html body.content-page #main.content-main > section:not(.study-screen):not(.study-session):not(.study-complete) {
+  html body.content-page #main#main.content-main > section:not(.study-screen):not(.study-session):not(.study-complete) {
     padding-inline: 18px !important;
     box-sizing: border-box !important;
   }
 
-  html body.content-page #main.content-main > section.study-intro {
+  html body.content-page #main#main.content-main > section.study-intro {
     width: 100% !important;
     max-width: none !important;
     margin-inline: 0 !important;
