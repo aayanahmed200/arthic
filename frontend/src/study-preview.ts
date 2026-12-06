@@ -5,6 +5,7 @@ import "./styles/arthic-study-final.css";
 import "./styles/brand-final.css";
 import "./styles/ui-polish.css";
 import "./styles/practice-layout-fixes.css";
+import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
 
 initCommon();
