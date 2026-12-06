@@ -1,0 +1,248 @@
+/*
+  Arthic — final layout layer.
+
+  Every earlier pass (arthic-share, arhic-shell, brand-final, global-final,
+  ui-polish) set its own container width and its own header, so pages drifted
+  to four different left edges. This file is loaded last and settles exactly
+  three things, for every page:
+
+    1. one measure and one gutter for the page containers;
+    2. one header pill that carries the brand; and
+    3. the section rhythm and card grids that earlier passes offset.
+
+  It deliberately does not restyle type, colour or components — those keep the
+  look the earlier layers already established. Selectors carry `html body` on
+  purpose: the earlier layers reach for that specificity and use !important,
+  so anything shorter loses.
+*/
+
+:root {
+  --site-measure: 1200px;
+  --site-gutter: clamp(20px, 3.6vw, 40px);
+}
+
+/* ---------- 1. one measure ---------- */
+
+html body .home-shell,
+html body main.home-page .home-shell,
+html body .content-container,
+html body main.content-main .content-container,
+html body .site-footer .footer-inner,
+html body .site-footer.footer-central .footer-inner,
+html body main.home-page .home-cta__inner {
+  width: min(var(--site-measure), 100% - 2 * var(--site-gutter)) !important;
+  max-width: var(--site-measure) !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Sections keep their own gutter: some pages put the measure on the section
+   itself (the practice workspace does), and stripping it left text flush
+   against the screen edge on phones. */
+html body main.home-page > section {
+  padding-inline: 0 !important;
+}
+
+/* ---------- 2. header: brand, nav, action in one pill ---------- */
+
+html body .site-header {
+  width: min(860px, calc(100vw - 32px)) !important;
+  gap: 8px !important;
+  padding: 0 10px 0 8px !important;
+}
+
+html body .site-header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  flex: 0 0 auto !important;
+  padding: 6px 8px !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+html body .site-header .brand:hover,
+html body .site-header .brand:focus-visible {
+  background: #4c7a22 !important;
+}
+
+html body .site-header .brand-mark {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: none !important;
+  border-radius: 8px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+html body .site-header .brand-name {
+  font: 700 15px/1 "Poppins", sans-serif !important;
+  letter-spacing: -0.01em !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html body .site-header .brand {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html body .site-header .desktop-nav {
+  margin-inline: auto !important;
+}
+
+html body .site-header .header-actions {
+  margin-left: 0 !important;
+}
+
+@media (max-width: 860px) {
+  html body .site-header .brand-name {
+    display: none !important;
+  }
+
+  html body .site-header .brand {
+    padding-inline: 4px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html body .site-header {
+    position: fixed !important;
+    width: calc(100vw - 20px) !important;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 8px !important;
+    border-radius: 999px !important;
+    background: #356512 !important;
+    background-color: #356512 !important;
+    background-image: none !important;
+    border: 1px solid rgba(25, 63, 10, 0.08) !important;
+  }
+
+  /* A cream mobile header left white nav text and this toggle label sitting
+     on cream, so the label read as stray page copy. */
+  html body .site-header .menu-toggle {
+    display: flex !important;
+    width: 38px !important;
+    height: 38px !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+  }
+
+  html body .site-header .menu-toggle span:not(.sr-only) {
+    background: #ffffff !important;
+  }
+
+  html body .site-header .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
+
+/* ---------- 3. rhythm and grids earlier passes offset ---------- */
+
+/* The hero heading sat right on the wrap point of the copy column, so a
+   17px narrower shell turned three lines into four. Keep it three. */
+html body main.home-page .home-hero h1 {
+  font-size: clamp(44px, 6.3vw, 86px) !important;
+}
+
+html body main.home-page .home-hero {
+  min-height: 0 !important;
+  padding-block: clamp(120px, 13vh, 168px) clamp(56px, 6vw, 84px) !important;
+}
+
+html body main.home-page .home-approach,
+html body main.home-page .home-routes,
+html body main.home-page .home-available {
+  padding-block: clamp(56px, 6vw, 92px) !important;
+}
+
+html body main.home-page .home-cta {
+  padding-block: clamp(56px, 6vw, 88px) !important;
+}
+
+/* The exam-track grid sat 90px in from the heading above it. */
+html body main.home-page .home-route-list {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 28px 0 0 !important;
+}
+
+html body main.home-page .home-routes .home-text-link {
+  display: inline-flex !important;
+  margin-top: 22px !important;
+}
+
+html body main.home-page .home-cta__inner {
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+}
+
+/* The closing note ran as one tall stacked block; two columns read better. */
+html body .exam-prep-note {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-areas: 'top top' 'title body' 'title action' !important;
+  column-gap: clamp(28px, 5vw, 80px) !important;
+  row-gap: 18px !important;
+  align-items: start !important;
+}
+
+html body .exam-prep-note .content-hero__topline { grid-area: top !important; }
+html body .exam-prep-note > h2 { grid-area: title !important; margin: 0 !important; }
+html body .exam-prep-note > p { grid-area: body !important; margin: 0 !important; }
+html body .exam-prep-note > a { grid-area: action !important; justify-self: start !important; }
+
+@media (max-width: 760px) {
+  html body .exam-prep-note {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: 'top' 'title' 'body' 'action' !important;
+  }
+}
+
+/* On phones an earlier pass flattened every content section's side padding to
+   zero, so page text ran to the screen edge. Restore one gutter (the practice
+   workspace screens are full-bleed and stay as they are). */
+@media (max-width: 760px) {
+  html body.content-page #main.content-main > section:not(.study-screen):not(.study-session):not(.study-complete) {
+    padding-inline: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  html body.content-page #main.content-main > section.study-intro {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+}
+
+/* ---------- footer: full measure, four even columns ---------- */
+
+html body .site-footer .footer-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: clamp(20px, 3vw, 48px) !important;
+  width: 100% !important;
+}
+
+@media (max-width: 760px) {
+  html body .site-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
