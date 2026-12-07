@@ -153,4 +153,28 @@ export function initReferenceChrome(): void {
   document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute("href", "/icon-512.png");
   applyReferenceSurfaces();
   applyBrandFooter();
+  applyHeaderInk();
+}
+
+/**
+ * The old global `a:not(...)` rules outrank anything a page rule can write,
+ * so the masthead ink is pinned inline.
+ */
+function applyHeaderInk(): void {
+  document.querySelectorAll<HTMLElement>(".op-brand").forEach((brand) => {
+    brand.style.setProperty("color", "#0a0a0a", "important");
+    brand.style.setProperty("-webkit-text-fill-color", "#0a0a0a", "important");
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".op-nav a").forEach((link) => {
+    link.style.setProperty("color", "#575757", "important");
+    link.style.setProperty("-webkit-text-fill-color", "#575757", "important");
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".op-header a.op-btn--solid").forEach((button) => {
+    button.style.setProperty("color", "#ffffff", "important");
+    button.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".op-header a.op-btn--ghost").forEach((button) => {
+    button.style.setProperty("color", "#0a0a0a", "important");
+    button.style.setProperty("-webkit-text-fill-color", "#0a0a0a", "important");
+  });
 }
