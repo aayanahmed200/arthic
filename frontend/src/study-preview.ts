@@ -624,3 +624,5 @@ function updateAvailableCount(): void {
     });
   }
 }
+
+import "./styles/redesign.css";
