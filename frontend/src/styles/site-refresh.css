@@ -393,3 +393,42 @@ html body.content-page #main > section h1,
 html body.content-page #main .content-hero h1 {
   text-transform: none !important;
 }
+
+/* ---------- buttons that had drifted off-palette ---------- */
+/* The light button came out magenta on the method and content CTAs, while
+   every other primary action is the site coral. */
+html body .oneprep-button--light {
+  background: #b84b38 !important;
+  background-color: #b84b38 !important;
+  color: #fffdf8 !important;
+  border: 1px solid #b84b38 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+html body .oneprep-button--light:hover,
+html body .oneprep-button--light:focus-visible {
+  background: #9c3c2b !important;
+  background-color: #9c3c2b !important;
+  color: #fffdf8 !important;
+}
+
+/* The final CTA links carried their own magenta rule. */
+html body.content-page main .oneprep-final-cta a.oneprep-button,
+html body.content-page main .oneprep-final-cta a.oneprep-button--light {
+  background: #b84b38 !important;
+  background-color: #b84b38 !important;
+  color: #fffdf8 !important;
+  border: 1px solid #b84b38 !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+}
+
+html body.content-page main .oneprep-final-cta a.oneprep-button:hover,
+html body.content-page main .oneprep-final-cta a.oneprep-button:focus-visible,
+html body.content-page main .oneprep-final-cta a.oneprep-button--light:hover,
+html body.content-page main .oneprep-final-cta a.oneprep-button--light:focus-visible {
+  background: #9c3c2b !important;
+  background-color: #9c3c2b !important;
+  color: #fffdf8 !important;
+}
