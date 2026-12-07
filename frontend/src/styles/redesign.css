@@ -1101,3 +1101,27 @@ html body #main .home-sample-card :is(.home-sample-card__next, [data-home-next],
   -webkit-text-fill-color: #ffffff !important;
   box-shadow: none !important;
 }
+
+/* The sample panel must stay white with Inter copy in the built bundle too,
+   where the per-page stylesheets load after this one. */
+html body #main .home-sample-card,
+html body #main .home-sample-card > div,
+html body #main .op-stage .home-sample-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e6e6e3 !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+
+html body #main .home-sample-card :is(*, *::before, *::after) {
+  font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+  color: inherit;
+}
+
+html body #main .home-sample-card :is(h2, h3, .home-sample-card__prompt) {
+  font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+  font-size: 20px !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+}
