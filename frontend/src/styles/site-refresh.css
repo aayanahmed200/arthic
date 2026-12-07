@@ -435,6 +435,6 @@ html body.content-page main .oneprep-final-cta a.oneprep-button--light:focus-vis
 
 /* Shorter step text let the three steps collapse into narrow columns; keep
    them stacked, one per row, the way the list reads. */
-html body.home-page .home-approach .home-steps {
+html body .home-approach .home-steps {
   grid-template-columns: minmax(0, 1fr) !important;
 }
