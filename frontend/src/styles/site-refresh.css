@@ -253,3 +253,143 @@ html body .site-footer .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+/* ---------- The wordmark is set in type ---------- */
+/* The logo artwork now lives only in the favicon, so the brand in the header
+   and footer is the name set in the site's display face. */
+body .nav__mark .brand-wordmark,
+body .footer__mark .brand-wordmark,
+body .footer__brand .brand-wordmark {
+  display: inline-block;
+  font-family: "Bricolage Grotesque Variable", "Poppins", Arial, sans-serif;
+  font-weight: 750;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: inherit;
+}
+
+body .footer__mark .brand-wordmark,
+body .footer__brand .brand-wordmark {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+body .nav__mark:hover .brand-wordmark,
+body .nav__mark:focus-visible .brand-wordmark { color: var(--arthic-forest, #1d4033); }
+
+@media (max-width: 760px) {
+  body .nav__mark .brand-wordmark { font-size: 19px; }
+}
+
+/* The 404 card no longer has an artwork column. */
+html body.not-found-document #main .not-found-card {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+html body.not-found-document .not-found-card h1 { max-width: 16ch !important; }
+
+/* ---------- The header pill is cream, so the brand is forest ink ---------- */
+/* An earlier pass painted the header green and set the brand white; the pill
+   is cream now, which left the wordmark invisible on every content page. */
+html body .site-header .brand,
+html body .site-header .brand-name {
+  color: #1d4033 !important;
+  -webkit-text-fill-color: #1d4033 !important;
+  opacity: 1 !important;
+}
+
+html body .site-header .brand-name {
+  font: 750 17px/1 "Bricolage Grotesque Variable", "Poppins", sans-serif !important;
+  letter-spacing: -0.035em !important;
+}
+
+html body .site-header .brand:hover,
+html body .site-header .brand:focus-visible {
+  background: #efe9dc !important;
+  color: #b45132 !important;
+  -webkit-text-fill-color: #b45132 !important;
+}
+
+html body .site-header .brand:hover .brand-name,
+html body .site-header .brand:focus-visible .brand-name {
+  color: #b45132 !important;
+  -webkit-text-fill-color: #b45132 !important;
+}
+
+/* The wordmark is short enough to survive on a phone header. */
+@media (max-width: 860px) {
+  html body .site-header .brand-name {
+    display: inline-block !important;
+    font-size: 16px !important;
+  }
+}
+
+/* ---------- phones: one pill, wordmark on the left, menu on the right ---------- */
+/* The old header shrank to a green circle holding only the logo mark. With the
+   mark gone it is a proper bar again, in the same cream as the desktop pill. */
+@media (max-width: 760px) {
+  html body .site-header.site-header {
+    justify-content: space-between !important;
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 8px 0 15px !important;
+    border-radius: 999px !important;
+    background: #fdfaf3 !important;
+    background-color: #fdfaf3 !important;
+    background-image: none !important;
+    border: 1px solid rgba(29, 64, 51, 0.14) !important;
+    box-shadow: 0 2px 10px rgba(29, 64, 51, 0.05) !important;
+  }
+
+  html body .site-header .brand {
+    display: inline-flex !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  html body .site-header .brand .brand-name {
+    display: inline-block !important;
+    color: #1d4033 !important;
+    -webkit-text-fill-color: #1d4033 !important;
+    font-size: 17px !important;
+  }
+
+  html body .site-header .menu-toggle.menu-toggle {
+    display: flex !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(29, 64, 51, 0.18) !important;
+    border-radius: 999px !important;
+    background: #f1ebdd !important;
+  }
+
+  html body .site-header .menu-toggle span:not(.sr-only) {
+    background: #1d4033 !important;
+  }
+}
+
+/* ---------- legal pages: the eyebrow belongs with the centred title ---------- */
+/* It ran the full measure with the dot pinned left, so it read as a stray
+   bullet floating above a centred heading. */
+html body.content-page.legal-page .entry__head .eyebrow {
+  justify-content: center !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+/* Legal pages opened with roughly two hundred pixels of nothing above the
+   first line; the document now starts a comfortable step below the header. */
+html body.content-page.legal-page #main > .entry {
+  padding-top: 72px !important;
+}
+
+/* ---------- one heading voice ---------- */
+/* Apply, waitlist and careers shouted their titles in caps while every other
+   page speaks in sentence case. */
+html body.content-page #main > section h1,
+html body.content-page #main .content-hero h1 {
+  text-transform: none !important;
+}

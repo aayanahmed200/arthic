@@ -1,5 +1,5 @@
 const HEADER = `<header class="site-header" data-header data-nav>
-  <a class="brand" href="/" aria-label="Arthic home"><img class="brand-mark" src="/arthic-logo.png" width="30" height="30" alt="" /><span class="brand-name">Arthic</span></a>
+  <a class="brand" href="/" aria-label="Arthic home"><span class="brand-name">Arthic</span></a>
   <nav class="desktop-nav" aria-label="Primary navigation">
     <a href="/" data-nav-link>Home</a>
     <a href="/study-preview.html" data-nav-link>Practice</a>
