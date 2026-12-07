@@ -1200,3 +1200,310 @@ html body #main#main b {
   color: #0a0a0a !important;
   -webkit-text-fill-color: #0a0a0a !important;
 }
+
+/* ---------- final neutraliser ---------- */
+/* Old per-page stylesheets still tint panels cream, paint links coral and set
+   containers to forest. The canvas is white, so every tinted surface inside
+   the page becomes transparent and the ink is set once, here. */
+
+html body #main#main :is(
+  div, section, article, aside, li, ul, ol, header, footer, figure,
+  figcaption, blockquote, table, thead, tbody, tr, td, th, dl, dt, dd, a, span,
+  strong, em, b, small, mark, time
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html body #main#main :is(div, section, article, aside, li, ul, ol, header, footer, dl, table, td, th, blockquote) {
+  border-color: #e6e6e3 !important;
+  box-shadow: none !important;
+}
+
+html body #main#main :is(h1, h2, h3, h4, h5, h6) {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body #main#main :is(p, li, dt, dd, td, th, span, strong, em, b, small, a:not(.op-btn):not([class*="button"])) {
+  color: #575757 !important;
+  -webkit-text-fill-color: #575757 !important;
+}
+
+/* Small labels keep the quieter tone. */
+html body #main#main :is(
+  [class*="eyebrow"], [class*="kicker"], [class*="crumb"], [class*="topline"],
+  [class*="overline"], [class*="aside-label"], [class*="__index"],
+  [class*="footnote"], [class*="__status"], [class*="__type"], [class*="__caption"]
+) {
+  color: #8a8a86 !important;
+  -webkit-text-fill-color: #8a8a86 !important;
+}
+
+html body #main#main .home-sample-card {
+  background: #ffffff !important;
+}
+
+/* Buttons are re-asserted after the blanket rules. */
+html body #main#main a.op-btn--solid,
+html body #main#main a.op-btn--solid :is(span, strong),
+html body #main#main a.oneprep-button,
+html body #main#main button.oneprep-button,
+html body #main#main button.study-quiz-start,
+html body #main#main .home-sample-card :is(button, a) {
+  background-color: #0a0a0a !important;
+  border-color: #0a0a0a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body #main#main .home-sample-card :is(button, a) {
+  border-radius: 999px !important;
+}
+
+html body #main#main a.op-btn--ghost,
+html body #main#main a.op-btn--ghost :is(span, strong) {
+  background-color: #ffffff !important;
+  border-color: #d5d5d0 !important;
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+}
+
+/* The header is outside #main and picked up old tints too. */
+html body .op-header :is(div, nav, a, span, button) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html body .op-header .op-brand {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body .op-header .op-nav a {
+  color: #575757 !important;
+  -webkit-text-fill-color: #575757 !important;
+}
+
+html body .op-header a.op-btn--solid {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body .op-header {
+  background-color: rgba(255, 255, 255, 0.86) !important;
+  background-image: none !important;
+  border-bottom: 1px solid #e6e6e3 !important;
+  box-shadow: none !important;
+}
+
+/* Inline CTAs inside cards read as black pills. */
+html body #main#main :is(.careers-role__link, [class*="__link"].careers-role__link, .content-cta a, .content-cta__inner a) {
+  background-color: #0a0a0a !important;
+  background-image: none !important;
+  border: 1px solid #0a0a0a !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  padding: 10px 18px !important;
+  font-weight: 500 !important;
+}
+
+html body #main#main .not-found-code {
+  color: #d5d5d0 !important;
+  -webkit-text-fill-color: #d5d5d0 !important;
+}
+
+html body #main#main .not-found-primary {
+  background: #0a0a0a !important;
+  border: 1px solid #0a0a0a !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  padding: 12px 22px !important;
+  font-weight: 500 !important;
+}
+
+html body #main#main .not-found-secondary {
+  background: #ffffff !important;
+  border: 1px solid #d5d5d0 !important;
+  border-radius: 999px !important;
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  padding: 12px 22px !important;
+}
+
+/* Form submit buttons are black pills too. */
+html body #main#main :is(button[type="submit"], [data-subscribe-form] button, [data-apply-form] button, .form-submit, [class*="submit"]) {
+  background: #0a0a0a !important;
+  background-image: none !important;
+  border: 1px solid #0a0a0a !important;
+  border-radius: 999px !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html body #main#main :is(button[type="submit"], [data-subscribe-form] button):disabled {
+  opacity: 0.55 !important;
+}
+
+/* Custom select triggers and other non-submit buttons stay light. */
+html body #main#main button:not([type="submit"]):not(.op-btn):not(.study-quiz-start) {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #d5d5d0 !important;
+  border-radius: 10px !important;
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  box-shadow: none !important;
+}
+
+html body #main#main :is([class*="topline"], [class*="crumb"], .content-hero__meta) {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+/* ---------- mobile menu ---------- */
+
+html body .op-header .op-menu-toggle span:not(.sr-only) {
+  background-color: #0a0a0a !important;
+}
+
+html body .mobile-menu {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e6e6e3 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 40px rgba(10, 10, 10, 0.08) !important;
+  padding: 8px !important;
+  overflow: hidden !important;
+}
+
+html body .mobile-menu :is(nav, div, span) {
+  background: transparent !important;
+  color: #0a0a0a !important;
+}
+
+html body .mobile-menu a {
+  display: block !important;
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  font: 500 15px/1.4 "Inter", system-ui, sans-serif !important;
+  text-decoration: none !important;
+}
+
+html body .mobile-menu a:hover,
+html body .mobile-menu a:focus-visible {
+  background: #f4f4f2 !important;
+}
+
+html body .mobile-menu a.is-active,
+html body .mobile-menu a[aria-current="page"] {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  background: #f4f4f2 !important;
+  font-weight: 600 !important;
+}
+
+/* Links styled as buttons must beat the blanket anchor ink. */
+html body #main#main a:is(.careers-role__link, .not-found-primary, .not-found-secondary, .op-btn):not(.no-a):not(.no-b) {
+  -webkit-text-fill-color: inherit;
+}
+
+html body #main#main a.careers-role__link:not(.no-a):not(.no-b),
+html body #main#main a.not-found-primary:not(.no-a):not(.no-b) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body #main#main a.not-found-secondary:not(.no-a):not(.no-b),
+html body #main#main a.op-btn--ghost:not(.no-a):not(.no-b) {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body #main#main a.op-btn--solid:not(.no-a):not(.no-b) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Containers never inherit the old forest ink. */
+html body #main#main :is(div, section, article, aside, li, ul, ol, table, dl, dd, dt) {
+  color: #575757 !important;
+}
+
+html body .op-header a.op-btn--solid:not(.no-a):not(.no-b) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body .op-header .op-brand:not(.no-a):not(.no-b) {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+}
+
+html body .op-header .op-nav a:not(.no-a):not(.no-b) {
+  color: #575757 !important;
+  -webkit-text-fill-color: #575757 !important;
+}
+
+html body .site-footer :is(a, span):not(.no-a):not(.no-b) {
+  -webkit-text-fill-color: currentColor;
+}
+
+html body #main#main :is(p, span, strong, em, small) {
+  border-color: #e6e6e3 !important;
+}
+
+/* ---------- palette tokens ---------- */
+/* The old passes read these variables directly; pointing them at the new
+   palette retires cream, coral and forest everywhere at once. */
+:root,
+html body {
+  --arthic-cream: #ffffff !important;
+  --arthic-surface: #ffffff !important;
+  --arthic-surface-muted: #f4f4f2 !important;
+  --arthic-forest: #0a0a0a !important;
+  --arthic-forest-soft: #575757 !important;
+  --arthic-coral: #0a0a0a !important;
+  --arthic-coral-hover: #0a0a0a !important;
+  --arthic-coral-soft: #f4f4f2 !important;
+  --arthic-line: #e6e6e3 !important;
+  --arthic-card-shadow: none !important;
+  --arthic-white: #ffffff !important;
+  --arthic-green: #0a0a0a !important;
+  --arthic-green-dark: #0a0a0a !important;
+  --arthic-green-mid: #575757 !important;
+  --arthic-ink: #0a0a0a !important;
+  --arthic-muted: #575757 !important;
+  --arthic-pink: #f4f4f2 !important;
+  --arthic-pink-border: #e6e6e3 !important;
+  --arthic-pink-ink: #0a0a0a !important;
+  --arthic-pink-hover: #f4f4f2 !important;
+  --arthic-paper: #ffffff !important;
+  --arthic-bg: #ffffff !important;
+}
+
+/* Form controls and their labels. */
+html body #main#main label {
+  color: #575757 !important;
+  -webkit-text-fill-color: #575757 !important;
+}
+
+html body #main#main :is(input, select, textarea, option) {
+  background-color: #ffffff !important;
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  border-color: #d5d5d0 !important;
+}
+
+html body #main#main :is(input, textarea)::placeholder {
+  color: #8a8a86 !important;
+  -webkit-text-fill-color: #8a8a86 !important;
+}
