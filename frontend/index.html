@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#F7F2E8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Arthic — Exam preparation, made clearer</title>
   <meta name="description" content="Prepare for LCAT, NUST NET, CSS and MDCAT with original practice questions, clear explanations and focused revision." />
   
@@ -31,60 +31,176 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/icon-512.png" />
 <link rel="manifest" href="/site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-header>
-    <a class="brand" href="#top" aria-label="Arthic home"><span class="brand-name">Arthic</span></a>
-    <nav class="desktop-nav" aria-label="Primary navigation"><a href="/" data-nav-link>Home</a><a href="/study-preview.html" data-nav-link>Practice</a><a href="/pricing.html">Pricing</a><a href="/careers.html">Careers</a></nav>
-    <div class="header-actions"><a class="button button--small" href="/waitlist.html">Join waitlist</a></div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle><span></span><span></span><span class="sr-only">Open navigation</span></button>
+
+  <header class="op-header" data-header>
+    <div class="op-header__inner">
+      <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+      <nav class="op-nav" aria-label="Primary navigation">
+        <a href="/subjects.html">Exams</a>
+        <a href="/method.html">How it works</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/careers.html">Careers</a>
+      </nav>
+      <div class="op-actions">
+        <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+        <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
+      </div>
+      <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span></span><span></span><span class="sr-only">Open navigation</span>
+      </button>
+    </div>
   </header>
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden><nav aria-label="Mobile navigation"><a href="/" data-mobile-link>Home</a><a href="/study-preview.html" data-mobile-link>Practice</a><a href="/pricing.html">Pricing</a><a href="/careers.html">Careers</a><a href="/waitlist.html">Join waitlist</a></nav></div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/" data-mobile-link>Home</a>
+      <a href="/study-preview.html" data-mobile-link>Practice</a>
+      <a href="/subjects.html">Exams</a>
+      <a href="/method.html">How it works</a>
+      <a href="/pricing.html">Pricing</a>
+      <a href="/careers.html">Careers</a>
+      <a href="/waitlist.html">Join waitlist</a>
+    </nav>
+  </div>
 
   <main id="main" class="home-page">
-<section class="home-hero home-hero--sample" id="top">
-  <div class="home-shell">
-    <p class="home-eyebrow">ARTHIC / EXAM PREPARATION</p>
-    <div class="home-hero__sample-layout">
-      <div class="home-hero__sample-copy">
-        <h1>Practice questions, <em>explained.</em></h1>
-        <p>Original questions for LCAT, NUST NET, CSS and MDCAT. Submit an answer and read why it is right or wrong.</p>
-        <div class="home-actions">
-          <a class="home-primary" href="/study-preview.html">Try sample practice</a>
-          <a class="home-secondary" href="/subjects.html">Explore exam tracks</a>
+
+    <section class="op-hero">
+      <div class="op-wrap">
+        <p class="op-eyebrow">LCAT · NUST NET · CSS · MDCAT</p>
+        <h1>1,060 questions. Four exams. Explained answers.</h1>
+        <p class="op-hero__lede">Original practice written for Arthic. Submit an answer and read why it is right or wrong.</p>
+        <div class="op-hero__actions">
+          <a class="op-btn op-btn--solid op-btn--lg" href="/study-preview.html">Start practising</a>
+          <a class="op-btn op-btn--ghost op-btn--lg" href="/subjects.html">See the exams</a>
         </div>
-        <p class="home-hero__tracks">LCAT <span>/</span> NUST NET <span>/</span> CSS <span>/</span> MDCAT</p>
       </div>
 
-      <article class="home-sample-card" data-home-preview aria-labelledby="home-sample-question">
-        <div class="home-sample-card__top"><span>TRY A QUESTION</span><label class="home-sample-track"><span class="sr-only">Choose an exam track</span><select data-home-track data-custom-select aria-label="Choose exam track"><option value="LCAT">LCAT</option><option value="NET">NET</option><option value="CSS">CSS</option><option value="MDCAT">MDCAT</option></select></label></div>
-        <div class="home-sample-card__meta"><span data-home-topic>LCAT / READING COMPREHENSION</span><span data-home-counter>01 / 250</span></div>
-        <h2 id="home-sample-question" data-home-prompt>A university library extends its evening hours during examination month and adds quiet study areas. Student attendance rises during that period. What is the most reasonable main purpose of these changes?</h2>
-        <p class="home-sample-card__instruction" data-home-instruction>Choose one answer.</p>
-        <div class="home-sample-options" data-home-options role="group" aria-label="Answer choices">
-          <button type="button" class="home-sample-option" data-home-option="A" aria-pressed="false"><span>A</span><span>To give students more suitable time and space to study</span></button>
-          <button type="button" class="home-sample-option" data-home-option="B" aria-pressed="false"><span>B</span><span>To replace regular university classes</span></button>
-          <button type="button" class="home-sample-option" data-home-option="C" aria-pressed="false"><span>C</span><span>To reduce the number of books in the library</span></button>
-          <button type="button" class="home-sample-option" data-home-option="D" aria-pressed="false"><span>D</span><span>To restrict access to examination staff</span></button>
+      <div class="op-wrap op-hero__panel">
+        <div class="op-stage">
+          <article class="home-sample-card" data-home-preview aria-labelledby="home-sample-question">
+            <div class="home-sample-card__top"><span>TRY A QUESTION</span><label class="home-sample-track"><span class="sr-only">Choose an exam track</span><select data-home-track data-custom-select aria-label="Choose exam track"><option value="LCAT">LCAT</option><option value="NET">NET</option><option value="CSS">CSS</option><option value="MDCAT">MDCAT</option></select></label></div>
+            <div class="home-sample-card__meta"><span data-home-topic>LCAT / READING COMPREHENSION</span><span data-home-counter>01 / 250</span></div>
+            <h2 id="home-sample-question" data-home-prompt>A university library extends its evening hours during examination month and adds quiet study areas. Student attendance rises during that period. What is the most reasonable main purpose of these changes?</h2>
+            <p class="home-sample-card__instruction" data-home-instruction>Choose one answer.</p>
+            <div class="home-sample-options" data-home-options role="group" aria-label="Answer choices">
+              <button type="button" class="home-sample-option" data-home-option="A" aria-pressed="false"><span>A</span><span>To give students more suitable time and space to study</span></button>
+              <button type="button" class="home-sample-option" data-home-option="B" aria-pressed="false"><span>B</span><span>To replace regular university classes</span></button>
+              <button type="button" class="home-sample-option" data-home-option="C" aria-pressed="false"><span>C</span><span>To reduce the number of books in the library</span></button>
+              <button type="button" class="home-sample-option" data-home-option="D" aria-pressed="false"><span>D</span><span>To restrict access to examination staff</span></button>
+            </div>
+            <div class="home-sample-feedback" data-home-feedback aria-live="polite" hidden><h3 data-home-feedback-title></h3><ul data-home-feedback-points></ul><p><strong>Key takeaway</strong> <span data-home-takeaway></span></p></div>
+            <div class="home-sample-card__bottom"><span data-home-status>Choose an option to see instant feedback.</span><div class="home-sample-card__actions"><button type="button" class="home-sample-next" data-home-next>Next question</button></div></div>
+          </article>
         </div>
-        <div class="home-sample-feedback" data-home-feedback aria-live="polite" hidden><h3 data-home-feedback-title></h3><ul data-home-feedback-points></ul><p><strong>Key takeaway</strong> <span data-home-takeaway></span></p></div>
-        <div class="home-sample-card__bottom"><span data-home-status>Choose an option to see instant feedback.</span><div class="home-sample-card__actions"><button type="button" class="home-sample-next" data-home-next>Next question</button></div></div>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="home-approach" id="approach"><div class="home-shell home-split"><div class="home-section-title"><p class="home-eyebrow">01 / HOW IT WORKS</p><h2>The answer, then the reasoning.</h2></div><div class="home-approach__body"><p>Every question comes with the reasoning for the correct option and one takeaway to remember.</p><ol class="home-steps"><li><span>01</span><div><h3>Pick an exam</h3><p>LCAT, NET, CSS or MDCAT.</p></div></li><li><span>02</span><div><h3>Answer ten questions</h3><p>One at a time, with no timer.</p></div></li><li><span>03</span><div><h3>Read the explanation</h3><p>Why the answer is right, and what to remember.</p></div></li></ol></div></div></section>
-<section class="home-routes" id="community"><div class="home-shell"><div class="home-section-title home-section-title--wide"><p class="home-eyebrow">02 / EXAMS</p><h2>Four exams.</h2><p>Each exam has its own questions, subjects and difficulty levels.</p></div><div class="home-route-list"><a class="home-route" href="/study-preview.html?exam=LCAT"><span class="home-route__number">01</span><span class="home-route__name">LCAT</span><span class="home-route__detail">LUMS Common Admission Test</span><span class="home-route__arrow" aria-hidden="true">↗</span></a><a class="home-route" href="/study-preview.html?exam=NET"><span class="home-route__number">02</span><span class="home-route__name">NET</span><span class="home-route__detail">NUST Entry Test</span><span class="home-route__arrow" aria-hidden="true">↗</span></a><a class="home-route" href="/study-preview.html?exam=CSS"><span class="home-route__number">03</span><span class="home-route__name">CSS</span><span class="home-route__detail">Central Superior Services</span><span class="home-route__arrow" aria-hidden="true">↗</span></a><a class="home-route" href="/study-preview.html?exam=MDCAT"><span class="home-route__number">04</span><span class="home-route__name">MDCAT</span><span class="home-route__detail">Medical and Dental College Admission Test</span><span class="home-route__arrow" aria-hidden="true">↗</span></a></div><a class="home-text-link" href="/subjects.html">Read about each pathway <span aria-hidden="true">↗</span></a></div></section>
-<section class="home-available" id="practice"><div class="home-shell home-split"><div class="home-section-title"><p class="home-eyebrow">03 / WHAT'S INCLUDED</p><h2>1,060 questions.</h2></div><div class="home-available__body"><p>Written for Arthic, spread across all four exams. The answer stays hidden until you submit.</p><dl class="home-facts"><div><dt>1,060</dt><dd>original questions</dd></div><div><dt>4</dt><dd>exam tracks</dd></div><div><dt>265</dt><dd>questions per track</dd></div></dl><p class="home-disclaimer">Not official past papers. Saved progress and study plans are still in development.</p></div></div></section>
-<section class="home-cta" id="get-started"><div class="home-shell home-cta__inner"><div><p class="home-eyebrow">PRACTICE</p><h2>Start with ten questions.</h2></div><a class="home-primary" href="/study-preview.html">Open practice</a></div></section>
-</main>
+      </div>
+    </section>
 
-  <footer class="site-footer footer-central" id="site-footer">
+    <section class="op-section" id="how">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>How it works</h2>
+          <p>Three steps, no timer. Every answer is followed by the reasoning for the correct option.</p>
+        </div>
+        <div class="op-features">
+          <div class="op-feature">
+            <span class="op-feature__num">01</span>
+            <h3>Pick an exam</h3>
+            <p>LCAT, NET, CSS or MDCAT. Each exam has its own question bank.</p>
+          </div>
+          <div class="op-feature">
+            <span class="op-feature__num">02</span>
+            <h3>Answer ten questions</h3>
+            <p>One at a time, checked on the server so the key stays out of the page.</p>
+          </div>
+          <div class="op-feature">
+            <span class="op-feature__num">03</span>
+            <h3>Read the explanation</h3>
+            <p>The reasoning for the right answer, plus one takeaway to remember.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" id="included">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>What's included</h2>
+          <p>Written for Arthic across all four exams. Not official past papers.</p>
+        </div>
+        <div class="op-stats">
+          <div class="op-stat"><strong>1,060</strong><span>original questions</span></div>
+          <div class="op-stat"><strong>4</strong><span>exam tracks</span></div>
+          <div class="op-stat"><strong>265</strong><span>questions per exam</span></div>
+          <div class="op-stat"><strong>10</strong><span>questions per set</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" id="exams">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>Choose your exam</h2>
+          <p>Each track has its own subjects, difficulty levels and question set.</p>
+        </div>
+        <div class="op-exams">
+          <a class="op-exam" href="/study-preview.html?exam=LCAT"><span><strong>LCAT</strong><span>LUMS Common Admission Test</span></span><span class="op-exam__arrow" aria-hidden="true">↗</span></a>
+          <a class="op-exam" href="/study-preview.html?exam=NET"><span><strong>NUST NET</strong><span>NUST Entry Test</span></span><span class="op-exam__arrow" aria-hidden="true">↗</span></a>
+          <a class="op-exam" href="/study-preview.html?exam=CSS"><span><strong>CSS</strong><span>Central Superior Services</span></span><span class="op-exam__arrow" aria-hidden="true">↗</span></a>
+          <a class="op-exam" href="/study-preview.html?exam=MDCAT"><span><strong>MDCAT</strong><span>Medical and Dental College Admission Test</span></span><span class="op-exam__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" id="soon">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>Not live yet</h2>
+          <p>These are planned. The preview does not generate study plans or progress reports.</p>
+        </div>
+        <div class="op-soon">
+          <div><h3>Diagnostic test</h3><p>A short test to show which topics to work on.</p></div>
+          <div><h3>Study planning</h3><p>A schedule built around your exam date.</p></div>
+          <div><h3>Saved progress</h3><p>Return to earlier sessions and see improvement.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" id="faq">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>Questions</h2>
+          <p>What works today, and what does not.</p>
+        </div>
+        <div class="op-faq">
+          <details><summary>Can I practise now?</summary><p>Yes. Ten-question sets are open for all four exams. The questions are written for Arthic, not taken from official past papers.</p></details>
+          <details><summary>Is there a diagnostic test?</summary><p>No. Diagnostics are still in development.</p></details>
+          <details><summary>Can I save a study plan or my progress?</summary><p>Not yet. Both are planned.</p></details>
+          <details><summary>Are the questions official past papers?</summary><p>No. Check the examining body for official test information.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-cta">
+      <div class="op-wrap">
+        <h2>Start with ten questions.</h2>
+        <a class="op-btn op-btn--solid op-btn--lg" href="/study-preview.html">Open practice</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="site-footer">
     <div class="footer-inner">
       <nav class="footer-grid" aria-label="Footer navigation">
-        <div class="footer-column"><span>Learn</span><a href="/study-preview.html">Practice preview</a><a href="/subjects.html">Exam pathways</a><a href="/method.html">How it works</a><a href="/pricing.html">Plans and pricing</a></div>
-        <div class="footer-column"><span>Exam boards</span><a href="/subjects.html#lcat">LCAT</a><a href="/subjects.html#net">NUST NET</a><a href="/subjects.html#css">CSS</a></div>
+        <div class="footer-column"><span>Learn</span><a href="/study-preview.html">Practice</a><a href="/subjects.html">Exams</a><a href="/method.html">How it works</a><a href="/pricing.html">Pricing</a></div>
+        <div class="footer-column"><span>Exam boards</span><a href="/subjects.html#lcat">LCAT</a><a href="/subjects.html#net">NUST NET</a><a href="/subjects.html#css">CSS</a><a href="/subjects.html#mdcat">MDCAT</a></div>
         <div class="footer-column"><span>Company</span><a href="/careers.html">Careers</a><a href="/waitlist.html">Early access</a><a href="mailto:hello@arthic.tech">Contact</a></div>
         <div class="footer-column"><span>Policies</span><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy policy</a><a href="/cookies.html">Cookie policy</a></div>
       </nav>

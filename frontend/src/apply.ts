@@ -123,3 +123,5 @@ if (form) {
     },
   });
 }
+
+import "./styles/redesign.css";

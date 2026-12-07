@@ -10,3 +10,5 @@ import "./landing";
 import "./styles/brand-final.css";
 import "./styles/ui-polish.css";
 import "./styles/site-refresh.css";
+
+import "./styles/redesign.css";

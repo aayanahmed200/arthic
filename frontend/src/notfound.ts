@@ -5,3 +5,5 @@ import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
 
 initCommon();
+
+import "./styles/redesign.css";
