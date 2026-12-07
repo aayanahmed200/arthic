@@ -138,7 +138,17 @@ export function initReferenceChrome(): void {
   const existingFooter = document.querySelector<HTMLElement>(".footer-frame, [data-footer-root], .site-footer");
   if (existingFooter) existingFooter.outerHTML = FOOTER;
 
-  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#F7F2E8");
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#FFFFFF");
+
+  // Every page shares the homepage's display face.
+  if (!document.querySelector('link[data-op-fonts]')) {
+    const fonts = document.createElement("link");
+    fonts.rel = "stylesheet";
+    fonts.href =
+      "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap";
+    fonts.setAttribute("data-op-fonts", "");
+    document.head.append(fonts);
+  }
   document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute("href", "/favicon.svg");
   document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute("href", "/icon-512.png");
   applyReferenceSurfaces();

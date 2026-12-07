@@ -1060,6 +1060,7 @@ html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content
   [class*="overline"],
   [class*="__index"],
   [class*="crumb"],
+  [class*="topline"],
   [class*="aside-label"]
 ) {
   color: #8a8a86 !important;
@@ -1124,4 +1125,78 @@ html body #main .home-sample-card :is(h2, h3, .home-sample-card__prompt) {
   font-size: 20px !important;
   line-height: 1.45 !important;
   letter-spacing: -0.01em !important;
+}
+
+/* ---------- specificity guard ---------- */
+/* The production bundle loads the per-page stylesheets after this file, so
+   the theme is pinned with a doubled id, which outranks every older rule. */
+html body #main#main :is(h1, h2, h3, h4, h5, h6) {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  font-family: "DM Sans", "Inter", system-ui, sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.035em !important;
+}
+
+html body #main#main :is(p, li, dd, td) {
+  color: #575757 !important;
+  -webkit-text-fill-color: #575757 !important;
+}
+
+html body #main#main :is(
+  [class*="eyebrow"],
+  [class*="kicker"],
+  [class*="crumb"],
+  [class*="topline"],
+  [class*="overline"],
+  [class*="aside-label"],
+  [class*="__index"],
+  [class*="footnote"],
+  [class*="__status"]
+) {
+  color: #8a8a86 !important;
+  -webkit-text-fill-color: #8a8a86 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+/* …and the sample panel stays a plain white Inter card. */
+html body #main#main .home-sample-card,
+html body #main#main .home-sample-card > div {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #e6e6e3 !important;
+  box-shadow: none !important;
+}
+
+html body #main#main .home-sample-card :is(*, *::before, *::after) {
+  font-family: "Inter", system-ui, -apple-system, sans-serif !important;
+}
+
+html body #main#main .home-sample-card :is(h2, h3, .home-sample-card__prompt) {
+  font-size: 20px !important;
+  line-height: 1.45 !important;
+  letter-spacing: -0.01em !important;
+  font-weight: 600 !important;
+}
+
+html body #main#main :is(
+  [class*="eyebrow"],
+  [class*="kicker"],
+  [class*="crumb"],
+  [class*="topline"],
+  [class*="overline"],
+  [class*="aside-label"],
+  [class*="__index"],
+  [class*="footnote"],
+  [class*="__status"]
+) :is(span, p, a, em, strong, b, small) {
+  color: #8a8a86 !important;
+  -webkit-text-fill-color: #8a8a86 !important;
+}
+
+html body #main#main strong,
+html body #main#main b {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
 }
