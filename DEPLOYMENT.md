@@ -34,8 +34,9 @@ The question-bank editor is available at `/admin` → **question bank**. It uses
    | `POSTGRES_URL` | the connection string from step 1 |
    | `ADMIN_USER` | whatever username you want for `/admin` |
    | `ADMIN_PASSWORD` | a real password — pick one, don't leave it blank |
+   | `TELEMETRY_SALT` | any long random string — salts the daily visitor hash |
 
-   All three are read at request time by the serverless functions (not baked in by Vite), so a change takes effect on the next request — though Vercel does need at least one deployment to exist before project environment variables take effect on it at all.
+   All four are read at request time by the serverless functions (not baked in by Vite), so a change takes effect on the next request — though Vercel does need at least one deployment to exist before project environment variables take effect on it at all.
 3. Add the domain: Project Settings → Domains → add `arthic.tech` (and `www.arthic.tech` if you want that to work too). Vercel shows the exact DNS records to set — typically an `A` record on the root and a `CNAME` on `www`. Add those at whichever registrar manages the domain; Vercel's domain page confirms once they've propagated.
 
 ## HTTPS — free and automatic, nothing to buy
@@ -52,7 +53,9 @@ If the site is loading over plain HTTP, or a browser is warning about the connec
 
 ## Admin panel
 
-`https://arthic.tech/admin` — same origin as the site itself, served as static files from `frontend/public/admin/`. Sign in with the `ADMIN_USER` / `ADMIN_PASSWORD` you set in step 2. One tab: the waitlist (list + copy-all-emails for pasting into whatever you actually send mail through — the panel doesn't send email itself).
+Usage counts and API failures are at `https://arthic.tech/api/admin/analytics` — open it in a browser for a readable report (`?days=30` for a month), or request JSON with `Accept: application/json`. It uses the same `ADMIN_USER` / `ADMIN_PASSWORD`. Leave `TELEMETRY_SALT` unset and events are still counted, just without counting individual visitors.
+
+`https://arthic.tech/admin` — same origin as the site itself. It is not a static file: `vercel.json` rewrites `/admin` to `/api/admin/page`, which asks for the `ADMIN_USER` / `ADMIN_PASSWORD` you set in step 2 before it sends any markup. The page sources live in `frontend/admin/` (outside `public/`, so they are never copied into `dist/`) and `scripts/build-admin-page.mjs` inlines them into the route at build time. One tab: the waitlist (list + copy-all-emails for pasting into whatever you actually send mail through — the panel doesn't send email itself).
 
 ## Rate limiting
 

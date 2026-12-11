@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import "./db.js"; // ensures tables exist before anything else runs
 import { journalRouter } from "./routes/journal.js";
 import { subscribersRouter } from "./routes/subscribers.js";
+import { requireAdmin } from "./middleware/auth.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -41,8 +42,9 @@ app.use("/api/subscribe", subscribeLimiter);
 app.use("/api/journal", journalRouter);
 app.use("/api", subscribersRouter);
 
-// minimal static admin panel, itself protected route-by-route via the API
-app.use("/admin", express.static(path.join(__dirname, "public/admin")));
+// the admin panel is admin-only itself, not just the API it calls: without
+// this, /admin served the console markup to anyone who asked.
+app.use("/admin", requireAdmin, express.static(path.join(__dirname, "public/admin")));
 
 app.use((req, res) => res.status(404).json({ error: "not found" }));
 
