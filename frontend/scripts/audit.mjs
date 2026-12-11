@@ -10,7 +10,9 @@
  *   copy   — nothing renders in caps except acronyms and legal clauses
  *   layout — no full-width rules that are not card edges
  *   phone  — no page wider than a 390px viewport
+ *   states — theme flag, select list, open FAQ, form error and phone menu
  *   text   — every piece of text meets WCAG AA against its real background
+ *   hover  — a control changes on hover and stays readable while hovered
  */
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync } from "node:fs";
@@ -437,6 +439,97 @@ function inspectPhoneMenu() {
   return problems;
 }
 
+/* ------------------------------------------------------------------ hover */
+
+function parseRgb(value) {
+  const match = String(value).match(/rgba?\(([^)]+)\)/);
+  if (!match) return null;
+  const [r, g, b, a = 1] = match[1].split(",").map((part) => Number(part.trim()));
+  return { r, g, b, a };
+}
+
+function relativeLuminance(color) {
+  const channel = (value) => {
+    const s = value / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
+}
+
+function contrastBetween(foreground, background) {
+  const a = relativeLuminance(foreground);
+  const b = relativeLuminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+/** Runs inside the page: the paint properties a hover rule may change. */
+function readControl(selector) {
+  const element = document.querySelector(selector);
+  if (!element) return null;
+  const style = getComputedStyle(element);
+  return {
+    background: style.backgroundColor,
+    color: style.color,
+    shadow: style.boxShadow,
+    transform: style.transform,
+    border: style.borderTopColor,
+  };
+}
+
+// A control that reacts to the pointer, and stays readable while it does.
+// These are the components whose hover rules were rewritten for the dark page.
+const HOVER_TARGETS = [
+  ["primary button", ".op-btn--solid"],
+  ["exam card", ".op-exam"],
+  ["study card", ".exam-track-card"],
+  ["quiet button", ".op-btn--ghost"],
+];
+
+async function checkHover(page, call, evaluate) {
+  // Forced state, not a mouse move: the pointer's position between checks made
+  // the old version pass a button whose hover rule had been deleted.
+  const doc = await call("DOM.getDocument", { depth: 1 });
+  let tested = 0;
+
+  for (const [label, selector] of HOVER_TARGETS) {
+    const found = await call("DOM.querySelector", { nodeId: doc.root.nodeId, selector });
+    if (!found?.nodeId) continue;
+
+    const before = await evaluate(readControl, selector);
+    if (!before) continue;
+
+    try {
+      await call("CSS.forcePseudoState", { nodeId: found.nodeId, forcedPseudoClasses: ["hover"] });
+    } catch {
+      fail("hover", page, `could not force :hover on ${selector}`);
+      continue;
+    }
+    await new Promise((done) => setTimeout(done, 400));
+    const after = await evaluate(readControl, selector);
+    await call("CSS.forcePseudoState", { nodeId: found.nodeId, forcedPseudoClasses: [] }).catch(() => {});
+    if (!after) continue;
+    tested += 1;
+
+    // Transform is deliberately not compared: a reveal animation changes it
+    // between the two reads, which made a deleted hover rule look alive.
+    const changed = ["background", "color", "border", "shadow"].some((key) => before[key] !== after[key]);
+    if (!changed) {
+      fail("hover", page, `${label} (${selector}) does not change on hover`);
+      continue;
+    }
+
+    const ink = parseRgb(after.color);
+    const fill = parseRgb(after.background);
+    if (ink && fill && fill.a > 0) {
+      const ratio = contrastBetween(ink, fill);
+      if (ratio < 4.5) {
+        fail("hover", page, `${label} (${selector}) reads ${ratio.toFixed(1)}:1 while hovered`);
+      }
+    }
+  }
+  if (!tested) fail("hover", page, "no hover target was found on this page");
+}
+
 /* ------------------------------------------------------------ static server */
 
 const CONTENT_TYPES = {
@@ -500,6 +593,9 @@ async function main() {
       const { targetId } = await client.send("Target.createTarget", { url: "about:blank" });
       const { sessionId } = await client.send("Target.attachToTarget", { targetId, flatten: true });
       const call = (method, params = {}) => client.send(method, params, sessionId);
+      // Needed to force :hover on a node without a pointer.
+      await call("DOM.enable");
+      await call("CSS.enable");
       const evaluate = async (fn, argument) => {
         const expression = "(" + fn.toString() + ")(" + JSON.stringify(argument ?? {}) + ")";
         const result = await call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
@@ -526,6 +622,7 @@ async function main() {
       await new Promise((done) => setTimeout(done, 450));
       const states = await evaluate(inspectStates, page);
       for (const detail of states) fail("states", page, detail);
+      await checkHover(page, call, evaluate);
 
       await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
       await new Promise((done) => setTimeout(done, 350));
@@ -557,7 +654,7 @@ async function main() {
     return;
   }
   console.log("audit: " + failures.length + " problem(s)\n");
-      for (const area of ["bank", "admin", "states", "contrast", "caps", "rules", "overflow"]) {
+      for (const area of ["bank", "admin", "states", "hover", "contrast", "caps", "rules", "overflow"]) {
     const group = failures.filter((item) => item.area === area);
     if (!group.length) continue;
     console.log(area + ":");
