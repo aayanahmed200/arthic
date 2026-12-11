@@ -73,15 +73,8 @@ export function initReferenceChrome(): void {
 
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#08080a");
 
-  // Every page shares the homepage's display face.
-  if (!document.querySelector('link[data-op-fonts]')) {
-    const fonts = document.createElement("link");
-    fonts.rel = "stylesheet";
-    fonts.href =
-      "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap";
-    fonts.setAttribute("data-op-fonts", "");
-    document.head.append(fonts);
-  }
+  // Fonts are bundled with the stylesheets now, so every page shares the
+  // homepage's faces without a third-party request.
   document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute("href", "/favicon.svg");
   document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute("href", "/icon-512.png");
 }
