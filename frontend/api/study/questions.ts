@@ -86,6 +86,7 @@ async function handle(req: VercelRequest, res: VercelResponse) {
       }));
       published.forEach((question) => merged.set(question.id, question));
       if (merged.size) {
+        res.setHeader("X-Db", "ok");
         res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
         return res.status(200).json({
           dataVersion: DATA_VERSION,
@@ -99,6 +100,9 @@ async function handle(req: VercelRequest, res: VercelResponse) {
         });
       }
     } catch (error) {
+      // Temporary: the failure class is readable without a log viewer, and it
+      // carries an error code, never a message or a credential.
+      res.setHeader("X-Db", "fail:" + String((error as { code?: string })?.code ?? "unknown"));
       console.error("published question bank read failed", error);
     }
   }
