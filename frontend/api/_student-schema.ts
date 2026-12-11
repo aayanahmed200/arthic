@@ -94,28 +94,47 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
       await sql`ALTER TABLE question_bank ADD CONSTRAINT question_bank_paper_date_pair_check CHECK ((exam_year IS NULL) = (exam_month IS NULL));`;
 
       // Seed original demonstration questions as drafts, without overwriting
-      // content that an administrator has already edited.
-      for (const question of SAMPLE_QUESTIONS) {
-        await sql`
-          INSERT INTO question_bank (
-            id, exam_code, subject_code, topic, prompt, instruction, options,
-            answer_key, explanation, takeaway, source_kind, source_note,
-            difficulty, exam_year, exam_month, exam_session,
-            version, is_published, is_archived
-          )
-          VALUES (
-            ${question.id}, ${question.examCode}, ${question.subjectCode},
-            ${question.topic}, ${question.prompt}, ${question.instruction},
-            ${JSON.stringify(question.options)}::jsonb, ${question.answer},
-            ${question.explanation}, ${question.takeaway}, ${question.sourceKind},
-            ${question.sourceNote ?? 'Original Arthic practice question; not an official past paper.'},
-            ${question.difficulty ?? 'STANDARD'}, ${question.examYear ?? null},
-            ${question.examMonth ?? null}, ${question.examSession ?? null},
-            1, false, false
-          )
-          ON CONFLICT (id) DO NOTHING
-        `;
-      }
+      // content that an administrator has already edited. One statement, not
+      // one per question: a thousand round trips do not fit in the function's
+      // time limit, and a half-finished seed is worse than none.
+      const seed = SAMPLE_QUESTIONS.map((question) => ({
+        id: question.id,
+        exam_code: question.examCode,
+        subject_code: question.subjectCode,
+        topic: question.topic,
+        prompt: question.prompt,
+        instruction: question.instruction,
+        options: question.options,
+        answer_key: question.answer,
+        explanation: question.explanation,
+        takeaway: question.takeaway,
+        source_kind: question.sourceKind,
+        source_note: question.sourceNote ?? 'Original Arthic practice question; not an official past paper.',
+        difficulty: question.difficulty ?? 'STANDARD',
+        exam_year: question.examYear ?? null,
+        exam_month: question.examMonth ?? null,
+        exam_session: question.examSession ?? null,
+      }));
+
+      await sql`
+        INSERT INTO question_bank (
+          id, exam_code, subject_code, topic, prompt, instruction, options,
+          answer_key, explanation, takeaway, source_kind, source_note,
+          difficulty, exam_year, exam_month, exam_session,
+          version, is_published, is_archived
+        )
+        SELECT id, exam_code, subject_code, topic, prompt, instruction, options,
+               answer_key, explanation, takeaway, source_kind, source_note,
+               difficulty, exam_year, exam_month, exam_session,
+               1, false, false
+        FROM jsonb_to_recordset(${JSON.stringify(seed)}::jsonb) AS seed(
+          id TEXT, exam_code TEXT, subject_code TEXT, topic TEXT, prompt TEXT,
+          instruction TEXT, options JSONB, answer_key TEXT, explanation TEXT,
+          takeaway TEXT, source_kind TEXT, source_note TEXT, difficulty TEXT,
+          exam_year INTEGER, exam_month INTEGER, exam_session TEXT
+        )
+        ON CONFLICT (id) DO NOTHING
+      `;
 
       await sql`
         CREATE TABLE IF NOT EXISTS study_sessions (

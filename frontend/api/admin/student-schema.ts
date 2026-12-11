@@ -10,7 +10,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "method not allowed" });
   }
 
-  if (!(await checkRateLimit(req, res, "admin-schema-setup", 5, 300, true))) return;
+  if (!(await checkRateLimit(req, res, "admin-schema-setup", 5, 300))) return;
   if (!requireAdmin(req, res)) return;
 
   if (!process.env.POSTGRES_URL) {
@@ -27,6 +27,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   } catch (error) {
     console.error("student workspace schema setup failed", error);
-    return res.status(500).json({ error: "Could not prepare the student workspace schema." });
+    // The admin is the only reader, and the error class is the first thing
+    // needed to tell "database unreachable" from "permission denied".
+    const code = String((error as { code?: unknown })?.code ?? "");
+    return res.status(500).json({
+      error: "Could not prepare the student workspace schema.",
+      reason: code || "unknown",
+    });
   }
 }

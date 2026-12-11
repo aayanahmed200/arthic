@@ -34,6 +34,12 @@ export async function generateAdminPage() {
     throw new Error("admin/index.html no longer links admin.css and admin.js — update this script");
   }
 
+  // The script is inlined into one document. A literal closing tag inside it
+  // would end the script early and turn the rest into markup.
+  if (js.includes("</script")) {
+    throw new Error("admin/admin.js contains a closing script tag — it cannot be inlined as-is");
+  }
+
   // Function replacements so "$&" and friends in the CSS/JS are never treated
   // as replacement patterns.
   const inlined = html

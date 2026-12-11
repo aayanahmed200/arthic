@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { sql } from "./_db.js";
+import { sql, isPermissionError } from "./_db.js";
 
 /**
  * Fixed-window rate limiting backed by the same Postgres database every
@@ -27,6 +27,11 @@ function ensureRateLimitTable(): Promise<void> {
     `
       .then(() => undefined)
       .catch((err) => {
+        // A role that may write but not create: the table can still be used.
+        if (isPermissionError(err)) {
+          console.warn("rate limit table exists but cannot be created by this role; continuing");
+          return;
+        }
         ensured = null; // let the next request retry table creation
         throw err;
       });
@@ -47,13 +52,35 @@ export function getClientIp(req: VercelRequest): string {
   return ip || "unknown";
 }
 
+// When the database cannot answer, this process still counts what it sees.
+// It is per instance and approximate, but it is better than the alternative:
+// a shared limiter fault must never take a form or the admin console down.
+const memoryWindows = new Map<string, { start: number; count: number }>();
+
+function memoryLimit(key: string, limit: number, windowSeconds: number): boolean {
+  const now = Date.now();
+  const window = memoryWindows.get(key);
+  if (!window || now - window.start > windowSeconds * 1000) {
+    memoryWindows.set(key, { start: now, count: 1 });
+    if (memoryWindows.size > 5000) {
+      for (const [entry, value] of memoryWindows) {
+        if (now - value.start > windowSeconds * 1000) memoryWindows.delete(entry);
+      }
+    }
+    return true;
+  }
+  window.count += 1;
+  return window.count <= limit;
+}
+
+let limiterWarned = false;
+
 export async function checkRateLimit(
   req: VercelRequest,
   res: VercelResponse,
   bucket: string,
   limit: number,
   windowSeconds: number,
-  failClosed = false,
 ): Promise<boolean> {
   const key = `${bucket}:${getClientIp(req)}`;
   const interval = `${windowSeconds} seconds`;
@@ -74,6 +101,12 @@ export async function checkRateLimit(
         END
       RETURNING count
     `;
+    // Every caller leaves one row keyed by bucket and address, so the table
+    // would grow without end. A window older than a day is finished: drop a
+    // few at random rather than paying for a cleanup sweep on every request.
+    if (Math.random() < 0.02) {
+      await sql`DELETE FROM rate_limits WHERE window_start < now() - interval '1 day'`;
+    }
     const count = (rows[0]?.count as number | undefined) ?? 1;
     if (count > limit) {
       res.setHeader("Retry-After", String(windowSeconds));
@@ -82,16 +115,21 @@ export async function checkRateLimit(
     }
     return true;
   } catch (err) {
-    // Missing database configuration is an expected fail-closed state in
-    // local/test environments; avoid logging a full stack for that case.
-    if (process.env.POSTGRES_URL) console.error("rate limit check failed", err);
-    if (failClosed) {
+    // Log once per instance: a broken connection would otherwise write the
+    // same stack on every request.
+    if (!limiterWarned && process.env.POSTGRES_URL) {
+      limiterWarned = true;
+      console.error("rate limit store unavailable, falling back to per-instance counting", err);
+    }
+    // Never fail the request because the counter is unwell: an outage of
+    // this one table used to return 503 to every form and to the admin
+    // console, which is a worse failure than a looser limit.
+    const allowed = memoryLimit(key, limit, windowSeconds);
+    if (!allowed) {
       res.setHeader("Retry-After", String(windowSeconds));
-      res.status(503).json({ error: "request protection is temporarily unavailable. Please try again shortly." });
+      res.status(429).json({ error: "too many requests — slow down a little and try again shortly." });
       return false;
     }
-    // Public, non-billable demo paths may opt into fail-open behaviour.
-    // Paid-provider and private-data endpoints must use failClosed=true.
     return true;
   }
 }

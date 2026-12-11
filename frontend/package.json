@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "check:api": "node scripts/build-admin-page.mjs && tsc --noEmit -p tsconfig.api.json",
     "audit": "bun scripts/audit.mjs",
-    "test:api": "node scripts/test-student-auth.mjs && node scripts/test-study-api.mjs && node scripts/test-question-bank.mjs && node scripts/test-telemetry.mjs && node scripts/test-admin-access.mjs"
+    "test:api": "node scripts/test-student-auth.mjs && node scripts/test-study-api.mjs && node scripts/test-question-bank.mjs && node scripts/test-telemetry.mjs && node scripts/test-admin-access.mjs && node scripts/test-form-endpoints.mjs"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
