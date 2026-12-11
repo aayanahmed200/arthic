@@ -34,6 +34,10 @@ try {
   const { V18_SAMPLE_QUESTIONS } = await server.ssrLoadModule("/src/data/v18-sample-questions.ts");
   const { V19_SAMPLE_QUESTIONS } = await server.ssrLoadModule("/src/data/v19-sample-questions.ts");
   const { V20_SAMPLE_QUESTIONS } = await server.ssrLoadModule("/src/data/v20-sample-questions.ts");
+  // One place for the bank totals; scripts/audit.mjs re-checks these against
+  // the shipped copy, so a stale number fails the build instead of hiding.
+  const EXPECTED_TOTAL = 1128;
+  const EXPECTED_PER_EXAM = 282;
   const { normalizeQuestionStem, classifyPracticeDifficulty } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
 
   const difficultyCases = [
@@ -75,13 +79,13 @@ try {
       normalizeQuestionStem(question.prompt) === normalizeQuestionStem(omitted.prompt)
     ), omitted.id + " must be omitted only because the same stem already exists");
   }
-  assert.equal(feed.res.body.questions.length, 1080);
-  assert.equal(feed.res.body.dataVersion, "arthic-original-four-track-v20-1080");
+  assert.equal(feed.res.body.questions.length, EXPECTED_TOTAL);
+  assert.equal(feed.res.body.dataVersion, "arthic-original-four-track-v21-1128");
   assert.equal(feed.res.body.isOfficialPastPaper, false);
 
   const examCodes = ["LCAT", "NET", "CSS", "MDCAT"];
   for (const examCode of examCodes) {
-    assert.equal(feed.res.body.questions.filter((item) => item.examCode === examCode).length, 270, examCode);
+    assert.equal(feed.res.body.questions.filter((item) => item.examCode === examCode).length, EXPECTED_PER_EXAM, examCode);
   }
   assert.deepEqual([...new Set(feed.res.body.questions.map((item) => item.examCode))].sort(), [...examCodes].sort());
 
@@ -123,9 +127,9 @@ try {
     assert.ok(["EASY", "STANDARD", "CHALLENGING"].includes(question.difficulty), question.id + " difficulty missing");
   }
 
-  assert.equal(SAMPLE_QUESTIONS.length, 1080);
-  assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => question.id)).size, 1080, "question IDs must be unique");
-  assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => normalizeQuestionStem(question.prompt))).size, 1080,
+  assert.equal(SAMPLE_QUESTIONS.length, EXPECTED_TOTAL);
+  assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => question.id)).size, EXPECTED_TOTAL, "question IDs must be unique");
+  assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => normalizeQuestionStem(question.prompt))).size, EXPECTED_TOTAL,
     "duplicate question stems must be removed across all exam tracks");
 
   const difficultyValues = new Set(["EASY", "STANDARD", "CHALLENGING"]);
@@ -226,7 +230,7 @@ try {
   assert.equal(feedWrongMethod.res.code, 405);
 
   console.log("Difficulty distribution:", JSON.stringify(difficultyDistribution));
-  console.log("Study question API tests passed (1,080 unique questions; 270 per exam track):");
+  console.log("Study question API tests passed (" + EXPECTED_TOTAL + " unique questions; " + EXPECTED_PER_EXAM + " per exam track):");
   console.log("- 127 unique V18 additions, 18 V19 replacements and 20 V20 additions are present with worked answers");
   console.log("- 18 near-duplicate prompts are retired and hidden from the feed and answer-check API");
   console.log("- every item has a subject, topic, four distinct options, explanation and explicit difficulty");
