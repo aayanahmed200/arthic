@@ -219,7 +219,7 @@ function updateAvailableCount(): void {
             : "Choose an exam board to see matching questions.");
         }
       }
-      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : String(QUESTION_FEED.length);
+      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
         !activeExam || count === 0 || isPreparingQuiz || isSubmitting;
     }
@@ -556,7 +556,7 @@ function updateAvailableCount(): void {
     }
 
     function refreshBankCounts(): void {
-      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : String(QUESTION_FEED.length);
+      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
       updateAvailableCount();
       if (!quizStarted) {
         root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
