@@ -166,7 +166,7 @@ body.study-preview-page .study-feedback__title {margin:0!important;color:#276B3E
 body.study-preview-page .study-feedback[data-result="incorrect"] .study-feedback__title {color:#A3333C!important;}
 body.study-preview-page .study-feedback__points {margin:11px 0 0!important;padding-left:19px!important;display:grid;gap:7px!important;color:#425C46!important;font:400 11px/1.65 "Poppins",sans-serif!important;}
 body.study-preview-page .study-feedback__points li {padding-left:2px;}
-body.study-preview-page .study-feedback__takeaway {margin-top:12px!important;padding:10px 12px!important;border-left:3px solid #80A987!important;background:var(--op-surface-muted)!important;color:var(--op-ink)!important;font:400 10px/1.65 "Poppins",sans-serif!important;}
+body.study-preview-page .study-feedback__takeaway {margin-top:12px!important;padding:10px 12px!important;border-left:3px solid #80A987!important;background:var(--op-surface-muted)!important;color:#f7f4ee!important;font:400 10px/1.65 "Poppins",sans-serif!important;}
 body.study-preview-page .study-feedback[data-result="incorrect"] .study-feedback__takeaway {border-left-color:#CE7378!important;}
 body.study-preview-page .study-feedback__takeaway strong {font-size:8px!important;}
 body.study-preview-page .study-sidebar {gap:11px!important;}
@@ -775,7 +775,7 @@ body.study-preview-page .study-feedback__takeaway {
   border-left: 3px solid #80a987 !important;
   border-radius: 0 9px 9px 0;
   background: var(--op-surface-muted) !important;
-  color: var(--op-ink) !important;
+  color: #f7f4ee !important;
   font-size: 12px !important;
   line-height: 1.65 !important;
 }
@@ -1019,7 +1019,7 @@ body.study-preview-page .study-preview-invite a {
    ========================================================================== */
 html body.study-preview-page {
   background: var(--op-bg) !important;
-  color: var(--op-ink) !important;
+  color: #f7f4ee !important;
 }
 body.study-preview-page .study-intro {
   padding: 112px 32px 30px !important;
@@ -1526,7 +1526,7 @@ body.study-preview-page .study-feedback__takeaway {
   border-left: 3px solid #79A87F !important;
   border-radius: 0 9px 9px 0;
   background: var(--op-surface-muted) !important;
-  color: var(--op-ink) !important;
+  color: #f7f4ee !important;
   font-size: 12px !important;
   line-height: 1.7 !important;
 }
@@ -1536,7 +1536,7 @@ body.study-preview-page .study-feedback[data-result="incorrect"] .study-feedback
 body.study-preview-page .study-feedback__takeaway strong {
   display: block;
   margin-bottom: 4px;
-  color: var(--op-muted);
+  color: #aaa49b;
   font-size: 9px !important;
   letter-spacing: .1em;
 }

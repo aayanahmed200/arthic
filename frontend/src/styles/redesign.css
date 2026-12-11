@@ -1152,9 +1152,15 @@ html body #main#main :is(h1, h2, h3, h4, h5, h6) {
   letter-spacing: -0.045em !important;
 }
 
-html body #main#main :is(p, li, dd, td) {
+/* The takeaway keeps its own ink: it sits inside an answer card, not in body copy. */
+html body #main#main :is(p, li, dd, td):not(.study-feedback__takeaway) {
   color: var(--op-muted) !important;
   -webkit-text-fill-color: var(--op-muted) !important;
+}
+
+html body #main#main .study-feedback__takeaway {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body #main#main :is(
