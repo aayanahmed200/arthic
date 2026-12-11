@@ -20,6 +20,7 @@ const MOBILE_MENU = `<div class="mobile-menu" id="mobile-menu" data-mobile-menu 
   <nav aria-label="Mobile navigation">
     <a href="/" data-mobile-link>Home</a>
     <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/subjects.html" data-mobile-link>Exams</a>
     <a href="/pricing.html" data-mobile-link>Pricing</a>
     <a href="/careers.html" data-mobile-link>Careers</a>
     <a href="/waitlist.html" data-mobile-link>Join waitlist</a>

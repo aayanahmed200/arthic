@@ -1973,3 +1973,85 @@ html body #main#main :is(h1, h2, h3) :is(em, i, strong, span) {
 html body.content-page #main#main.content-main .method-hero__lede {
   margin: 0 auto 22px !important;
 }
+
+/* ---------- interactive states on the dark canvas ---------- */
+/* Phone menu: a full-width sheet under the header. As a 272px card it sat on
+   top of the hero text and the header call to action, which read as a clash. */
+@media (max-width: 900px) {
+  html body .mobile-menu {
+    top: 62px !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: calc(100dvh - 62px) !important;
+    max-height: calc(100dvh - 62px) !important;
+    padding: 6px 16px 22px !important;
+    border: 0 !important;
+    border-top: 1px solid var(--op-line) !important;
+    border-radius: 0 !important;
+    background: var(--op-bg) !important;
+    box-shadow: none !important;
+  }
+
+  html body .mobile-menu a {
+    padding: 15px 2px !important;
+    border-bottom: 1px solid var(--op-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font: 600 20px/1.25 "Inter", system-ui, sans-serif !important;
+  }
+
+  html body .mobile-menu a:hover,
+  html body .mobile-menu a:focus-visible {
+    background: transparent !important;
+    color: var(--op-accent) !important;
+    -webkit-text-fill-color: var(--op-accent) !important;
+    border-bottom-color: var(--op-accent) !important;
+  }
+}
+
+/* Card hover: the old hover only shifted the card 3px and set a dark green
+   border, which is invisible on this canvas. Lift plus an accent edge. */
+html body #main#main :is(.exam-track-card, .career-role, .subject-card, .op-exam):hover {
+  border-color: var(--op-accent) !important;
+  background: var(--op-surface-muted) !important;
+}
+
+/* Form errors: the message used to read as ordinary body text, and no field
+   showed which input needed attention. */
+html body #main#main :is(.apply-form__status, .waitlist-form__status, [data-form-status], [data-subscribe-status])[data-state="error"] {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+  font-weight: 600 !important;
+}
+
+html body #main#main :is(.apply-form, .waitlist-form):has(> :is(.apply-form__status, [data-form-status], [data-subscribe-status])[data-state="error"]) .field:invalid,
+html body #main#main :is(.apply-form, .waitlist-form):has(> :is(.apply-form__status, [data-form-status], [data-subscribe-status])[data-state="error"]) [aria-invalid="true"] {
+  border-color: var(--op-accent) !important;
+  background: rgba(255, 95, 46, 0.07) !important;
+}
+
+
+/* An open FAQ row gets its own surface and an accent edge, so the expanded
+   state is visible and not just extra body text. */
+html body.content-page.pricing-page #main .pricing-faq-item[open] {
+  background: var(--op-surface) !important;
+  border-radius: 16px !important;
+  padding: 0 18px !important;
+  margin: 6px -18px !important;
+}
+
+html body.content-page.pricing-page #main .pricing-faq-item[open] .pricing-faq-question {
+  border-bottom: 1px solid var(--op-line) !important;
+}
+
+html body.content-page.pricing-page #main#main .pricing-faq-item[open] .pricing-faq-answer {
+  padding: 14px 0 18px !important;
+  max-width: 72ch !important;
+  font-size: 14px !important;
+  line-height: 1.7 !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
