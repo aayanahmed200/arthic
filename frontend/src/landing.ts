@@ -1,8 +1,10 @@
 import { initReferenceChrome } from "./lib/reference-chrome";
 import { initCustomSelects } from "./lib/custom-select";
+import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 
 initReferenceChrome();
 initCustomSelects();
+initTelemetry();
 
 const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
 const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
@@ -16,7 +18,8 @@ if (menuToggle && mobileMenu) {
     mobileMenu.hidden = true;
     mobileMenu.setAttribute("aria-hidden", "true");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.setAttribute("aria-label", "Open menu");
+    document.body.style.removeProperty("overflow");
     if (restoreFocus) menuToggle.focus();
   };
 
@@ -24,7 +27,8 @@ if (menuToggle && mobileMenu) {
     mobileMenu.hidden = false;
     mobileMenu.setAttribute("aria-hidden", "false");
     menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Close navigation");
+    menuToggle.setAttribute("aria-label", "Close menu");
+    document.body.style.overflow = "hidden";
     menuLinks[0]?.focus();
   };
 
@@ -265,6 +269,7 @@ if (homeCard) {
         error?: string;
       };
       if (!response.ok) throw new Error(result.error || "Answer checking is unavailable.");
+      trackEvent("practice_answer", { surface: "home", correct: result.isCorrect });
       reveal(result);
     } catch (error) {
       pending = false;
@@ -274,7 +279,7 @@ if (homeCard) {
         button.classList.remove("is-pending");
         button.setAttribute("aria-pressed", "false");
       });
-      say(error instanceof Error ? error.message : "Could not check that answer. Try again.");
+      say("Answer checking is unavailable right now. Try again shortly.");
     }
   };
 
@@ -286,7 +291,7 @@ if (homeCard) {
     answered = false;
     pending = false;
     prompt.textContent = question.prompt;
-    topic.textContent = question.examCode + " / " + question.topic.toUpperCase();
+    topic.textContent = question.examCode + " / " + question.topic;
     counter.textContent = String(index + 1).padStart(2, "0") + " / " +
       String(active.length).padStart(2, "0");
     instruction.textContent = question.instruction || "Choose one answer.";
@@ -304,15 +309,6 @@ if (homeCard) {
       const text = document.createElement("span");
       text.textContent = option.text;
       button.append(key, text);
-
-      button.addEventListener("click", () => {
-        if (answered || pending) return;
-        selected = option.key;
-        choices.querySelectorAll<HTMLButtonElement>(".home-sample-option").forEach((choice) => {
-          choice.setAttribute("aria-pressed", String(choice === button));
-        });
-        void checkAnswer(question, option.key);
-      });
 
       choices.append(button);
     });
@@ -333,7 +329,30 @@ if (homeCard) {
     if (active.length) {
       index = (index + 1) % active.length;
       render();
+    } else {
+      say("More sample questions load on the published site.");
     }
+  });
+
+  // Delegated so the statically rendered sample stays responsive even when the
+  // question feed is unavailable.
+  choices?.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    const button = target?.closest<HTMLButtonElement>(".home-sample-option");
+    if (!button || button.disabled || answered || pending) return;
+    const optionKey = button.dataset.homeOption;
+    if (!optionKey) return;
+
+    choices.querySelectorAll<HTMLButtonElement>(".home-sample-option").forEach((choice) => {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    });
+
+    const question = active[index];
+    if (!question) {
+      say("Answer checking runs against the live question bank.");
+      return;
+    }
+    void checkAnswer(question, optionKey);
   });
   track?.addEventListener("change", () => setTrack(track.value));
 
@@ -350,7 +369,8 @@ if (homeCard) {
       if (!bank.length) throw new Error("No questions available.");
       setTrack(track?.value || "LCAT");
     })
-    .catch((error: unknown) => {
-      say(error instanceof Error ? error.message : "Could not load questions.");
+    .catch(() => {
+      trackEvent("client_error", { kind: "feed" });
+      say("More sample questions load on the published site.");
     });
 }

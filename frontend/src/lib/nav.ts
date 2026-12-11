@@ -99,8 +99,8 @@ function initMobileMenu(
     panel.inert = true;
     panel.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open main menu");
-    if (label) label.textContent = "menu";
+    toggle.setAttribute("aria-label", "Open menu");
+    if (label) label.textContent = "Open menu";
     document.body.style.removeProperty("overflow");
     if (restoreFocus) toggle.focus();
   };
@@ -111,8 +111,8 @@ function initMobileMenu(
     panel.setAttribute("aria-hidden", "false");
     panel.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
-    toggle.setAttribute("aria-label", "Close main menu");
-    if (label) label.textContent = "close";
+    toggle.setAttribute("aria-label", "Close menu");
+    if (label) label.textContent = "Close menu";
     document.body.style.overflow = "hidden";
 
     window.requestAnimationFrame(() => {
