@@ -354,6 +354,89 @@ function inspectOverflow(expectedWidth) {
   };
 }
 
+/** Runs inside the page: put the interactive states into their open/error form. */
+function setupStates(entry) {
+  if (entry === "index.html") {
+    document.querySelector(".custom-select__trigger")?.click();
+  }
+  if (entry === "pricing.html") {
+    document.querySelectorAll(".pricing-faq-item").forEach((item) => { item.open = true; });
+  }
+  if (entry === "apply.html") {
+    const status = document.querySelector(".apply-form__status, [data-form-status]");
+    const form = document.querySelector(".apply-form");
+    if (status) status.setAttribute("data-state", "error");
+    form?.querySelectorAll("input, select, textarea").forEach((field) => {
+      if (!field.value) field.setAttribute("aria-invalid", "true");
+    });
+  }
+}
+
+/** Runs inside the page after the states settle: the dark theme and every
+ *  open state must keep its fill, ink and edge. */
+function inspectStates(entry) {
+  const problems = [];
+  const theme = document.documentElement.getAttribute("data-theme");
+  if (theme !== "dark") problems.push("theme flag is " + theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta || meta.content.toLowerCase() !== "#08080a") problems.push("theme-color is " + (meta ? meta.content : "missing"));
+  const canvas = getComputedStyle(document.body).backgroundColor;
+  if (canvas !== "rgb(8, 8, 10)") problems.push("page canvas is " + canvas);
+
+  if (entry === "index.html") {
+    const panel = [...document.querySelectorAll(".custom-select__listbox")].find((node) => !node.hidden);
+    if (!panel) problems.push("the select listbox does not open");
+    else {
+      const style = getComputedStyle(panel);
+      if (style.backgroundColor === "rgba(0, 0, 0, 0)") problems.push("the select listbox has no fill");
+      if (style.boxShadow === "none") problems.push("the select listbox has no shadow");
+    }
+  }
+
+  if (entry === "pricing.html") {
+    const item = document.querySelector(".pricing-faq-item[open]");
+    if (!item) problems.push("the FAQ row does not open");
+    else {
+      const style = getComputedStyle(item);
+      if (style.backgroundColor === "rgba(0, 0, 0, 0)") problems.push("the open FAQ row has no fill");
+      const answer = item.querySelector(".pricing-faq-answer");
+      if (answer && getComputedStyle(answer).color !== "rgb(247, 244, 238)") {
+        problems.push("the FAQ answer reads " + getComputedStyle(answer).color);
+      }
+    }
+  }
+
+  if (entry === "apply.html") {
+    const field = document.querySelector("[aria-invalid=\"true\"]");
+    if (!field) problems.push("no field is marked invalid");
+    else {
+      const border = getComputedStyle(field).borderTopColor;
+      if (border !== "rgb(255, 95, 46)") problems.push("an empty field keeps the quiet border " + border);
+    }
+    const status = document.querySelector(".apply-form__status, [data-form-status]");
+    if (status && getComputedStyle(status).color !== "rgb(255, 95, 46)") {
+      problems.push("the error line reads " + getComputedStyle(status).color);
+    }
+  }
+  return problems;
+}
+
+/** Runs at phone width: the menu must cover the viewport and lock the page. */
+function inspectPhoneMenu() {
+  const toggle = document.querySelector(".op-menu-toggle");
+  if (!toggle) return ["no menu toggle"];
+  toggle.click();
+  const menu = document.querySelector(".mobile-menu");
+  if (!menu || menu.hidden) return ["the phone menu does not open"];
+  const problems = [];
+  const box = menu.getBoundingClientRect();
+  if (Math.round(box.width) !== Math.round(window.innerWidth)) problems.push("the phone menu is " + Math.round(box.width) + "px wide");
+  if (getComputedStyle(menu).backgroundColor !== "rgb(8, 8, 10)") problems.push("the phone menu has no page fill");
+  if (!document.body.style.overflow) problems.push("the page still scrolls behind the phone menu");
+  if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push("the open menu widens the page");
+  return problems;
+}
+
 /* ------------------------------------------------------------ static server */
 
 const CONTENT_TYPES = {
@@ -438,8 +521,16 @@ async function main() {
       for (const detail of desktop.caps) fail("caps", page, detail);
       for (const detail of desktop.rules) fail("rules", page, detail);
 
+      // The four interactive states, plus the theme flag and the canvas.
+      await evaluate(setupStates, page);
+      await new Promise((done) => setTimeout(done, 450));
+      const states = await evaluate(inspectStates, page);
+      for (const detail of states) fail("states", page, detail);
+
       await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
       await new Promise((done) => setTimeout(done, 350));
+      for (const detail of await evaluate(inspectPhoneMenu, page)) fail("states", page, detail);
+      await new Promise((done) => setTimeout(done, 250));
       const phone = await evaluate(inspectOverflow, 390);
       if (phone.scrollWidth > 391) {
         fail("overflow", page, "page lays out at " + phone.scrollWidth + "px in a 390px viewport" +
@@ -466,7 +557,7 @@ async function main() {
     return;
   }
   console.log("audit: " + failures.length + " problem(s)\n");
-  for (const area of ["bank", "admin", "contrast", "caps", "rules", "overflow"]) {
+      for (const area of ["bank", "admin", "states", "contrast", "caps", "rules", "overflow"]) {
     const group = failures.filter((item) => item.area === area);
     if (!group.length) continue;
     console.log(area + ":");
