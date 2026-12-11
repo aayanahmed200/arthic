@@ -1746,7 +1746,9 @@ html body #main#main .custom-select__trigger > .custom-select__value {
   -webkit-text-fill-color: var(--op-ink) !important;
 }
 
-html body :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+/* A heading focused with tabindex="-1" lands the reader on the result; it is
+   not in the tab order, so it does not take the ring. */
+html body :is(a, button, summary, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--op-accent) !important;
   outline-offset: 2px !important;
 }

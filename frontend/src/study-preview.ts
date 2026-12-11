@@ -8,6 +8,7 @@ import "./styles/practice-layout-fixes.css";
 import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
 import { track } from "./lib/telemetry";
+import { OFFLINE_SAMPLES } from "./data/offline-samples";
 
 initCommon();
 
@@ -32,6 +33,9 @@ const EXAM_LABELS: Record<string, string> = { MDCAT: "MDCAT", LCAT: "LCAT", NET:
 let QUESTION_FEED: StudyQuestionPrompt[] = [];
 let questionFeedLoading = true;
 let questionFeedUnavailable = false;
+// True when the board is serving the bundled questions because the API failed.
+let offlineMode = false;
+const OFFLINE_BY_ID = new Map(OFFLINE_SAMPLES.map((question) => [question.id, question]));
 
 function displaySubjectCode(question: StudyQuestionPrompt): string {
   if (question.examCode === "LCAT" && ["ENGLISH", "LOGIC", "ANALYTICAL"].includes(question.subjectCode)) return "VERBAL";
@@ -40,6 +44,33 @@ function displaySubjectCode(question: StudyQuestionPrompt): string {
 
 function subjectLabel(code: string): string {
   return SUBJECT_LABELS[code] ?? code;
+}
+
+/** A 1200x630 card in the site's palette, so a result can be shared as one image. */
+function buildResultCard(input: { correct: number; total: number; exam: string }): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return canvas;
+  ctx.fillStyle = "#08080a";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ff5f2e";
+  ctx.fillRect(96, 96, 56, 8);
+  ctx.fillStyle = "#f7f4ee";
+  ctx.font = '700 40px "DM Sans", system-ui, sans-serif';
+  ctx.fillText("Arthic.", 96, 186);
+  ctx.font = '700 168px "DM Sans", system-ui, sans-serif';
+  ctx.fillText(input.correct + " / " + input.total, 88, 384);
+  ctx.fillStyle = "#a9a49b";
+  ctx.font = '500 38px "DM Sans", system-ui, sans-serif';
+  ctx.fillText("correct on " + input.exam + " practice", 96, 452);
+  ctx.fillStyle = "#ff5f2e";
+  ctx.fillRect(96, 516, 120, 6);
+  ctx.fillStyle = "#a9a49b";
+  ctx.font = '500 28px "Inter", system-ui, sans-serif';
+  ctx.fillText("arthic.tech", 96, 574);
+  return canvas;
 }
 
 async function loadQuestionFeed(): Promise<void> {
@@ -73,7 +104,14 @@ async function loadQuestionFeed(): Promise<void> {
     QUESTION_FEED = incoming;
   } catch {
     track("client_error", { kind: "feed" });
-    questionFeedUnavailable = true;
+    // A network fault must not leave the board empty: fall back to the
+    // bundled sample set, which is checked in the browser.
+    if (OFFLINE_SAMPLES.length) {
+      QUESTION_FEED = OFFLINE_SAMPLES;
+      offlineMode = true;
+    } else {
+      questionFeedUnavailable = true;
+    }
   } finally {
     questionFeedLoading = false;
   }
@@ -107,6 +145,7 @@ if (root) {
   const examSelect = root.querySelector<HTMLSelectElement>("[data-quiz-exam]");
   const difficultySelect = root.querySelector<HTMLSelectElement>("[data-quiz-difficulty]");
   const quizStatus = root.querySelector<HTMLElement>("[data-quiz-status]");
+  const sessionLength = root.querySelector<HTMLElement>("[data-session-length]");
   const startButton = root.querySelector<HTMLButtonElement>("[data-start-quiz]");
   const trackLabels = Array.from(root.querySelectorAll<HTMLElement>("[data-practice-track-label]"));
   const questionBankCount = root.querySelector<HTMLElement>("[data-question-bank-count]");
@@ -206,20 +245,26 @@ function updateAvailableCount(): void {
         ? "Loading the question bank"
         : questionFeedUnavailable
           ? "Question bank unavailable"
-          : activeExam ? count + " matching questions available" : "Choose a board to begin";
+          : offlineMode
+            ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
+            : activeExam ? count + " matching questions available" : "Choose a board to begin";
       questionTotal!.textContent = QUIZ_LENGTH + " questions";
       if (!quizStarted) {
         if (questionFeedLoading) {
           setQuizStatus("Loading practice questions…", "loading");
         } else if (questionFeedUnavailable) {
           setQuizStatus("Practice questions are unavailable right now. Try again shortly.", "error");
+        } else if (offlineMode) {
+          setQuizStatus(activeExam
+            ? "The question bank could not be reached. You can try " + count + " offline sample questions now."
+            : "Choose an exam board to try the offline sample questions.", "info");
         } else {
           setQuizStatus(activeExam
             ? count + " questions match these settings. A practice session contains up to 10 questions."
             : "Choose an exam board to see matching questions.");
         }
       }
-      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable || offlineMode ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
         !activeExam || count === 0 || isPreparingQuiz || isSubmitting;
     }
@@ -367,6 +412,21 @@ function updateAvailableCount(): void {
       previousButton!.disabled = true;
       nextButton!.disabled = true;
       finishButton!.disabled = true;
+      const offline = offlineMode ? OFFLINE_BY_ID.get(question.id) : undefined;
+      if (offline) {
+        answers.set(question.id, {
+          selected: optionKey,
+          correct: offline.answer,
+          isCorrect: offline.answer === optionKey,
+          explanation: offline.explanation,
+          takeaway: offline.takeaway,
+        });
+        track("practice_answer", { exam: activeExam, correct: offline.answer === optionKey });
+        isSubmitting = false;
+        pendingOptionKey = null;
+        renderQuestion();
+        return;
+      }
       try {
         const response = await fetch("/api/study/check", {
           method: "POST",
@@ -533,6 +593,9 @@ function updateAvailableCount(): void {
         const selected = shuffle(readyCandidates.length ? readyCandidates : candidates)
           .slice(0, QUIZ_LENGTH);
         questions = selected;
+        if (sessionLength) {
+          sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
+        }
         answers.clear();
         questionIndex = 0;
         quizStarted = true;
@@ -556,7 +619,7 @@ function updateAvailableCount(): void {
     }
 
     function refreshBankCounts(): void {
-      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedUnavailable || offlineMode ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
       updateAvailableCount();
       if (!quizStarted) {
         root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
@@ -612,6 +675,28 @@ function updateAvailableCount(): void {
       questionScreen!.hidden = false;
       renderQuestion(true);
     }));
+
+    root.querySelector<HTMLButtonElement>("[data-share-result]")?.addEventListener("click", () => {
+      const counts = getCounts();
+      const status = root.querySelector<HTMLElement>("[data-share-status]");
+      const card = buildResultCard({
+        correct: counts.correct,
+        total: counts.total,
+        exam: EXAM_LABELS[activeExam] ?? activeExam,
+      });
+      card.toBlob((blob) => {
+        if (!blob) {
+          if (status) status.textContent = "The result card could not be built. Try again.";
+          return;
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "arthic-" + activeExam.toLowerCase() + "-" + counts.correct + "-of-" + counts.total + ".png";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+        if (status) status.textContent = "Result card saved to your downloads.";
+      }, "image/png");
+    });
 
     setupPanel!.hidden = false;
     studySession!.hidden = true;
