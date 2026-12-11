@@ -1,6 +1,6 @@
 /* One visual language across Arthic's standalone pages. */
 :root{
-  color-scheme:light;
+  color-scheme: dark;
   --arthic-sky:#d0ecfd;
   --arthic-lime:#cceb80;
   --arthic-pink:#c92f73;
@@ -25,7 +25,7 @@
   --font-body:"Inter",Arial,sans-serif;
   --font-mono:"Inter",Arial,sans-serif;
 }
-html{scroll-behavior:smooth;scroll-padding-top:78px;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:78px;color-scheme: dark}
 body.content-page,
 body.content-page main{
   background:var(--arthic-lime)!important;color:var(--arthic-ink)!important;

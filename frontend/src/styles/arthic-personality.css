@@ -558,7 +558,7 @@ html {
    8px rhythm · Bricolage Grotesque + Inter · one calm surface
    ========================================================== */
 :root {
-  color-scheme: light !important;
+  color-scheme: dark !important;
   --color-bg: #F7FAF9;
   --color-bg-raised: #FFFFFF;
   --color-bg-sunken: #F7FAF9;
@@ -1075,24 +1075,6 @@ button.is-loading::before {
 button.is-loading { cursor: progress; }
 
 
-/* Keep legacy dark-mode attributes from reintroducing a second palette. */
-:root[data-theme="dark"] {
-  color-scheme: light !important;
-  --color-bg: #F7FAF9;
-  --color-bg-raised: #FFFFFF;
-  --color-bg-sunken: #F7FAF9;
-  --color-fg: #1D302E;
-  --color-fg-dim: #425B57;
-  --color-fg-mute: #637B77;
-  --color-fg-hairline: #DDE9E6;
-  --color-fg-faint: #C8DAD6;
-  --color-fg-ghost: #EDF4F2;
-  --color-accent: #40B5AD;
-  --color-accent-strong: #176A65;
-  --color-accent-fill: #40B5AD;
-  --color-accent-dim: #E6F5F3;
-  --color-accent-hairline: #A9DCD6;
-}
 
 /* Section backgrounds are unified; keep their text dark and readable too. */
 .home-page .home-closing,

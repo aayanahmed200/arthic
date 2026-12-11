@@ -60,74 +60,6 @@ const FOOTER = `<footer class="site-footer" id="site-footer">
   </div>
 </footer>`;
 
-let surfaceObserver: MutationObserver | null = null;
-
-function applyReferenceSurfaces(): void {
-  const cream = "#FFFFFF";
-  const forest = "#0A0A0A";
-  const surfaceSelector = [
-    "main", ".content-main", ".home-page",
-    "main > section:not(.not-found-card)",
-    ".content-main > section:not(.not-found-card)",
-    "[data-page-surface]"
-  ].join(",");
-
-  const applySurface = (surface: HTMLElement): void => {
-    surface.style.setProperty("background-color", cream, "important");
-    surface.style.setProperty("background-image", "none", "important");
-    surface.style.setProperty("color", forest, "important");
-  };
-
-  document.documentElement.style.setProperty("background-color", cream, "important");
-  document.documentElement.style.setProperty("background-image", "none", "important");
-  document.body.style.setProperty("background-color", cream, "important");
-  document.body.style.setProperty("background-image", "none", "important");
-  document.body.style.setProperty("color", forest, "important");
-  document.querySelectorAll<HTMLElement>(surfaceSelector).forEach(applySurface);
-
-  // Keep delayed content on the same canvas too.
-  if (!surfaceObserver) {
-    surfaceObserver = new MutationObserver((records) => {
-      records.forEach((record) => record.addedNodes.forEach((node) => {
-        if (!(node instanceof HTMLElement)) return;
-        if (node.matches(surfaceSelector)) applySurface(node);
-        node.querySelectorAll<HTMLElement>(surfaceSelector).forEach(applySurface);
-      }));
-    });
-    surfaceObserver.observe(document.body, { childList: true, subtree: true });
-  }
-}
-
-
-function applyBrandFooter(): void {
-  const cream = "#FFFFFF";
-  const forest = "#0A0A0A";
-  const footerSelector = ".site-footer,.footer-frame,.footer,.footer-inner,.footer-grid,.footer-column";
-  document.querySelectorAll<HTMLElement>(footerSelector).forEach((surface) => {
-    surface.style.setProperty("background-color", cream, "important");
-    surface.style.setProperty("background-image", "none", "important");
-    surface.style.setProperty("border", "0", "important");
-    surface.style.setProperty("box-shadow", "none", "important");
-    surface.style.setProperty("color", forest, "important");
-  });
-
-  // The older stylesheet forces a link colour on every anchor with a heavier
-  // selector than any page rule can reach, so the footer ink is set here.
-  document.querySelectorAll<HTMLElement>(".site-footer").forEach((footer) => {
-    footer.style.setProperty("padding", "52px 0 36px", "important");
-    footer.style.setProperty("border-top", "1px solid #e6e6e3", "important");
-    footer.querySelectorAll<HTMLElement>(".footer-column > span").forEach((label) => {
-      label.style.setProperty("color", "#8a8a86", "important");
-    });
-    footer.querySelectorAll<HTMLAnchorElement>(".footer-column a").forEach((link) => {
-      link.style.setProperty("color", "#575757", "important");
-    });
-    footer.querySelectorAll<HTMLAnchorElement>(".footer-email").forEach((email) => {
-      email.style.setProperty("color", "#0a0a0a", "important");
-    });
-  });
-}
-
 export function initReferenceChrome(): void {
   const existingHeader = document.querySelector<HTMLElement>("[data-nav], .site-header");
   if (existingHeader) existingHeader.outerHTML = HEADER;
@@ -138,7 +70,7 @@ export function initReferenceChrome(): void {
   const existingFooter = document.querySelector<HTMLElement>(".footer-frame, [data-footer-root], .site-footer");
   if (existingFooter) existingFooter.outerHTML = FOOTER;
 
-  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#FFFFFF");
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#08080a");
 
   // Every page shares the homepage's display face.
   if (!document.querySelector('link[data-op-fonts]')) {
@@ -151,30 +83,5 @@ export function initReferenceChrome(): void {
   }
   document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute("href", "/favicon.svg");
   document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute("href", "/icon-512.png");
-  applyReferenceSurfaces();
-  applyBrandFooter();
-  applyHeaderInk();
 }
 
-/**
- * The old global `a:not(...)` rules outrank anything a page rule can write,
- * so the masthead ink is pinned inline.
- */
-function applyHeaderInk(): void {
-  document.querySelectorAll<HTMLElement>(".op-brand").forEach((brand) => {
-    brand.style.setProperty("color", "#0a0a0a", "important");
-    brand.style.setProperty("-webkit-text-fill-color", "#0a0a0a", "important");
-  });
-  document.querySelectorAll<HTMLAnchorElement>(".op-nav a").forEach((link) => {
-    link.style.setProperty("color", "#575757", "important");
-    link.style.setProperty("-webkit-text-fill-color", "#575757", "important");
-  });
-  document.querySelectorAll<HTMLAnchorElement>(".op-header a.op-btn--solid").forEach((button) => {
-    button.style.setProperty("color", "#ffffff", "important");
-    button.style.setProperty("-webkit-text-fill-color", "#ffffff", "important");
-  });
-  document.querySelectorAll<HTMLAnchorElement>(".op-header a.op-btn--ghost").forEach((button) => {
-    button.style.setProperty("color", "#0a0a0a", "important");
-    button.style.setProperty("-webkit-text-fill-color", "#0a0a0a", "important");
-  });
-}

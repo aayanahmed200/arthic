@@ -1,8 +1,8 @@
-const LIGHT_META = "#fbfcf8";
+const DARK_META = "#08080a";
 
-/** Arthic uses one light palette across every route. */
+/** Arthic uses one dark palette across every route. */
 export function initTheme(): void {
-  document.documentElement.setAttribute("data-theme", "light");
+  document.documentElement.setAttribute("data-theme", "dark");
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = LIGHT_META;
+  if (meta) meta.content = DARK_META;
 }
