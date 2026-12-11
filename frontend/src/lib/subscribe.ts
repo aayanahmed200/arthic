@@ -1,4 +1,5 @@
 import { API_BASE } from "./config";
+import { track } from "./telemetry";
 
 /**
  * Email capture for the early-access waitlist. Posts to the backend
@@ -13,6 +14,13 @@ export function initSubscribeForm(): void {
   const input = form.querySelector<HTMLInputElement>("input[type='email']");
   const honeypot = form.querySelector<HTMLInputElement>("input[name='website']");
   const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+
+  let started = false;
+  form.addEventListener("focusin", () => {
+    if (started) return;
+    started = true;
+    track("form_start", { form: "waitlist" });
+  });
 
   const setStatus = (message: string, state: "idle" | "error" | "success") => {
     if (!status) return;
@@ -42,6 +50,7 @@ export function initSubscribeForm(): void {
     button?.setAttribute("disabled", "true");
     button?.classList.add("is-loading");
     button?.setAttribute("aria-busy", "true");
+    track("form_submit", { form: "waitlist" });
     setStatus("sending…", "idle");
 
     try {
@@ -54,6 +63,7 @@ export function initSubscribeForm(): void {
       const data = await response.json().catch(() => ({}));
 
       if (response.status === 503) {
+        track("form_error", { form: "waitlist", status: 503 });
         setStatus("signups aren't connected to storage yet — check back soon.", "error");
         return;
       }
@@ -65,9 +75,11 @@ export function initSubscribeForm(): void {
         return;
       }
 
+      track("form_success", { form: "waitlist" });
       setStatus("you're in — welcome.", "success");
       form.reset();
     } catch {
+      track("form_error", { form: "waitlist", status: 0 });
       setStatus("couldn't reach the server — try again shortly.", "error");
     } finally {
       button?.removeAttribute("disabled");

@@ -3,6 +3,8 @@
  * same-origin Vercel serverless function under /api — no separate backend
  * deploy required, unlike the waitlist/subscribe feature.
  */
+import { track } from "./telemetry";
+
 interface SubmitOptions {
   endpoint: string;
   buildPayload: (form: HTMLFormElement) => Record<string, unknown> | null;
@@ -11,9 +13,18 @@ interface SubmitOptions {
 }
 
 export function initFormSubmit(form: HTMLFormElement, opts: SubmitOptions): void {
+  const formName = opts.endpoint.replace(/^\/api\//, "").replace(/[^a-z0-9-]/gi, "") || "form";
+  let started = false;
   const status = form.querySelector<HTMLElement>("[data-form-status]");
   const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
   const honeypot = form.querySelector<HTMLInputElement>("input[name='website']");
+
+  // Drop-off is measured from first interaction, not from page load.
+  form.addEventListener("focusin", () => {
+    if (started) return;
+    started = true;
+    track("form_start", { form: formName });
+  });
 
   const setStatus = (message: string, state: "idle" | "error" | "success") => {
     if (!status) return;
@@ -41,6 +52,7 @@ export function initFormSubmit(form: HTMLFormElement, opts: SubmitOptions): void
     button?.setAttribute("disabled", "true");
     button?.classList.add("is-loading");
     button?.setAttribute("aria-busy", "true");
+    track("form_submit", { form: formName });
     setStatus("sending…", "idle");
 
     try {
@@ -53,6 +65,7 @@ export function initFormSubmit(form: HTMLFormElement, opts: SubmitOptions): void
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
+        track("form_error", { form: formName, status: response.status });
         setStatus(
           typeof data?.error === "string" ? data.error : "couldn't reach the server — try again shortly.",
           "error",
@@ -60,9 +73,11 @@ export function initFormSubmit(form: HTMLFormElement, opts: SubmitOptions): void
         return;
       }
 
+      track("form_success", { form: formName });
       setStatus(opts.successMessage, "success");
       form.reset();
     } catch {
+      track("form_error", { form: formName, status: 0 });
       setStatus("couldn't reach the server — try again shortly.", "error");
     } finally {
       button?.removeAttribute("disabled");

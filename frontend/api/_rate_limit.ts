@@ -34,7 +34,7 @@ function ensureRateLimitTable(): Promise<void> {
   return ensured;
 }
 
-function getClientIp(req: VercelRequest): string {
+export function getClientIp(req: VercelRequest): string {
   // x-forwarded-for can be a comma-separated chain (client, proxy, proxy…)
   // when it passes through more than one hop — the first entry is the
   // original client. Vercel's own edge network sets this reliably.
