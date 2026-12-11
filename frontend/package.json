@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/decode-b64-assets.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/decode-b64-assets.mjs && node scripts/build-admin-page.mjs && node scripts/sync-question-counts.mjs",
+    "prebuild": "node scripts/decode-b64-assets.mjs && node scripts/build-admin-page.mjs && node scripts/sync-question-counts.mjs && node scripts/gen-offline-samples.mjs",
     "build": "tsc && tsc --noEmit -p tsconfig.api.json && npm run test:api && vite build",
     "preview": "vite preview",
     "check:api": "node scripts/build-admin-page.mjs && tsc --noEmit -p tsconfig.api.json",

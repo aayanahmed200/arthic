@@ -129,7 +129,7 @@
           <h2 class="study-session__heading" id="study-session-heading">Your question session</h2>
           <p class="study-session__subhead"><span data-question-bank-count>Choose a board to begin</span> · Instant answer feedback.</p>
         </div>
-        <div class="study-session__tools"><span class="study-session__type">10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
+        <div class="study-session__tools"><span class="study-session__type" data-session-length>10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
       </div>
       <div class="study-board-loading" data-board-loading role="status" aria-live="polite" aria-atomic="true" hidden>
         <span class="study-board-loading__spinner" aria-hidden="true"></span>
@@ -181,8 +181,10 @@
         <div class="study-review-list" data-review-list></div>
         <div class="study-complete__actions">
           <button class="study-action" type="button" data-reset-session>Try another 10 questions</button>
+          <button class="study-action study-action--secondary" type="button" data-share-result>Save result card</button>
           <a class="study-action study-action--secondary" href="/subjects.html">Explore another exam</a>
         </div>
+        <p class="study-session__note" aria-live="polite" data-share-status></p>
       </section>
       <p class="study-session__note" id="topic-note">Every item in this question bank is an original Arthic practice question, not copied from an official exam paper.</p>
     </section>
