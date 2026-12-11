@@ -1978,7 +1978,7 @@ html body.content-page #main#main.content-main .method-hero__lede {
 /* Phone menu: a full-width sheet under the header. As a 272px card it sat on
    top of the hero text and the header call to action, which read as a clash. */
 @media (max-width: 900px) {
-  html body .mobile-menu {
+  html body #mobile-menu.mobile-menu {
     top: 62px !important;
     left: 0 !important;
     right: 0 !important;
@@ -1995,7 +1995,7 @@ html body.content-page #main#main.content-main .method-hero__lede {
     box-shadow: none !important;
   }
 
-  html body .mobile-menu a {
+  html body #mobile-menu.mobile-menu a {
     padding: 15px 2px !important;
     border-bottom: 1px solid var(--op-line) !important;
     border-radius: 0 !important;
@@ -2003,8 +2003,8 @@ html body.content-page #main#main.content-main .method-hero__lede {
     font: 600 20px/1.25 "Inter", system-ui, sans-serif !important;
   }
 
-  html body .mobile-menu a:hover,
-  html body .mobile-menu a:focus-visible {
+  html body #mobile-menu.mobile-menu a:hover,
+  html body #mobile-menu.mobile-menu a:focus-visible {
     background: transparent !important;
     color: var(--op-accent) !important;
     -webkit-text-fill-color: var(--op-accent) !important;
@@ -2170,6 +2170,14 @@ html body #main#main#main .custom-select__listbox .custom-select__option:disable
   opacity: 0.6 !important;
   box-shadow: none !important;
   cursor: not-allowed !important;
+}
+
+/* The built bundle can land a page-level background on body after the palette
+   (the dev server injects the sheets in a different order). That shows as a
+   cream band when a phone is overscrolled, so the canvas is pinned here. */
+html body:is(.home-page, .content-page, .study-preview-page, .error-page) {
+  background-color: var(--op-bg) !important;
+  background-image: none !important;
 }
 
 /* The home sample card clipped the open listbox at its rounded edge. */
