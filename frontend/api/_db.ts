@@ -29,7 +29,19 @@
  * needs IPv6, which Vercel's functions don't have without a paid
  * add-on).
  */
+import { rootCertificates } from "node:tls";
 import { Client } from "pg";
+import { SUPABASE_ROOT_CA } from "./_supabase-ca.js";
+
+/**
+ * The public roots, plus Supabase's own CA for a direct database host, plus
+ * anything an operator adds in POSTGRES_CA (\n escapes allowed) when the CA
+ * rotates. Passing a list keeps verification on: only the trust anchors grow.
+ */
+function trustedAuthorities(): string[] {
+  const extra = process.env.POSTGRES_CA?.trim();
+  return [SUPABASE_ROOT_CA, ...(extra ? [extra.replace(/\\n/g, "\n")] : []), ...rootCertificates];
+}
 
 type SqlValue = string | number | boolean | null | undefined;
 
@@ -56,7 +68,7 @@ async function getClient(): Promise<Client> {
       // Always verify the database certificate. A deployment with an
       // invalid/untrusted certificate should fail closed rather than
       // silently accepting a possible man-in-the-middle connection.
-      ssl: { rejectUnauthorized: true },
+      ssl: { ca: trustedAuthorities(), rejectUnauthorized: true },
     });
     connecting = next
       .connect()
