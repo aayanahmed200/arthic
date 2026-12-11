@@ -40,12 +40,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Vary", "Accept");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
-  if (!(await checkRateLimit(req, res, "admin-auth", 12, 60, true))) return;
+  if (!(await checkRateLimit(req, res, "admin-auth", 12, 60))) return;
   if (!requireAdmin(req, res)) return;
   if (!process.env.POSTGRES_URL) {
     return res.status(503).json({ error: "Postgres is not configured on the server." });
   }
-  if (!(await checkRateLimit(req, res, "admin-analytics", 60, 60, true))) return;
+  if (!(await checkRateLimit(req, res, "admin-analytics", 60, 60))) return;
 
   const requested = Number.parseInt(String(req.query.days ?? DEFAULT_DAYS), 10);
   const days = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), MAX_DAYS) : DEFAULT_DAYS;
@@ -104,6 +104,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const recentErrorsResult = await sql`
       SELECT route, coalesce(method, '') AS method, status, message, created_at
       FROM api_errors
+      WHERE created_at >= now() - (${days}::int * interval '1 day')
       ORDER BY created_at DESC
       LIMIT 15
     `;
@@ -189,6 +190,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const wantsHtml = String(req.headers.accept ?? "").includes("text/html");
     if (wantsHtml) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
+      // The report quotes stored error text. Every value is escaped, and this
+      // header means a missed case still cannot run script.
+      res.setHeader(
+        "Content-Security-Policy",
+        "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      );
+      res.setHeader("X-Frame-Options", "DENY");
+      res.setHeader("Referrer-Policy", "no-referrer");
       return res.status(200).send(renderAnalyticsReport(report));
     }
     return res.status(200).json(report);

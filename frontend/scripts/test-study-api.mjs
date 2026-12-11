@@ -12,7 +12,13 @@ const server = await createServer({
 });
 const originalError = console.error;
 
+// Each call looks like a different visitor. Without a database the limiter
+// counts per instance, and this suite posts hundreds of checks — the point of
+// these tests is the answer logic, not the throttle.
+let visitor = 0;
+
 function mockRequest(method, body) {
+  visitor += 1;
   const res = {
     code: 200,
     headers: {},
@@ -21,7 +27,8 @@ function mockRequest(method, body) {
     status(code) { this.code = code; return this; },
     json(value) { this.body = value; return this; },
   };
-  return { req: { method, body, headers: { "x-forwarded-for": "203.0.113.10" } }, res };
+  const ip = "198.51.100." + (1 + (visitor % 250));
+  return { req: { method, body, headers: { "x-forwarded-for": ip } }, res };
 }
 
 try {

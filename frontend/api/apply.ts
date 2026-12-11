@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { sql, ensureTables } from "./_db.js";
+import { sql, ensureTables, isUnavailableError } from "./_db.js";
 import { checkRateLimit } from "./_rate_limit.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,13 +16,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "method not allowed" });
   }
 
-  if (!(await checkRateLimit(req, res, "apply", 6, 60, true))) return;
-
+  // Storage first: without a database the limiter would fail closed and the
+  // visitor would get a protection error instead of the honest one.
   if (!process.env.POSTGRES_URL) {
     return res
       .status(503)
       .json({ error: "applications aren't connected to storage yet — check back soon." });
   }
+
+  if (!(await checkRateLimit(req, res, "apply", 6, 60))) return;
 
   const body = (req.body ?? {}) as Record<string, unknown>;
 
@@ -56,6 +58,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(201).json({ ok: true });
   } catch (err) {
     console.error("application insert failed", err);
+    if (isUnavailableError(err)) {
+      return res.status(503).json({ error: "applications can't be saved right now — try again shortly." });
+    }
     return res.status(500).json({ error: "something went wrong — try again shortly." });
   }
 }

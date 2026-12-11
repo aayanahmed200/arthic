@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { sql } from "./_db.js";
+import { sql, isPermissionError } from "./_db.js";
 import { getClientIp } from "./_rate_limit.js";
 
 /**
@@ -119,6 +119,11 @@ export function ensureTelemetryTables(): Promise<void> {
       `;
       await sql`CREATE INDEX IF NOT EXISTS api_errors_created_idx ON api_errors (created_at);`;
     })().catch((err) => {
+      // A role that may write but not create can still use the tables.
+      if (isPermissionError(err)) {
+        console.warn("telemetry tables exist but cannot be created by this role; continuing");
+        return;
+      }
       ensured = null; // let the next request retry table creation
       throw err;
     });

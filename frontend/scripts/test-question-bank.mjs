@@ -133,16 +133,17 @@ try {
 
     const unauthenticated = mockAdminRequest("GET");
     await admin(unauthenticated.req, unauthenticated.res);
-    assert.equal(unauthenticated.res.code, 503,
-      "the strict shared rate limiter must fail closed when its database is unavailable");
+    assert.equal(unauthenticated.res.code, 401,
+      "an anonymous caller gets the auth challenge, never a rate-limit error");
 
     const authorizedWithoutDatabase = mockAdminRequest(
       "GET",
       "Basic " + Buffer.from("admin:question-bank-test-password").toString("base64"),
     );
     await admin(authorizedWithoutDatabase.req, authorizedWithoutDatabase.res);
-    assert.equal(authorizedWithoutDatabase.res.code, 503);
-    console.log("Question-bank admin API access tests passed: invalid methods are rejected and database-backed request protection fails closed when storage is unavailable.");
+    assert.equal(authorizedWithoutDatabase.res.code, 503,
+      "a signed-in admin is told the database is missing, not that the limiter failed");
+    console.log("Question-bank admin API access tests passed: invalid methods are rejected and a missing database is reported plainly.");
   } finally {
     if (previousAdminPassword === undefined) delete process.env.ADMIN_PASSWORD;
     else process.env.ADMIN_PASSWORD = previousAdminPassword;

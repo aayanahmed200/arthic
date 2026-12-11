@@ -14,7 +14,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Authentication first: an anonymous caller should not be able to learn
   // whether storage is configured, or spend the admin rate-limit bucket.
   if (!requireAdmin(req, res)) return;
-  if (!(await checkRateLimit(req, res, "private-subscriber-list", 8, 60, true))) return;
+  if (!(await checkRateLimit(req, res, "private-subscriber-list", 8, 60))) return;
   if (!process.env.POSTGRES_URL) {
     return res.status(503).json({ error: "the waitlist is not connected to storage yet." });
   }

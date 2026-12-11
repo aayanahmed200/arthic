@@ -92,6 +92,32 @@ export async function sql(strings: TemplateStringsArray, ...values: SqlValue[]) 
   }
 }
 
+/**
+ * True when a query failed because the database could not be reached or used,
+ * rather than because of the data in it. Callers answer these with 503 — "try
+ * again shortly" — instead of a 500 that reads like a bug in their own input.
+ */
+export function isUnavailableError(error: unknown): boolean {
+  const err = error as { code?: unknown; message?: unknown } | null;
+  const code = String(err?.code ?? "");
+  if (["ECONNREFUSED", "ENOTFOUND", "ETIMEDOUT", "EHOSTUNREACH", "EAI_AGAIN", "ENETUNREACH",
+       "28P01", "28000", "3D000", "57P03", "53300"].includes(code)) return true;
+  const message = String(err?.message ?? "");
+  return /connect|timeout|terminating connection|does not exist|permission denied/i.test(message);
+}
+
+/**
+ * True when the role may read and write the tables but not create them.
+ * Supabase hands out such roles, and `CREATE TABLE IF NOT EXISTS` still asks
+ * for CREATE privilege even when the table is already there. Setup is then a
+ * no-op we can live with, because the tables exist; the real query that
+ * follows reports anything genuinely wrong.
+ */
+export function isPermissionError(error: unknown): boolean {
+  const err = error as { code?: unknown; message?: unknown } | null;
+  return String(err?.code ?? "") === "42501" || /permission denied/i.test(String(err?.message ?? ""));
+}
+
 let ensured: Promise<void> | null = null;
 
 export function ensureTables(): Promise<void> {
@@ -123,6 +149,10 @@ export function ensureTables(): Promise<void> {
         );
       `;
     })().catch((err) => {
+      if (isPermissionError(err)) {
+        console.warn("storage already has the tables but the role cannot create them; continuing");
+        return;
+      }
       ensured = null; // let the next request retry table creation
       throw err;
     });
