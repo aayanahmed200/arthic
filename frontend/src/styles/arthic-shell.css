@@ -1582,5 +1582,5 @@ body.study-preview-page .footer img {
 html body.content-page.study-preview-page,
 html body.content-page.study-preview-page .content-main,
 html body.content-page.study-preview-page main {
-  background: #F3F6EE !important;
+  background: var(--op-bg, #08080a) !important;
 }
