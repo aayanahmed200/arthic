@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Generated from admin/ by scripts/build-admin-page.mjs on every build.
+# Never commit it: edit admin/index.html, admin/admin.css and admin/admin.js.
+api/admin/_page-assets.ts
+
 # local env vars for `vercel dev` (POSTGRES_URL, ADMIN_USER, ADMIN_PASSWORD) —
 # never commit real credentials
 .env

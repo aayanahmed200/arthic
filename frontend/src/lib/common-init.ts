@@ -12,8 +12,11 @@ import { initButtons } from "./buttons";
 import { initFaq } from "./faq";
 import { initExamFinder } from "./exam-finder";
 import { initCustomSelects } from "./custom-select";
+import { initTelemetry } from "./telemetry";
 
 export function initCommon(): void {
+  // First, so a later failure still records the visit.
+  initTelemetry();
   initReferenceChrome();
   initNav();
   initRegionPopover();
