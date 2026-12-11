@@ -975,25 +975,6 @@ body :is(main,section,header,footer,nav,aside,article,.footer-frame,.container,.
    Arthic signature pass — light-only, floating navigation,
    restrained copy and one original mascot illustration.
    ========================================================== */
-:root,
-:root[data-theme="dark"] {
-  color-scheme:light !important;
-  --color-bg:#fbfcf8;
-  --color-bg-raised:#ffffff;
-  --color-bg-sunken:#fbfcf8;
-  --color-fg:#1b2a20;
-  --color-fg-dim:#536158;
-  --color-fg-mute:#68746b;
-  --color-fg-hairline:rgba(27,42,32,.12);
-  --color-fg-ghost:rgba(27,42,32,.045);
-  --color-focus:#1b2a20;
-  --color-accent:#397c4b;
-  --color-accent-strong:#28683d;
-  --color-accent-fill:#d9edc2;
-  --color-accent-dim:rgba(119,167,98,.14);
-  --color-accent-hairline:rgba(57,124,75,.24);
-}
-html { color-scheme:light !important; }
 body,
 body.home-page,
 body.content-page {
@@ -1553,17 +1534,6 @@ body :is(main,section,header,footer,nav,aside,article,.footer-frame,.container,.
   .home-page .nav__cta,.content-page .nav__cta { padding:10px 13px; }
 }
 
-/* Keep old saved preferences from ever changing the one light palette. */
-:root[data-theme="dark"] {
-  color-scheme:light !important;
-  --color-bg:#fbfcf8;--color-bg-raised:#ffffff;--color-bg-sunken:#fbfcf8;
-  --color-fg:#1b2a20;--color-fg-dim:#536158;--color-fg-mute:#68746b;
-  --color-fg-hairline:rgba(27,42,32,.12);--color-fg-faint:rgba(27,42,32,.13);
-  --color-fg-ghost:rgba(27,42,32,.045);--color-focus:#1b2a20;
-  --color-accent:#397c4b;--color-accent-strong:#28683d;
-  --color-accent-fill:#d9edc2;--color-accent-dim:rgba(119,167,98,.14);
-  --color-accent-hairline:rgba(57,124,75,.24);
-}
 
 /* Homepage: a learning loop and a transparent product roadmap. */
 .home-page .home-learning { position:relative;padding:82px 0 88px;border-top:1px solid var(--color-fg-hairline);overflow:hidden; }

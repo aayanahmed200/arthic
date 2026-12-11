@@ -5,12 +5,19 @@
    ========================================================================== */
 
 :root {
-  --op-bg: #ffffff;
-  --op-ink: #0a0a0a;
-  --op-muted: #575757;
-  --op-soft: #f6f6f4;
-  --op-line: #e6e6e3;
-  --op-line-strong: #d5d5d0;
+  color-scheme: dark;
+  --op-bg: #08080a;
+  --op-surface: #141417;
+  --op-surface-muted: #1d1d21;
+  --op-header: rgba(8, 8, 10, 0.86);
+  --op-ink: #f7f4ee;
+  --op-muted: #aaa49b;
+  --op-on-accent: #0b0b0d;
+  --op-accent: #ff5f2e;
+  --op-accent-deep: #ff7a52;
+  --op-soft: #17171a;
+  --op-line: #2a2a2f;
+  --op-line-strong: #3d3d44;
   --op-radius: 16px;
   --op-body: "Inter", system-ui, -apple-system, sans-serif;
   --op-display: "DM Sans", "Inter", system-ui, sans-serif;
@@ -18,6 +25,7 @@
 
 /* ---------- canvas and base type ---------- */
 
+html,
 html body,
 html body main,
 html body .content-main,
@@ -42,9 +50,9 @@ html body {
 html body :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--op-display) !important;
   color: var(--op-ink) !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.035em !important;
-  line-height: 1.05 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.02 !important;
 }
 
 html body :is(p, li, dd, dt, label, small, span, a, button, input, select, textarea) {
@@ -63,7 +71,7 @@ html body .op-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--op-header);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--op-line);
@@ -124,7 +132,7 @@ html body .op-menu-toggle {
   gap: 5px;
   border: 1px solid var(--op-line);
   border-radius: 10px;
-  background: #fff;
+  background: var(--op-surface);
   margin-left: auto;
   cursor: pointer;
 }
@@ -156,17 +164,17 @@ html body .op-btn {
 html body .op-btn--solid {
   background: var(--op-ink);
   border-color: var(--op-ink);
-  color: #ffffff !important;
+  color: var(--op-on-accent) !important;
 }
 
 html body .op-btn--solid:hover {
-  background: #262626;
-  border-color: #262626;
-  color: #ffffff !important;
+  background: var(--op-accent-deep);
+  border-color: var(--op-accent-deep);
+  color: var(--op-on-accent) !important;
 }
 
 html body .op-btn--ghost {
-  background: #ffffff;
+  background: var(--op-surface);
   border-color: var(--op-line-strong);
   color: var(--op-ink) !important;
 }
@@ -211,7 +219,7 @@ html body .op-eyebrow {
 }
 
 html body .op-section h2 {
-  font-size: clamp(30px, 3.6vw, 44px);
+  font-size: clamp(34px, 4.4vw, 62px);
   margin: 0;
 }
 
@@ -227,19 +235,19 @@ html body .op-hero {
 }
 
 html body .op-hero h1 {
-  max-width: 15ch;
-  margin: 0 0 22px;
-  font-size: clamp(42px, 6.4vw, 74px);
-  line-height: 1.02 !important;
-  letter-spacing: -0.045em !important;
-  font-weight: 500 !important;
+  max-width: 12ch;
+  margin: 0 0 24px;
+  font-size: clamp(46px, 7.2vw, 100px);
+  line-height: 0.98 !important;
+  letter-spacing: -0.05em !important;
+  font-weight: 800 !important;
 }
 
 html body .op-hero__lede {
-  max-width: 52ch;
-  margin: 0 0 28px;
-  font-size: 17px;
-  line-height: 1.65;
+  max-width: 46ch;
+  margin: 0 0 30px;
+  font-size: 19px;
+  line-height: 1.6;
   color: var(--op-muted);
 }
 
@@ -268,7 +276,7 @@ html body .home-sample-card {
   padding: 28px !important;
   border: 1px solid var(--op-line) !important;
   border-radius: 16px !important;
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   box-shadow: 0 18px 40px -28px rgba(10, 10, 10, 0.35) !important;
   max-width: none !important;
   width: 100% !important;
@@ -295,7 +303,7 @@ html body .home-sample-track .custom-select__trigger {
   padding: 0 12px;
   border: 1px solid var(--op-line-strong) !important;
   border-radius: 999px !important;
-  background: #fff !important;
+  background: var(--op-surface) !important;
   color: var(--op-ink) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
@@ -340,7 +348,7 @@ html body .home-sample-option {
   padding: 10px 14px !important;
   border: 1px solid var(--op-line) !important;
   border-radius: 10px !important;
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   color: var(--op-ink) !important;
   font-size: 14px !important;
   font-weight: 400 !important;
@@ -392,7 +400,7 @@ html body .home-sample-next {
   border: 1px solid var(--op-ink);
   border-radius: 999px;
   background: var(--op-ink);
-  color: #fff;
+  color: var(--op-on-accent);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -435,7 +443,7 @@ html body .op-feature {
   padding: 26px;
   border: 1px solid var(--op-line);
   border-radius: var(--op-radius);
-  background: #fff;
+  background: var(--op-surface);
 }
 
 html body .op-feature__num {
@@ -502,7 +510,7 @@ html body .op-exam {
   padding: 24px 26px;
   border: 1px solid var(--op-line);
   border-radius: var(--op-radius);
-  background: #fff;
+  background: var(--op-surface);
   text-decoration: none;
   transition: border-color 0.15s ease;
 }
@@ -542,7 +550,7 @@ html body .op-soon div {
   padding: 22px 24px;
   border: 1px dashed var(--op-line-strong);
   border-radius: var(--op-radius);
-  background: #fff;
+  background: var(--op-surface);
 }
 
 html body .op-soon h3 {
@@ -615,14 +623,14 @@ html body .op-cta {
 html body .op-cta h2 {
   max-width: 18ch;
   margin: 0 0 22px;
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(38px, 5vw, 66px);
 }
 
 /* ---------- footer ---------- */
 
 html body .site-footer,
 html body .footer-inner {
-  background: #fff !important;
+  background: var(--op-surface) !important;
   border-color: var(--op-line) !important;
 }
 
@@ -718,27 +726,27 @@ html body .footer-email:hover {
 /* Link colours are forced globally further up the cascade. */
 html body a.op-btn.op-btn--solid,
 html body a.op-btn.op-btn--solid :is(span, strong) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
 html body a.op-btn.op-btn--ghost,
 html body a.op-btn.op-btn--ghost :is(span, strong) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
-  background: #ffffff !important;
-  border-color: #d5d5d0 !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+  background: var(--op-surface) !important;
+  border-color: var(--op-line-strong) !important;
 }
 
 html body a.op-btn.op-btn--ghost:hover {
-  border-color: #0a0a0a !important;
+  border-color: var(--op-accent) !important;
 }
 
 /* Footer: four quiet columns on white. */
 html body .site-footer {
   padding: 52px 0 36px !important;
-  border-top: 1px solid #e6e6e3 !important;
-  background: #ffffff !important;
+  border-top: 1px solid var(--op-line) !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
 }
 
@@ -772,28 +780,28 @@ html body .site-footer .footer-column > span {
   font: 600 11px/1.4 "Inter", system-ui, sans-serif !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: #8a8a86 !important;
+  color: var(--op-muted) !important;
 }
 
 html body .site-footer .footer-column a {
   display: block !important;
   margin: 0 !important;
   font: 400 13px/1.95 "Inter", system-ui, sans-serif !important;
-  color: #575757 !important;
+  color: var(--op-muted) !important;
   text-decoration: none !important;
 }
 
 html body .site-footer .footer-column a:hover {
-  color: #0a0a0a !important;
+  color: var(--op-ink) !important;
 }
 
 html body .site-footer .footer-email {
   display: block !important;
   margin: 0 !important;
   padding-top: 22px !important;
-  border-top: 1px solid #e6e6e3 !important;
+  border-top: 1px solid var(--op-line) !important;
   font: 400 13px/1.6 "Inter", system-ui, sans-serif !important;
-  color: #0a0a0a !important;
+  color: var(--op-ink) !important;
   text-align: left !important;
   text-decoration: none !important;
 }
@@ -808,60 +816,60 @@ html body .site-footer .footer-email {
 /* Footer ink, at a weight the older passes cannot outrank. */
 html body .site-footer .footer-inner .footer-grid .footer-column > a,
 html body .site-footer .footer-inner .footer-grid .footer-column a {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   font: 400 13px/1.95 "Inter", system-ui, sans-serif !important;
   text-decoration: none !important;
 }
 
 html body .site-footer .footer-inner .footer-grid .footer-column a:hover {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body .site-footer .footer-inner .footer-grid .footer-column > span {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   font: 600 11px/1.4 "Inter", system-ui, sans-serif !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
 
 html body .site-footer .footer-inner .footer-email {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 /* Ink is pinned with the page id so no older heading rule can repaint it. */
 html body #main :is(.op-hero h1, .op-section h2, .op-cta h2, .op-feature h3, .op-soon h3, .op-exam strong, .op-stat strong),
 html body #main .home-sample-card h2 {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body #main :is(p, li, dd) {
-  color: #575757 !important;
+  color: var(--op-muted) !important;
 }
 
 html body #main :is(.op-exam span, .op-stat span, .op-feature__num, .op-eyebrow) {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body .op-header .op-brand,
 html body .op-header .op-brand:hover {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body .op-header .op-nav a {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body .op-header .op-nav a:hover {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 /* ---------- content pages read as the same site ---------- */
@@ -871,20 +879,20 @@ html body.content-page #main.content-main.content-main {
 }
 
 html body.content-page #main.content-main.content-main :is(h1, h2, h3, h4, h5, h6) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   font-family: var(--op-display) !important;
   font-weight: 500 !important;
   letter-spacing: -0.035em !important;
 }
 
 html body.content-page #main.content-main.content-main :is(p, li, dd, td) {
-  color: #575757 !important;
+  color: var(--op-muted) !important;
 }
 
 html body.content-page #main.content-main.content-main :is(.oneprep-eyebrow, .content-hero__kicker, .pricing-footnote, .card-kicker, .method-step-list__status, .pricing-plan__note) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
@@ -905,57 +913,57 @@ html body.content-page #main.content-main.content-main :is(
   .study-rail,
   .study-session
 ) {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
 }
 
 /* Buttons on content pages follow the same black pill. */
 html body.content-page #main.content-main.content-main :is(a.oneprep-button, button.oneprep-button, a.home-button) {
-  background: #0a0a0a !important;
-  border: 1px solid #0a0a0a !important;
+  background: var(--op-accent) !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   font-weight: 500 !important;
   box-shadow: none !important;
 }
 
 html body.content-page #main.content-main.content-main :is(a.oneprep-button--light, a.home-button--secondary) {
-  background: #ffffff !important;
-  border: 1px solid #d5d5d0 !important;
+  background: var(--op-surface) !important;
+  border: 1px solid var(--op-line-strong) !important;
   border-radius: 999px !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 /* One last step up the ladder: the older passes stack :not() chains on the
    page wrapper, so the same trick is used here to keep the ink black. */
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main {
+html body.content-page #main.content-main {
   padding-top: 56px !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(h1, h2, h3, h4, h5, h6) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+html body.content-page #main.content-main :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   font-family: "DM Sans", "Inter", system-ui, sans-serif !important;
   font-weight: 500 !important;
   letter-spacing: -0.035em !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(p, li, dd, td) {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+html body.content-page #main.content-main :is(p, li, dd, td) {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(.oneprep-eyebrow, .content-hero__kicker, .pricing-footnote) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+html body.content-page #main.content-main :is(.oneprep-eyebrow, .content-hero__kicker, .pricing-footnote) {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(
+html body.content-page #main.content-main :is(
   .pricing-intro__aside,
   .pricing-intro,
   .content-cta__inner,
@@ -964,14 +972,14 @@ html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content
   .career-intro__aside,
   .waitlist-form__inner
 ) {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(
+html body.content-page #main.content-main :is(
   .pricing-plan__eyebrow,
   .pricing-intro__crumb,
   .pricing-intro__crumb span,
@@ -979,82 +987,82 @@ html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content
   .method-step-list__number,
   .career-role__type
 ) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(
+html body.content-page #main.content-main :is(
   .study-quiz-start,
   .study-rail__cta,
   .study-rail a.study-rail__cta
 ) {
-  background: #0a0a0a !important;
-  border: 1px solid #0a0a0a !important;
+  background: var(--op-accent) !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   box-shadow: none !important;
   opacity: 1 !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(.study-rail, .study-rail__stat, .custom-select) {
-  background: #ffffff !important;
+html body.content-page #main.content-main :is(.study-rail, .study-rail__stat) {
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(.study-rail__eyebrow, .study-setup__eyebrow) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+html body.content-page #main.content-main :is(.study-rail__eyebrow, .study-setup__eyebrow) {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(.study-intro__count, .custom-select__trigger) {
-  background: #ffffff !important;
+html body.content-page #main.content-main :is(.study-intro__count, .custom-select__trigger) {
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main .study-intro__count strong {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+html body.content-page #main.content-main .study-intro__count strong {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(
+html body.content-page #main.content-main :is(
   .pathways-intro__inner,
   .oneprep-route-strip,
   .exam-finder,
   .exam-finder__field,
   .exam-track-card__index
 ) {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 14px !important;
   box-shadow: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main .oneprep-route-strip > * {
-  background: #ffffff !important;
-  border-color: #e6e6e3 !important;
+html body.content-page #main.content-main .oneprep-route-strip > * {
+  background: var(--op-surface) !important;
+  border-color: var(--op-line) !important;
 }
 
 /* No two-tone headings; the ink stays one colour. */
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(h1, h2, h3) :is(em, i, strong, span) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+html body.content-page #main.content-main :is(h1, h2, h3) :is(em, i, strong, span) {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   font-style: normal !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(
+html body.content-page #main.content-main :is(
   [class*="eyebrow"],
   [class*="kicker"],
   [class*="overline"],
@@ -1063,54 +1071,60 @@ html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content
   [class*="topline"],
   [class*="aside-label"]
 ) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main .oneprep-route-strip :is(div, span, p, a) {
-  background: #ffffff !important;
+html body.content-page #main.content-main .oneprep-route-strip :is(div, span, p, a) {
+  background: var(--op-surface) !important;
   background-image: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main :is(.content-container, .method-step-list__number) {
-  background: #ffffff !important;
+html body.content-page #main.content-main :is(.content-container, .method-step-list__number) {
+  background: var(--op-surface) !important;
   background-image: none !important;
   box-shadow: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main .method-step-list > li :is(div, p, span) {
+html body.content-page #main.content-main .method-step-list > li :is(div, p, span) {
   background: transparent !important;
   background-image: none !important;
 }
 
-html body.content-page:not(.no-a):not(.no-b):not(.no-c):not(.no-d) #main.content-main .method-step-list__number {
-  border: 1px solid #e6e6e3 !important;
+html body.content-page #main.content-main .method-step-list__number {
+  border: 1px solid var(--op-line) !important;
   border-radius: 10px !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body #main .home-sample-card :is(button, a) {
-  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
 html body #main .home-sample-card :is(.home-sample-card__next, [data-home-next], button[data-home-next]) {
-  background: #0a0a0a !important;
-  border: 1px solid #0a0a0a !important;
+  background: var(--op-accent) !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   box-shadow: none !important;
 }
 
+/* The sample panel's status row needs its divider; the rows above it already
+   carry one from the component stylesheets. */
+html body #main .home-sample-card > .home-sample-card__bottom {
+  border-top: 1px solid var(--op-line) !important;
+}
+
+/* Disabled actions read as inert, not broken: light fill, muted ink. */
 /* The sample panel must stay white with Inter copy in the built bundle too,
    where the per-page stylesheets load after this one. */
 html body #main .home-sample-card,
-html body #main .home-sample-card > div,
 html body #main .op-stage .home-sample-card {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 16px !important;
   box-shadow: none !important;
 }
@@ -1131,16 +1145,16 @@ html body #main .home-sample-card :is(h2, h3, .home-sample-card__prompt) {
 /* The production bundle loads the per-page stylesheets after this file, so
    the theme is pinned with a doubled id, which outranks every older rule. */
 html body #main#main :is(h1, h2, h3, h4, h5, h6) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   font-family: "DM Sans", "Inter", system-ui, sans-serif !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.035em !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.045em !important;
 }
 
 html body #main#main :is(p, li, dd, td) {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body #main#main :is(
@@ -1154,18 +1168,17 @@ html body #main#main :is(
   [class*="footnote"],
   [class*="__status"]
 ) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
 }
 
 /* …and the sample panel stays a plain white Inter card. */
-html body #main#main .home-sample-card,
-html body #main#main .home-sample-card > div {
-  background: #ffffff !important;
+html body #main#main .home-sample-card {
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border-color: #e6e6e3 !important;
+  border-color: var(--op-line) !important;
   box-shadow: none !important;
 }
 
@@ -1191,14 +1204,14 @@ html body #main#main :is(
   [class*="footnote"],
   [class*="__status"]
 ) :is(span, p, a, em, strong, b, small) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body #main#main strong,
 html body #main#main b {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 /* ---------- final neutraliser ---------- */
@@ -1216,32 +1229,38 @@ html body #main#main :is(
 }
 
 html body #main#main :is(div, section, article, aside, li, ul, ol, header, footer, dl, table, td, th, blockquote) {
-  border-color: #e6e6e3 !important;
+  border-color: var(--op-line) !important;
   box-shadow: none !important;
 }
 
 html body #main#main :is(h1, h2, h3, h4, h5, h6) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
-html body #main#main :is(p, li, dt, dd, td, th, span, strong, em, b, small, a:not(.op-btn):not([class*="button"])) {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+html body #main#main :is(p, li, dt, dd, td, th, span, em, small) {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+}
+
+/* Prose links keep the muted body tone; buttons and pills keep their own colour. */
+html body #main#main :is(p, li, dt, dd) a:not(.op-btn):not([class*="button"]):not([class*="__link"]):not([class*="not-found"]) {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 /* Small labels keep the quieter tone. */
 html body #main#main :is(
   [class*="eyebrow"], [class*="kicker"], [class*="crumb"], [class*="topline"],
   [class*="overline"], [class*="aside-label"], [class*="__index"],
-  [class*="footnote"], [class*="__status"], [class*="__type"], [class*="__caption"]
+  [class*="footnote"], [class*="__type"], [class*="__caption"]
 ) {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body #main#main .home-sample-card {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
 }
 
 /* Buttons are re-asserted after the blanket rules. */
@@ -1251,10 +1270,10 @@ html body #main#main a.oneprep-button,
 html body #main#main button.oneprep-button,
 html body #main#main button.study-quiz-start,
 html body #main#main .home-sample-card :is(button, a) {
-  background-color: #0a0a0a !important;
-  border-color: #0a0a0a !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  background-color: var(--op-accent) !important;
+  border-color: var(--op-accent) !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
 html body #main#main .home-sample-card :is(button, a) {
@@ -1263,10 +1282,10 @@ html body #main#main .home-sample-card :is(button, a) {
 
 html body #main#main a.op-btn--ghost,
 html body #main#main a.op-btn--ghost :is(span, strong) {
-  background-color: #ffffff !important;
-  border-color: #d5d5d0 !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  background-color: var(--op-surface) !important;
+  border-color: var(--op-line-strong) !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 /* The header is outside #main and picked up old tints too. */
@@ -1276,72 +1295,72 @@ html body .op-header :is(div, nav, a, span, button) {
 }
 
 html body .op-header .op-brand {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
 html body .op-header .op-nav a {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body .op-header a.op-btn--solid {
-  background-color: #0a0a0a !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  background-color: var(--op-accent) !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
 html body .op-header {
-  background-color: rgba(255, 255, 255, 0.86) !important;
+  background-color: var(--op-header) !important;
   background-image: none !important;
-  border-bottom: 1px solid #e6e6e3 !important;
+  border-bottom: 1px solid var(--op-line) !important;
   box-shadow: none !important;
 }
 
 /* Inline CTAs inside cards read as black pills. */
-html body #main#main :is(.careers-role__link, [class*="__link"].careers-role__link, .content-cta a, .content-cta__inner a) {
-  background-color: #0a0a0a !important;
+html body #main#main :is(.careers-role__link, .content-cta a, .content-cta__inner a) {
+  background-color: var(--op-accent) !important;
   background-image: none !important;
-  border: 1px solid #0a0a0a !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   padding: 10px 18px !important;
   font-weight: 500 !important;
 }
 
 html body #main#main .not-found-code {
-  color: #d5d5d0 !important;
-  -webkit-text-fill-color: #d5d5d0 !important;
+  color: var(--op-line-strong) !important;
+  -webkit-text-fill-color: var(--op-line-strong) !important;
 }
 
 html body #main#main .not-found-primary {
-  background: #0a0a0a !important;
-  border: 1px solid #0a0a0a !important;
+  background: var(--op-accent) !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   padding: 12px 22px !important;
   font-weight: 500 !important;
 }
 
 html body #main#main .not-found-secondary {
-  background: #ffffff !important;
-  border: 1px solid #d5d5d0 !important;
+  background: var(--op-surface) !important;
+  border: 1px solid var(--op-line-strong) !important;
   border-radius: 999px !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   padding: 12px 22px !important;
 }
 
 /* Form submit buttons are black pills too. */
-html body #main#main :is(button[type="submit"], [data-subscribe-form] button, [data-apply-form] button, .form-submit, [class*="submit"]) {
-  background: #0a0a0a !important;
+html body #main#main :is(button[type="submit"], [data-subscribe-form] button, [data-apply-form] button, button[class*="submit"], a[class*="submit"]) {
+  background: var(--op-accent) !important;
   background-image: none !important;
-  border: 1px solid #0a0a0a !important;
+  border: 1px solid var(--op-accent) !important;
   border-radius: 999px !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
   box-shadow: none !important;
 }
 
@@ -1351,12 +1370,12 @@ html body #main#main :is(button[type="submit"], [data-subscribe-form] button):di
 
 /* Custom select triggers and other non-submit buttons stay light. */
 html body #main#main button:not([type="submit"]):not(.op-btn):not(.study-quiz-start) {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #d5d5d0 !important;
+  border: 1px solid var(--op-line-strong) !important;
   border-radius: 10px !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   box-shadow: none !important;
 }
 
@@ -1369,13 +1388,13 @@ html body #main#main :is([class*="topline"], [class*="crumb"], .content-hero__me
 /* ---------- mobile menu ---------- */
 
 html body .op-header .op-menu-toggle span:not(.sr-only) {
-  background-color: #0a0a0a !important;
+  background-color: var(--op-accent) !important;
 }
 
 html body .mobile-menu {
-  background: #ffffff !important;
+  background: var(--op-surface) !important;
   background-image: none !important;
-  border: 1px solid #e6e6e3 !important;
+  border: 1px solid var(--op-line) !important;
   border-radius: 16px !important;
   box-shadow: 0 18px 40px rgba(10, 10, 10, 0.08) !important;
   padding: 8px !important;
@@ -1384,7 +1403,7 @@ html body .mobile-menu {
 
 html body .mobile-menu :is(nav, div, span) {
   background: transparent !important;
-  color: #0a0a0a !important;
+  color: var(--op-ink) !important;
 }
 
 html body .mobile-menu a {
@@ -1392,73 +1411,73 @@ html body .mobile-menu a {
   padding: 12px 14px !important;
   border-radius: 10px !important;
   background: transparent !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
   font: 500 15px/1.4 "Inter", system-ui, sans-serif !important;
   text-decoration: none !important;
 }
 
 html body .mobile-menu a:hover,
 html body .mobile-menu a:focus-visible {
-  background: #f4f4f2 !important;
+  background: var(--op-surface-muted) !important;
 }
 
 html body .mobile-menu a.is-active,
 html body .mobile-menu a[aria-current="page"] {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
-  background: #f4f4f2 !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+  background: var(--op-surface-muted) !important;
   font-weight: 600 !important;
 }
 
 /* Links styled as buttons must beat the blanket anchor ink. */
-html body #main#main a:is(.careers-role__link, .not-found-primary, .not-found-secondary, .op-btn):not(.no-a):not(.no-b) {
+html body #main#main a:is(.careers-role__link, .not-found-primary, .not-found-secondary, .op-btn) {
   -webkit-text-fill-color: inherit;
 }
 
-html body #main#main a.careers-role__link:not(.no-a):not(.no-b),
-html body #main#main a.not-found-primary:not(.no-a):not(.no-b) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+html body #main#main a.careers-role__link,
+html body #main#main a.not-found-primary {
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
-html body #main#main a.not-found-secondary:not(.no-a):not(.no-b),
-html body #main#main a.op-btn--ghost:not(.no-a):not(.no-b) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+html body #main#main a.not-found-secondary,
+html body #main#main a.op-btn--ghost {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
-html body #main#main a.op-btn--solid:not(.no-a):not(.no-b) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+html body #main#main a.op-btn--solid {
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
 /* Containers never inherit the old forest ink. */
 html body #main#main :is(div, section, article, aside, li, ul, ol, table, dl, dd, dt) {
-  color: #575757 !important;
+  color: var(--op-muted) !important;
 }
 
-html body .op-header a.op-btn--solid:not(.no-a):not(.no-b) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+html body .op-header a.op-btn--solid {
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
 }
 
-html body .op-header .op-brand:not(.no-a):not(.no-b) {
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
+html body .op-header .op-brand {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
 }
 
-html body .op-header .op-nav a:not(.no-a):not(.no-b) {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+html body .op-header .op-nav a {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
-html body .site-footer :is(a, span):not(.no-a):not(.no-b) {
+html body .site-footer :is(a, span) {
   -webkit-text-fill-color: currentColor;
 }
 
 html body #main#main :is(p, span, strong, em, small) {
-  border-color: #e6e6e3 !important;
+  border-color: var(--op-line) !important;
 }
 
 /* ---------- palette tokens ---------- */
@@ -1466,44 +1485,491 @@ html body #main#main :is(p, span, strong, em, small) {
    palette retires cream, coral and forest everywhere at once. */
 :root,
 html body {
-  --arthic-cream: #ffffff !important;
-  --arthic-surface: #ffffff !important;
-  --arthic-surface-muted: #f4f4f2 !important;
-  --arthic-forest: #0a0a0a !important;
-  --arthic-forest-soft: #575757 !important;
-  --arthic-coral: #0a0a0a !important;
-  --arthic-coral-hover: #0a0a0a !important;
-  --arthic-coral-soft: #f4f4f2 !important;
-  --arthic-line: #e6e6e3 !important;
+  --arthic-cream: var(--op-bg) !important;
+  --arthic-surface: var(--op-surface) !important;
+  --arthic-surface-muted: var(--op-surface-muted) !important;
+  --arthic-forest: var(--op-ink) !important;
+  --arthic-forest-soft: var(--op-muted) !important;
+  --arthic-coral: var(--op-accent) !important;
+  --arthic-coral-hover: var(--op-accent-deep) !important;
+  --arthic-coral-soft: var(--op-accent-soft) !important;
+  --arthic-line: var(--op-line) !important;
   --arthic-card-shadow: none !important;
-  --arthic-white: #ffffff !important;
-  --arthic-green: #0a0a0a !important;
-  --arthic-green-dark: #0a0a0a !important;
-  --arthic-green-mid: #575757 !important;
-  --arthic-ink: #0a0a0a !important;
-  --arthic-muted: #575757 !important;
-  --arthic-pink: #f4f4f2 !important;
-  --arthic-pink-border: #e6e6e3 !important;
-  --arthic-pink-ink: #0a0a0a !important;
-  --arthic-pink-hover: #f4f4f2 !important;
-  --arthic-paper: #ffffff !important;
-  --arthic-bg: #ffffff !important;
+  --arthic-white: var(--op-surface) !important;
+  --arthic-green: var(--op-accent) !important;
+  --arthic-green-dark: var(--op-accent-deep) !important;
+  --arthic-green-mid: var(--op-muted) !important;
+  --arthic-ink: var(--op-ink) !important;
+  --arthic-muted: var(--op-muted) !important;
+  --arthic-pink: var(--op-accent-soft) !important;
+  --arthic-pink-border: var(--op-line) !important;
+  --arthic-pink-ink: var(--op-ink) !important;
+  --arthic-pink-hover: var(--op-surface-muted) !important;
+  --arthic-paper: var(--op-bg) !important;
+  --arthic-bg: var(--op-bg) !important;
+  --arthic-sky: var(--op-bg) !important;
+  --arthic-lime: var(--op-bg) !important;
 }
 
 /* Form controls and their labels. */
 html body #main#main label {
-  color: #575757 !important;
-  -webkit-text-fill-color: #575757 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
 }
 
 html body #main#main :is(input, select, textarea, option) {
-  background-color: #ffffff !important;
-  color: #0a0a0a !important;
-  -webkit-text-fill-color: #0a0a0a !important;
-  border-color: #d5d5d0 !important;
+  background-color: var(--op-surface) !important;
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+  border-color: var(--op-line-strong) !important;
 }
 
 html body #main#main :is(input, textarea)::placeholder {
-  color: #8a8a86 !important;
-  -webkit-text-fill-color: #8a8a86 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+}
+
+/* ---------- final overrides ---------- */
+/* These sit last on purpose: the guard layer above out-specifies everything
+   that came before it, so component fixes have to follow it. */
+
+/* Practice setup: ink headings, and a status line that reads like copy. */
+html body #main#main .study-rail__name,
+html body #main#main .study-workspace h2,
+html body #main#main .study-quiz-form h2 {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* Disabled actions read as inert, not broken: light fill, muted ink. */
+html body #main#main :is(.op-btn, a.button, button.button, .button, .home-sample-next, .study-quiz-start,
+  .oneprep-button, .home-button, .study-action, .career-role__link):is([disabled], :disabled) {
+  background: var(--op-surface-muted) !important;
+  background-image: none !important;
+  border: 1px solid var(--op-line) !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+/* The practice setup heading is a card title, not a page title. */
+html body #main#main .study-rail__name.study-rail__name {
+  font-size: 28px !important;
+}
+
+/* Back link on the application page: an outlined pill with ink text, not a
+   filled CTA (it previously reused the filled-pill class and rendered white
+   text on a white page). */
+html body .apply-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--op-line-strong);
+  border-radius: 999px;
+  color: var(--op-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html body .apply-back:hover {
+  border-color: var(--op-accent);
+}
+
+/* Form status lines are sentences, not labels. */
+html body #main#main :is([class*="__status"], [data-form-status], [data-subscribe-status]) {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+}
+
+html body #main#main :is([class*="__status"], [data-form-status], [data-subscribe-status])[data-state="error"] {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
+
+/* Screen-reader-only utility. It only existed in a stylesheet that several
+   entries never import, so labels such as "Open navigation" rendered visibly
+   inside the menu button (and pushed the page wider than the viewport). */
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* The waitlist and apply layouts keep their two desktop tracks at phone widths,
+   which pushed those pages ~28px wider than the viewport. Collapse them. */
+@media (max-width: 760px) {
+  html body #main#main :is(.waitlist-layout, .apply-layout) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: 16px !important;
+    gap: 24px !important;
+  }
+
+  html body #main#main :is(.waitlist-layout, .apply-layout) > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ==========================================================================
+   One accent, stray rules removed, labels in sentence case
+   ========================================================================== */
+
+:root {
+  --op-accent-soft: #2a1610;
+}
+
+/* ---------- the accent ---------- */
+
+html body #main#main :is(
+  a.op-btn--solid, button.op-btn--solid,
+  a.oneprep-button, button.oneprep-button, a.home-button,
+  .home-sample-next, .study-quiz-start, .study-rail__cta,
+  .not-found-primary, .careers-role__link,
+  .content-cta a, .content-cta__inner a,
+  button[type="submit"], [data-subscribe-form] button, [data-apply-form] button,
+  button[class*="submit"], a[class*="submit"]
+) {
+  background: var(--op-accent) !important;
+  border: 1px solid var(--op-accent) !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
+  box-shadow: none !important;
+}
+
+/* Labels inside those actions keep the white fill the guard would repaint. */
+html body #main#main :is(
+  a.op-btn--solid, button.op-btn--solid,
+  a.oneprep-button, button.oneprep-button, a.home-button,
+  .home-sample-next, .study-quiz-start, .study-rail__cta,
+  .not-found-primary, .careers-role__link,
+  button[type="submit"], [data-subscribe-form] button, [data-apply-form] button,
+  button[class*="submit"]
+) :is(span, strong, b) {
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
+}
+
+html body #main#main :is(
+  a.op-btn--solid, .home-sample-next, .study-quiz-start, .study-rail__cta,
+  .not-found-primary, .careers-role__link,
+  button[type="submit"], [data-subscribe-form] button, [data-apply-form] button
+):hover {
+  background: var(--op-accent-deep) !important;
+  border-color: var(--op-accent-deep) !important;
+}
+
+html body .op-header a.op-btn--solid {
+  background: var(--op-accent) !important;
+  border-color: var(--op-accent) !important;
+  color: var(--op-on-accent) !important;
+  -webkit-text-fill-color: var(--op-on-accent) !important;
+}
+
+html body .op-header a.op-btn--solid:hover {
+  background: var(--op-accent-deep) !important;
+  border-color: var(--op-accent-deep) !important;
+}
+
+/* Copy links are the accent and underlined, so colour is never the only signal. */
+html body #main#main :is(p, li, dt, dd) a:not(.op-btn):not([class*="button"]):not([class*="__link"]):not([class*="not-found"]) {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(29, 63, 143, 0.35) !important;
+  text-underline-offset: 3px !important;
+}
+
+html body #main#main :is(p, li, dt, dd) a:not(.op-btn):not([class*="button"]):not([class*="__link"]):not([class*="not-found"]):hover {
+  color: var(--op-accent-deep) !important;
+  -webkit-text-fill-color: var(--op-accent-deep) !important;
+  text-decoration-color: currentColor !important;
+}
+
+html body .op-header .op-nav a:hover,
+html body .op-header .op-nav a[aria-current="page"],
+html body .site-footer .footer-inner .footer-grid .footer-column a:hover {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+}
+
+html body .mobile-menu a.is-active,
+html body .mobile-menu a[aria-current="page"] {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+  background: var(--op-accent-soft) !important;
+}
+
+/* A chosen answer reads as chosen: accent edge and a wash of the same hue. */
+html body #main#main [class*="option"]:is([aria-pressed="true"], .is-selected, [data-selected="true"]) {
+  border-color: var(--op-accent) !important;
+  background: var(--op-accent-soft) !important;
+  color: var(--op-ink) !important;
+}
+
+/* Older sheets set these labels to white while leaving the surface white, so
+   the text vanished and only the arrow showed. */
+html body #main#main .exam-track-card__link {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+  font-weight: 500 !important;
+}
+
+html body #main#main .exam-track-card__link:hover {
+  color: var(--op-accent-deep) !important;
+  -webkit-text-fill-color: var(--op-accent-deep) !important;
+}
+
+html body #main#main .custom-select__trigger > .custom-select__value {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
+
+html body :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--op-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- no decorative rules ---------- */
+/* Sections and rows are separated by space, not by a 1px line wherever two
+   elements meet. Borders that belong to a card or a control stay. The header
+   keeps its hairline: that one bounds a sticky bar. */
+
+html body #main#main :is(.op-section, .op-cta, .op-stats, .op-faq) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+html body #main#main .op-section {
+  padding: 96px 0 !important;
+}
+
+html body #main#main .op-stats {
+  padding: 8px 0 0 !important;
+}
+
+html body #main#main .op-faq details {
+  border: 0 !important;
+  padding: 18px 0 !important;
+}
+
+html body #main#main :is(.home-sample-card__top, .home-sample-card__bottom) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+html body .site-footer,
+html body .site-footer .footer-inner :is(.footer-grid, .footer-email) {
+  border-top: 0 !important;
+}
+
+/* Content pages draw the same decoration above FAQs, asides, lists and form
+   sections in their own stylesheets. */
+html body #main#main :is(
+  .pricing-intro__aside-foot, .pricing-faq-list, .pricing-faq-item,
+  .oneprep-faq-list, .oneprep-faq-item, .career-intro__aside-caption,
+  .waitlist-points, .waitlist-points li, .apply-form__section,
+  .method-current, .content-hero
+) {
+  border: 0 !important;
+  background-image: none !important;
+}
+
+html body #main#main :is(.waitlist-points li, .pricing-faq-item, .oneprep-faq-item) {
+  padding-block: 14px !important;
+}
+
+/* ---------- labels read as words ---------- */
+/* The uppercase, letter-spaced microlabel is the tell of a generated page.
+   These keep their size and quiet colour, but drop the shouting. */
+
+html body #main#main :is(
+  [class*="eyebrow"], [class*="kicker"], [class*="crumb"], [class*="topline"],
+  [class*="overline"], [class*="aside-label"], [class*="__index"],
+  [class*="footnote"], [class*="__type"], [class*="__caption"], .op-feature__num
+) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* The few labels older sheets still force into caps: dates, form labels,
+   tags, role-card headings and track numbers. Everything else was already
+   converted in the markup, so no blanket rule is needed. */
+html body #main#main :is(
+  .entry__date, .waitlist-form__label, .apply-role__tag,
+  .apply-form__section-label, .exam-track-card__number
+),
+html body #main#main .careers-role :is(strong, span, p, h3, h4, dt) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+html body .site-footer .footer-inner .footer-grid .footer-column > span {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+}
+
+/* On phones the waitlist pill was stranded mid-bar; keep both actions right. */
+@media (max-width: 900px) {
+  html body .op-header .op-header__inner {
+    display: grid !important;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  html body .op-header .op-brand {
+    grid-column: 1;
+  }
+
+  html body .op-header .op-actions {
+    grid-column: 3;
+    margin-left: 0 !important;
+    justify-self: end !important;
+  }
+
+  html body .op-header .op-menu-toggle {
+    grid-column: 4;
+    margin-left: 0 !important;
+    justify-self: end !important;
+  }
+}
+
+/* A status line states a fact; it is not a warning label. */
+html body #main#main :is([class*="__status"], [data-form-status], [data-subscribe-status]),
+html body #main#main :is([class*="__status"], [data-form-status], [data-subscribe-status]) :is(strong, b, span) {
+  font-weight: 400 !important;
+}
+
+/* The method page keeps its two-column step grid on phones, leaving the step
+   list a 58px track, so its text ran past the viewport (the page laid out
+   44px wider than a 390px screen). */
+@media (max-width: 900px) {
+  html body #main#main .method-steps {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body #main#main .method-step-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+  }
+}
+
+/* Dark canvas for the browser's own chrome (scrollbars, form widgets). */
+html:root {
+  color-scheme: dark !important;
+}
+
+/* ---------- dark theme: the content-page chrome ---------- */
+/* The marketing pages carry their own header, FAQ and hero rules from the
+   older sheets, with hardcoded greens and creams. These point them at the
+   same palette tokens as the rest of the site. */
+
+html body.content-page .nav__links a,
+html body.content-page .nav__links a span {
+  color: var(--op-muted) !important;
+  -webkit-text-fill-color: var(--op-muted) !important;
+  background: transparent !important;
+}
+
+html body.content-page .nav__links a:hover,
+html body.content-page .nav__links a:focus-visible {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+  background: transparent !important;
+}
+
+html body.content-page .nav__links a.is-active,
+html body.content-page .nav__links a[aria-current="page"] {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+  background: transparent !important;
+}
+
+html body.content-page .mobile-nav {
+  background: var(--op-surface) !important;
+  border-color: var(--op-line) !important;
+  color: var(--op-ink) !important;
+}
+
+html body.content-page .mobile-nav a {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
+
+/* Pricing FAQ rows: the question was near-black on the dark canvas. */
+html body.content-page.pricing-page #main .pricing-faq-item {
+  border-bottom-color: var(--op-line) !important;
+}
+
+html body.content-page.pricing-page #main .pricing-faq-question {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
+
+html body.content-page.pricing-page #main .pricing-faq-question:hover {
+  color: var(--op-accent) !important;
+  -webkit-text-fill-color: var(--op-accent) !important;
+}
+
+html body.content-page.pricing-page #main .pricing-faq-question::after {
+  border-color: var(--op-line-strong) !important;
+  background: var(--op-surface) !important;
+  color: var(--op-ink) !important;
+}
+
+html body.content-page.pricing-page #main .pricing-faq-answer {
+  color: var(--op-muted) !important;
+}
+
+/* The faded wave under content heroes cut through the lede text, and the
+   light blue band it decorated is gone, so the wave goes too. */
+html body.content-page :is(.content-hero, .oneprep-subhero, .study-intro)::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* The study preview page left body text a dark green that vanishes on
+   this canvas. Body text is ink everywhere. */
+html body {
+  color: var(--op-ink);
+}
+
+/* Two-tone headings lose their grey second half on the dark canvas. */
+html body #main#main :is(h1, h2, h3) :is(em, i, strong, span) {
+  color: var(--op-ink) !important;
+  -webkit-text-fill-color: var(--op-ink) !important;
+}
+
+/* The method hero's action sat on top of its own paragraph: an older sheet
+   zeroes the lede's bottom margin. Doubled id to outrank it. */
+html body.content-page #main#main.content-main .method-hero__lede {
+  margin: 0 auto 22px !important;
 }

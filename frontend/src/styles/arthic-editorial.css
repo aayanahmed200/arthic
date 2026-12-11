@@ -5,7 +5,7 @@
    illustration, direct language and no decorative motion.
    ============================================================ */
 :root {
-  color-scheme:light !important;
+  color-scheme: dark !important;
   --color-bg:#FAFBF7;
   --color-bg-raised:#FFFFFF;
   --color-bg-sunken:#FAFBF7;
@@ -23,8 +23,7 @@
   --font-body:"Inter",Arial,sans-serif;
   --font-display:"Bricolage Grotesque","DM Sans",Arial,sans-serif;
 }
-:root[data-theme="dark"] { color-scheme:light !important; }
-html { color-scheme:light !important;scroll-behavior:smooth; }
+html { color-scheme: dark !important;scroll-behavior:smooth; }
 body,.home-page,.content-page {
   background:var(--color-bg) !important;
   color:var(--color-fg) !important;

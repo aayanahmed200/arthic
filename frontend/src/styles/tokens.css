@@ -8,20 +8,13 @@
   convention from the previous build (foreground/background reads fine
   in any theme) even though the palette itself is entirely new.
 
-  Dark theme: an explicit [data-theme="dark"] override block below,
-  toggled by src/lib/theme.ts (persisted to localStorage, applied
-  before paint by an inline head script on every page — see any
-  page's <head> for it). It's a straight ink/paper swap of the same
-  palette (light's --color-fg becomes dark's --color-bg, and back)
-  rather than a second, unrelated palette, so both themes read as the
-  same product. Every section uses --color-bg — there is no longer a
-  one-off "dark bookend" section; the theme toggle itself is the
-  site's one deliberate moment of real contrast, available to anyone,
-  not just baked into one section.
+  Theme: one dark palette. theme.ts sets <html data-theme="dark">
+  before paint, and the --color-* names below resolve to the --op-*
+  tokens that redesign.css uses, so there is only one set of colours.
 */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* ---------- color ---------- */
   --color-bg: #ffffff; /* pure white */
@@ -115,29 +108,34 @@
    accent-strong ≥4.5:1 for text), recomputed against the new dark
    background rather than reusing the light values verbatim.
    ========================================================== */
+/* ==========================================================
+   Arthic's palette is dark. The --color-* names point at the same
+   --op-* tokens redesign.css paints with, so a component that reads
+   them cannot drift into a second palette.
+   ========================================================== */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg: #15140f;
-  --color-bg-raised: #1e1d16;
-  --color-bg-sunken: #0e0d09;
-  --color-fg: #fcfbf8;
-  --color-fg-dim: #c7c4b7; /* 10.5:1 on --color-bg */
-  --color-fg-mute: #9c9a8e; /* 6.5:1 on --color-bg */
-  --color-fg-faint: rgba(252, 251, 248, 0.14);
-  --color-fg-hairline: rgba(252, 251, 248, 0.1);
-  --color-fg-ghost: rgba(252, 251, 248, 0.05);
-  --color-focus: #fcfbf8;
+  --color-bg: var(--op-bg);
+  --color-bg-raised: var(--op-surface);
+  --color-bg-sunken: #050506;
+  --color-fg: var(--op-ink);
+  --color-fg-dim: #ded9d0;
+  --color-fg-mute: var(--op-muted);
+  --color-fg-faint: rgba(247, 244, 238, 0.14);
+  --color-fg-hairline: var(--op-line);
+  --color-fg-ghost: rgba(247, 244, 238, 0.05);
+  --color-focus: var(--op-ink);
 
-  --color-accent: #17a674;
-  --color-accent-strong: #34c48f; /* 8.3:1 on --color-bg */
-  --color-accent-fill: #34e07a;
-  --color-accent-dim: rgba(52, 196, 143, 0.16);
-  --color-accent-hairline: rgba(52, 196, 143, 0.32);
+  --color-accent: var(--op-accent);
+  --color-accent-strong: var(--op-accent);
+  --color-accent-fill: var(--op-accent);
+  --color-accent-dim: rgba(255, 95, 46, 0.16);
+  --color-accent-hairline: rgba(255, 95, 46, 0.32);
 
-  --color-gold: #d99f3c;
-  --color-gold-strong: #e8b563; /* 9.8:1 on --color-bg */
-  --color-gold-dim: rgba(217, 159, 60, 0.18);
+  --color-gold: var(--op-accent);
+  --color-gold-strong: var(--op-accent-deep);
+  --color-gold-dim: rgba(255, 95, 46, 0.18);
 
-  --color-flag-chip: #f4f2ea;
+  --color-flag-chip: #f2efe8;
 }

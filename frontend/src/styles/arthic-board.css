@@ -4,7 +4,7 @@
    but all artwork, copy and component styling are Arthic's own. */
 
 :root {
-  color-scheme: light !important;
+  color-scheme: dark !important;
   --color-bg: #F3F8F6;
   --color-bg-raised: #FFFFFF;
   --color-bg-sunken: #EDF5F2;
@@ -25,7 +25,7 @@
   --board-shadow: 0 10px 28px rgba(30, 72, 65, .07);
 }
 
-html { color-scheme: light !important; scroll-behavior: smooth; }
+html { color-scheme: dark !important; scroll-behavior: smooth; }
 body, .home-page, .content-page, .study-preview-page, .error-page {
   background: var(--color-bg) !important;
   color: var(--color-fg) !important;
@@ -33,7 +33,6 @@ body, .home-page, .content-page, .study-preview-page, .error-page {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-:root[data-theme="dark"] { color-scheme: light !important; }
 .home-page main, .content-page main, .study-preview-page main,
 .home-page main > section, .content-page main > section,
 .home-page .footer-frame, .content-page .footer-frame,

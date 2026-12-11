@@ -203,15 +203,16 @@ body.study-preview-page .study-review-row__result.is-unanswered {color:#71806C!i
 /* -------------------------------------------------------------------------
    Practice room redesign — calmer palette, clearer hierarchy, larger controls
    ------------------------------------------------------------------------- */
+/* The practice room reads the same palette as every other page. */
 :root {
-  --practice-ink: #203b2c;
-  --practice-muted: #667766;
-  --practice-green: #2f7548;
-  --practice-green-dark: #1f5638;
-  --practice-lime: #cceb80;
-  --practice-paper: #fffef8;
-  --practice-canvas: #f3f5eb;
-  --practice-line: rgba(33, 69, 43, .13);
+  --practice-ink: var(--op-ink);
+  --practice-muted: var(--op-muted);
+  --practice-green: var(--op-accent);
+  --practice-green-dark: var(--op-accent);
+  --practice-lime: var(--op-accent);
+  --practice-paper: var(--op-surface);
+  --practice-canvas: var(--op-bg);
+  --practice-line: var(--op-line);
 }
 
 html body.content-page.study-preview-page {
@@ -1017,8 +1018,8 @@ body.study-preview-page .study-preview-invite a {
    state has a prominent result banner and unmistakable right/wrong choices.
    ========================================================================== */
 html body.study-preview-page {
-  background: #F3F6EE !important;
-  color: #203B2C !important;
+  background: var(--op-bg) !important;
+  color: var(--op-ink) !important;
 }
 body.study-preview-page .study-intro {
   padding: 112px 32px 30px !important;
