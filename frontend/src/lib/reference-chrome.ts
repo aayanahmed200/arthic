@@ -10,8 +10,8 @@ const HEADER = `<header class="op-header" data-header data-nav>
     </nav>
     <div class="op-actions"><a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a></div>
     <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
-      aria-label="Open navigation" data-menu-toggle data-nav-toggle>
-      <span></span><span></span><span class="sr-only" data-nav-toggle-label>Open navigation</span>
+      aria-label="Open menu" data-menu-toggle data-nav-toggle>
+      <span></span><span></span>
     </button>
   </div>
 </header>`;

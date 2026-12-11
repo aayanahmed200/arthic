@@ -7,6 +7,7 @@ import "./styles/ui-polish.css";
 import "./styles/practice-layout-fixes.css";
 import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
+import { track } from "./lib/telemetry";
 
 initCommon();
 
@@ -71,6 +72,7 @@ async function loadQuestionFeed(): Promise<void> {
     if (!valid) throw new Error("Question feed contained invalid records");
     QUESTION_FEED = incoming;
   } catch {
+    track("client_error", { kind: "feed" });
     questionFeedUnavailable = true;
   } finally {
     questionFeedLoading = false;
@@ -210,14 +212,14 @@ function updateAvailableCount(): void {
         if (questionFeedLoading) {
           setQuizStatus("Loading practice questions…", "loading");
         } else if (questionFeedUnavailable) {
-          setQuizStatus("The practice bank could not load. Refresh the page to try again.", "error");
+          setQuizStatus("Practice questions are unavailable right now. Try again shortly.", "error");
         } else {
           setQuizStatus(activeExam
             ? count + " questions match these settings. A practice session contains up to 10 questions."
             : "Choose an exam board to see matching questions.");
         }
       }
-      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : String(QUESTION_FEED.length);
+      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : String(QUESTION_FEED.length);
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
         !activeExam || count === 0 || isPreparingQuiz || isSubmitting;
     }
@@ -388,6 +390,7 @@ function updateAvailableCount(): void {
           selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
           explanation: result.explanation, takeaway: result.takeaway,
         });
+        track("practice_answer", { exam: activeExam, correct: result.isCorrect });
         isSubmitting = false;
         pendingOptionKey = null;
         renderQuestion();
@@ -424,6 +427,7 @@ function updateAvailableCount(): void {
       questionScreen!.hidden = true;
       completeScreen!.hidden = false;
       const counts = getCounts();
+      track("practice_finish", { answered: counts.answered, total: counts.total });
       const percent = counts.answered ? Math.round((counts.correct / counts.answered) * 100) : 0;
       completeHeading!.textContent = counts.answered === counts.total ? "Quiz complete." : "Your quiz review.";
       completeLede!.textContent = counts.answered + " of " + counts.total +
@@ -475,12 +479,12 @@ function updateAvailableCount(): void {
       quizStarted = false;
       questions = [];
       questionIndex = 0;
-      number!.textContent = "READY WHEN YOU ARE";
+      number!.textContent = "Ready when you are";
       topic!.textContent = "10 questions · one at a time";
       prompt!.textContent = "Choose an exam board to begin a practice session.";
       instruction!.textContent = "Select an exam, optionally narrow by subject and difficulty, then start your 10-question quiz.";
-      root!.querySelector<HTMLElement>("[data-current-exam]")!.textContent = "EXAM BOARD";
-      root!.querySelector<HTMLElement>("[data-current-subject]")!.textContent = "SUBJECT";
+      root!.querySelector<HTMLElement>("[data-current-exam]")!.textContent = "Exam board";
+      root!.querySelector<HTMLElement>("[data-current-subject]")!.textContent = "Subject";
       root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
         questionFeedLoading ? "Loading the practice bank…" :
           questionFeedUnavailable ? "Practice bank temporarily unavailable" :
@@ -541,6 +545,7 @@ function updateAvailableCount(): void {
         trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
         renderQuestion();
         const chosenDifficulty = difficultySelect!.selectedOptions[0]?.textContent ?? "Mixed difficulty";
+        track("practice_start", { exam: activeExam, questions: questions.length });
         setQuizStatus("Quiz ready · " + questions.length + " questions · " + chosenDifficulty + ".");
       } finally {
         boardLoading!.hidden = true;
@@ -551,7 +556,7 @@ function updateAvailableCount(): void {
     }
 
     function refreshBankCounts(): void {
-      if (bankTotal) bankTotal.textContent = String(QUESTION_FEED.length);
+      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : String(QUESTION_FEED.length);
       updateAvailableCount();
       if (!quizStarted) {
         root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
