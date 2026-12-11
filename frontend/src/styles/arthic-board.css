@@ -816,47 +816,10 @@ body, .home-page, .content-page, .study-preview-page, .error-page {
 }
 .legal-page h1 { font: 750 clamp(36px,5vw,54px)/1.05 "DM Sans",sans-serif; }
 .legal-page p, .legal-page li { color: var(--color-fg-dim); font: 400 15px/1.75 "Inter",sans-serif; }
-.error-page .entry--missing {
-  display: grid; grid-template-columns: minmax(0,1fr) minmax(280px,.8fr);
-  align-items: center; gap: 28px; min-height: 65vh;
-}
-.error-page .entry__missing h1 {
-  font: 750 clamp(38px,5vw,58px)/1.04 "DM Sans",sans-serif;
-  letter-spacing: -.06em;
-}
-.error-page .entry__missing-media {
-  height: 360px; margin: 0; overflow: hidden;
-  border: 1px solid var(--color-fg-hairline);
-  border-radius: 22px; background: #DDEFEA;
-}
-.error-page .entry__missing-media img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Floating Arlo remains a preview, not a hero illustration or loading mascot. */
-.arlo { z-index: 600 !important; }
-.arlo__launcher {
-  width: 64px !important; height: 64px !important;
-  border: 1px solid rgba(23,107,101,.16) !important;
-  border-radius: 18px !important;
-  background: var(--color-accent) !important;
-  box-shadow: 0 10px 26px rgba(26,97,90,.18) !important;
-  animation: arlo-board-float 4.2s ease-in-out infinite;
-}
-.arlo__launcher-mark img { width: 46px !important; height: 46px !important; }
-.arlo__panel {
-  border: 1px solid var(--color-fg-hairline) !important;
-  border-radius: 18px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 18px 54px rgba(26,70,64,.16) !important;
-}
-.arlo__head { background: #E7F4F1 !important; }
-.arlo__send { background: var(--color-accent-strong) !important; color: #FFFFFF !important; }
 @keyframes arlo-board-float {
   0%,100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
 }
-
-/* Loading only belongs to real asynchronous work — never between every page. */
-.route-transition { display: none !important; }
 body.route-is-leaving #main { opacity: 1 !important; }
 button.is-loading::before {
   content: "";
@@ -906,8 +869,6 @@ button.is-loading::before {
   .study-preview-page .study-workspace { grid-template-columns: 1fr; }
   .study-preview-page .study-rail, .study-preview-page .study-session,
   .study-preview-page .study-sidebar { padding: 16px; }
-  .error-page .entry--missing { grid-template-columns: 1fr; min-height: 0; }
-  .error-page .entry__missing-media { height: auto; aspect-ratio: 16/9; }
 }
 @media (max-width: 480px) {
   .home-page .home-hero__actions, .home-page .home-closing__actions { width: 100%; }
@@ -956,49 +917,9 @@ button.is-loading::before {
 .content-page .content-jump a { font-size: 13px; }
 .legal-page p, .legal-page li { font-size: 16px; line-height: 1.75; }
 .study-preview-page .study-option { font-size: 16px; }
-.arlo__msg, .arlo__input { font-size: 16px !important; }
-
-
-/* Arlo: use the book mark itself, not a second coloured pill behind it. */
-.arlo__launcher {
-  width: 68px !important;
-  height: 68px !important;
-  border: 1px solid var(--color-accent-hairline) !important;
-  border-radius: 20px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 10px 26px rgba(30,72,65,.12) !important;
-  animation: none !important;
-}
 .arlo__launcher:hover,
 .arlo__launcher:focus-visible {
   transform: none !important;
   background: #F8FCFA !important;
   box-shadow: 0 10px 26px rgba(30,72,65,.12) !important;
-}
-.arlo__launcher-mark img {
-  width: 56px !important;
-  height: 56px !important;
-  object-fit: contain;
-}
-.arlo__avatar,
-.arlo__row-avatar {
-  background: transparent !important;
-  color: inherit !important;
-  border-radius: 0 !important;
-  padding: 0 !important;
-}
-.arlo__avatar {
-  width: 2.2rem !important;
-  height: 2.2rem !important;
-}
-.arlo__row-avatar {
-  width: 1.5rem !important;
-  height: 1.5rem !important;
-}
-.arlo__avatar img,
-.arlo__row-avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }

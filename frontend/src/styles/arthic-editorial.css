@@ -680,45 +680,10 @@ body,.home-page,.content-page {
   .home-page .home-pathway-list,.pathways-page .oneprep-route-grid { grid-template-columns:1fr; }
   .waitlist-page .waitlist-form__row { flex-direction:column; }
 }
-
-
-/* Arlo is a still illustration, not a cursor-reactive bot. */
-.arlo__launcher {
-  width:56px !important;
-  height:56px !important;
-  border-radius:17px !important;
-  border:1px solid #C8D9C2 !important;
-  background:#E8F0E2 !important;
-  box-shadow:0 4px 14px rgba(36,68,38,.08) !important;
-  transition:none !important;
-}
 .arlo__launcher:hover,.arlo__launcher:focus-visible {
   box-shadow:0 4px 14px rgba(36,68,38,.08) !important;
   transform:none !important;
 }
-.arlo__launcher-mark img {
-  display:block;
-  width:44px;
-  height:44px;
-  object-fit:contain;
-}
-.arlo__avatar,.arlo__row-avatar {
-  background:transparent !important;
-  color:transparent !important;
-  padding:0 !important;
-}
-.arlo__avatar img,.arlo__row-avatar img {
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-.arlo__panel {
-  animation:none !important;
-  transition:none !important;
-  box-shadow:0 12px 36px rgba(34,51,41,.10) !important;
-}
-
 
 /* FINAL LAYOUT FIXES — override legacy hero constraints and normalise text. */
 :root { --font-display:"DM Sans",Arial,sans-serif; --font-body:"Inter",Arial,sans-serif; }
@@ -822,10 +787,6 @@ body,.home-page,.content-page {
   border-radius:7px;background:#EEF4E9;color:var(--color-accent-strong);font:600 10px var(--font-body);
 }
 .exam-finder__status { margin:8px 0 0;color:var(--color-fg-mute);font:400 10px/1.5 var(--font-body); }
-.exam-finder__empty {
-  margin:0;padding:20px;border:1px dashed var(--color-fg-hairline);border-radius:12px;
-  color:var(--color-fg-dim);font:400 12px/1.6 var(--font-body);text-align:center;
-}
 .pathways-page .oneprep-route-card[hidden],.exam-finder__empty[hidden] { display:none !important; }
 
 .method-page .oneprep-step-card { min-width:0; }
@@ -955,7 +916,6 @@ body,.home-page,.content-page {
   .pathways-page .oneprep-route-card { min-height:130px; }
 }
 
-
 /* FINAL QA FIX: collapsed FAQ answers were still taking up visible space.
    Keep their content out of layout until the corresponding item is open. */
 .method-page .oneprep-faq-list details:not([open]) > :not(summary) {
@@ -1018,7 +978,6 @@ body,.home-page,.content-page {
     border-top:1px solid var(--color-fg-hairline);
   }
 }
-
 
 /* Final detail pass: route cards stay readable in the four-column layout.
    The older content-page list rules must not squeeze labels into one letter per line. */
@@ -1111,7 +1070,6 @@ body,.home-page,.content-page {
   filter: none !important;
 }
 
-
 /* Give skip-link and back-to-top targets a clear landing below the fixed navigation. */
 .home-page #main,
 .content-page #main,
@@ -1119,7 +1077,6 @@ body,.home-page,.content-page {
 .method-page #top {
   scroll-margin-top: 96px;
 }
-
 
 /* Arlo is a brand mark, not a chatbot face. Keep the open-book drawing quiet
    and give it the same restrained treatment in the hero and support widget. */
@@ -1150,26 +1107,6 @@ body,.home-page,.content-page {
   letter-spacing: .15em;
   text-align: center;
 }
-.arlo__launcher {
-  width: 54px !important;
-  height: 54px !important;
-  border-radius: 50% !important;
-  border: 1px solid #C8D9C2 !important;
-  background: #EAF2E5 !important;
-  box-shadow: 0 3px 10px rgba(36,68,38,.08) !important;
-}
-.arlo__launcher-mark img {
-  width: 34px !important;
-  height: 34px !important;
-  object-fit: contain;
-}
-.arlo__avatar img,
-.arlo__row-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 
 /* Readability pass: raise the small supporting copy without changing the
    existing heading scale or the calm, open page layout. */

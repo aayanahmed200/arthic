@@ -52,8 +52,6 @@ body.content-page .nav__inner{
 }
 body.content-page .nav__mark{display:inline-flex!important;align-items:center;gap:5px;flex:0 0 auto;color:#111!important;text-decoration:none!important;opacity:1!important}
 body.content-page .nav__mark img{display:none!important}
-.nav__wordmark{font:400 27px/1 "Lilita One",sans-serif;letter-spacing:-.045em;color:#111}
-.nav__spark,.footer__spark{font-size:20px;line-height:1;color:#d34789;text-shadow:7px 0 #f2d46b,-5px 4px #82bc70}
 body.content-page .nav__links{
   position:static!important;display:flex!important;align-items:center;justify-content:center;gap:clamp(2px,.55vw,10px);
   margin:0 auto;white-space:nowrap;color:#45555b!important;font:500 13px/1.2 Inter,Arial,sans-serif!important;
@@ -359,7 +357,6 @@ body.content-page .footer__bottom a{color:#2e5638!important}
 }
 @media(prefers-reduced-motion:reduce){body.content-page *{scroll-behavior:auto!important;transition:none!important}}
 
-
 /* Final cascade guard: legacy page themes used important off-white section
    backgrounds. Explicit page-level selectors keep the reference palette. */
 html body.content-page main > section.content-hero,
@@ -416,7 +413,6 @@ html body.content-page main :is(a.oneprep-button--primary,a.home-button,.oneprep
 html body.content-page main :is(a.oneprep-button--primary,a.home-button,.oneprep-final-cta a.oneprep-button,.content-cta a.home-button,.waitlist-form button[type="submit"],.apply-form button[type="submit"]):hover{background:#bf2c70!important;color:#fff!important}
 @media(max-width:1100px){body.content-page .footer__top{grid-template-columns:repeat(3,minmax(0,1fr))!important}body.content-page .footer__brand{grid-column:1/-1}}
 @media(max-width:760px){body.content-page .footer-garden{height:68px}body.content-page .footer__top{grid-template-columns:1fr 1fr!important;gap:25px 18px!important}body.content-page .footer__brand{grid-column:1/-1}body.content-page .footer__bottom{flex-direction:column;align-items:flex-start}}
-
 
 /* Shared Arthic chrome: Inter SemiBold wordmark and the same three destinations. */
 body.content-page .nav__mark{gap:0!important}
@@ -681,7 +677,6 @@ body.content-page .careers-application-note>p{
  body.content-page .career-role__detail-grid{grid-template-columns:1fr}
 }
 
-
 /* The supplied mark and foliage strip are shared by every content page. */
 :root {
   --arthic-lime: #cceb80;
@@ -746,7 +741,6 @@ body.content-page .nav {
   background: rgba(204, 235, 128, .98) !important;
 }
 
-
 /* Interior-page footer: full-bleed foliage, no tinted link tiles. */
 body.content-page .footer-frame {
   background: #9FD987 !important;
@@ -797,7 +791,6 @@ body.content-page .footer-frame .footer__col {
     grid-column: 1 / -1;
   }
 }
-
 
 /* Shared Arthic editorial system for all secondary pages. */
 :root {
@@ -1310,7 +1303,6 @@ body.content-page.method-editorial .method-step-list__status { grid-column:2; ju
 body.content-page.method-editorial .method-planned__list li { grid-template-columns:36px minmax(0,1fr); gap:12px; }
 }
 
-
 /* --- Final Arthic typography, buttons and footer treatment --- */
 :root {
   --font-display:"Poppins",sans-serif;
@@ -1555,7 +1547,6 @@ body.content-page .footer-frame .footer__bottom a {
   body.content-page .footer-frame .footer__brand { grid-column:1/-1; }
   body.content-page .footer-frame .footer__bottom { align-items:flex-start !important; flex-direction:column !important; gap:8px !important; }
 }
-
 
 /* Display voice and controls for the interior pages. */
 :root {

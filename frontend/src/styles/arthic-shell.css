@@ -47,7 +47,6 @@ html { scroll-padding-top:84px; }
 .desktop-nav a.is-active,.desktop-nav a[aria-current="page"] {
   color:#28733D;background:rgba(53,101,18,.1);
 }
-.header-actions {display:flex;align-items:center;justify-content:flex-end;gap:8px;}
 .site-header .header-actions .button,
 .site-header .button--small {
   display:inline-flex;align-items:center;justify-content:center;
@@ -987,7 +986,6 @@ body.content-page .apply-form textarea.field {min-height:112px;}
   body.method-page.method-editorial .method-step-list__status {grid-column:2;}
 }
 
-
 /* --------------------------------------------------------------------------
    Site-wide polish pass
    - remove the redundant footer rules
@@ -1322,7 +1320,6 @@ body.content-page .footer__bottom {
   }
 }
 
-
 /* ==========================================================================
    Final shared site system: one page canvas, one dropdown treatment,
    clean full-width footer edges and a restrained green scrollbar.
@@ -1576,7 +1573,6 @@ body.study-preview-page .footer img {
     transition: none !important;
   }
 }
-
 
 /* Keep the practice route on the exact same page canvas as every other route. */
 html body.content-page.study-preview-page,

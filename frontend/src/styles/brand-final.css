@@ -1513,25 +1513,6 @@ html body :is(.hero-sticky,.board-card,.canvas-note,.template-sheet,.education-w
 .feature-card,.home-sample-card,.home-route,.study-sidebar__section) {
   border-color:var(--arthic-line) !important;
 }
-html body :is(.hero-sticky--blue,.hero-sticky--lime,.board-card--blue,
-.board-card--lime,.board-card--green,.canvas-note--yellow,.canvas-note--blue,
-.canvas-note--green,.template-sheet,.feature-card,.education-wall__note) {
-  background:var(--arthic-surface) !important;
-  color:var(--arthic-forest) !important;
-}
-html body :is(.hero-sticky--cream,.board-card--pink,.canvas-note--pink) {
-  background:var(--arthic-coral-soft) !important;
-  color:var(--arthic-forest) !important;
-}
-html body :is(.hero-sticky span,.hero-sticky strong,.hero-sticky small,
-.board-card b,.board-card p,.canvas-note b,.canvas-note p,
-.template-sheet b,.template-sheet p,.education-wall__note b,
-.education-wall__note p,.feature-card h3,.feature-card p) {
-  color:var(--arthic-forest) !important;
-  -webkit-text-fill-color:var(--arthic-forest) !important;
-}
-html body :is(.column-color--blue,.column-color--green) { background:var(--arthic-forest) !important; }
-html body .column-color--pink { background:var(--arthic-coral) !important; }
 
 html body .home-sample-option {
   border-color:var(--arthic-line) !important;
@@ -1878,12 +1859,6 @@ html body :is(.hero,.wave-divider,.showcase-section,.features-section,.templates
   background-image:none !important;
   color:var(--arthic-forest) !important;
 }
-html body :is(.hero-window,.board-demo,.sandbox-demo,.feature-card,.template-sheet,
-.education-wall__note,.arcade-card,.get-started-card,.hero-sticky,.board-card,.canvas-note) {
-  background:var(--arthic-surface) !important;
-  background-color:var(--arthic-surface) !important;
-  border-color:var(--arthic-line) !important;
-}
 
 /* Consistent responsive layouts: no squeezed columns, clipped forms or
    page-specific gutters that make routes feel like separate products. */
@@ -2051,12 +2026,6 @@ html body .site-footer .brand--footer .brand-name {
   font-size:25px !important;
   font-weight:800 !important;
   letter-spacing:-.04em !important;
-}
-html body .footer-brand__description {
-  margin:0 !important;
-  color:var(--arthic-forest-soft) !important;
-  font-size:12px !important;
-  line-height:1.8 !important;
 }
 
 html body .site-footer .footer-column a {
@@ -5385,27 +5354,6 @@ html body :is(a,button,input,select,textarea):focus-visible {
 }
 @media(prefers-reduced-motion:reduce) {
   html body :is(a,button,input,select,textarea) { transition:none !important; }
-}
-
-/* --------------------------------------------------------------------------
-   Arthic clarity pass — exam routes, editorial plan pages, loaders and motion
-   -------------------------------------------------------------------------- */
-
-/* The secondary hero action must remain readable on its pale surface. */
-html body .home-actions .home-secondary,
-html body .home-actions a.home-secondary {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  min-height:48px !important;
-  padding:12px 21px !important;
-  border:1px solid var(--arthic-forest) !important;
-  border-radius:999px !important;
-  color:var(--arthic-forest) !important;
-  -webkit-text-fill-color:var(--arthic-forest) !important;
-  font-weight:700 !important;
-  text-decoration:none !important;
-  box-shadow:none !important;
 }
 html body .home-actions .home-secondary:hover,
 html body .home-actions a.home-secondary:hover {

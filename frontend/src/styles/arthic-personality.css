@@ -347,28 +347,6 @@
   outline-offset: 4px !important;
 }
 
-/* The small chat mark uses the same eyes as the main character. */
-.arlo__launcher {
-  width: 58px !important;
-  height: 58px !important;
-  border-radius: 19px !important;
-  border: 1px solid #C8D8C0 !important;
-  background: #E8F0E2 !important;
-  box-shadow: 0 4px 15px rgba(38,65,42,.1) !important;
-}
-.arlo__launcher-mark img {
-  width: 39px !important;
-  height: 39px !important;
-}
-.arlo__panel {
-  border: 1px solid #D5E0D0 !important;
-  border-radius: 17px !important;
-  background: #FFFDF8 !important;
-}
-.arlo__head {
-  background: #F4F6EF;
-}
-
 /* Keep the composition intact on smaller screens. */
 @media (max-width: 1050px) {
   .home-page .home-feature-grid { gap: 22px !important; }
@@ -516,7 +494,6 @@ html {
   }
 }
 
-
 /* Arlo correction: keep the character itself as the only artwork.
    No halo, orbit, ring, shadow blob or extra decoration behind it. */
 .home-page .home-hero__art {
@@ -538,12 +515,6 @@ html {
   display: none !important;
   content: none !important;
 }
-.arlo__launcher-mark img,
-.arlo__avatar img,
-.arlo__row-avatar img {
-  filter: none !important;
-  opacity: 1 !important;
-}
 @media (max-width: 760px) {
   .home-page .home-hero__art::before,
   .home-page .home-hero__art::after {
@@ -551,7 +522,6 @@ html {
     content: none !important;
   }
 }
-
 
 /* ==========================================================
    ARTHIC SYSTEM / TEAL RELEASE
@@ -860,20 +830,6 @@ html, body,
 }
 .home-page .home-stat small { font-size: 13px !important; line-height: 1.5 !important; color: #637B77 !important; }
 .home-page .home-stats__note { color: #637B77 !important; font-size: 12px !important; }
-
-/* The bottom-right Arlo launcher is a preview; the full support panel opens on click. */
-.arlo { z-index: 600 !important; }
-.arlo__launcher {
-  position: relative;
-  width: 62px !important;
-  height: 62px !important;
-  border: 1px solid rgba(23,106,101,.18) !important;
-  border-radius: 20px !important;
-  background: #40B5AD !important;
-  box-shadow: 0 10px 24px rgba(20,83,79,.18) !important;
-  animation: arlo-preview-float 4.2s ease-in-out infinite;
-  transition: transform 180ms ease, box-shadow 180ms ease !important;
-}
 .arlo__launcher::before {
   content: "Ask Arlo";
   position: absolute;
@@ -907,34 +863,10 @@ html, body,
   box-shadow: 0 13px 28px rgba(20,83,79,.22) !important;
   animation-play-state: paused;
 }
-.arlo__launcher-mark img { width: 46px !important; height: 46px !important; }
-.arlo__panel {
-  border: 1px solid #CFE2DE !important;
-  border-radius: 16px !important;
-  background: #FFFFFF !important;
-  box-shadow: 0 20px 54px rgba(25,55,51,.16) !important;
-}
-.arlo__head { background: #EAF6F4 !important; }
-.arlo__avatar, .arlo__row-avatar {
-  background: #DDF2EF !important;
-}
-.arlo__send { background: #176A65 !important; color: #FFFFFF !important; }
 .arlo__input:focus-visible { border-color: #40B5AD !important; }
 @keyframes arlo-preview-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
-}
-
-/* Loading and route transitions: visible feedback without long waits or layout jumps. */
-.route-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  background: #40B5AD;
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 170ms cubic-bezier(.75,0,.25,1);
 }
 .route-transition.is-active { transform: scaleY(1); }
 body.route-is-leaving #main {
@@ -956,46 +888,7 @@ body.route-is-leaving #main {
 .is-loading .loading-indicator,
 button.is-loading .loading-indicator { display: inline-flex; }
 button.is-loading { cursor: progress; }
-.is-loading-spinner {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: arthic-spin .7s linear infinite;
-  vertical-align: -2px;
-}
 @keyframes arthic-spin { to { transform: rotate(360deg); } }
-
-/* 404 uses the same canvas and a real editorial photo, not a stock vector. */
-.error-page .entry--missing {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 68px);
-  min-height: min(72vh, 760px);
-}
-.error-page .entry__missing h1 { font-size: clamp(42px, 5.5vw, 68px) !important; }
-.error-page .entry__missing-media {
-  overflow: hidden;
-  margin: 0;
-  border-radius: var(--radius-surface);
-  aspect-ratio: 4 / 5;
-  background: #E6F0ED;
-}
-.error-page .entry__missing-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.error-page .entry__missing-media figcaption {
-  padding: 10px 12px;
-  color: #637B77;
-  font: 600 10px/1.4 var(--font-mono);
-  letter-spacing: .08em;
-}
 @media (max-width: 900px) {
   .home-page .home-hero__layout { grid-template-columns: 1fr !important; }
   .home-page .home-hero__photo { max-height: 420px; aspect-ratio: 16 / 10; }
@@ -1004,8 +897,6 @@ button.is-loading { cursor: progress; }
 @media (max-width: 760px) {
   .home-page .home-feature-grid { grid-template-columns: 1fr !important; }
   .home-page .home-feature p { min-height: 0; }
-  .error-page .entry--missing { grid-template-columns: 1fr; min-height: 0; }
-  .error-page .entry__missing-media { max-height: 340px; aspect-ratio: 16 / 9; }
   .arlo__launcher::before { content: "Ask"; padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1013,9 +904,7 @@ button.is-loading { cursor: progress; }
     animation: none !important;
     transition: none !important;
   }
-  .route-transition { display: none; }
 }
-
 
 /* Make the chosen brand teal visible on the main actions, with dark text for contrast. */
 .home-page .home-button--primary,
@@ -1058,7 +947,6 @@ button.is-loading { cursor: progress; }
 }
 [data-theme-toggle] { display: none !important; }
 
-
 /* The same spinner treatment is used by every async submit button. */
 button.is-loading::before {
   content: "";
@@ -1073,8 +961,6 @@ button.is-loading::before {
   animation: arthic-spin .7s linear infinite;
 }
 button.is-loading { cursor: progress; }
-
-
 
 /* Section backgrounds are unified; keep their text dark and readable too. */
 .home-page .home-closing,

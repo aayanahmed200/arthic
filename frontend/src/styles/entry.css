@@ -8,10 +8,6 @@
   padding-bottom: var(--space-section-y);
 }
 
-.entry__back {
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
-}
-
 .entry__head {
   max-width: 46rem;
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
@@ -120,32 +116,9 @@
   margin: 2.4em 0 0.8em;
 }
 
-.entry__note {
-  font-size: var(--fs-body-sm);
-  color: var(--color-fg-mute);
-  border-left: 2px solid var(--color-fg-hairline);
-  padding-left: 1em;
-  margin-bottom: 2em;
-}
-
 .entry__foot {
   max-width: 42rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   padding-top: clamp(1.5rem, 3vw, 2rem);
   border-top: 1px solid var(--color-fg-hairline);
-}
-
-.entry__missing {
-  max-width: 40rem;
-}
-
-.entry__missing h1 {
-  font-size: var(--fs-h2-lg);
-  line-height: 1.05;
-  margin-bottom: 1rem;
-}
-
-.entry__missing-body {
-  color: var(--color-fg-dim);
-  margin-bottom: 2rem;
 }

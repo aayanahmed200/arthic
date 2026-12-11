@@ -148,18 +148,6 @@
   height: 17px;
 }
 
-.theme-toggle__icon--sun {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__icon--moon {
-  display: none;
-}
-
-:root[data-theme="dark"] .theme-toggle__icon--sun {
-  display: block;
-}
-
 .nav__region {
   position: relative;
 }
@@ -324,7 +312,6 @@
     transition-delay: 0s;
   }
 }
-
 
 /* Keep selected navigation green on every page, including the expanded menu. */
 .nav__links a:active,
