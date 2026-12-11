@@ -1,7 +1,11 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  let auth = sessionStorage.getItem("arthic_admin_auth") || "";
+  // Kept in memory only: the page is served behind HTTP Basic auth, so the
+  // browser already holds the credentials for this origin. A copy in
+  // sessionStorage would outlive the tab's need for it and be readable by
+  // any injected script.
+  let auth = "";
   let questions = [], selected = null, busy = false, dirty = false;
 
   async function api(path, options = {}) {
@@ -16,7 +20,7 @@
   }
 
   function login(message = "") {
-    auth = ""; sessionStorage.removeItem("arthic_admin_auth");
+    auth = "";
     $("loginView").hidden = false; $("appView").hidden = true; $("loginError").textContent = message;
   }
   function showApp() {
@@ -28,7 +32,6 @@
     auth = "Basic " + btoa(`${$("loginUser").value.trim()}:${$("loginPass").value}`);
     try {
       await api("/api/subscribers");
-      sessionStorage.setItem("arthic_admin_auth", auth);
       $("loginPass").value = ""; showApp();
     } catch { login("Could not sign in. Check the credentials and database configuration."); }
   });
@@ -204,5 +207,5 @@
   $("publishQuestionBtn").addEventListener("click",()=>action("publish"));
   $("unpublishQuestionBtn").addEventListener("click",()=>action("unpublish"));
   $("archiveQuestionBtn").addEventListener("click",()=>action("archive"));
-  if(auth)showApp();
+  showApp();
 })();
