@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { RETIRED_NEAR_DUPLICATE_IDS, SAMPLE_QUESTIONS } from "./_sample-content.js";
 
 const SUPPORTED_EXAMS = new Set(["LCAT", "NET", "CSS", "MDCAT"]);
-const DATA_VERSION = "arthic-original-four-track-v20-1080";
+const DATA_VERSION = "arthic-original-four-track-v21-1128";
 
 function normalizedSubjectCode(examCode: string, subjectCode: string): string {
   return examCode === "LCAT" && ["ENGLISH", "LOGIC", "ANALYTICAL"].includes(subjectCode)
@@ -10,6 +10,7 @@ function normalizedSubjectCode(examCode: string, subjectCode: string): string {
     : subjectCode;
 }
 import { sql } from "../_db.js";
+import { guardApi } from "../_telemetry.js";
 import { classifyPracticeDifficulty } from "../../src/data/question-difficulty.js";
 
 function toPublicQuestion(row: Record<string, unknown>) {
@@ -42,7 +43,7 @@ function toPublicQuestion(row: Record<string, unknown>) {
   };
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+async function handle(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "method not allowed" });
@@ -124,4 +125,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       examSession: question.examSession ?? null,
     })),
   });
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  await guardApi("study/questions", req, res, () => handle(req, res));
 }

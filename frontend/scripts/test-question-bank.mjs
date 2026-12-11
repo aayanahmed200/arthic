@@ -8,19 +8,24 @@ try {
   const { parseQuestionDraft, EXAM_CODES } = await server.ssrLoadModule("/api/_question-bank-validation.ts");
   const { SAMPLE_QUESTIONS } = await server.ssrLoadModule("/api/study/_sample-content.ts");
   const { normalizeQuestionStem } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
-  assert.equal(SAMPLE_QUESTIONS.length, 1080, "the published demo bank has 1,080 unique questions");
+  assert.equal(SAMPLE_QUESTIONS.length, 1128, "the published demo bank has 1,128 unique questions");
   for (const examCode of ["LCAT", "NET", "CSS", "MDCAT"]) {
-    assert.equal(SAMPLE_QUESTIONS.filter((question) => question.examCode === examCode).length, 270,
-      examCode + " should have 270 questions");
+    assert.equal(SAMPLE_QUESTIONS.filter((question) => question.examCode === examCode).length, 282,
+      examCode + " should have 282 questions");
   }
   assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => question.id)).size, SAMPLE_QUESTIONS.length,
     "question IDs must be unique");
   assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => normalizeQuestionStem(question.prompt))).size, SAMPLE_QUESTIONS.length,
     "question stems must be unique after normalisation");
 
-  const v20 = SAMPLE_QUESTIONS.filter((question) => question.id.startsWith("v20-"));
-  assert.equal(v20.length, 20, "V20 adds five questions to each exam track");
-  for (const question of v20) {
+  const newest = ["v20-", "v21-"].flatMap((prefix) => {
+    const set = SAMPLE_QUESTIONS.filter((question) => question.id.startsWith(prefix));
+    assert.equal(set.length, prefix === "v20-" ? 20 : 48, prefix + " should serve every question it authors");
+    return set;
+  });
+  assert.equal(newest.filter((question) => question.id.startsWith("v21-")).length, 48,
+    "v21 adds twelve questions to each exam track");
+  for (const question of newest) {
     assert.ok(["EASY", "STANDARD", "CHALLENGING"].includes(question.difficulty),
       question.id + " needs an explicit difficulty label");
     assert.equal(question.sourceKind, "original-sample", question.id + " should retain original provenance");
@@ -34,7 +39,7 @@ try {
     assert.ok(question.explanation.trim().length > 20, question.id + " needs a worked explanation");
     assert.ok(question.takeaway.trim().length > 8, question.id + " needs a useful takeaway");
   }
-  console.log("Question-bank editorial checks passed: track balance, unique stems, explicit V20 difficulty, source dates and worked answers.");
+  console.log("Question-bank editorial checks passed: track balance, unique stems, explicit difficulty, source dates and worked answers.");
 
   const previousQuestionFeedUrl = process.env.POSTGRES_URL;
   delete process.env.POSTGRES_URL;
@@ -48,8 +53,8 @@ try {
     };
     await questionsHandler({ method: "GET", headers: {} }, feedRes);
     assert.equal(feedRes.code, 200);
-    assert.equal(feedRes.body.dataVersion, "arthic-original-four-track-v20-1080");
-    assert.equal(feedRes.body.questions.length, 1080);
+    assert.equal(feedRes.body.dataVersion, "arthic-original-four-track-v21-1128");
+    assert.equal(feedRes.body.questions.length, 1128);
     assert.ok(feedRes.body.questions.every((question) =>
       !("answer" in question) && !("answerKey" in question) &&
       !("explanation" in question) && !("takeaway" in question)),
