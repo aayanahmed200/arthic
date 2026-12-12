@@ -1359,16 +1359,7 @@ html body #main#main .not-found-secondary {
   padding: 12px 22px !important;
 }
 
-/* Form submit buttons are black pills too. */
-html body #main#main :is(button[type="submit"], [data-subscribe-form] button, [data-apply-form] button, button[class*="submit"], a[class*="submit"]):not(.custom-select__trigger):not(.custom-select__option) {
-  background: var(--op-accent) !important;
-  background-image: none !important;
-  border: 1px solid var(--op-accent) !important;
-  border-radius: 999px !important;
-  color: var(--op-on-accent) !important;
-  -webkit-text-fill-color: var(--op-on-accent) !important;
-  box-shadow: none !important;
-}
+/* Form submit paint comes from the cartoon-buttons skin. */
 
 html body #main#main :is(button[type="submit"], [data-subscribe-form] button):disabled {
   opacity: 0.55 !important;
@@ -1646,13 +1637,8 @@ html body #main#main :is([class*="__status"], [data-form-status], [data-subscrib
 /* ---------- the accent ---------- */
 
 html body #main#main :is(
-  a.op-btn--solid, button.op-btn--solid,
-  a.oneprep-button, button.oneprep-button, a.home-button,
   .home-sample-next, .study-quiz-start, .study-rail__cta,
-  .not-found-primary, .careers-role__link,
-  .content-cta a, .content-cta__inner a,
-  button[type="submit"], [data-subscribe-form] button, [data-apply-form] button,
-  button[class*="submit"], a[class*="submit"]
+  .not-found-primary, .careers-role__link
 ):not(.custom-select__trigger):not(.custom-select__option) {
   background: var(--op-accent) !important;
   border: 1px solid var(--op-accent) !important;
