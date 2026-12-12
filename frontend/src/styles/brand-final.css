@@ -3579,6 +3579,13 @@ html body.not-found-document .not-found-art {
     align-items:stretch !important;
     gap:22px !important;
   }
+  /* The two-column hero above sits outside a media query, so it kept its 300px
+     side column here and squeezed the copy to 0px. Restate the stack for it. */
+  html body.content-page.pathways-page #main .pathways-intro__inner {
+    grid-template-columns:minmax(0,1fr) !important;
+    align-items:start !important;
+    gap:23px !important;
+  }
   html body.content-page #main :is(.pricing-intro__aside,.career-intro__aside) { justify-self:stretch !important; max-width:none !important; }
   html body.content-page.pricing-page #main .pricing-plan-grid,
   html body.content-page.pricing-page #main .pricing-benchmark-list,
