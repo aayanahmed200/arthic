@@ -1,0 +1,80 @@
+/*
+ * Formatting fixes, measured in the browser.
+ *
+ * 1. Legal pages: the "Legal" pill sat in the middle of the column while the
+ *    title started at the left edge, and the pill was light text on a
+ *    56%-white fill (about 1.6:1 — unreadable).
+ * 2. Legal pages: 142px of padding above a header that already sits below the
+ *    nav, so the first screen held almost nothing.
+ * 3. Pricing: the aside card is 1120px wide but the paragraph inside was
+ *    capped at 310px, so it broke every three words.
+ *
+ * The legal page is styled by several legacy passes with `!important`, so the
+ * overrides below double `#main` to stay on top.
+ */
+
+/* 1 — the header reads as one left-aligned block, and the pill is legible. */
+html body.content-page.legal-page #main#main > .entry .entry__head {
+  text-align: left !important;
+}
+
+html body.content-page.legal-page #main#main > .entry .entry__head .eyebrow {
+  margin: 0 0 20px !important;
+  padding: 7px 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: #17171a !important;
+  color: #f7f4ee !important;
+}
+
+html body.content-page.legal-page #main#main > .entry .entry__head .entry__date,
+html body.content-page.legal-page #main#main > .entry .entry__head .entry__lede {
+  text-align: left !important;
+  margin-inline: 0 !important;
+}
+
+/* 2a — content pages opened with 126px of padding under the nav, so the
+   first screen was mostly empty. 88px keeps the breathing room. */
+html body:is(body, #main#main):is(.content-page, .study-preview-page) main {
+  padding-top: clamp(64px, 7vw, 88px) !important;
+}
+
+/* 2 — the legal header starts where the content does. */
+html body.content-page.legal-page #main#main > .entry {
+  padding-top: clamp(56px, 7vw, 84px) !important;
+}
+
+/* 3 — the aside fills its card: label and figure on the left, the note on
+   the right, so the paragraph gets a reading measure instead of a column. */
+@media (min-width: 861px) {
+  body.pricing-page .pricing-intro__aside {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) !important;
+    grid-template-rows: auto auto 1fr !important;
+    column-gap: clamp(28px, 4vw, 64px) !important;
+    row-gap: 0 !important;
+    align-items: start !important;
+  }
+
+  body.pricing-page .pricing-intro__aside-label {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  body.pricing-page .pricing-intro__aside strong {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    margin-bottom: 0 !important;
+  }
+
+  body.pricing-page .pricing-intro__aside p {
+    grid-column: 2 !important;
+    grid-row: 1 / span 2 !important;
+    max-width: 52ch !important;
+  }
+
+  body.pricing-page .pricing-intro__aside-foot {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    margin-top: 20px !important;
+  }
+}
