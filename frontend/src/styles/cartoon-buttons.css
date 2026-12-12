@@ -1,0 +1,106 @@
+/*
+ * Cartoon button skin.
+ *
+ * The portfolio's buttons read as stickers: a thick ink edge around the fill
+ * and a hard offset shadow with no blur. On the dark page the paper colour is
+ * the ink, so the edge and the shadow are cream instead of black.
+ *
+ * The legacy sheets set button colours many times with `!important` and heavy
+ * selectors (`html body .op-header a.op-btn--solid`). Repeating the class list
+ * keeps this last skin on top without touching those sheets.
+ */
+
+:root {
+  --cartoon-ink: #08080a;
+  --cartoon-paper: #f7f4ee;
+  --cartoon-pop: #ff5f2e;
+  --cartoon-edge: 2px;
+  --cartoon-lift: 4px;
+}
+
+/* Base shape, on every action the site renders. */
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5em !important;
+  border: var(--cartoon-edge) solid var(--cartoon-paper) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  /* A legacy pass sets a dark text fill for light buttons; keep the fill
+     following the colour this skin picks, or the label disappears. */
+  -webkit-text-fill-color: currentColor !important;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease !important;
+}
+
+/* Primary: orange sticker, cream edge, cream shadow. */
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--solid, .btn--solid, .oneprep-button--primary, .nav__cta, .home-button, .study-quiz-start):not(.op-btn--ghost) {
+  background: var(--cartoon-pop) !important;
+  background-image: none !important;
+  color: var(--cartoon-ink) !important;
+  border-color: var(--cartoon-ink) !important;
+  box-shadow:
+    0 0 0 var(--cartoon-edge) var(--cartoon-paper),
+    var(--cartoon-lift) var(--cartoon-lift) 0 0 var(--cartoon-paper) !important;
+}
+
+/* Secondary: dark sticker, same edge, quieter shadow. */
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--ghost, .oneprep-button--light) {
+  background: #121215 !important;
+  background-image: none !important;
+  color: var(--cartoon-paper) !important;
+  border-color: var(--cartoon-paper) !important;
+  box-shadow:
+    var(--cartoon-lift) var(--cartoon-lift) 0 0 rgba(247, 244, 238, 0.22) !important;
+}
+
+/* Hover: the sticker lifts off the page and the shadow grows. */
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):hover {
+  transform: translate(-1px, -2px) !important;
+}
+
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--solid, .btn--solid, .oneprep-button--primary, .nav__cta, .home-button, .study-quiz-start):not(.op-btn--ghost):hover {
+  background: #ff7546 !important;
+  box-shadow:
+    0 0 0 var(--cartoon-edge) var(--cartoon-paper),
+    6px 6px 0 0 var(--cartoon-paper) !important;
+}
+
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--ghost, .oneprep-button--light):hover {
+  background: #1c1c20 !important;
+  box-shadow: 6px 6px 0 0 rgba(247, 244, 238, 0.34) !important;
+}
+
+/* Press: the sticker goes down into its own shadow. */
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):active {
+  transform: translate(2px, 3px) !important;
+}
+
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--solid, .btn--solid, .oneprep-button--primary, .nav__cta, .home-button, .study-quiz-start):not(.op-btn--ghost):active {
+  box-shadow:
+    0 0 0 var(--cartoon-edge) var(--cartoon-paper),
+    1px 1px 0 0 var(--cartoon-paper) !important;
+}
+
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn--ghost, .oneprep-button--light):active {
+  box-shadow: 1px 1px 0 0 rgba(247, 244, 238, 0.22) !important;
+}
+
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):focus-visible {
+  outline: 3px solid var(--cartoon-paper) !important;
+  outline-offset: 4px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start) {
+    transition: none !important;
+  }
+  html body :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(:hover, :active) {
+    transform: none !important;
+  }
+}
