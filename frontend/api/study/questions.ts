@@ -40,11 +40,6 @@ function toPublicQuestion(row: Record<string, unknown>) {
     examYear: Number.isInteger(Number(row.exam_year)) && row.exam_year !== null ? Number(row.exam_year) : null,
     examMonth: Number.isInteger(Number(row.exam_month)) && Number(row.exam_month) >= 1 && Number(row.exam_month) <= 12 ? Number(row.exam_month) : null,
     examSession: typeof row.exam_session === "string" ? row.exam_session : null,
-    // The key travels with the question so a tap is marked at once, with no
-    // second request to wait for.
-    answer: String(row.answer_key ?? ""),
-    explanation: String(row.explanation ?? ""),
-    takeaway: String(row.takeaway ?? ""),
   };
 }
 
@@ -59,8 +54,7 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     try {
       const { rows } = await sql`
         SELECT id, exam_code, subject_code, topic, prompt, instruction, options,
-               source_kind, source_note, difficulty, exam_year, exam_month, exam_session,
-               answer_key, explanation, takeaway
+               source_kind, source_note, difficulty, exam_year, exam_month, exam_session
         FROM question_bank
         WHERE is_published = true AND is_archived = false
           AND exam_code IN ('LCAT', 'NET', 'CSS', 'MDCAT')
@@ -89,9 +83,6 @@ async function handle(req: VercelRequest, res: VercelResponse) {
         examYear: question.examYear ?? null,
         examMonth: question.examMonth ?? null,
         examSession: question.examSession ?? null,
-        answer: question.answer ?? "",
-        explanation: question.explanation ?? "",
-        takeaway: question.takeaway ?? "",
       }));
       published.forEach((question) => merged.set(question.id, question));
       if (merged.size) {
@@ -132,9 +123,6 @@ async function handle(req: VercelRequest, res: VercelResponse) {
       examYear: question.examYear ?? null,
       examMonth: question.examMonth ?? null,
       examSession: question.examSession ?? null,
-      answer: question.answer ?? "",
-      explanation: question.explanation ?? "",
-      takeaway: question.takeaway ?? "",
     })),
   });
 }
