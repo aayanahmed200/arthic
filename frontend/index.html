@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-<script>document.documentElement.setAttribute("data-theme", "dark");</script>
-  <meta name="theme-color" content="#08080a" />
+  <meta name="color-scheme" content="light" />
+<script>document.documentElement.setAttribute("data-theme", "light");</script>
+  <meta name="theme-color" content="#f7f6f2" />
   <title>Arthic — Exam preparation, made clearer</title>
   <meta name="description" content="Prepare for LCAT, NUST NET, CSS and MDCAT with original practice questions, clear explanations and focused revision." />
   
@@ -36,36 +36,37 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="op-header" data-header>
-    <div class="op-header__inner">
-      <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
-      <nav class="op-nav" aria-label="Primary navigation">
-        <a href="/subjects.html">Exams</a>
-        <a href="/method.html">How it works</a>
-        <a href="/pricing.html">Pricing</a>
-        <a href="/careers.html">Careers</a>
-      </nav>
-      <div class="op-actions">
-        <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
-        <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
-      </div>
-      <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
-        <span></span><span></span><span class="sr-only">Open navigation</span>
-      </button>
-    </div>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
-    <nav aria-label="Mobile navigation">
-      <a href="/" data-mobile-link>Home</a>
-      <a href="/study-preview.html" data-mobile-link>Practice</a>
-      <a href="/subjects.html">Exams</a>
-      <a href="/method.html">How it works</a>
-      <a href="/pricing.html">Pricing</a>
-      <a href="/careers.html">Careers</a>
-      <a href="/waitlist.html">Join waitlist</a>
+  <header class="op-header" data-header data-nav>
+  <div class="op-header__inner">
+    <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+    <nav class="op-nav" aria-label="Primary navigation">
+      <a href="/subjects.html" data-nav-link>Exams</a>
+      <a href="/method.html" data-nav-link>How it works</a>
+      <a href="/pricing.html" data-nav-link>Pricing</a>
+      <a href="/careers.html" data-nav-link>Careers</a>
     </nav>
+    <div class="op-actions">
+      <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+      <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
+    </div>
+    <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+      aria-label="Open menu" data-menu-toggle data-nav-toggle>
+      <span></span><span></span>
+    </button>
   </div>
+</header>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mobile-nav hidden aria-hidden="true">
+  <nav aria-label="Mobile navigation">
+    <a href="/" data-mobile-link>Home</a>
+    <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/subjects.html">Exams</a>
+    <a href="/method.html">How it works</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/careers.html">Careers</a>
+    <a href="/waitlist.html">Join waitlist</a>
+  </nav>
+</div>
 
   <main id="main" class="home-page">
 
@@ -194,17 +195,7 @@
 
   </main>
 
-  <footer class="site-footer" id="site-footer">
-    <div class="footer-inner">
-      <nav class="footer-grid" aria-label="Footer navigation">
-        <div class="footer-column"><span>Learn</span><a href="/study-preview.html">Practice</a><a href="/subjects.html">Exams</a><a href="/method.html">How it works</a><a href="/pricing.html">Pricing</a></div>
-        <div class="footer-column"><span>Exam boards</span><a href="/subjects.html#lcat">LCAT</a><a href="/subjects.html#net">NUST NET</a><a href="/subjects.html#css">CSS</a><a href="/subjects.html#mdcat">MDCAT</a></div>
-        <div class="footer-column"><span>Company</span><a href="/careers.html">Careers</a><a href="/waitlist.html">Early access</a><a href="mailto:hello@arthic.tech">Contact</a></div>
-        <div class="footer-column"><span>Policies</span><a href="/terms.html">Terms of use</a><a href="/privacy.html">Privacy policy</a><a href="/cookies.html">Cookie policy</a></div>
-      </nav>
-      <a class="footer-email footer-email--center" href="mailto:hello@arthic.tech">hello@arthic.tech</a>
-    </div>
-  </footer>
+  
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

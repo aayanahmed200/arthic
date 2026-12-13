@@ -1,3 +1,8 @@
+/** The masthead hides on the way down and returns on the way up. */
+export function initHeaderScroll(): void {
+  initScrollState(document.querySelector<HTMLElement>("[data-nav]"));
+}
+
 /**
  * Nav chrome: background-on-scroll, mobile menu, active-section tracking.
  */
@@ -53,23 +58,27 @@ function normalizePath(pathname: string): string {
 
 function initScrollState(header: HTMLElement | null): void {
   if (!header) return;
-  let ticking = false;
+  let lastY = window.scrollY;
 
+  // The masthead hides while the page moves down and comes back on any move
+  // up, so a reader keeps the whole width for the content.
   const update = () => {
-    header.classList.toggle("is-scrolled", window.scrollY > 8);
-    ticking = false;
+    const y = window.scrollY;
+    const goingDown = y > lastY + 6;
+    const goingUp = y < lastY - 6;
+
+    header.classList.toggle("is-scrolled", y > 8);
+    if (goingDown && y > 140) header.classList.add("is-hidden");
+    else if (goingUp || y <= 140) header.classList.remove("is-hidden");
+
+    lastY = y;
   };
 
   update();
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
+  // Direct, not through requestAnimationFrame: two class toggles are cheap and
+  // the bar must react even when the tab is throttled.
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 }
 
 function initMobileMenu(

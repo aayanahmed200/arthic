@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<script>document.documentElement.setAttribute("data-theme","dark");</script>
+<meta name="color-scheme" content="light" />
+<script>document.documentElement.setAttribute("data-theme", "light");</script>
 <title>Practice questions | Arthic</title>
 <meta name="description" content="Practise original Arthic questions for LCAT, NUST NET, CSS and MDCAT. Check answers and read clear explanations." />
-<meta name="theme-color" content="#08080a" />
+<meta name="theme-color" content="#f7f6f2" />
 <link rel="canonical" href="https://www.arthic.tech/study-preview.html" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta property="og:type" content="website" />
@@ -26,45 +26,35 @@
 </head>
 <body class="content-page study-preview-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="nav" data-nav>
-  <div class="nav__inner container">
-    <a href="/" class="nav__mark" aria-label="Arthic home">
-      <span class="brand-wordmark">Arthic</span>
-</a>
-    <nav class="nav__links" aria-label="Primary navigation">
-      <a href="/" data-nav-link>Home</a>
+<header class="op-header" data-header data-nav>
+  <div class="op-header__inner">
+    <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+    <nav class="op-nav" aria-label="Primary navigation">
       <a href="/subjects.html" data-nav-link>Exams</a>
       <a href="/method.html" data-nav-link>How it works</a>
       <a href="/pricing.html" data-nav-link>Pricing</a>
       <a href="/careers.html" data-nav-link>Careers</a>
     </nav>
-    <div class="nav__utility">
-      <div class="nav__region">
-        <button class="nav__icon-btn nav__region-btn" type="button" data-region-toggle aria-haspopup="true" aria-expanded="false" aria-controls="regionPopover" aria-label="Region coverage">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.3" /><path d="M1.6 8h12.8M8 1.6c1.75 1.8 2.75 4.05 2.75 6.4S9.75 12.6 8 14.4C6.25 12.6 5.25 10.35 5.25 8S6.25 3.4 8 1.6Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /></svg>
-        </button>
-        <div class="region-popover" id="regionPopover" data-region-popover role="menu" hidden>
-          <p class="region-popover__label">Where we cover</p>
-          <a class="boards__region-tag boards__region-tag--live" role="menuitem" href="/subjects.html"><img class="boards__flag" src="/flags/pk.svg" alt="" width="18" height="13" /><span>Pakistan</span></a>
-          <a class="boards__region-tag boards__region-tag--soon" role="menuitem" href="https://www.cambridgeinternational.org" target="_blank" rel="noopener"><img class="boards__flag" src="/flags/gb.svg" alt="" width="18" height="13" /><span>UK</span></a>
-          <a class="boards__region-tag boards__region-tag--soon" role="menuitem" href="https://www.collegeboard.org" target="_blank" rel="noopener"><img class="boards__flag" src="/flags/us.svg" alt="" width="18" height="13" /><span>USA</span></a>
-          <a class="boards__region-tag boards__region-tag--soon" role="menuitem" href="https://www.cbse.gov.in" target="_blank" rel="noopener"><img class="boards__flag" src="/flags/in.svg" alt="" width="18" height="13" /><span>India</span></a>
-        </div>
-      </div>
+    <div class="op-actions">
+      <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+      <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
     </div>
-    <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobileNav"><span data-nav-toggle-label>Menu</span></button>
+    <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+      aria-label="Open menu" data-menu-toggle data-nav-toggle>
+      <span></span><span></span>
+    </button>
   </div>
 </header>
-<div class="mobile-nav" id="mobileNav" data-mobile-nav>
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mobile-nav hidden aria-hidden="true">
   <nav aria-label="Mobile navigation">
     <a href="/" data-mobile-link>Home</a>
-    <a href="/subjects.html" data-mobile-link>Exams</a>
-    <a href="/method.html" data-mobile-link>How it works</a>
-    <a href="/pricing.html" data-mobile-link>Pricing</a>
-    <a href="/careers.html" data-mobile-link>Careers</a>
-    <a href="/waitlist.html" data-mobile-link>Join early access</a>
+    <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/subjects.html">Exams</a>
+    <a href="/method.html">How it works</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/careers.html">Careers</a>
+    <a href="/waitlist.html">Join waitlist</a>
   </nav>
-  <p class="mobile-nav__foot">A focused preparation platform for Pakistan's entrance and competitive exams. <a class="mobile-nav__mail" href="mailto:hello@arthic.tech">hello@arthic.tech</a></p>
 </div>
 
 <main id="main" class="content-main" data-study-preview>
@@ -74,11 +64,7 @@
         <div class="content-hero__topline"><span>Arthic practice</span><span>LCAT · NET · CSS · MDCAT</span></div>
         <h1>Practice.</h1>
         <p class="study-intro__lede">Pick an exam to begin. Ten questions per set; subject and difficulty are optional.</p>
-      </div>
-      <div class="study-intro__count" aria-label="Question bank size">
-        <strong data-bank-total>1,128</strong>
-        <span>original practice questions</span>
-        <small>282 questions in each exam track</small>
+        <p class="study-intro__count"><strong data-bank-total>1,128</strong> original questions · 282 questions in each exam track.</p>
       </div>
     </div>
   </section>
@@ -122,24 +108,31 @@
       </form>
     </aside>
 
+    <aside class="study-figure" data-study-figure aria-label="How an answer is marked">
+      <div class="study-figure__card" aria-hidden="true">
+        <p class="study-figure__label">Sample answer</p>
+        <p class="study-figure__question">Which organelle releases the energy a cell needs?</p>
+        <div class="study-figure__row"><span class="study-figure__key">A</span><span>Nucleus</span></div>
+        <div class="study-figure__row is-correct"><span class="study-figure__key">B</span><span>Mitochondrion</span><em>Correct</em></div>
+        <div class="study-figure__row is-wrong"><span class="study-figure__key">C</span><span>Ribosome</span><em>Your answer</em></div>
+        <div class="study-figure__row"><span class="study-figure__key">D</span><span>Golgi apparatus</span></div>
+        <p class="study-figure__why"><strong>Why</strong> The inner membrane of a mitochondrion holds the machinery for aerobic respiration.</p>
+      </div>
+      <p class="study-figure__caption">Each tap is marked at once: green for correct, red for incorrect, with the reason beside it.</p>
+    </aside>
+
     <section class="study-session" id="practice" aria-labelledby="study-session-heading" hidden>
       <div class="study-session__top">
         <div>
-          <p class="study-session__eyebrow">Your practice · <span data-practice-track-label>Not started</span></p>
-          <h2 class="study-session__heading" id="study-session-heading">Your question session</h2>
-          <p class="study-session__subhead"><span data-question-bank-count>Choose a board to begin</span> · Instant answer feedback.</p>
+          <p class="study-session__eyebrow"><span data-practice-track-label>Practice</span></p>
+          <h2 class="study-session__heading" id="study-session-heading">Questions</h2>
+          <p class="study-session__subhead"><span data-question-bank-count>Choose a board to begin</span></p>
         </div>
         <div class="study-session__tools"><span class="study-session__type" data-session-length>10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
       </div>
       <div class="study-board-loading" data-board-loading role="status" aria-live="polite" aria-atomic="true" hidden>
         <span class="study-board-loading__spinner" aria-hidden="true"></span>
         <span class="study-board-loading__message" data-board-loading-label>Preparing your quiz</span>
-        <span class="study-board-loading__subtext">Selecting questions for your session</span>
-        <div class="study-board-skeleton" aria-hidden="true">
-          <div class="study-board-skeleton__meta"><i></i><i></i></div>
-          <div class="study-board-skeleton__title"><i></i><i></i></div>
-          <div class="study-board-skeleton__options"><i></i><i></i><i></i><i></i></div>
-        </div>
       </div>
       <div class="study-progress" aria-label="Session progress">
         <div class="study-progress__labels">
@@ -155,11 +148,9 @@
           <span data-question-number>Ready when you are</span>
           <span data-question-topic>10 questions · one at a time</span>
         </div>
-        <div class="study-question__context"><span data-current-exam>Exam board</span><span data-current-subject>Subject</span></div>
-        <p class="study-question__meta-line" data-question-meta>Exam board · Subject · Difficulty</p>
-        <p class="study-question__source" data-question-source>Original Arthic practice · not an official past-paper question</p>
+        <p class="study-question__meta-line" data-question-meta>Exam board · Subject</p>
         <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Choose an exam board to begin a practice session.</h3>
-        <p class="study-question__instruction" data-question-instruction>Your selected question will be checked automatically, with an explanation after each answer.</p>
+        <p class="study-question__instruction" data-question-instruction>Tap an answer. It is marked at once, with the reason.</p>
         <div class="study-options" role="group" aria-label="Answer choices" data-question-options></div>
         <div class="study-feedback" data-question-feedback role="status" aria-live="polite" hidden>
           <div class="study-feedback__result"><span class="study-feedback__icon" data-feedback-icon aria-hidden="true">…</span><div><h4 class="study-feedback__title" data-feedback-title></h4><p class="study-feedback__answer" data-feedback-answer></p></div></div>
@@ -189,46 +180,10 @@
       <p class="study-session__note" id="topic-note">Every item in this question bank is an original Arthic practice question, not copied from an official exam paper.</p>
     </section>
 
-    <aside class="study-stats-rail" aria-label="Quiz statistics" data-quiz-stats hidden>
-      <p class="study-stats-rail__eyebrow">Live session stats</p>
-      <h2>Your progress.</h2>
-      <div class="study-stats-rail__items">
-        <div class="study-stats-card"><span>Answered</span><strong data-completed-count>0 / 10</strong><small>Questions attempted</small></div>
-        <div class="study-stats-card"><span>Total correct</span><strong data-correct-count>0</strong><small>Correct answers</small></div>
-        <div class="study-stats-card"><span>Accuracy</span><strong data-accuracy-value>—</strong><small>Correct / answered</small></div>
-      </div>
-      <p class="study-stats-rail__note">Your stats update after each answer. Start another quiz to reset this session's totals.</p>
-    </aside>
-  </section>
-  <section class="study-preview-invite content-container">
-    <p>Want to follow product updates as Arthic develops?</p>
-    <a href="/waitlist.html">Join the early-access list ↗</a>
   </section>
 </main>
 
-<div class="footer-frame">
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a href="/" class="footer__mark" aria-label="Arthic home"><span class="brand-wordmark">Arthic</span>
-</a>
-          <p class="footer__tagline">A focused preparation platform for Pakistan's entrance and competitive exams.</p>
-        </div>
-        <nav class="footer__col" aria-label="Explore">
-          <span class="footer__col-label">Explore</span><a href="/subjects.html">Exams</a><a href="/method.html">How it works</a><a href="/pricing.html">Pricing</a>
-        </nav>
-        <nav class="footer__col" aria-label="Company">
-          <span class="footer__col-label">Company</span><a href="/careers.html">Careers</a><a href="/waitlist.html">Early access</a><a href="mailto:hello@arthic.tech">Contact</a>
-        </nav>
-        <nav class="footer__col" aria-label="Legal">
-          <span class="footer__col-label">Legal</span><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/cookies.html">Cookies</a>
-        </nav>
-      </div>
-      <div class="footer__bottom"><p>© <span data-year>2026</span> Arthic. All rights reserved.</p><a href="#top">Back to top ↑</a></div>
-    </div>
-  </footer>
-</div>
+
 <script type="module" src="/src/study-preview.ts"></script>
 </body>
 </html>

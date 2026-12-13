@@ -1,8 +1,10 @@
 import { initReferenceChrome } from "./lib/reference-chrome";
+import { initHeaderScroll } from "./lib/nav";
 import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 
 initReferenceChrome();
+initHeaderScroll();
 initCustomSelects();
 initTelemetry();
 
@@ -182,6 +184,32 @@ if (homeCard) {
   const takeaway = homeCard.querySelector<HTMLElement>("[data-home-takeaway]");
   const status = homeCard.querySelector<HTMLElement>("[data-home-status]");
 
+  // Keys arrive while the reader is still reading, so the tap is marked at once.
+  const keyCache = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+
+  const prefetchKey = async (questionId: string): Promise<void> => {
+    if (!questionId || keyCache.has(questionId)) return;
+    try {
+      const response = await fetch("/api/study/answers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ ids: [questionId] }),
+      });
+      if (!response.ok) return;
+      const payload = await response.json() as { answers?: Array<Record<string, unknown>> };
+      const entry = Array.isArray(payload.answers) ? payload.answers[0] : null;
+      if (!entry || typeof entry.answer !== "string") return;
+      keyCache.set(questionId, {
+        answer: entry.answer,
+        explanation: typeof entry.explanation === "string" ? entry.explanation : "",
+        takeaway: typeof entry.takeaway === "string" ? entry.takeaway : "",
+      });
+    } catch {
+      // No key preloaded: the answer is still checked on the server.
+    }
+  };
+
   let bank: HomeQuestion[] = [];
   let active: HomeQuestion[] = [];
   let index = 0;
@@ -244,6 +272,18 @@ if (homeCard) {
     if (answered || pending) return;
     selected = optionKey;
     pending = true;
+
+    const known = keyCache.get(question.id);
+    if (known) {
+      trackEvent("practice_answer", { surface: "home", correct: known.answer === optionKey });
+      reveal({
+        isCorrect: known.answer === optionKey,
+        correctOption: known.answer,
+        explanation: known.explanation,
+        takeaway: known.takeaway,
+      });
+      return;
+    }
 
     if (choices) {
       choices.querySelectorAll<HTMLButtonElement>(".home-sample-option").forEach((button) => {
@@ -316,6 +356,7 @@ if (homeCard) {
     next.disabled = false;
     resetFeedback();
     say("Choose an option to see instant feedback.");
+    void prefetchKey(question.id);
   };
 
   const setTrack = (code: string): void => {

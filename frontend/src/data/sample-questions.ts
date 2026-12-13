@@ -19,6 +19,10 @@ export interface StudyQuestionPrompt {
   examYear?: number;
   examMonth?: number;
   examSession?: string;
+  /** The checked answer. Sent with the question so the browser marks it at once. */
+  answer?: string;
+  explanation?: string;
+  takeaway?: string;
 }
 
 /** Original Arthic-written examples; none are official past-paper questions. */

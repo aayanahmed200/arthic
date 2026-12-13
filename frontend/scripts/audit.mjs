@@ -10,6 +10,8 @@
  *   copy   — nothing renders in caps except acronyms and legal clauses
  *   layout — no full-width rules that are not card edges
  *   phone  — no page wider than a 390px viewport
+ *   narrow — no text block on a phone is thinner than 14 characters, which
+ *            catches a hero that collapsed into a tall thin column
  *   states — theme flag, select list, open FAQ, form error and phone menu
  *   text   — every piece of text meets WCAG AA against its real background
  *   hover  — a control changes on hover and stays readable while hovered
@@ -48,7 +50,7 @@ const config = {
   // Sources only: the config is serialised into the page.
   allowCapsText: ["^[A-Z]{2,5}$", "^[A-Z]{2,5}(?: [A-Z]{2,5})*(?: · [A-Z]{2,5}(?: [A-Z]{2,5})*)*$", "^TO THE MAXIMUM EXTENT"],
   ignoreAny: ["[data-audit-ignore]", ".sr-only", ".visually-hidden", "noscript"],
-  allowRules: [".op-header"],
+  allowRules: [".op-header", ".site-footer"],
 };
 
 const args = process.argv.slice(2);
@@ -356,6 +358,68 @@ function inspectOverflow(expectedWidth) {
   };
 }
 
+/**
+ * Runs inside the page at phone width: a block of text must have room for at
+ * least `minChars` of its own characters. A hero squeezed into a thin column
+ * still passes overflow and contrast, but its box is thinner than one short
+ * line of its own text.
+ */
+function inspectNarrowText(options) {
+  const ignored = (element) => options.ignoreAny.some((selector) => element.closest(selector));
+  const visible = (element) => {
+    const style = getComputedStyle(element);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    const box = element.getBoundingClientRect();
+    if (!box.width || !box.height) return false;
+    if (box.bottom <= 0 || box.right <= 0) return false;
+    let node = element;
+    while (node && node !== document.documentElement) {
+      if (Number(getComputedStyle(node).opacity) < 0.9) return false;
+      node = node.parentElement;
+    }
+    return true;
+  };
+  const name = (element) => {
+    const cls = (element.className || "").toString().trim().split(/\s+/).filter(Boolean)[0];
+    return cls || element.tagName.toLowerCase();
+  };
+
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  const offenders = [];
+
+  for (const element of document.querySelectorAll("body *")) {
+    if (element.closest("input, textarea, select, option, svg, canvas")) continue;
+    if (ignored(element) || !visible(element)) continue;
+
+    // Only the text this element draws itself; a wrapper has no text of its own.
+    const own = [...element.childNodes]
+      .filter((node) => node.nodeType === 3)
+      .map((node) => node.textContent)
+      .join(" ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (own.length < options.minChars) continue;
+
+    const style = getComputedStyle(element);
+    if (style.whiteSpace === "nowrap" || style.whiteSpace === "pre") continue;
+    if (style.textOverflow === "ellipsis") continue;
+
+    context.font = style.fontStyle + " " + style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+    const needed = context.measureText(own.slice(0, options.minChars)).width;
+    const box = element.getBoundingClientRect();
+    // One pixel of slack for sub-pixel rounding.
+    if (box.width + 1 < needed) {
+      offenders.push(
+        name(element) + " is " + Math.round(box.width) + "px wide, but " + options.minChars +
+        " characters need " + Math.round(needed) + "px (\"" + own.slice(0, 28) + "\")",
+      );
+    }
+  }
+
+  return [...new Set(offenders)].slice(0, 8);
+}
+
 /** Runs inside the page: put the interactive states into their open/error form. */
 function setupStates(entry) {
   if (entry === "index.html") {
@@ -379,11 +443,13 @@ function setupStates(entry) {
 function inspectStates(entry) {
   const problems = [];
   const theme = document.documentElement.getAttribute("data-theme");
-  if (theme !== "dark") problems.push("theme flag is " + theme);
+  if (theme !== "light") problems.push("theme flag is " + theme);
+  // The Bedrock skin paints a warm paper canvas, and the phone chrome must
+  // match it. Both values are kept here so a drift fails the audit.
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (!meta || meta.content.toLowerCase() !== "#08080a") problems.push("theme-color is " + (meta ? meta.content : "missing"));
+  if (!meta || meta.content.toLowerCase() !== "#f7f6f2") problems.push("theme-color is " + (meta ? meta.content : "missing"));
   const canvas = getComputedStyle(document.body).backgroundColor;
-  if (canvas !== "rgb(8, 8, 10)") problems.push("page canvas is " + canvas);
+  if (canvas !== "rgb(247, 246, 242)") problems.push("page canvas is " + canvas);
 
   if (entry === "index.html") {
     const panel = [...document.querySelectorAll(".custom-select__listbox")].find((node) => !node.hidden);
@@ -402,7 +468,7 @@ function inspectStates(entry) {
       const style = getComputedStyle(item);
       if (style.backgroundColor === "rgba(0, 0, 0, 0)") problems.push("the open FAQ row has no fill");
       const answer = item.querySelector(".pricing-faq-answer");
-      if (answer && getComputedStyle(answer).color !== "rgb(247, 244, 238)") {
+      if (answer && getComputedStyle(answer).color !== "rgb(20, 20, 20)") {
         problems.push("the FAQ answer reads " + getComputedStyle(answer).color);
       }
     }
@@ -413,10 +479,10 @@ function inspectStates(entry) {
     if (!field) problems.push("no field is marked invalid");
     else {
       const border = getComputedStyle(field).borderTopColor;
-      if (border !== "rgb(255, 95, 46)") problems.push("an empty field keeps the quiet border " + border);
+      if (border !== "rgb(179, 38, 30)") problems.push("an empty field keeps the quiet border " + border);
     }
     const status = document.querySelector(".apply-form__status, [data-form-status]");
-    if (status && getComputedStyle(status).color !== "rgb(255, 95, 46)") {
+    if (status && getComputedStyle(status).color !== "rgb(179, 38, 30)") {
       problems.push("the error line reads " + getComputedStyle(status).color);
     }
   }
@@ -433,7 +499,7 @@ function inspectPhoneMenu() {
   const problems = [];
   const box = menu.getBoundingClientRect();
   if (Math.round(box.width) !== Math.round(window.innerWidth)) problems.push("the phone menu is " + Math.round(box.width) + "px wide");
-  if (getComputedStyle(menu).backgroundColor !== "rgb(8, 8, 10)") problems.push("the phone menu has no page fill");
+  if (getComputedStyle(menu).backgroundColor !== "rgb(247, 246, 242)") problems.push("the phone menu has no page fill");
   if (!document.body.style.overflow) problems.push("the page still scrolls behind the phone menu");
   if (document.documentElement.scrollWidth > window.innerWidth + 1) problems.push("the open menu widens the page");
   return problems;
@@ -628,6 +694,8 @@ async function main() {
       await new Promise((done) => setTimeout(done, 350));
       for (const detail of await evaluate(inspectPhoneMenu, page)) fail("states", page, detail);
       await new Promise((done) => setTimeout(done, 250));
+      const narrow = await evaluate(inspectNarrowText, { ...config, minChars: 14 });
+      for (const detail of narrow) fail("narrow", page, detail);
       const phone = await evaluate(inspectOverflow, 390);
       if (phone.scrollWidth > 391) {
         fail("overflow", page, "page lays out at " + phone.scrollWidth + "px in a 390px viewport" +
@@ -639,6 +707,7 @@ async function main() {
         page.padEnd(22) + "contrast " + desktop.contrast.length +
         "  caps " + desktop.caps.length +
         "  rules " + desktop.rules.length +
+        "  narrow " + narrow.length +
         "  width " + phone.scrollWidth + "/" + phone.width,
       );
     }
@@ -654,7 +723,7 @@ async function main() {
     return;
   }
   console.log("audit: " + failures.length + " problem(s)\n");
-      for (const area of ["bank", "admin", "states", "hover", "contrast", "caps", "rules", "overflow"]) {
+      for (const area of ["bank", "admin", "states", "hover", "contrast", "caps", "rules", "narrow", "overflow"]) {
     const group = failures.filter((item) => item.area === area);
     if (!group.length) continue;
     console.log(area + ":");
