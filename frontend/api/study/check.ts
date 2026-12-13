@@ -5,6 +5,7 @@ import { checkRateLimit } from "../_rate_limit.js";
 import { guardApi } from "../_telemetry.js";
 
 const QUESTION_ID_MAX = 100;
+const BATCH_MAX_IDS = 20;
 
 async function handle(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
@@ -19,6 +20,53 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     ? req.body as Record<string, unknown> : {};
   const questionId = typeof body.questionId === "string" ? body.questionId.trim() : "";
   const selectedOption = typeof body.selectedOption === "string" ? body.selectedOption.trim().toUpperCase() : "";
+
+  // A set asks for its keys in one request, so a tap is marked at once.
+  if (Array.isArray(body.ids) && !selectedOption) {
+    const ids = [...new Set(
+      (body.ids as unknown[])
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim())
+        .filter((value) => value.length > 0 && value.length <= QUESTION_ID_MAX)
+        .filter((value) => !RETIRED_NEAR_DUPLICATE_IDS.has(value)),
+    )].slice(0, BATCH_MAX_IDS);
+    if (!ids.length) return res.status(400).json({ error: "provide at least one question ID." });
+
+    const keys = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+    if (process.env.POSTGRES_URL) {
+      try {
+        const { rows } = await sql`
+          SELECT id, answer_key, explanation, takeaway
+          FROM question_bank
+          WHERE id = ANY(string_to_array(${ids.join(",")}, ',')) AND is_published = true AND is_archived = false
+            AND exam_code IN ('LCAT', 'NET', 'CSS', 'MDCAT')
+        `;
+        for (const row of rows as Array<Record<string, unknown>>) {
+          keys.set(String(row.id), {
+            answer: String(row.answer_key),
+            explanation: String(row.explanation),
+            takeaway: String(row.takeaway),
+          });
+        }
+      } catch (error) {
+        console.error("answer preload failed", error);
+      }
+    }
+    for (const id of ids) {
+      if (keys.has(id)) continue;
+      const sample = SAMPLE_QUESTIONS.find((item) => item.id === id);
+      if (sample) keys.set(id, { answer: sample.answer, explanation: sample.explanation, takeaway: sample.takeaway });
+    }
+    return res.status(200).json({
+      answers: ids
+        .map((id) => {
+          const key = keys.get(id);
+          return key ? { id, ...key } : null;
+        })
+        .filter(Boolean),
+    });
+  }
+
   if (!questionId || questionId.length > QUESTION_ID_MAX || !/^[A-F]$/.test(selectedOption)) {
     return res.status(400).json({ error: "provide a question ID and one answer option (A–F)." });
   }
