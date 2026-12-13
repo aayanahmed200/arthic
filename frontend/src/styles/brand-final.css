@@ -3370,6 +3370,15 @@ html body.content-page.method-page #main .method-current__inner {
   width:min(1160px,calc(100% - 56px)) !important;
   margin:0 auto !important;
 }
+@media(max-width:760px) {
+  /* The two-column rule above has no width guard, so it used to win on a
+     phone and squeeze this block into two 114px columns. One column below
+     the phone breakpoint keeps the heading on one line. */
+  html body.content-page.method-page #main .method-current__inner {
+    grid-template-columns:minmax(0,1fr) !important;
+    width:calc(100% - 40px) !important;
+  }
+}
 html body.content-page.method-page #main .method-current__copy {
   padding:0 !important;
   border:0 !important;

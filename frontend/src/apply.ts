@@ -1,7 +1,3 @@
-import "./styles/main.css";
-import "./styles/brand-final.css";
-import "./styles/ui-polish.css";
-import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
 import { initFormSubmit } from "./lib/form-submit";
 
@@ -124,4 +120,4 @@ if (form) {
   });
 }
 
-import "./styles/redesign.css";
+import "./styles/simple.css";

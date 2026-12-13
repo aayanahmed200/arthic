@@ -1,8 +1,8 @@
-const DARK_META = "#08080a";
+const PAPER_META = "#f7f6f2";
 
-/** Arthic uses one dark palette across every route. */
+/** Arthic uses one plain paper palette across every route. */
 export function initTheme(): void {
-  document.documentElement.setAttribute("data-theme", "dark");
+  document.documentElement.setAttribute("data-theme", "light");
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.content = DARK_META;
+  if (meta) meta.content = PAPER_META;
 }

@@ -1,11 +1,4 @@
-import "./styles/main.css";
 import type { StudyQuestionPrompt } from "./data/sample-questions";
-import "./styles/study-preview.css";
-import "./styles/arthic-study-final.css";
-import "./styles/brand-final.css";
-import "./styles/ui-polish.css";
-import "./styles/practice-layout-fixes.css";
-import "./styles/site-refresh.css";
 import { initCommon } from "./lib/common-init";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
@@ -36,6 +29,40 @@ let questionFeedUnavailable = false;
 // True when the board is serving the bundled questions because the API failed.
 let offlineMode = false;
 const OFFLINE_BY_ID = new Map(OFFLINE_SAMPLES.map((question) => [question.id, question]));
+// Keys for the questions already on the board, loaded in one request, so a tap
+// is marked at once instead of waiting on a round trip.
+const PREFETCHED = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+
+async function prefetchKeys(questionList: StudyQuestionPrompt[]): Promise<void> {
+  const ids = questionList
+    .map((question) => question.id)
+    .filter((id) => !PREFETCHED.has(id) && !OFFLINE_BY_ID.has(id));
+  if (!ids.length) return;
+
+  try {
+    const response = await fetch("/api/study/answers", {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ ids }),
+    });
+    if (!response.ok) return;
+    const payload = await response.json() as { answers?: unknown };
+    if (!Array.isArray(payload.answers)) return;
+    for (const entry of payload.answers) {
+      if (!entry || typeof entry !== "object") continue;
+      const key = entry as Record<string, unknown>;
+      if (typeof key.id !== "string" || typeof key.answer !== "string") continue;
+      PREFETCHED.set(key.id, {
+        answer: key.answer,
+        explanation: typeof key.explanation === "string" ? key.explanation : "",
+        takeaway: typeof key.takeaway === "string" ? key.takeaway : "",
+      });
+    }
+  } catch {
+    // A failed preload only costs the round trip; the checker still answers.
+  }
+}
 
 function displaySubjectCode(question: StudyQuestionPrompt): string {
   if (question.examCode === "LCAT" && ["ENGLISH", "LOGIC", "ANALYTICAL"].includes(question.subjectCode)) return "VERBAL";
@@ -140,7 +167,6 @@ if (root) {
   const quizForm = root.querySelector<HTMLFormElement>("[data-quiz-setup]");
   const setupPanel = root.querySelector<HTMLElement>("[data-quiz-setup-panel]");
   const workspace = root.querySelector<HTMLElement>("[data-quiz-workspace]");
-  const statsPanel = root.querySelector<HTMLElement>("[data-quiz-stats]");
   const changeQuizButton = root.querySelector<HTMLButtonElement>("[data-change-quiz]");
   const examSelect = root.querySelector<HTMLSelectElement>("[data-quiz-exam]");
   const difficultySelect = root.querySelector<HTMLSelectElement>("[data-quiz-difficulty]");
@@ -155,9 +181,6 @@ if (root) {
   const progressTrack = root.querySelector<HTMLElement>("[data-session-progress-track]");
   const progressFill = root.querySelector<HTMLElement>("[data-session-progress-fill]");
   const progressLabel = root.querySelector<HTMLElement>("[data-session-progress-label]");
-  const completedValue = root.querySelector<HTMLElement>("[data-completed-count]");
-  const correctValue = root.querySelector<HTMLElement>("[data-correct-count]");
-  const accuracyValue = root.querySelector<HTMLElement>("[data-accuracy-value]");
   const previousButton = root.querySelector<HTMLButtonElement>("[data-previous-question]");
   const nextButton = root.querySelector<HTMLButtonElement>("[data-next-question]");
   const finishButton = root.querySelector<HTMLButtonElement>("[data-finish-session]");
@@ -170,9 +193,9 @@ if (root) {
   const requiredElements = [
     questionScreen, completeScreen, number, topic, prompt, instruction, studySession,
     boardLoading, boardLoadingLabel, optionList, feedback, feedbackTitle, feedbackAnswer,
-    feedbackPoints, takeaway, quizForm, setupPanel, workspace, statsPanel, changeQuizButton, examSelect, difficultySelect, quizStatus, startButton,
-    subjectFilter, progressTrack, progressFill, progressLabel, completedValue,
-    correctValue, accuracyValue, previousButton, nextButton, finishButton,
+    feedbackPoints, takeaway, quizForm, setupPanel, workspace, changeQuizButton, examSelect, difficultySelect, quizStatus, startButton,
+    subjectFilter, progressTrack, progressFill, progressLabel,
+    previousButton, nextButton, finishButton,
     completeHeading, completeLede, completeStats, reviewList,
   ];
 
@@ -286,11 +309,6 @@ function updateAvailableCount(): void {
       progressLabel!.textContent = counts.total
         ? counts.answered + " of " + counts.total + " answered"
         : "Progress appears when your quiz starts";
-      completedValue!.textContent = counts.answered + " / " + displayTotal;
-      correctValue!.textContent = String(counts.correct);
-      accuracyValue!.textContent = counts.answered
-        ? Math.round((counts.correct / counts.answered) * 100) + "%"
-        : "—";
       questionTotal!.textContent = displayTotal + " questions";
     }
 
@@ -309,6 +327,29 @@ function updateAvailableCount(): void {
       });
       takeaway!.textContent = answer.takeaway;
       feedback!.hidden = false;
+    }
+
+    // The mark colours are set here as well as in the stylesheet. Older sheets
+    // keep an answered option grey, and a tap must show the result at once.
+    const MARK_PAINT = {
+      correct: { edge: "#146b45", fill: "#eef5f1", ink: "#0f4029" },
+      incorrect: { edge: "#b3261e", fill: "#fdf0ef", ink: "#7a1a15" },
+    } as const;
+
+    function paintAnswer(button: HTMLButtonElement, state: "correct" | "incorrect"): void {
+      const paint = MARK_PAINT[state];
+      button.style.setProperty("transition", "none", "important");
+      button.style.setProperty("border-color", paint.edge, "important");
+      button.style.setProperty("background-color", paint.fill, "important");
+      button.style.setProperty("color", paint.ink, "important");
+      const key = button.querySelector<HTMLElement>(".study-option__key");
+      if (key) {
+        key.style.setProperty("background-color", paint.edge, "important");
+        key.style.setProperty("border-color", paint.edge, "important");
+        key.style.setProperty("color", "#ffffff", "important");
+      }
+      const mark = button.querySelector<HTMLElement>(".study-option__mark");
+      if (mark) mark.style.setProperty("color", paint.edge, "important");
     }
 
     function renderOptions(question: StudyQuestionPrompt, savedAnswer?: StudyAnswer): void {
@@ -332,14 +373,16 @@ function updateAvailableCount(): void {
           mark.className = "study-option__mark";
           if (option.key === savedAnswer.correct) {
             button.classList.add("is-correct");
-            mark.textContent = "✓ Correct";
+            mark.textContent = "Correct";
             mark.setAttribute("aria-label", "Correct answer");
             button.append(mark);
+            paintAnswer(button, "correct");
           } else if (option.key === savedAnswer.selected && !savedAnswer.isCorrect) {
             button.classList.add("is-incorrect");
-            mark.textContent = "× Your answer";
+            mark.textContent = "Your answer";
             mark.setAttribute("aria-label", "Your incorrect answer");
             button.append(mark);
+            paintAnswer(button, "incorrect");
           }
         } else {
           button.disabled = isSubmitting;
@@ -397,8 +440,57 @@ function updateAvailableCount(): void {
       if (moveFocus) prompt!.focus();
     }
 
+    /**
+     * The key that came with the question. It makes a tap instant: no spinner,
+     * no round trip. Only a question without a key falls back to the checker.
+     */
+    function keyFor(question: StudyQuestionPrompt) {
+      const offline = OFFLINE_BY_ID.get(question.id);
+      if (offline) {
+        return {
+          answer: offline.answer,
+          explanation: offline.explanation,
+          takeaway: offline.takeaway,
+        };
+      }
+
+      if (
+        typeof question.answer === "string" &&
+        question.answer &&
+        question.options.some((option) => option.key === question.answer)
+      ) {
+        return {
+          answer: question.answer,
+          explanation: question.explanation ?? "",
+          takeaway: question.takeaway ?? "",
+        };
+      }
+
+      const prefetched = PREFETCHED.get(question.id);
+      if (prefetched) return prefetched;
+
+      return undefined;
+    }
+
     async function submitAnswer(question: StudyQuestionPrompt, optionKey: string): Promise<void> {
       if (isSubmitting || answers.has(question.id)) return;
+
+      const known = keyFor(question);
+      if (known) {
+        const isCorrect = known.answer === optionKey;
+        answers.set(question.id, {
+          selected: optionKey,
+          correct: known.answer,
+          isCorrect,
+          explanation: known.explanation,
+          takeaway: known.takeaway,
+        });
+        track("practice_answer", { exam: activeExam, correct: isCorrect });
+        pendingOptionKey = null;
+        renderQuestion();
+        return;
+      }
+
       isSubmitting = true;
       pendingOptionKey = optionKey;
       feedback!.dataset.result = "pending";
@@ -412,21 +504,6 @@ function updateAvailableCount(): void {
       previousButton!.disabled = true;
       nextButton!.disabled = true;
       finishButton!.disabled = true;
-      const offline = offlineMode ? OFFLINE_BY_ID.get(question.id) : undefined;
-      if (offline) {
-        answers.set(question.id, {
-          selected: optionKey,
-          correct: offline.answer,
-          isCorrect: offline.answer === optionKey,
-          explanation: offline.explanation,
-          takeaway: offline.takeaway,
-        });
-        track("practice_answer", { exam: activeExam, correct: offline.answer === optionKey });
-        isSubmitting = false;
-        pendingOptionKey = null;
-        renderQuestion();
-        return;
-      }
       try {
         const response = await fetch("/api/study/check", {
           method: "POST",
@@ -543,12 +620,16 @@ function updateAvailableCount(): void {
       topic!.textContent = "10 questions · one at a time";
       prompt!.textContent = "Choose an exam board to begin a practice session.";
       instruction!.textContent = "Select an exam, optionally narrow by subject and difficulty, then start your 10-question quiz.";
-      root!.querySelector<HTMLElement>("[data-current-exam]")!.textContent = "Exam board";
-      root!.querySelector<HTMLElement>("[data-current-subject]")!.textContent = "Subject";
-      root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
-        questionFeedLoading ? "Loading the practice bank…" :
+      const idleExam = root!.querySelector<HTMLElement>("[data-current-exam]");
+      if (idleExam) idleExam.textContent = "Exam board";
+      const idleSubject = root!.querySelector<HTMLElement>("[data-current-subject]");
+      if (idleSubject) idleSubject.textContent = "Subject";
+      const idleSource = root!.querySelector<HTMLElement>("[data-question-source]");
+      if (idleSource) {
+        idleSource.textContent = questionFeedLoading ? "Loading the practice bank…" :
           questionFeedUnavailable ? "Practice bank temporarily unavailable" :
             QUESTION_FEED.length + " original practice questions available";
+      }
       optionList!.replaceChildren();
       feedback!.hidden = true;
       previousButton!.disabled = true;
@@ -593,6 +674,8 @@ function updateAvailableCount(): void {
         const selected = shuffle(readyCandidates.length ? readyCandidates : candidates)
           .slice(0, QUIZ_LENGTH);
         questions = selected;
+        // Ask for the whole set's keys now, so the first tap is instant.
+        void prefetchKeys(questions);
         if (sessionLength) {
           sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
         }
@@ -601,7 +684,6 @@ function updateAvailableCount(): void {
         quizStarted = true;
         setupPanel!.hidden = true;
         studySession!.hidden = false;
-        statsPanel!.hidden = false;
         workspace!.dataset.stage = "practice";
         completeScreen!.hidden = true;
         questionScreen!.hidden = false;
@@ -622,10 +704,12 @@ function updateAvailableCount(): void {
       if (bankTotal) bankTotal.textContent = questionFeedUnavailable || offlineMode ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
       updateAvailableCount();
       if (!quizStarted) {
-        root!.querySelector<HTMLElement>("[data-question-source]")!.textContent =
-          questionFeedLoading ? "Loading the practice bank…" :
+        const bankLine = root!.querySelector<HTMLElement>("[data-question-source]");
+        if (bankLine) {
+          bankLine.textContent = questionFeedLoading ? "Loading the practice bank…" :
             questionFeedUnavailable ? "Practice bank temporarily unavailable" :
               QUESTION_FEED.length + " original practice questions available";
+        }
       }
     }
 
@@ -656,7 +740,6 @@ function updateAvailableCount(): void {
       quizStarted = false;
       setupPanel!.hidden = false;
       studySession!.hidden = true;
-      statsPanel!.hidden = true;
       workspace!.dataset.stage = "setup";
       completeScreen!.hidden = true;
       questionScreen!.hidden = false;
@@ -700,7 +783,6 @@ function updateAvailableCount(): void {
 
     setupPanel!.hidden = false;
     studySession!.hidden = true;
-    statsPanel!.hidden = true;
     workspace!.dataset.stage = "setup";
     fillSubjectFilter();
     clearIdleQuestion();
@@ -715,4 +797,4 @@ function updateAvailableCount(): void {
   }
 }
 
-import "./styles/redesign.css";
+import "./styles/simple.css";
