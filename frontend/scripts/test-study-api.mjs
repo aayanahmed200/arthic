@@ -228,6 +228,22 @@ try {
   await checkHandler(unknown.req, unknown.res);
   assert.equal(unknown.res.code, 404);
 
+  // A whole set prefetches its keys in one request before the first tap.
+  const prefetch = mockRequest("POST", { ids: SAMPLE_QUESTIONS.slice(0, 5).map((question) => question.id) });
+  await checkHandler(prefetch.req, prefetch.res);
+  assert.equal(prefetch.res.code, 200);
+  assert.equal(prefetch.res.body.answers.length, 5);
+  for (const entry of prefetch.res.body.answers) {
+    const question = SAMPLE_QUESTIONS.find((item) => item.id === entry.id);
+    assert.ok(question, entry.id);
+    assert.equal(entry.answer, question.answer, entry.id);
+    assert.ok(entry.explanation, entry.id);
+    assert.equal("questionId" in prefetch.res.body, false, "a prefetch must not look like a marked answer");
+  }
+  const emptyPrefetch = mockRequest("POST", { ids: [] });
+  await checkHandler(emptyPrefetch.req, emptyPrefetch.res);
+  assert.equal(emptyPrefetch.res.code, 400);
+
   const wrongMethod = mockRequest("GET", {});
   await checkHandler(wrongMethod.req, wrongMethod.res);
   assert.equal(wrongMethod.res.code, 405);

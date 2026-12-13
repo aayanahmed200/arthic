@@ -40,7 +40,7 @@ async function prefetchKeys(questionList: StudyQuestionPrompt[]): Promise<void> 
   if (!ids.length) return;
 
   try {
-    const response = await fetch("/api/study/answers", {
+    const response = await fetch("/api/study/check", {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
       credentials: "same-origin",

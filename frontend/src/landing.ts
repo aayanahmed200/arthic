@@ -190,7 +190,7 @@ if (homeCard) {
   const prefetchKey = async (questionId: string): Promise<void> => {
     if (!questionId || keyCache.has(questionId)) return;
     try {
-      const response = await fetch("/api/study/answers", {
+      const response = await fetch("/api/study/check", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "same-origin",
