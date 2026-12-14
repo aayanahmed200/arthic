@@ -17,6 +17,7 @@ export default defineConfig({
         method: page("method"),
         privacy: page("privacy"),
         pricing: page("pricing"),
+        signIn: page("signin"),
         studyPreview: page("study-preview"),
         subjects: page("subjects"),
         terms: page("terms"),

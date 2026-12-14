@@ -15,6 +15,7 @@ const HEADER = `<header class="op-header" data-header data-nav>
     </nav>
     <div class="op-actions">
       <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+      <a class="op-btn op-btn--ghost" href="/signin.html" data-signin-link>Sign in</a>
       <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
     </div>
     <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
@@ -28,6 +29,7 @@ const MOBILE_MENU = `<div class="mobile-menu" id="mobile-menu" data-mobile-menu 
   <nav aria-label="Mobile navigation">
     <a href="/" data-mobile-link>Home</a>
     <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/signin.html" data-signin-link>Sign in</a>
     <a href="/subjects.html">Exams</a>
     <a href="/method.html">How it works</a>
     <a href="/pricing.html">Pricing</a>
@@ -50,6 +52,11 @@ export function initReferenceChrome(): void {
   document
     .querySelectorAll<HTMLElement>(".footer-frame, .site-footer, .footer, [data-footer-root]")
     .forEach((footer) => footer.remove());
+
+  // The sign-in page does not link to itself.
+  if (window.location.pathname.replace(/\/$/, "").endsWith("/signin.html")) {
+    document.querySelectorAll("[data-signin-link]").forEach((link) => link.remove());
+  }
 
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute("content", "#f7f6f2");
 

@@ -4631,3 +4631,87 @@ body .waitlist-points__number {
   letter-spacing: 0;
   padding-top: 3px;
 }
+
+
+/* Sign-in page: one card at a time, joined to the hero. The class is on the
+   page body itself, so it joins to `body`, not descends from it. */
+html body.signin-page [hidden] {
+  display: none !important;
+}
+
+
+html body .signin-layout {
+  display: grid;
+  gap: 16px;
+  max-width: 620px;
+  padding-top: 0;
+  padding-bottom: 72px;
+}
+
+
+html body .signin-card {
+  display: grid;
+  gap: 14px;
+  padding: 28px;
+}
+
+
+html body .signin-card :is(.apply-form__section-label, .apply-form__note, .apply-form__status, .signin-card__lead) {
+  margin: 0;
+}
+
+
+html body .signin-card .apply-form__note {
+  color: #4b4f54;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+html body .signin-card__lead {
+  color: #141414;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+
+html body .signin-card__actions,
+html body .signin-card .apply-form__submit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+
+html body .signin-card .apply-form__note a {
+  color: #141414;
+}
+
+
+html body .signin-card strong {
+  color: #141414;
+  font-weight: 700;
+}
+
+
+html body :is([data-signin-status], [data-save-session-status])[data-state="error"] {
+  color: #b3261e;
+}
+
+
+html body :is([data-signin-status], [data-save-session-status])[data-state="ok"] {
+  color: #146b45;
+}
+
+
+@media (max-width: 700px) {
+  html body .signin-layout {
+    padding-top: 0;
+  }
+
+  html body .signin-card {
+    padding: 20px;
+  }
+}

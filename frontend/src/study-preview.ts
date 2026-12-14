@@ -1,5 +1,6 @@
 import type { StudyQuestionPrompt } from "./data/sample-questions";
 import { initCommon } from "./lib/common-init";
+import { readStudentToken, saveCompletedSession } from "./lib/student-session";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
 
@@ -189,6 +190,8 @@ if (root) {
   const completeStats = root.querySelector<HTMLElement>("[data-complete-stats]");
   const reviewList = root.querySelector<HTMLElement>("[data-review-list]");
   const resetButtons = root.querySelectorAll<HTMLButtonElement>("[data-reset-session]");
+  const saveSessionButton = root.querySelector<HTMLButtonElement>("[data-save-session]");
+  const saveSessionStatus = root.querySelector<HTMLElement>("[data-save-session-status]");
 
   const requiredElements = [
     questionScreen, completeScreen, number, topic, prompt, instruction, studySession,
@@ -212,6 +215,9 @@ if (root) {
     let isPreparingQuiz = false;
     let questionIndex = 0;
     let quizStarted = false;
+    // Accounts are closed until the server says otherwise. The save button is
+    // hidden until then, so a student cannot land on a page that cannot help.
+    let accountsOpen = false;
     let pendingOptionKey: string | null = null;
     let questions: StudyQuestionPrompt[] = [];
     const answers = new Map<string, StudyAnswer>();
@@ -559,10 +565,101 @@ function updateAvailableCount(): void {
       renderQuestion(true);
     }
 
+    function sessionSubject(): string {
+      if (activeSubject && activeSubject !== "ALL") return activeSubject;
+      const codes = [...new Set(questions.map(displaySubjectCode))];
+      return codes.length === 1 ? codes[0] : "MIXED";
+    }
+
+    function setSaveNote(message: string, state: "info" | "ok" | "error" = "info"): void {
+      if (!saveSessionStatus) return;
+      saveSessionStatus.textContent = message;
+      saveSessionStatus.dataset.state = state;
+    }
+
+    /** The button asks for a sign-in when there is none, and saves when there is. */
+    function updateSaveAction(): void {
+      if (!saveSessionButton) return;
+      if (!accountsOpen) {
+        saveSessionButton.hidden = true;
+        setSaveNote("");
+        return;
+      }
+      saveSessionButton.hidden = false;
+      saveSessionButton.textContent = readStudentToken() ? "Save this session" : "Sign in to save this session";
+      saveSessionButton.disabled = false;
+    }
+
+    async function loadAccountStatus(): Promise<void> {
+      try {
+        const response = await fetch("/api/student/status", {
+          headers: { Accept: "application/json" },
+          credentials: "same-origin",
+        });
+        if (!response.ok) return;
+        const payload = await response.json() as { accountsOpen?: unknown };
+        accountsOpen = payload.accountsOpen === true;
+      } catch {
+        // No answer means closed: nothing is offered that cannot work.
+        accountsOpen = false;
+      }
+      updateSaveAction();
+    }
+
+    async function saveSession(): Promise<void> {
+      if (!saveSessionButton || !accountsOpen) return;
+      const counts = getCounts();
+      if (!counts.answered) {
+        setSaveNote("Answer one question before you save this session.", "error");
+        return;
+      }
+      if (!readStudentToken()) {
+        window.location.assign("/signin.html");
+        return;
+      }
+
+      const picked = questions
+        .map((question) => ({ question, answer: answers.get(question.id) }))
+        .filter((entry): entry is { question: StudyQuestionPrompt; answer: StudyAnswer } =>
+          Boolean(entry.answer));
+
+      saveSessionButton.disabled = true;
+      setSaveNote("Saving this session…");
+      const result = await saveCompletedSession({
+        examCode: activeExam,
+        subjectCode: sessionSubject(),
+        // Only what was picked goes up. The server works out the score.
+        answers: picked.map((entry) => ({
+          questionId: entry.question.id,
+          selectedOption: entry.answer.selected,
+        })),
+      });
+
+      if (result.ok) {
+        saveSessionButton.textContent = "Session saved";
+        setSaveNote("Saved to your practice history.", "ok");
+        track("practice_save", { exam: activeExam, answered: picked.length });
+        return;
+      }
+
+      if (result.code === "signed-out") {
+        updateSaveAction();
+        setSaveNote(result.error, "error");
+        return;
+      }
+
+      saveSessionButton.disabled = false;
+      setSaveNote(result.error, "error");
+    }
+
+    saveSessionButton?.addEventListener("click", () => { void saveSession(); });
+
     function showComplete(): void {
       if (isSubmitting || !questions.length) return;
       questionScreen!.hidden = true;
       completeScreen!.hidden = false;
+      setSaveNote("");
+      updateSaveAction();
       const counts = getCounts();
       track("practice_finish", { answered: counts.answered, total: counts.total });
       const percent = counts.answered ? Math.round((counts.correct / counts.answered) * 100) : 0;
@@ -756,6 +853,8 @@ function updateAvailableCount(): void {
       questionIndex = 0;
       completeScreen!.hidden = true;
       questionScreen!.hidden = false;
+      setSaveNote("");
+      updateSaveAction();
       renderQuestion(true);
     }));
 
@@ -790,6 +889,7 @@ function updateAvailableCount(): void {
     else setQuizStatus("Choose an exam board to see matching questions.");
     updateProgress();
     refreshBankCounts();
+    void loadAccountStatus();
     void QUESTION_FEED_READY.then(() => {
       refreshBankCounts();
       fillSubjectFilter();

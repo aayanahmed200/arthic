@@ -17,9 +17,9 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
     // The switch is a deployment flag, so the closed state is the default and
     // the saved-session endpoints answer the same question the same way.
     accountsOpen: isWorkspaceOpen(),
-    signInEnabled: false,
+    signInEnabled: isWorkspaceOpen(),
     reason: isWorkspaceOpen()
-      ? "Accounts are open on the server. The sign-in page is still being built."
+      ? "Accounts are open. Sign in with the link we email you."
       : "Student accounts remain closed while sign-up, account recovery, age-appropriate consent and student privacy controls are prepared.",
   });
 }
