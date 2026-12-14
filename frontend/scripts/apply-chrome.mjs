@@ -15,6 +15,7 @@ const HEADER = `<header class="op-header" data-header data-nav>
     </nav>
     <div class="op-actions">
       <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+      <a class="op-btn op-btn--ghost" href="/signin.html" data-signin-link>Sign in</a>
       <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
     </div>
     <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
@@ -28,6 +29,7 @@ const MENU = `<div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mo
   <nav aria-label="Mobile navigation">
     <a href="/" data-mobile-link>Home</a>
     <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/signin.html" data-signin-link>Sign in</a>
     <a href="/subjects.html">Exams</a>
     <a href="/method.html">How it works</a>
     <a href="/pricing.html">Pricing</a>

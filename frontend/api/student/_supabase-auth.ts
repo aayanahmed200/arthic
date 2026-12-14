@@ -30,7 +30,7 @@ function bearerToken(req: VercelRequest): string | null {
   return match?.[1] ?? null;
 }
 
-function providerBaseUrl(): URL | null {
+export function supabaseBaseUrl(): URL | null {
   const raw = process.env.SUPABASE_URL?.trim();
   if (!raw) return null;
 
@@ -46,8 +46,12 @@ function providerBaseUrl(): URL | null {
   }
 }
 
+export function supabasePublishableKey(): string {
+  return process.env.SUPABASE_PUBLISHABLE_KEY?.trim() ?? "";
+}
+
 export function isSupabaseAuthConfigured(): boolean {
-  return Boolean(providerBaseUrl() && process.env.SUPABASE_PUBLISHABLE_KEY?.trim());
+  return Boolean(supabaseBaseUrl() && supabasePublishableKey());
 }
 
 function displayName(metadata: unknown): string {
@@ -73,8 +77,8 @@ export async function authenticateStudent(req: VercelRequest): Promise<StudentAu
     };
   }
 
-  const baseUrl = providerBaseUrl();
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY?.trim();
+  const baseUrl = supabaseBaseUrl();
+  const publishableKey = supabasePublishableKey();
 
   if (!baseUrl || !publishableKey) {
     return {

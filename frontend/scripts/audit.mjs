@@ -39,7 +39,7 @@ function checkAdminIsNotPublished(dist) {
 }
 
 const pages = [
-  "index.html", "study-preview.html", "subjects.html", "pricing.html",
+  "index.html", "study-preview.html", "signin.html", "subjects.html", "pricing.html",
   "method.html", "careers.html", "waitlist.html", "apply.html",
   "404.html", "terms.html", "privacy.html", "cookies.html",
 ];

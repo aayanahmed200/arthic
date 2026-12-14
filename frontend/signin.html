@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<script>document.documentElement.setAttribute("data-theme", "light");</script>
+<title>Sign in | Arthic</title>
+<meta name="description" content="Sign in to Arthic with your email address. We send you a link that keeps your practice sessions in one place." />
+<meta name="theme-color" content="#f7f6f2" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="canonical" href="https://www.arthic.tech/signin.html" />
+<meta property="og:type" content="website" /><meta property="og:site_name" content="Arthic" /><meta property="og:title" content="Sign in | Arthic" /><meta property="og:description" content="Sign in to Arthic with your email address." /><meta property="og:image" content="https://www.arthic.tech/og-image.png" /><meta property="og:url" content="https://www.arthic.tech/signin.html" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Sign in | Arthic" /><meta name="twitter:description" content="Sign in to Arthic with your email address." /><meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon-512.png" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+<body class="content-page signin-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="op-header" data-header data-nav>
+  <div class="op-header__inner">
+    <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+    <nav class="op-nav" aria-label="Primary navigation">
+      <a href="/subjects.html" data-nav-link>Exams</a>
+      <a href="/method.html" data-nav-link>How it works</a>
+      <a href="/pricing.html" data-nav-link>Pricing</a>
+      <a href="/careers.html" data-nav-link>Careers</a>
+    </nav>
+    <div class="op-actions">
+      <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
+      <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
+    </div>
+    <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+      aria-label="Open menu" data-menu-toggle data-nav-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mobile-nav hidden aria-hidden="true">
+  <nav aria-label="Mobile navigation">
+    <a href="/" data-mobile-link>Home</a>
+    <a href="/study-preview.html" data-mobile-link>Practice</a>
+    <a href="/subjects.html">Exams</a>
+    <a href="/method.html">How it works</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/careers.html">Careers</a>
+    <a href="/waitlist.html">Join waitlist</a>
+  </nav>
+</div>
+
+<main id="main" class="content-main" data-signin>
+  <section class="content-hero content-container" id="top">
+    <div class="content-hero__topline"><span>Student accounts</span><span>Email sign-in</span></div>
+    <h1>Sign in.</h1>
+    <p class="content-hero__lede">Type your email address. We send you a link. Open it on this device and your practice sessions stay in one place.</p>
+  </section>
+
+  <section class="content-container signin-layout">
+    <form class="apply-form signin-card" data-signin-form novalidate hidden>
+      <p class="apply-form__section-label">Your email</p>
+      <div class="apply-form__field">
+        <label for="signin-email">Email address</label>
+        <input class="field" type="email" id="signin-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required data-signin-email />
+      </div>
+      <div class="apply-form__submit">
+        <button class="home-button" type="submit" data-signin-submit>Email me a link <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="apply-form__status" data-signin-status role="status" aria-live="polite"></p>
+      <p class="apply-form__note">We use your email to sign you in and to keep your practice history. Read the <a href="/privacy.html">privacy policy</a> for the details.</p>
+    </form>
+
+    <div class="apply-form signin-card" data-signin-closed hidden>
+      <p class="apply-form__section-label">Accounts</p>
+      <p class="signin-card__lead">Student accounts are not open yet.</p>
+      <p class="apply-form__note">Join the waitlist and we will email you when they open.</p>
+      <div class="signin-card__actions">
+        <a class="study-action" href="/waitlist.html">Join the waitlist</a>
+      </div>
+    </div>
+
+    <div class="apply-form signin-card" data-signin-signedin hidden>
+      <p class="apply-form__section-label">Signed in</p>
+      <p class="signin-card__lead">You are signed in as <strong data-signin-email-label>your account</strong>.</p>
+      <p class="apply-form__note">A finished practice session saves to this account when you select “Save this session”.</p>
+      <div class="signin-card__actions">
+        <a class="study-action" data-signin-continue href="/study-preview.html">Go to practice <span aria-hidden="true">↗</span></a>
+        <button class="study-action study-action--secondary" type="button" data-signin-signout>Sign out</button>
+      </div>
+    </div>
+
+    <noscript><p class="apply-form__note">Sign-in needs JavaScript. Turn it on, then reload the page.</p></noscript>
+  </section>
+</main>
+
+<script type="module" src="/src/signin.ts"></script>
+</body></html>
