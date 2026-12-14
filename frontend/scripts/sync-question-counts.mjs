@@ -40,9 +40,13 @@ try {
     const file = path.join(root, page);
     const before = readFileSync(file, "utf8");
     const after = before
-      .replace(/\b\d{1,3}(?:,\d{3})+(?= questions?\.?<\/)/g, format(total))
+      .replace(/\b\d{1,3}(?:,\d{3})+(?= questions?)/g, format(total))
       .replace(/data-bank-total>\s*[\d,]+/g, `data-bank-total>${format(total)}`)
-      .replace(/\b\d{3}(?= for each exam)/g, String(perExam));
+      .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>original questions)/g, `$1${format(total)}`)
+      .replace(/(<strong>)\d+(?=<\/strong>\s*<span>questions per exam)/g, `$1${perExam}`)
+      .replace(/\b\d{3}(?= for each exam)/g, String(perExam))
+      .replace(/\b\d{3}(?= questions in each exam track)/g, String(perExam))
+      .replace(/(data-home-counter>01 \/ )\d+/g, `$1${perExam}`);
     if (after !== before) {
       writeFileSync(file, after);
       changed += 1;
