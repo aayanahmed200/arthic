@@ -44,8 +44,8 @@ function mockRequest(method, authorization) {
 }
 
 try {
-  const me = (await server.ssrLoadModule("/api/student/me.ts")).default;
-  const status = (await server.ssrLoadModule("/api/student/status.ts")).default;
+  const me = (await server.ssrLoadModule("/api/student/_me.ts")).default;
+  const status = (await server.ssrLoadModule("/api/student/_status.ts")).default;
 
   delete process.env.SUPABASE_URL;
   delete process.env.SUPABASE_PUBLISHABLE_KEY;
