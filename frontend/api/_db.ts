@@ -65,6 +65,9 @@ async function getClient(): Promise<Client> {
     }
     const next = new Client({
       connectionString,
+      // A host that never answers must fail, not hang. Without this the driver
+      // waits forever, and a build step or a request stalls with it.
+      connectionTimeoutMillis: 10000,
       // Always verify the database certificate. A deployment with an
       // invalid/untrusted certificate should fail closed rather than
       // silently accepting a possible man-in-the-middle connection.
