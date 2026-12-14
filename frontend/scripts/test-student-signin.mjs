@@ -47,7 +47,7 @@ function mockRequest(method, { body, host = "www.arthic.tech" } = {}) {
 
 try {
   const { checkSigninEmail, signinRedirect } = await server.ssrLoadModule("/api/student/_signin.ts");
-  const signin = (await server.ssrLoadModule("/api/student/signin.ts")).default;
+  const signin = (await server.ssrLoadModule("/api/student/_signin-route.ts")).default;
 
   // The email check: one place, one answer.
   assert.deepEqual(checkSigninEmail("  Student@Example.COM "), { ok: true, email: "student@example.com" });
@@ -120,6 +120,19 @@ try {
   await signin(throttled.req, throttled.res);
   assert.equal(throttled.res.code, 429);
   assert.equal(throttled.res.body.code, "too-many");
+
+  // The four student routes share one function, so each action must reach its own handler.
+  const router = (await server.ssrLoadModule("/api/student/[action].ts")).default;
+  for (const action of ["me", "status", "sessions", "signin"]) {
+    const routed = mockRequest("GET");
+    routed.req.query = { action };
+    await router(routed.req, routed.res);
+    assert.notEqual(routed.res.code, 404, action + " reaches its handler");
+  }
+  const unknown = mockRequest("GET");
+  unknown.req.query = { action: "nope" };
+  await router(unknown.req, unknown.res);
+  assert.equal(unknown.res.code, 404);
 
   console.log("Sign-in tests passed:");
   console.log("- a malformed address is refused before any email is sent");

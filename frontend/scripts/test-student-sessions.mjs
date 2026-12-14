@@ -51,7 +51,7 @@ function mockRequest(method, { authorization, body } = {}) {
 try {
   const { parseSessionDraft, isWorkspaceOpen } = await server.ssrLoadModule("/api/student/_workspace.ts");
   const { SAMPLE_QUESTIONS } = await server.ssrLoadModule("/api/study/_sample-content.ts");
-  const sessionsEndpoint = (await server.ssrLoadModule("/api/student/sessions.ts")).default;
+  const sessionsEndpoint = (await server.ssrLoadModule("/api/student/_sessions.ts")).default;
 
   const bank = new Map(SAMPLE_QUESTIONS.map((question) => [question.id, question]));
   const lcat = SAMPLE_QUESTIONS.find((question) => question.examCode === "LCAT");
