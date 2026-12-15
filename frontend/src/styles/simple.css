@@ -373,7 +373,7 @@ html body :is(.op-btn--lg, .oneprep-button--large) {
 
 /* ---------- hero ---------- */
 
-html body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro, .not-found-document) {
+html body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
   display: block;
   padding: 56px 0 40px;
   margin: 0;
@@ -393,7 +393,7 @@ html body .op-hero > .op-wrap:first-child {
 }
 
 
-html body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1, .entry__title, .not-found-copy h1) {
+html body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1, .entry__title) {
   font-size: clamp(30px, 3.6vw, 44px);
   font-weight: 600;
   line-height: 1.15;
@@ -462,7 +462,7 @@ html body .op-stage {
 
 /* ---------- plain cards ---------- */
 
-html body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .not-found-card, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside) {
+html body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside) {
   background: #ffffff;
   border: 1px solid var(--plain-line);
   border-radius: 8px;
@@ -1065,33 +1065,6 @@ html body .study-question__text {
   color: var(--plain-ink);
   font-size: 19px;
   line-height: 1.5;
-}
-
-
-/* ---------- 404 ---------- */
-
-html body .not-found-document {
-  display: block;
-  padding: 80px 0;
-}
-
-
-html body .not-found-card {
-  border: 0;
-  padding: 0;
-}
-
-
-html body .not-found-code {
-  color: var(--plain-muted);
-  font-size: 14px;
-}
-
-
-html body .not-found-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
 }
 
 
@@ -1857,22 +1830,6 @@ html body .apply-form__status,
 html body .waitlist-form__status {
   font-size: 14px;
   color: var(--plain-ink-soft);
-}
-
-
-/* ---------- 404 ---------- */
-
-html body :is(.not-found-page, .not-found-document) {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 72px 0;
-}
-
-
-html body .not-found-code {
-  font-size: 14px;
-  color: var(--plain-muted);
-  margin: 0 0 8px;
 }
 
 
@@ -3078,7 +3035,7 @@ body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subher
   text-align: center;
 }
 
-body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1, .not-found-copy h1) {
+body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1) {
   max-width: 18ch;
   margin: 0 auto 22px;
   font-size: clamp(36px, 5.4vw, 68px);
@@ -3093,7 +3050,7 @@ body :is(.op-hero__lede, .content-hero__lede, .oneprep-lede, .method-hero__lede,
   color: var(--b-ink-soft);
 }
 
-body :is(.op-hero__actions, .content-hero__actions, .not-found-actions) {
+body :is(.op-hero__actions, .content-hero__actions) {
   display: flex;
   justify-content: center;
   gap: 16px;
@@ -3135,7 +3092,7 @@ body .op-hero__panel {
 
 /* ---------- cards ---------- */
 
-body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .not-found-card, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .study-rail, .study-session, .study-feedback, .oneprep-route-strip a) {
+body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .study-rail, .study-session, .study-feedback, .oneprep-route-strip a) {
   background: var(--b-card);
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
@@ -4196,11 +4153,6 @@ body :is(.oneprep-button, .home-button, .op-btn, .btn) > span[aria-hidden="true"
 /* The note under the submit button reads as a paragraph, not a clipped line. */
 body .apply-form__note {
   flex: 1 1 100%;
-}
-
-/* The 404 card keeps the same inner space as every other card. */
-body .not-found-card {
-  padding: 32px 24px;
 }
 
 /* A price and its unit each get a line of their own. */
