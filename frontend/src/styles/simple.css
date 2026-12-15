@@ -4715,3 +4715,50 @@ html body .study-intro {
   max-width: 1160px;
   margin: 0 auto;
 }
+
+
+/* The phone menu lists the same five pages and two actions as the bar. */
+@media (max-width: 760px) {
+  body .mobile-menu {
+    background: var(--b-paper);
+    border-bottom: 2px solid var(--b-ink);
+    padding: 12px 24px 20px;
+  }
+
+  body .mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body .mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 46px;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--plain-line);
+  }
+
+  body .mobile-menu nav a:last-child {
+    border-bottom: 0;
+  }
+
+  body .mobile-menu__actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--plain-line);
+  }
+
+  body .mobile-menu__actions .op-btn {
+    flex: 1 1 0;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}

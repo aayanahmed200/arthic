@@ -8,13 +8,13 @@ const HEADER = `<header class="op-header" data-header data-nav>
   <div class="op-header__inner">
     <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
     <nav class="op-nav" aria-label="Primary navigation">
+      <a href="/study-preview.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
       <a href="/method.html" data-nav-link>How it works</a>
       <a href="/pricing.html" data-nav-link>Pricing</a>
       <a href="/careers.html" data-nav-link>Careers</a>
     </nav>
     <div class="op-actions">
-      <a class="op-btn op-btn--ghost" href="/study-preview.html">Practice</a>
       <a class="op-btn op-btn--ghost" href="/signin.html" data-signin-link>Sign in</a>
       <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
     </div>
@@ -27,15 +27,16 @@ const HEADER = `<header class="op-header" data-header data-nav>
 
 const MOBILE_MENU = `<div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mobile-nav hidden aria-hidden="true">
   <nav aria-label="Mobile navigation">
-    <a href="/" data-mobile-link>Home</a>
-    <a href="/study-preview.html" data-mobile-link>Practice</a>
-    <a href="/signin.html" data-signin-link>Sign in</a>
-    <a href="/subjects.html">Exams</a>
-    <a href="/method.html">How it works</a>
-    <a href="/pricing.html">Pricing</a>
-    <a href="/careers.html">Careers</a>
-    <a href="/waitlist.html">Join waitlist</a>
+    <a href="/study-preview.html" data-nav-link>Practice</a>
+    <a href="/subjects.html" data-nav-link>Exams</a>
+    <a href="/method.html" data-nav-link>How it works</a>
+    <a href="/pricing.html" data-nav-link>Pricing</a>
+    <a href="/careers.html" data-nav-link>Careers</a>
   </nav>
+  <div class="mobile-menu__actions">
+    <a class="op-btn op-btn--ghost" href="/signin.html" data-signin-link>Sign in</a>
+    <a class="op-btn op-btn--solid" href="/waitlist.html">Join waitlist</a>
+  </div>
 </div>`;
 
 export function initReferenceChrome(): void {
