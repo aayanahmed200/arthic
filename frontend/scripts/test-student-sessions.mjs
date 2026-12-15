@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import "./offline-network.mjs";
 import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,6 +12,7 @@ const server = await createServer({
   appType: "custom",
 });
 
+const originalError = console.error;
 const originalFetch = globalThis.fetch;
 const saved = {
   url: process.env.SUPABASE_URL,
@@ -49,6 +51,9 @@ function mockRequest(method, { authorization, body } = {}) {
 }
 
 try {
+  // The rate limiter falls back to per-instance counting when the database
+  // is unreachable; that is the path this suite exercises on purpose.
+  console.error = () => {};
   const { parseSessionDraft, isWorkspaceOpen } = await server.ssrLoadModule("/api/student/_workspace.ts");
   const { SAMPLE_QUESTIONS } = await server.ssrLoadModule("/api/study/_sample-content.ts");
   const sessionsEndpoint = (await server.ssrLoadModule("/api/student/_sessions.ts")).default;
@@ -154,6 +159,7 @@ try {
   console.log("- the endpoint stays closed until the flag is set, and needs a signed-in student");
   console.log("- a malformed session is refused before any write");
 } finally {
+  console.error = originalError;
   globalThis.fetch = originalFetch;
   restore("SUPABASE_URL", saved.url);
   restore("SUPABASE_PUBLISHABLE_KEY", saved.key);

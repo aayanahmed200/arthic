@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import "./offline-network.mjs";
 import { createServer } from "vite";
 import { generateAdminPage } from "./build-admin-page.mjs";
 
