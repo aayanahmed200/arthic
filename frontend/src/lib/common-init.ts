@@ -1,7 +1,6 @@
 /**
- * Shared page bootstrap for the standalone Arthic pages.
- * Reference chrome is installed before nav handlers are attached, so the
- * masthead and footer stay identical across routes.
+ * Shared page bootstrap for the standalone Arthic pages. The sign-in link is
+ * removed from the sign-in page before nav handlers are attached.
  */
 import { initReferenceChrome } from "./reference-chrome";
 import { initNav } from "./nav";
