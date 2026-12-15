@@ -1,9 +1,7 @@
-import { initReferenceChrome } from "./lib/reference-chrome";
 import { initHeaderScroll } from "./lib/nav";
 import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 
-initReferenceChrome();
 initHeaderScroll();
 initCustomSelects();
 initTelemetry();
