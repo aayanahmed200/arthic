@@ -4762,3 +4762,345 @@ html body .study-intro {
     font-weight: 600;
   }
 }
+
+/* ---------- page loading motion ---------- */
+
+@keyframes arthic-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes arthic-page-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+html body #main {
+  animation: arthic-page-in 280ms cubic-bezier(0.22, 0.7, 0.3, 1) both;
+}
+
+html body.is-leaving #main {
+  animation: arthic-page-out 160ms ease-in both;
+}
+
+html body.is-leaving {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body #main,
+  html body.is-leaving #main {
+    animation: none;
+  }
+}
+
+/* ---------- brand mark ---------- */
+
+body .op-brand {
+  gap: 8px;
+}
+
+body .op-brand img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+/* Tablet widths keep the five links and two buttons on one line. */
+@media (min-width: 761px) and (max-width: 920px) {
+  body .op-header__inner {
+    gap: 14px;
+  }
+
+  body .op-nav {
+    gap: 18px;
+  }
+
+  body .op-actions {
+    gap: 8px;
+  }
+
+  body .op-brand {
+    gap: 6px;
+    font-size: 22px;
+  }
+
+  body .op-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  body .op-actions .op-btn {
+    padding: 0 14px;
+  }
+}
+
+/* ---------- action links read as buttons ---------- */
+
+body .careers-role .home-button {
+  margin-top: 18px;
+}
+
+body .careers-role__note {
+  margin: 2px 0 0;
+  color: var(--b-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+body .careers-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+
+body .careers-note p {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--b-ink-soft);
+  font-weight: 600;
+}
+
+body .exam-track-card .home-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+body .method-current__copy .home-button {
+  margin-top: 16px;
+}
+
+body .entry__foot .home-button {
+  margin-top: 4px;
+}
+
+/* ---------- custom 404 ---------- */
+
+body .not-found-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.8fr);
+  gap: 40px;
+  align-items: center;
+}
+
+body .not-found-hero__copy {
+  min-width: 0;
+}
+
+body .not-found-hero :is(h1, .content-hero__lede) {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+body .not-found-hero .content-hero__topline {
+  margin-left: 0;
+}
+
+body .not-found-hero .content-hero__actions {
+  justify-content: flex-start;
+}
+
+body .not-found-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 28px 24px 26px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+  text-align: center;
+}
+
+body .not-found-card img {
+  display: block;
+  width: 148px;
+  height: 148px;
+}
+
+body .not-found-card__code {
+  margin: 0;
+  color: var(--b-ink);
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+body .not-found-card__note {
+  margin: 0;
+  color: var(--b-muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  body .not-found-hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  body .not-found-hero :is(h1, .content-hero__lede) {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  body .not-found-hero .content-hero__topline {
+    margin-left: auto;
+  }
+
+  body .not-found-hero .content-hero__actions {
+    justify-content: center;
+  }
+
+  body .not-found-card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  body .not-found-card img {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+/* ---------- long legal pages ---------- */
+
+body .entry__body .legal-tools {
+  margin: 18px 0 0;
+}
+
+body .entry__body .legal-fold {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+
+body .entry__body .legal-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+body .entry__body .legal-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+body .entry__body .legal-fold summary::after {
+  content: "+";
+  flex: none;
+  color: var(--b-ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body .entry__body .legal-fold[open] summary::after {
+  content: "–";
+}
+
+body .entry__body .legal-fold summary h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+body .entry__body .legal-fold summary:hover {
+  border-radius: var(--b-radius);
+  background: var(--b-paper);
+}
+
+body .entry__body .legal-fold summary:focus-visible {
+  outline: 3px solid var(--b-ink);
+  outline-offset: 3px;
+  border-radius: var(--b-radius);
+}
+
+body .entry__body .legal-fold__body {
+  padding: 0 20px 20px;
+}
+
+body .entry__body .legal-fold__body > :first-child {
+  margin-top: 0;
+}
+
+body .entry__body .legal-fold__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Narrow tablets keep the links on one line instead of wrapping a label. */
+body .op-nav a {
+  white-space: nowrap;
+}
+
+@media (min-width: 761px) and (max-width: 810px) {
+  body .op-header__inner {
+    gap: 10px;
+  }
+
+  body .op-brand {
+    gap: 5px;
+    font-size: 20px;
+  }
+
+  body .op-brand img {
+    width: 24px;
+    height: 24px;
+  }
+
+  body .op-nav {
+    gap: 12px;
+  }
+
+  body .op-nav a {
+    font-size: 14px;
+  }
+
+  body .op-actions {
+    gap: 6px;
+  }
+
+  body .op-actions .op-btn {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+}
+
+/* Very narrow phones stack the card buttons so no card is wider than the screen. */
+@media (max-width: 350px) {
+  body :is(.exam-track-grid, .pricing-plan-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body :is(.exam-track-card, .pricing-plan) {
+    min-width: 0;
+  }
+
+  body :is(.exam-track-card .home-button, .pricing-plan .oneprep-button) {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    white-space: normal;
+    text-align: left;
+  }
+}
