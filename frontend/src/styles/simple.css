@@ -462,7 +462,7 @@ html body .op-stage {
 
 /* ---------- plain cards ---------- */
 
-html body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside) {
+html body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .career-intro__aside) {
   background: #ffffff;
   border: 1px solid var(--plain-line);
   border-radius: 8px;
@@ -3092,7 +3092,7 @@ body .op-hero__panel {
 
 /* ---------- cards ---------- */
 
-body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .study-rail, .study-session, .study-feedback, .oneprep-route-strip a) {
+body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .career-intro__aside, .study-rail, .study-session, .study-feedback, .oneprep-route-strip a) {
   background: var(--b-card);
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
@@ -4250,8 +4250,14 @@ body .pricing-intro__copy {
   margin: 0 0 20px;
 }
 
+body .career-intro__copy {
+  margin: 0 0 20px;
+}
+
 body .pricing-intro__aside-label,
-body .pricing-intro__aside-foot {
+body .pricing-intro__aside-foot,
+body .career-intro__aside-label,
+body .career-intro__aside-caption {
   display: block;
   color: var(--b-muted);
   font-size: 12px;
@@ -4259,7 +4265,7 @@ body .pricing-intro__aside-foot {
   letter-spacing: 0.06em;
 }
 
-body .pricing-intro__aside strong {
+body :is(.pricing-intro__aside, .career-intro__aside) strong {
   display: block;
   margin: 6px 0;
   font-size: 20px;
@@ -4268,7 +4274,7 @@ body .pricing-intro__aside strong {
   color: var(--b-ink);
 }
 
-body .pricing-intro__aside p {
+body :is(.pricing-intro__aside, .career-intro__aside) p {
   margin: 0 0 8px;
   color: var(--b-ink-soft);
   font-size: 14px;
@@ -4410,6 +4416,27 @@ body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subher
   }
 
   body .pricing-intro__copy {
+    margin: 0;
+  }
+
+  body .career-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  body .career-intro :is(h1, .content-hero__lede) {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  body .career-intro .content-hero__topline {
+    margin-left: 0;
+  }
+
+  body .career-intro__copy {
     margin: 0;
   }
 }
@@ -4679,4 +4706,12 @@ html body .apply-layout {
 /* The note under the planned list keeps the same gap as the cards above it. */
 html body .method-note {
   margin: 16px 0 0;
+}
+
+
+/* The practice intro sits in the same centred column as the practice workspace. */
+html body .study-intro {
+  width: min(1160px, calc(100% - 48px));
+  max-width: 1160px;
+  margin: 0 auto;
 }
