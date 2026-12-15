@@ -1,7 +1,9 @@
 import { initHeaderScroll } from "./lib/nav";
 import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
+import { initPageTransitions } from "./lib/page-transition";
 
+initPageTransitions();
 initHeaderScroll();
 initCustomSelects();
 initTelemetry();
@@ -23,18 +25,18 @@ if (menuToggle && mobileMenu) {
     if (restoreFocus) menuToggle.focus();
   };
 
-  const openMenu = () => {
+  const openMenu = (focusFirst: boolean) => {
     mobileMenu.hidden = false;
     mobileMenu.setAttribute("aria-hidden", "false");
     menuToggle.setAttribute("aria-expanded", "true");
     menuToggle.setAttribute("aria-label", "Close menu");
     document.body.style.overflow = "hidden";
-    menuLinks[0]?.focus();
+    if (focusFirst) menuLinks[0]?.focus();
   };
 
-  menuToggle.addEventListener("click", () => {
+  menuToggle.addEventListener("click", event => {
     if (isOpen()) closeMenu(true);
-    else openMenu();
+    else openMenu(event.detail === 0);
   });
 
   menuLinks.forEach((link) => link.addEventListener("click", () => closeMenu(false)));

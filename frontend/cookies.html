@@ -9,7 +9,10 @@
 <meta name="description" content="What arthic.tech actually stores in your browser, in plain language — and it's less than you'd think." />
 <meta name="theme-color" content="#f7f6f2" />
 
-<link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
 <link rel="canonical" href="https://www.arthic.tech/cookies.html" />
 
 <meta property="og:type" content="website" />
@@ -22,9 +25,6 @@
 <meta name="twitter:title" content="Cookies and browser storage | Arthic" />
 <meta name="twitter:description" content="What arthic.tech actually stores in your browser, in plain language — and it's less than you'd think." />
 <meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/icon-512.png" />
-<link rel="manifest" href="/site.webmanifest" />
 </head>
 <body class="content-page legal-page">
 
@@ -33,7 +33,7 @@
 
 <header class="op-header" data-header data-nav>
   <div class="op-header__inner">
-    <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+    <a class="op-brand" href="/" aria-label="Arthic home"><img src="/arthic-rock-a.svg" alt="" width="30" height="30" /><span>Arthic</span></a>
     <nav class="op-nav" aria-label="Primary navigation">
       <a href="/study-preview.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
@@ -83,27 +83,52 @@
         rather than padding it out to look more official.
       </p>
 
-      <h2>1. browser storage</h2><p>The current public site does not save a theme preference or a student profile in localStorage. The sample study preview keeps the active question and answer feedback in the page while you use it; that temporary practice state resets when the page is reloaded. It is not a saved student account or a persistent study history.</p>
+      <div class="legal-tools"><button class="home-button home-button--secondary" type="button" data-legal-toggle>Open all sections</button></div>
 
-      <h2>2. analytics and advertising</h2><p>The site measures its own usage without cookies. A small beacon posts event names — page viewed, form started, form completed, practice question checked, server error — to /api/track, which counts them in Arthic's own database. It sets no cookie, writes nothing to localStorage, and keeps no identifier for the visitor or device, so there is nothing to accept or refuse. There are no advertising or retargeting pixels and no third-party trackers. Those counts are kept for 90 days. There is no live student login or account session on the public site. If future account or platform features require additional browser storage, this page will be updated to explain what is used and why before those features are introduced.</p>
+      <details class="legal-fold">
+        <summary><h2>1. browser storage</h2></summary>
+        <div class="legal-fold__body">
+          <p>The current public site does not save a theme preference or a student profile in localStorage. The sample study preview keeps the active question and answer feedback in the page while you use it; that temporary practice state resets when the page is reloaded. It is not a saved student account or a persistent study history.</p>
+        </div>
+      </details>
 
-      <h2>3. external font requests</h2><p>Arthic loads the Inter and Lilita One typefaces from Google Fonts. Your browser requests the font files from Google, which may receive your IP address and basic browser request information needed to deliver them. This request provides the site's typefaces; Arthic does not use it for advertising or analytics. The old floating support-chat widget is not part of the current site.</p>
+      <details class="legal-fold">
+        <summary><h2>2. analytics and advertising</h2></summary>
+        <div class="legal-fold__body">
+          <p>The site measures its own usage without cookies. A small beacon posts event names — page viewed, form started, form completed, practice question checked, server error — to /api/track, which counts them in Arthic's own database. It sets no cookie, writes nothing to localStorage, and keeps no identifier for the visitor or device, so there is nothing to accept or refuse. There are no advertising or retargeting pixels and no third-party trackers. Those counts are kept for 90 days. There is no live student login or account session on the public site. If future account or platform features require additional browser storage, this page will be updated to explain what is used and why before those features are introduced.</p>
+        </div>
+      </details>
 
-      <h2>4. the waitlist and job applications</h2>
-      <p>
+      <details class="legal-fold">
+        <summary><h2>3. third-party requests</h2></summary>
+        <div class="legal-fold__body">
+          <p>Arthic serves its typefaces from this site, so opening a page makes no font request to Google Fonts or any other third party. Hosting and database services used by the waitlist and applications are described in the privacy policy.</p>
+        </div>
+      </details>
+
+      <details class="legal-fold">
+        <summary><h2>4. the waitlist and job applications</h2></summary>
+        <div class="legal-fold__body">
+          <p>
         Submitting the waitlist form or a job application sends that information to Arthic's own
         servers to act on it (see the <a href="/privacy.html" class="hover-underline">privacy
         policy</a> for what happens to it there) — that's a direct request you make by submitting
         a form, not a cookie or browser-storage mechanism, so it isn't covered by this page.
       </p>
+        </div>
+      </details>
 
-      <h2>5. questions</h2>
-      <p>
+      <details class="legal-fold">
+        <summary><h2>5. questions</h2></summary>
+        <div class="legal-fold__body">
+          <p>
         If something on this page stops being accurate — because Arthic adds a feature that
         changes any of this — we'll update it rather than leave a stale policy up. In the
         meantime, if anything here is unclear, email
         <a href="mailto:hello@arthic.tech" class="hover-underline">hello@arthic.tech</a>.
       </p>
+        </div>
+      </details>
     </div>
   </article>
 </main>

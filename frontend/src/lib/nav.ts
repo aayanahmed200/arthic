@@ -114,7 +114,7 @@ function initMobileMenu(
     if (restoreFocus) toggle.focus();
   };
 
-  const open = () => {
+  const open = (focusFirst: boolean) => {
     panel.hidden = false;
     panel.inert = false;
     panel.setAttribute("aria-hidden", "false");
@@ -124,15 +124,16 @@ function initMobileMenu(
     if (label) label.textContent = "Close menu";
     document.body.style.overflow = "hidden";
 
+    if (!focusFirst) return;
     window.requestAnimationFrame(() => {
       if (!panel.classList.contains("is-open")) return;
       getFocusableItems()[0]?.focus();
     });
   };
 
-  toggle.addEventListener("click", () => {
+  toggle.addEventListener("click", event => {
     if (panel.classList.contains("is-open")) close(true);
-    else open();
+    else open(event.detail === 0);
   });
 
   panel.querySelectorAll("a").forEach((link) => {

@@ -10,14 +10,15 @@
   <title>404 — Page not found | Arthic</title>
   <meta name="description" content="This page could not be found. Return to Arthic and continue exploring exam practice." />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
 </head>
 <body class="content-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="op-header" data-header data-nav>
   <div class="op-header__inner">
-    <a class="op-brand" href="/" aria-label="Arthic home">Arthic</a>
+    <a class="op-brand" href="/" aria-label="Arthic home"><img src="/arthic-rock-a.svg" alt="" width="30" height="30" /><span>Arthic</span></a>
     <nav class="op-nav" aria-label="Primary navigation">
       <a href="/study-preview.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
@@ -49,13 +50,20 @@
   </div>
 </div>
   <main id="main" class="content-main">
-    <section class="content-hero content-container" id="top" aria-labelledby="not-found-heading">
-      <div class="content-hero__topline"><span>Arthic</span><span>Page not found</span><span aria-hidden="true">404</span></div>
-      <h1 id="not-found-heading">This page isn't here.</h1>
-      <p class="content-hero__lede">A link may be out of date, or the address may have a typo. Go back to the home page or open practice.</p>
-      <div class="content-hero__actions">
-        <a class="home-button" href="/">Back to home <span aria-hidden="true">↗</span></a>
-        <a class="home-button home-button--secondary" href="/study-preview.html">Go to practice</a>
+    <section class="content-hero content-container not-found-hero" id="top" aria-labelledby="not-found-heading">
+      <div class="not-found-hero__copy">
+        <div class="content-hero__topline"><span>Arthic</span><span>Page not found</span><span aria-hidden="true">404</span></div>
+        <h1 id="not-found-heading">This page isn't here.</h1>
+        <p class="content-hero__lede">A link may be out of date, or the address may have a typo. Go back to the home page or open practice.</p>
+        <div class="content-hero__actions">
+          <a class="home-button" href="/">Back to home <span aria-hidden="true">↗</span></a>
+          <a class="home-button home-button--secondary" href="/study-preview.html">Go to practice</a>
+        </div>
+      </div>
+      <div class="not-found-card" aria-hidden="true">
+        <img src="/arthic-rock-a.svg" alt="" width="148" height="148" />
+        <p class="not-found-card__code">404</p>
+        <p class="not-found-card__note">This page rolled away.</p>
       </div>
     </section>
   </main>
