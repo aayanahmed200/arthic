@@ -4715,3 +4715,16 @@ html body :is([data-signin-status], [data-save-session-status])[data-state="ok"]
     padding: 20px;
   }
 }
+
+
+/* The application role card and form are separate cards, not one block. */
+html body .apply-layout {
+  display: grid;
+  gap: 20px;
+}
+
+
+/* The note under the planned list keeps the same gap as the cards above it. */
+html body .method-note {
+  margin: 16px 0 0;
+}
