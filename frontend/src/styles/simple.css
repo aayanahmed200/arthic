@@ -4717,7 +4717,7 @@ html body .study-intro {
 }
 
 
-/* The phone menu lists the same five pages and two actions as the bar. */
+/* The phone menu lists the same five pages and one action as the bar. */
 @media (max-width: 760px) {
   body .mobile-menu {
     background: var(--b-paper);
@@ -4801,8 +4801,8 @@ body .op-brand {
 
 body .op-brand img {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   flex: none;
 }
 
@@ -4820,14 +4820,9 @@ body .op-brand img {
     gap: 8px;
   }
 
-  body .op-brand {
-    gap: 6px;
-    font-size: 22px;
-  }
-
   body .op-brand img {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
   }
 
   body .op-actions .op-btn {
@@ -5048,41 +5043,23 @@ body .entry__body .legal-fold__body > :last-child {
   margin-bottom: 0;
 }
 
-/* Narrow tablets keep the links on one line instead of wrapping a label. */
+/* Menu labels stay on one line at every width. */
 body .op-nav a {
   white-space: nowrap;
 }
 
-@media (min-width: 761px) and (max-width: 810px) {
-  body .op-header__inner {
-    gap: 10px;
+/* The phone menu scrolls on short screens instead of cutting off the button. */
+@media (max-width: 760px) {
+  body .mobile-menu {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
 
-  body .op-brand {
-    gap: 5px;
-    font-size: 20px;
-  }
-
-  body .op-brand img {
-    width: 24px;
-    height: 24px;
-  }
-
-  body .op-nav {
-    gap: 12px;
-  }
-
-  body .op-nav a {
-    font-size: 14px;
-  }
-
-  body .op-actions {
-    gap: 6px;
-  }
-
-  body .op-actions .op-btn {
-    padding: 0 11px;
-    font-size: 13px;
+  body .mobile-menu__actions .op-btn {
+    flex: 1 1 100%;
   }
 }
 
