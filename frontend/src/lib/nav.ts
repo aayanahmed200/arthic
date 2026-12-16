@@ -1,22 +1,14 @@
-/** The masthead hides on the way down and returns on the way up. */
-export function initHeaderScroll(): void {
-  initScrollState(document.querySelector<HTMLElement>("[data-nav]"));
-}
-
 /**
- * Nav chrome: background-on-scroll, mobile menu, active-section tracking.
+ * Nav chrome: hide-on-scroll header, mobile menu, active-page links.
  */
 export function initNav(): void {
   const header = document.querySelector<HTMLElement>("[data-nav]");
   const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
-  const toggleLabel = document.querySelector<HTMLElement>("[data-nav-toggle-label]");
   const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
 
   initScrollState(header);
-  initImagePlaceholders();
-  initMobileMenu(toggle, toggleLabel, mobileNav);
+  initMobileMenu(toggle, mobileNav);
   initActiveNavByPath();
-  initYear();
 }
 
 /**
@@ -31,7 +23,7 @@ export function initNav(): void {
  */
 function initActiveNavByPath(): void {
   const current = normalizePath(window.location.pathname);
-  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link], [data-mobile-link]");
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
 
   links.forEach((link) => {
     const url = new URL(link.href, window.location.origin);
@@ -41,14 +33,6 @@ function initActiveNavByPath(): void {
     if (isCurrentPage) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-
-  const homeMark = document.querySelector<HTMLAnchorElement>(".site-header .brand");
-  if (homeMark) {
-    const isHome = current === "/";
-    homeMark.classList.toggle("is-active", isHome);
-    if (isHome) homeMark.setAttribute("aria-current", "page");
-    else homeMark.removeAttribute("aria-current");
-  }
 }
 
 function normalizePath(pathname: string): string {
@@ -81,11 +65,7 @@ function initScrollState(header: HTMLElement | null): void {
   window.addEventListener("resize", update);
 }
 
-function initMobileMenu(
-  toggle: HTMLButtonElement | null,
-  label: HTMLElement | null,
-  panel: HTMLElement | null,
-): void {
+function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | null): void {
   if (!toggle || !panel) return;
 
   panel.setAttribute("role", "dialog");
@@ -109,7 +89,6 @@ function initMobileMenu(
     panel.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
-    if (label) label.textContent = "Open menu";
     document.body.style.removeProperty("overflow");
     if (restoreFocus) toggle.focus();
   };
@@ -121,7 +100,6 @@ function initMobileMenu(
     panel.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
-    if (label) label.textContent = "Close menu";
     document.body.style.overflow = "hidden";
 
     if (!focusFirst) return;
@@ -138,6 +116,11 @@ function initMobileMenu(
 
   panel.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => close(false));
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!panel.classList.contains("is-open") || !(event.target instanceof Node)) return;
+    if (!panel.contains(event.target) && !toggle.contains(event.target)) close(false);
   });
 
   window.addEventListener("keydown", (event) => {
@@ -173,34 +156,5 @@ function initMobileMenu(
 
   window.addEventListener("resize", () => {
     if (window.innerWidth > 760 && panel.classList.contains("is-open")) close(false);
-  });
-}
-
-function initYear(): void {
-  const el = document.querySelector("[data-year]");
-  if (el) el.textContent = String(new Date().getFullYear());
-}
-
-
-/** Add a shimmer only while a framed remote image is still loading. */
-function initImagePlaceholders(): void {
-  document.querySelectorAll<HTMLElement>("[data-image-frame]").forEach((frame) => {
-    const img = frame.querySelector<HTMLImageElement>("img");
-    if (!img) return;
-
-    if (img.complete) {
-      frame.classList.add(img.naturalWidth > 0 ? "is-loaded" : "is-failed");
-      return;
-    }
-
-    frame.classList.add("is-loading");
-    img.addEventListener("load", () => {
-      frame.classList.remove("is-loading");
-      frame.classList.add("is-loaded");
-    }, { once: true });
-    img.addEventListener("error", () => {
-      frame.classList.remove("is-loading");
-      frame.classList.add("is-failed");
-    }, { once: true });
   });
 }

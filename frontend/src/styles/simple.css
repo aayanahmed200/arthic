@@ -1117,10 +1117,10 @@ html body .study-question__text {
   html body .mobile-menu {
     display: block;
     position: fixed;
-    inset: 56px 0 auto;
+    inset: 64px 0 auto;
     z-index: 99;
-    background: #ffffff;
-    border-bottom: 1px solid var(--plain-line);
+    background: var(--b-paper);
+    border-bottom: 2px solid var(--b-ink);
     padding: 12px 24px 20px;
   }
 
@@ -2771,27 +2771,6 @@ html body .home-sample-next {
 }
 
 
-/* Header: one quiet text link and one solid action. */
-html body .op-header .op-actions .op-btn--ghost {
-  background: transparent;
-  border: 0;
-  color: #4b4f54;
-  padding: 0 4px;
-  height: auto;
-  min-height: 0;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-
-html body .op-header .op-actions .op-btn--ghost:hover {
-  background: transparent;
-  color: #111315;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-
-
 /* One inset on a phone, not two. */
 @media (max-width: 760px) {
   html body main :is(.op-wrap, .content-container, .container, .op-hero > .op-wrap:first-child, .op-hero__panel) {
@@ -3764,13 +3743,6 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
     font-size: 15px;
   }
 
-  body .mobile-menu {
-    background: var(--b-paper);
-    border-bottom: 2px solid var(--b-ink);
-    inset: 64px 0 auto;
-    padding: 8px 24px 20px;
-  }
-
   body .mobile-menu a {
     font-size: 18px;
     font-weight: 700;
@@ -4719,12 +4691,6 @@ html body .study-intro {
 
 /* The phone menu lists the same five pages and one action as the bar. */
 @media (max-width: 760px) {
-  body .mobile-menu {
-    background: var(--b-paper);
-    border-bottom: 2px solid var(--b-ink);
-    padding: 12px 24px 20px;
-  }
-
   body .mobile-menu nav {
     display: flex;
     flex-direction: column;
@@ -4795,10 +4761,6 @@ html body.is-leaving {
 
 /* ---------- brand mark ---------- */
 
-body .op-brand {
-  gap: 8px;
-}
-
 body .op-brand img {
   display: block;
   width: 34px;
@@ -4806,7 +4768,7 @@ body .op-brand img {
   flex: none;
 }
 
-/* Tablet widths keep the five links and two buttons on one line. */
+/* Narrow tablets keep the five links on one line. */
 @media (min-width: 761px) and (max-width: 920px) {
   body .op-header__inner {
     gap: 14px;
@@ -4814,15 +4776,6 @@ body .op-brand img {
 
   body .op-nav {
     gap: 18px;
-  }
-
-  body .op-actions {
-    gap: 8px;
-  }
-
-  body .op-brand img {
-    width: 30px;
-    height: 30px;
   }
 
   body .op-actions .op-btn {
