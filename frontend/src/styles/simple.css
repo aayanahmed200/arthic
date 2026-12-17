@@ -5191,3 +5191,570 @@ body .exam-sample-actions {
     padding: 20px;
   }
 }
+
+/* ---------- local practice progress ---------- */
+
+body .study-local-progress {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--plain-line);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+body .study-local-progress__label {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plain-ink);
+}
+
+body .study-local-progress__text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plain-muted);
+}
+
+body .study-local-progress__clear {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  margin-top: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body .study-local-progress__clear:hover {
+  background: #f4f3ef;
+}
+
+body .study-local-progress__clear[hidden] {
+  display: none;
+}
+
+/* ---------- timed mock ---------- */
+
+body .study-mock-timer {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 2px solid var(--b-ink);
+  border-radius: 999px;
+  background: var(--b-card);
+  color: var(--b-ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body .study-mock-timer[hidden] {
+  display: none;
+}
+
+body .study-mock-timer[data-low="true"] {
+  border-color: var(--b-bad);
+  background: var(--b-bad-soft);
+  color: var(--b-ink);
+}
+
+body .study-option.is-selected {
+  border-color: var(--b-ink);
+  background: var(--b-accent-soft);
+}
+
+body .study-option.is-selected .study-option__key {
+  background: var(--b-ink);
+  border-color: var(--b-ink);
+  color: #ffffff;
+}
+
+body .study-option.is-selected .study-option__mark {
+  color: var(--b-ink);
+  font-weight: 600;
+}
+
+/* ---------- question report ---------- */
+
+body .study-report-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  margin-left: auto;
+  padding: 0 11px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body .study-report-toggle:hover:not(:disabled) {
+  background: var(--plain-paper-soft);
+}
+
+body .study-report-toggle:disabled {
+  cursor: default;
+  color: var(--plain-muted);
+}
+
+body .study-report-toggle[hidden] {
+  display: none;
+}
+
+body .study-report {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--plain-line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+body .study-report[hidden],
+body .study-report [hidden] {
+  display: none;
+}
+
+body .study-report__title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plain-ink);
+}
+
+body .study-report__help {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plain-muted);
+}
+
+body .study-report__reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+body .study-report__reason {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body .study-report__reason.is-selected {
+  border-color: var(--b-ink);
+  background: var(--b-accent-soft);
+  font-weight: 700;
+}
+
+body .study-report__label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--plain-ink);
+}
+
+body .study-report__note {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+body .study-report__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+body .study-report__status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plain-muted);
+}
+
+body .study-report__status:empty {
+  display: none;
+}
+
+body .study-report__status[data-state="error"] {
+  color: var(--b-bad);
+}
+
+body .study-report__done {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--plain-ink);
+}
+
+/* ---------- readiness check ---------- */
+
+body .study-readiness {
+  margin: 18px 0 6px;
+}
+
+body .study-readiness[hidden],
+body .study-complete__actions [hidden] {
+  display: none;
+}
+
+body .study-readiness__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+
+body .study-readiness__card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius-sm);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+
+body .study-readiness__subject {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--b-ink);
+}
+
+body .study-readiness__level {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+body .study-readiness__card[data-level="strong"] .study-readiness__level {
+  color: #146b45;
+}
+
+body .study-readiness__card[data-level="mid"] .study-readiness__level {
+  color: #7a5200;
+}
+
+body .study-readiness__card[data-level="low"] .study-readiness__level {
+  color: #b3261e;
+}
+
+body .study-readiness__detail {
+  font-size: 13px;
+  color: #4b4f54;
+}
+
+body .study-readiness__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b4f54;
+}
+
+/* ---------- exam landing progress and study guide links ---------- */
+
+body .exam-progress-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b4f54;
+}
+
+body .exam-progress-note[hidden] {
+  display: none;
+}
+
+body .exam-subject-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  height: 34px;
+  padding: 0 12px;
+  border: 2px solid var(--b-ink);
+  border-radius: 999px;
+  background: var(--b-card);
+  color: var(--b-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body .exam-subject-card__link:hover {
+  background: var(--b-paper);
+}
+
+body .waitlist-plan-link {
+  margin-top: 18px;
+}
+
+/* ---------- one-week plan ---------- */
+
+body .plan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+body .plan-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 2px solid var(--b-ink);
+  border-radius: 999px;
+  background: var(--b-card);
+  color: var(--b-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body .plan-tab.is-active {
+  background: var(--b-ink);
+  color: #ffffff;
+}
+
+body .plan-panel[hidden] {
+  display: none;
+}
+
+body .plan-day-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body .plan-day {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+
+body .plan-day__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--b-accent-fill);
+}
+
+body .plan-day h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+
+body .plan-day p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #33373b;
+}
+
+body .plan-day__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+body .plan-day__actions .home-button {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  body .plan-day-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body .study-complete__heading:focus {
+  outline: none;
+}
+
+body .study-complete__heading:focus-visible {
+  outline: 3px solid var(--b-ink);
+  outline-offset: 4px;
+}
+
+/* ---------- formatting fixes and free tools ---------- */
+
+body .op-soon > div .home-button {
+  margin-top: 14px;
+}
+
+body .op-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+body .op-cta__actions .op-btn--ghost {
+  background: #ffffff;
+  color: var(--b-ink);
+  border-color: var(--b-ink);
+}
+
+body .exam-prep-note__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+body .pricing-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--b-ink);
+}
+
+body .pricing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+body .pricing-faq-item summary::after {
+  content: "+";
+  flex: none;
+  color: var(--b-ink);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+body .pricing-faq-item[open] summary::after {
+  content: "–";
+}
+
+body .exam-subject-card__link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+body .study-filter-optional {
+  display: inline-block;
+  margin-left: 5px;
+}
+
+body .plan-day-grid > .plan-day:last-child {
+  grid-column: 1 / -1;
+}
+
+body .plan-panel__foot {
+  margin-top: 18px;
+}
+
+body .method-planned__list li .home-button {
+  margin-top: 14px;
+}
+
+@media (min-width: 761px) {
+  body .careers-role {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    column-gap: 24px;
+    align-items: start;
+  }
+
+  body .careers-role__index {
+    margin: 0;
+    padding-top: 4px;
+  }
+
+  body .careers-role__content {
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  body .careers-role > .home-button {
+    margin-top: 0;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  body .careers-role__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  body .plan-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body .plan-tab {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+body .study-screen[hidden],
+body .study-question__actions[hidden],
+body .study-progress[hidden] {
+  display: none;
+}
+
+body .study-complete__heading:focus,
+body .study-complete__heading:focus-visible {
+  outline: none;
+}
+
+/* The practice session card keeps its inner padding at every width. */
+html body #main#main .study-session {
+  padding: 26px;
+}
+
+@media (max-width: 900px) {
+  html body #main#main .study-session {
+    padding: 18px;
+  }
+}

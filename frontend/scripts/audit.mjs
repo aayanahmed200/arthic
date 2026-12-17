@@ -40,7 +40,16 @@ function checkAdminIsNotPublished(dist) {
 
 const pages = [
   "index.html", "study-preview.html", "signin.html", "subjects.html", "pricing.html",
-  "lcat.html", "net.html", "css.html", "mdcat.html",
+  "lcat.html", "net.html", "css.html", "mdcat.html", "plan.html",
+  "lcat-mathematics.html", "lcat-verbal-reasoning.html", "lcat-logical-reasoning.html",
+  "lcat-english.html", "lcat-analytical-reasoning.html",
+  "net-mathematics.html", "net-physics.html", "net-chemistry.html",
+  "net-computer-science.html", "net-english.html", "net-biology.html",
+  "css-general-studies.html", "css-pakistan-studies.html", "css-economics.html",
+  "css-international-relations.html", "css-english.html", "css-analytical-reasoning.html",
+  "css-civics-and-ethics.html", "css-governance.html",
+  "mdcat-biology.html", "mdcat-physics.html", "mdcat-chemistry.html",
+  "mdcat-logical-reasoning.html", "mdcat-english.html",
   "method.html", "careers.html", "waitlist.html", "apply.html",
   "404.html", "terms.html", "privacy.html", "cookies.html",
 ];

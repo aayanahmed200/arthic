@@ -104,10 +104,29 @@
             <option value="CHALLENGING">Challenging</option>
           </select>
         </div>
-        
+        <div class="study-filter-field">
+          <label class="study-filter-label" for="quizModeSelect">Question pool</label>
+          <select class="study-filter-select" id="quizModeSelect" data-quiz-mode data-custom-select>
+            <option value="ALL">All questions</option>
+            <option value="MISTAKES">My mistakes only</option>
+          </select>
+        </div>
+        <div class="study-filter-field">
+          <label class="study-filter-label" for="quizTypeSelect">Session type</label>
+          <select class="study-filter-select" id="quizTypeSelect" data-quiz-type data-custom-select>
+            <option value="PRACTICE">Practice</option>
+            <option value="MOCK">Timed mock</option>
+            <option value="READINESS">Readiness check</option>
+          </select>
+        </div>
         <button class="study-quiz-start" type="submit" data-start-quiz>Start 10-question quiz</button>
         <p class="study-quiz-form__status" data-quiz-status aria-live="polite">Choose an exam board to see matching questions.</p>
       </form>
+      <div class="study-local-progress" data-local-progress>
+        <p class="study-local-progress__label">Saved in this browser</p>
+        <p class="study-local-progress__text" data-progress-summary aria-live="polite">Your seen questions and mistakes stay on this device. No account needed.</p>
+        <button class="study-local-progress__clear" type="button" data-clear-progress hidden>Clear saved progress</button>
+      </div>
     </aside>
 
     <aside class="study-figure" data-study-figure aria-label="How an answer is marked">
@@ -130,7 +149,7 @@
           <h2 class="study-session__heading" id="study-session-heading">Questions</h2>
           <p class="study-session__subhead"><span data-question-bank-count>Choose a board to begin</span></p>
         </div>
-        <div class="study-session__tools"><span class="study-session__type" data-session-length>10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
+        <div class="study-session__tools"><span class="study-mock-timer" data-mock-timer hidden>10:00 left</span><span class="study-session__type" data-session-length>10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
       </div>
       <div class="study-board-loading" data-board-loading role="status" aria-live="polite" aria-atomic="true" hidden>
         <span class="study-board-loading__spinner" aria-hidden="true"></span>
@@ -149,6 +168,7 @@
         <div class="study-question__meta">
           <span data-question-number>Ready when you are</span>
           <span data-question-topic>10 questions · one at a time</span>
+          <button class="study-report-toggle" type="button" data-report-toggle aria-expanded="false" hidden>Report a problem</button>
         </div>
         <p class="study-question__meta-line" data-question-meta>Exam board · Subject</p>
         <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Choose an exam board to begin a practice session.</h3>
@@ -159,6 +179,24 @@
           <ul class="study-feedback__points" data-feedback-points></ul>
           <p class="study-feedback__takeaway"><strong>Key takeaway</strong><span data-feedback-takeaway></span></p>
         </div>
+        <div class="study-report" data-report-panel hidden>
+          <p class="study-report__title">Report this question</p>
+          <div data-report-form>
+            <p class="study-report__help">Tell us what is wrong. Your report is private and does not need an account.</p>
+            <div class="study-report__reasons" role="group" aria-label="What is wrong with this question?">
+              <button class="study-report__reason" type="button" data-report-reason="wrong-answer" aria-pressed="false">Wrong answer</button>
+              <button class="study-report__reason" type="button" data-report-reason="unclear-explanation" aria-pressed="false">Unclear explanation</button>
+            </div>
+            <label class="study-report__label" for="reportNote">Short note <span class="study-filter-optional">Optional</span></label>
+            <textarea id="reportNote" class="study-report__note" data-report-note maxlength="300" rows="2" placeholder="Example: option C is also correct."></textarea>
+            <div class="study-report__actions">
+              <button class="study-action study-action--secondary" type="button" data-report-cancel>Cancel</button>
+              <button class="study-action" type="button" data-report-send disabled>Send report</button>
+            </div>
+            <p class="study-report__status" data-report-status role="status" aria-live="polite"></p>
+          </div>
+          <p class="study-report__done" data-report-done hidden>Report sent. Thank you. We will review this question.</p>
+        </div>
       </section>
       <div class="study-question__actions">
         <button class="study-action study-action--secondary" type="button" data-previous-question disabled>Previous</button>
@@ -166,15 +204,21 @@
         <button class="study-action study-action--finish" type="button" data-finish-session disabled>Finish quiz</button>
       </div>
       <section class="study-complete study-screen" data-study-complete aria-labelledby="complete-heading" hidden>
-        <p class="study-complete__eyebrow">Quiz review</p>
+        <p class="study-complete__eyebrow" data-complete-eyebrow>Quiz review</p>
         <h3 class="study-complete__heading" id="complete-heading" tabindex="-1" data-complete-heading>Your quiz review.</h3>
         <p class="study-complete__lede" data-complete-lede></p>
         <div class="study-complete__stats" data-complete-stats></div>
+        <div class="study-readiness" data-readiness hidden>
+          <p class="study-session__eyebrow">Rough readiness by subject</p>
+          <div class="study-readiness__grid" data-readiness-grid></div>
+          <p class="study-readiness__note">This is a rough guide from one short check. It is not a predicted exam score.</p>
+        </div>
         <p class="study-session__eyebrow">Question-by-question review</p>
         <div class="study-review-list" data-review-list></div>
         <div class="study-complete__actions">
           <button class="study-action" type="button" data-reset-session>Try another 10 questions</button>
           <button class="study-action study-action--secondary" type="button" data-share-result>Save result card</button>
+          <a class="study-action study-action--secondary" href="#" target="_blank" rel="noopener" data-share-whatsapp hidden>Share on WhatsApp <span aria-hidden="true">↗</span></a>
           <button class="study-action study-action--secondary" type="button" data-save-session hidden>Save this session</button>
           <a class="study-action study-action--secondary" href="/subjects.html">Explore another exam</a>
         </div>

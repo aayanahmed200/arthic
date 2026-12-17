@@ -24,6 +24,40 @@
 <meta name="twitter:title" content="MDCAT practice questions | Arthic" />
 <meta name="twitter:description" content="Practise MDCAT biology, chemistry, physics, logical reasoning and English with original questions and clear explanations." />
 <meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "MDCAT practice questions | Arthic",
+      "url": "https://www.arthic.tech/mdcat.html",
+      "description": "Practise MDCAT biology, chemistry, physics, logical reasoning and English with original questions and clear explanations.",
+      "isPartOf": { "@type": "WebSite", "name": "Arthic", "url": "https://www.arthic.tech/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Arthic MDCAT practice cover?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Biology, chemistry, physics, logical reasoning and English, with 294 original practice questions." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are in one MDCAT practice set?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ten questions, one at a time. Each answer is checked at once with an explanation and a key takeaway." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Arthic MDCAT questions official past papers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every question is an original Arthic practice question, and the examining body sets the official MDCAT format." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="content-page exam-landing-page exam-landing-page--mdcat">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -69,6 +103,7 @@
         <a class="home-button" href="/study-preview.html?exam=MDCAT">Start MDCAT practice <span aria-hidden="true">↗</span></a>
         <a class="home-button home-button--secondary" href="#sample">See a sample question</a>
       </div>
+      <p class="exam-progress-note" data-exam-progress="MDCAT" hidden></p>
     </div>
     <aside class="career-intro__aside">
       <span class="career-intro__aside-label">Arthic question bank</span>
@@ -99,26 +134,31 @@
         <span class="exam-subject-card__count">120 questions</span>
         <h3>Biology</h3>
         <p>Cell division, genetics, enzymes, gas exchange, kidney function and physiology.</p>
+        <a class="exam-subject-card__link" href="/mdcat-biology.html">Open study guide <span aria-hidden="true">↗</span></a>
       </article>
       <article class="exam-subject-card">
         <span class="exam-subject-card__count">72 questions</span>
         <h3>Physics</h3>
         <p>Lenses, refraction, kinetic energy, circuits, density and Newton’s laws.</p>
+        <a class="exam-subject-card__link" href="/mdcat-physics.html">Open study guide <span aria-hidden="true">↗</span></a>
       </article>
       <article class="exam-subject-card">
         <span class="exam-subject-card__count">70 questions</span>
         <h3>Chemistry</h3>
         <p>Chemical equilibrium, bonding, organic chemistry, acids and bases.</p>
+        <a class="exam-subject-card__link" href="/mdcat-chemistry.html">Open study guide <span aria-hidden="true">↗</span></a>
       </article>
       <article class="exam-subject-card">
         <span class="exam-subject-card__count">19 questions</span>
         <h3>Logical reasoning</h3>
         <p>Logical deduction, conditional reasoning, set relationships and number patterns.</p>
+        <a class="exam-subject-card__link" href="/mdcat-logical-reasoning.html">Open study guide <span aria-hidden="true">↗</span></a>
       </article>
       <article class="exam-subject-card">
         <span class="exam-subject-card__count">13 questions</span>
         <h3>English</h3>
         <p>Vocabulary in context, reading comprehension, grammar and punctuation.</p>
+        <a class="exam-subject-card__link" href="/mdcat-english.html">Open study guide <span aria-hidden="true">↗</span></a>
       </article>
     </div>
   </section>
@@ -143,6 +183,16 @@
     </article>
   </section>
 
+  <section class="content-container exam-landing-section" id="tools">
+    <div class="content-hero__topline"><span>Study tools</span><span>Free · no account</span></div>
+    <h2>Plan your week and check your readiness.</h2>
+    <p class="exam-landing-lede">Use the one-week MDCAT plan to spread practice over 7 days, or take a short mixed check to see your rough level by subject.</p>
+    <div class="exam-landing-hero__actions">
+      <a class="home-button home-button--secondary" href="/plan.html?exam=MDCAT">Open the one-week plan</a>
+      <a class="home-button home-button--secondary" href="/study-preview.html?exam=MDCAT&amp;type=READINESS">Check your readiness</a>
+    </div>
+  </section>
+
   <section class="content-cta">
     <div class="content-container content-cta__inner">
       <div class="content-cta__copy">
@@ -156,6 +206,6 @@
 </main>
 
 
-<script type="module" src="/src/legal.ts"></script>
+<script type="module" src="/src/exam-landing.ts"></script>
 </body>
 </html>

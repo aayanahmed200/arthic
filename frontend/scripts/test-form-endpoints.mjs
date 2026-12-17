@@ -46,10 +46,12 @@ try {
 
   const apply = (await server.ssrLoadModule("/api/apply.ts")).default;
   const subscribe = (await server.ssrLoadModule("/api/subscribe.ts")).default;
+  const report = (await server.ssrLoadModule("/api/study/report.ts")).default;
 
   for (const [name, handler, message] of [
     ["apply", apply, /connected to storage/i],
     ["subscribe", subscribe, /connected to storage/i],
+    ["report", report, /connected to storage/i],
   ]) {
     const { req, res } = mockRequest({ body: { name: "Sam", email: "sam@example.com" } });
     await handler(req, res);

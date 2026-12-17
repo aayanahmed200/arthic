@@ -1,6 +1,7 @@
 import type { StudyQuestionPrompt } from "./data/sample-questions";
 import { initCommon } from "./lib/common-init";
 import { readStudentToken, saveCompletedSession } from "./lib/student-session";
+import { clearProgress, loadProgress, progressCounts, recordAnswer, type LocalProgress } from "./lib/local-progress";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
 
@@ -178,6 +179,7 @@ if (root) {
   const questionBankCount = root.querySelector<HTMLElement>("[data-question-bank-count]");
   const questionTotal = root.querySelector<HTMLElement>("[data-question-total]");
   const bankTotal = root.querySelector<HTMLElement>("[data-bank-total]");
+  const bankTotalDefault = bankTotal?.textContent?.trim() || "1,176";
   const subjectFilter = root.querySelector<HTMLSelectElement>("[data-subject-filter]");
   const progressTrack = root.querySelector<HTMLElement>("[data-session-progress-track]");
   const progressFill = root.querySelector<HTMLElement>("[data-session-progress-fill]");
@@ -192,6 +194,27 @@ if (root) {
   const resetButtons = root.querySelectorAll<HTMLButtonElement>("[data-reset-session]");
   const saveSessionButton = root.querySelector<HTMLButtonElement>("[data-save-session]");
   const saveSessionStatus = root.querySelector<HTMLElement>("[data-save-session-status]");
+  const modeSelect = root.querySelector<HTMLSelectElement>("[data-quiz-mode]");
+  const typeSelect = root.querySelector<HTMLSelectElement>("[data-quiz-type]");
+  const mockTimerChip = root.querySelector<HTMLElement>("[data-mock-timer]");
+  const completeEyebrow = root.querySelector<HTMLElement>("[data-complete-eyebrow]");
+  const reportToggle = root.querySelector<HTMLButtonElement>("[data-report-toggle]");
+  const reportPanel = root.querySelector<HTMLElement>("[data-report-panel]");
+  const reportForm = root.querySelector<HTMLElement>("[data-report-form]");
+  const reportDone = root.querySelector<HTMLElement>("[data-report-done]");
+  const reportReasonButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-report-reason]"));
+  const reportNote = root.querySelector<HTMLTextAreaElement>("[data-report-note]");
+  const reportCancel = root.querySelector<HTMLButtonElement>("[data-report-cancel]");
+  const reportSend = root.querySelector<HTMLButtonElement>("[data-report-send]");
+  const reportStatus = root.querySelector<HTMLElement>("[data-report-status]");
+  const readinessBox = root.querySelector<HTMLElement>("[data-readiness]");
+  const readinessGrid = root.querySelector<HTMLElement>("[data-readiness-grid]");
+  const shareWhatsApp = root.querySelector<HTMLAnchorElement>("[data-share-whatsapp]");
+  const progressSummary = root.querySelector<HTMLElement>("[data-progress-summary]");
+  const clearProgressButton = root.querySelector<HTMLButtonElement>("[data-clear-progress]");
+  const questionActions = root.querySelector<HTMLElement>(".study-question__actions");
+  const studyProgress = root.querySelector<HTMLElement>(".study-progress");
+  const sessionHeading = root.querySelector<HTMLElement>("#study-session-heading");
 
   const requiredElements = [
     questionScreen, completeScreen, number, topic, prompt, instruction, studySession,
@@ -199,18 +222,34 @@ if (root) {
     feedbackPoints, takeaway, quizForm, setupPanel, workspace, changeQuizButton, examSelect, difficultySelect, quizStatus, startButton,
     subjectFilter, progressTrack, progressFill, progressLabel,
     previousButton, nextButton, finishButton,
-    completeHeading, completeLede, completeStats, reviewList,
+    completeHeading, completeLede, completeStats, reviewList, modeSelect, typeSelect,
   ];
 
   if (requiredElements.every(Boolean)) {
     type DifficultyBand = "EASY" | "STANDARD" | "CHALLENGING";
     const EXAM_CODES = ["LCAT", "NET", "CSS", "MDCAT"] as const;
     const QUIZ_LENGTH = 10;
+    const READINESS_LENGTH = 20;
     const params = new URLSearchParams(window.location.search);
     let activeExam = EXAM_CODES.includes(params.get("exam") as typeof EXAM_CODES[number])
       ? (params.get("exam") as string)
       : "";
-    let activeSubject = "ALL";
+    let activeSubject = (params.get("subject") ?? "ALL").trim().toUpperCase() || "ALL";
+    let quizMode: "ALL" | "MISTAKES" = params.get("pool") === "MISTAKES" ? "MISTAKES" : "ALL";
+    let sessionType: "PRACTICE" | "MOCK" | "READINESS" = params.get("type") === "MOCK" || params.get("type") === "READINESS"
+      ? (params.get("type") as "MOCK" | "READINESS")
+      : "PRACTICE";
+    let mockSubmitted = false;
+    let mockTimerId: number | null = null;
+    let mockDeadline = 0;
+    let mockSecondsLeft = 0;
+    const mockSelections = new Map<string, string>();
+    const reportedIds = new Set<string>();
+    let reportForQuestion: string | null = null;
+    let reportOpen = false;
+    let reportReason: string | null = null;
+    let reportSending = false;
+    let progress: LocalProgress = loadProgress();
     let isSubmitting = false;
     let isPreparingQuiz = false;
     let questionIndex = 0;
@@ -222,7 +261,15 @@ if (root) {
     let questions: StudyQuestionPrompt[] = [];
     const answers = new Map<string, StudyAnswer>();
 
-    if (activeExam) examSelect!.value = activeExam;
+    // Update native selects and their custom dropdown labels before listeners bind.
+    if (activeExam) {
+      examSelect!.value = activeExam;
+      examSelect!.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    typeSelect!.value = sessionType;
+    typeSelect!.dispatchEvent(new Event("change", { bubbles: true }));
+    modeSelect!.value = quizMode;
+    modeSelect!.dispatchEvent(new Event("change", { bubbles: true }));
 
     function setQuizStatus(message: string, state: "info" | "error" | "loading" = "info"): void {
       quizStatus!.textContent = message;
@@ -244,9 +291,214 @@ if (root) {
         option.textContent = subjectLabel(code);
         subjectFilter!.append(option);
       });
-      if (activeSubject !== "ALL" && !available.includes(activeSubject)) activeSubject = "ALL";
+      if (activeSubject !== "ALL" && available.length > 0 && !available.includes(activeSubject)) activeSubject = "ALL";
       subjectFilter!.value = activeSubject;
     }
+
+    function updateProgressSummary(): void {
+      const hasSaved = Object.keys(progress.seen).length > 0 || Object.keys(progress.wrong).length > 0;
+      if (progressSummary) {
+        if (!activeExam) {
+          progressSummary.textContent = "Your seen questions and mistakes stay on this device. No account needed.";
+        } else {
+          const counts = progressCounts(progress, activeExam);
+          const examName = EXAM_LABELS[activeExam] ?? activeExam;
+          progressSummary.textContent = counts.seen === 0
+            ? "No saved progress for " + examName + " yet. Answer a question to start."
+            : counts.seen + " seen · " + counts.wrong + " to review in " + examName + ".";
+        }
+      }
+      if (clearProgressButton) clearProgressButton.hidden = !hasSaved;
+    }
+
+    function formatClock(totalSeconds: number): string {
+      const safe = Math.max(0, Math.round(totalSeconds));
+      const minutes = Math.floor(safe / 60);
+      const seconds = safe % 60;
+      return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+    }
+
+    function stopMockTimer(): void {
+      if (mockTimerId !== null) {
+        window.clearInterval(mockTimerId);
+        mockTimerId = null;
+      }
+    }
+
+    function renderMockTimer(): void {
+      if (!mockTimerChip) return;
+      const visible = sessionType === "MOCK" && quizStarted && !mockSubmitted;
+      mockTimerChip.hidden = !visible;
+      if (visible) {
+        mockTimerChip.textContent = formatClock(mockSecondsLeft) + " left";
+        mockTimerChip.dataset.low = mockSecondsLeft <= 60 ? "true" : "false";
+      }
+    }
+
+    function startMockTimer(): void {
+      stopMockTimer();
+      mockSecondsLeft = Math.max(1, questions.length) * 60;
+      mockDeadline = Date.now() + mockSecondsLeft * 1000;
+      renderMockTimer();
+      mockTimerId = window.setInterval(() => {
+        mockSecondsLeft = Math.max(0, Math.ceil((mockDeadline - Date.now()) / 1000));
+        renderMockTimer();
+        if (mockSecondsLeft <= 0) {
+          stopMockTimer();
+          void submitMock(true);
+        }
+      }, 250);
+    }
+
+    function isDeferred(): boolean {
+      return sessionType === "MOCK" || sessionType === "READINESS";
+    }
+
+    function isReadiness(): boolean {
+      return sessionType === "READINESS";
+    }
+
+    function updateStartLabel(): void {
+      startButton!.textContent = sessionType === "MOCK"
+        ? "Start timed mock"
+        : sessionType === "READINESS"
+          ? "Start readiness check"
+          : "Start 10-question quiz";
+    }
+
+    function updateFinishLabel(): void {
+      finishButton!.textContent = sessionType === "MOCK"
+        ? (mockSubmitted ? "Back to score" : "Submit mock")
+        : sessionType === "READINESS"
+          ? (mockSubmitted ? "Back to results" : "Finish check")
+          : "Finish quiz";
+    }
+
+    function showQuestionChrome(visible: boolean): void {
+      if (questionActions) questionActions.hidden = !visible;
+      if (studyProgress) studyProgress.hidden = !visible;
+      if (sessionHeading) sessionHeading.textContent = visible ? "Questions" : "Review";
+    }
+
+    function renderReportUI(): void {
+      if (!reportToggle) return;
+      const question = quizStarted ? questions[questionIndex] : undefined;
+      if (!question) {
+        reportToggle.hidden = true;
+        if (reportPanel) reportPanel.hidden = true;
+        return;
+      }
+      const reported = reportedIds.has(question.id);
+      reportToggle.hidden = false;
+      reportToggle.textContent = reported ? "Reported" : "Report a problem";
+      reportToggle.disabled = reported || reportSending;
+      reportToggle.setAttribute("aria-expanded", String(reportOpen && !reported));
+      if (reportPanel) reportPanel.hidden = !reportOpen;
+      if (reportForm) reportForm.hidden = reported;
+      if (reportDone) reportDone.hidden = !reported;
+      if (reportSend) {
+        reportSend.disabled = reportSending || !reportReason;
+        reportSend.textContent = reportSending ? "Sending…" : "Send report";
+      }
+      if (reportCancel) reportCancel.disabled = reportSending;
+      if (reportNote) reportNote.disabled = reportSending;
+      reportReasonButtons.forEach((button) => {
+        const active = button.dataset.reportReason === reportReason;
+        button.classList.toggle("is-selected", active);
+        button.setAttribute("aria-pressed", String(active));
+        button.disabled = reportSending;
+      });
+    }
+
+    function syncReportQuestion(question: StudyQuestionPrompt | undefined): void {
+      const id = question?.id ?? null;
+      if (id !== reportForQuestion) {
+        reportForQuestion = id;
+        reportOpen = false;
+        reportReason = null;
+        reportSending = false;
+        if (reportNote) reportNote.value = "";
+        if (reportStatus) {
+          reportStatus.textContent = "";
+          reportStatus.dataset.state = "";
+        }
+      }
+      renderReportUI();
+    }
+
+    function setReportStatus(message: string, state: "info" | "error" = "info"): void {
+      if (!reportStatus) return;
+      reportStatus.textContent = message;
+      reportStatus.dataset.state = state;
+    }
+
+    async function sendReport(): Promise<void> {
+      const question = quizStarted ? questions[questionIndex] : undefined;
+      if (!question || !reportReason || reportSending || reportedIds.has(question.id)) return;
+      reportSending = true;
+      setReportStatus("");
+      renderReportUI();
+      try {
+        const response = await fetch("/api/study/report", {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            questionId: question.id,
+            reason: reportReason,
+            note: (reportNote?.value ?? "").trim(),
+            website: "",
+          }),
+        });
+        const payload = await response.json().catch(() => ({})) as { ok?: unknown; error?: unknown };
+        if (!response.ok || payload.ok !== true) {
+          throw new Error(typeof payload.error === "string" && payload.error
+            ? payload.error
+            : "We could not send the report.");
+        }
+        reportSending = false;
+        reportedIds.add(question.id);
+        renderReportUI();
+      } catch (error) {
+        reportSending = false;
+        renderReportUI();
+        const message = error instanceof Error ? error.message : "";
+        setReportStatus(
+          message && !/failed to fetch|network|load failed/i.test(message)
+            ? message
+            : "We could not send the report. Check your connection and try again.",
+          "error",
+        );
+      }
+    }
+
+    reportToggle?.addEventListener("click", () => {
+      const question = quizStarted ? questions[questionIndex] : undefined;
+      if (!question || reportSending || reportedIds.has(question.id)) return;
+      reportOpen = !reportOpen;
+      if (reportOpen) {
+        reportReason = null;
+        if (reportNote) reportNote.value = "";
+        setReportStatus("");
+      }
+      renderReportUI();
+      if (reportOpen && reportReasonButtons[0]) reportReasonButtons[0].focus();
+    });
+    reportReasonButtons.forEach((button) => button.addEventListener("click", () => {
+      if (reportSending) return;
+      reportReason = button.dataset.reportReason ?? null;
+      renderReportUI();
+    }));
+    reportCancel?.addEventListener("click", () => {
+      if (reportSending) return;
+      reportOpen = false;
+      reportReason = null;
+      if (reportNote) reportNote.value = "";
+      setReportStatus("");
+      renderReportUI();
+      reportToggle?.focus();
+    });
+    reportSend?.addEventListener("click", () => { void sendReport(); });
 
     function difficultyLabel(level: StudyQuestionPrompt["difficulty"]): string {
   switch (level) {
@@ -260,7 +512,8 @@ function questionsForSetup(): StudyQuestionPrompt[] {
   const candidates = QUESTION_FEED.filter((question) => {
     const examMatches = question.examCode === activeExam;
     const subjectMatches = activeSubject === "ALL" || displaySubjectCode(question) === activeSubject;
-    return examMatches && subjectMatches;
+    const mistakeMatches = quizMode === "ALL" || progress.wrong[question.id] === activeExam;
+    return examMatches && subjectMatches && mistakeMatches;
   });
 
   const selectedDifficulty = difficultySelect!.value as "ALL" | DifficultyBand;
@@ -277,12 +530,36 @@ function updateAvailableCount(): void {
           : offlineMode
             ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
             : activeExam ? count + " matching questions available" : "Choose a board to begin";
-      questionTotal!.textContent = QUIZ_LENGTH + " questions";
+      questionTotal!.textContent = (sessionType === "READINESS" ? READINESS_LENGTH : QUIZ_LENGTH) + " questions";
       if (!quizStarted) {
         if (questionFeedLoading) {
           setQuizStatus("Loading practice questions…", "loading");
         } else if (questionFeedUnavailable) {
           setQuizStatus("Practice questions are unavailable right now. Try again shortly.", "error");
+        } else if (sessionType === "MOCK") {
+          const setSize = Math.min(QUIZ_LENGTH, count);
+          setQuizStatus(activeExam
+            ? count === 0
+              ? quizMode === "MISTAKES"
+                ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
+                : "No questions match these settings. Try a different subject or difficulty."
+              : "Timed mock: " + setSize + (setSize === 1 ? " question in 1 minute." : " questions in " + setSize + " minutes.") + " Score and review appear at the end."
+            : "Choose an exam board to start a timed mock.", "info");
+        } else if (sessionType === "READINESS") {
+          const setSize = Math.min(READINESS_LENGTH, count);
+          setQuizStatus(activeExam
+            ? count === 0
+              ? quizMode === "MISTAKES"
+                ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
+                : "No questions match these settings. Try a different subject or difficulty."
+              : "Readiness check: " + setSize + " mixed questions across subjects. A rough level per subject appears at the end."
+            : "Choose an exam board to start a readiness check.", "info");
+        } else if (quizMode === "MISTAKES") {
+          setQuizStatus(activeExam
+            ? count === 0
+              ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
+              : count + (count === 1 ? " mistake" : " mistakes") + " ready to review. A practice session contains up to 10 questions."
+            : "Choose an exam board to practise only your mistakes.", "info");
         } else if (offlineMode) {
           setQuizStatus(activeExam
             ? "The question bank could not be reached. You can try " + count + " offline sample questions now."
@@ -293,12 +570,16 @@ function updateAvailableCount(): void {
             : "Choose an exam board to see matching questions.");
         }
       }
-      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable || offlineMode ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : QUESTION_FEED.length.toLocaleString("en-US");
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
         !activeExam || count === 0 || isPreparingQuiz || isSubmitting;
     }
 
     function getCounts() {
+      if (isDeferred() && quizStarted && !mockSubmitted) {
+        const picked = questions.filter((question) => mockSelections.has(question.id)).length;
+        return { answered: picked, correct: 0, incorrect: 0, total: questions.length };
+      }
       const completed = questions.map((question) => answers.get(question.id))
         .filter((answer): answer is StudyAnswer => Boolean(answer));
       const correct = completed.filter((answer) => answer.isCorrect).length;
@@ -307,7 +588,7 @@ function updateAvailableCount(): void {
 
     function updateProgress(): void {
       const counts = getCounts();
-      const displayTotal = counts.total || QUIZ_LENGTH;
+      const displayTotal = counts.total || (isReadiness() ? READINESS_LENGTH : QUIZ_LENGTH);
       const percent = counts.total ? Math.round((counts.answered / counts.total) * 100) : 0;
       progressFill!.style.width = percent + "%";
       progressTrack!.setAttribute("aria-valuenow", String(counts.answered));
@@ -358,8 +639,9 @@ function updateAvailableCount(): void {
       if (mark) mark.style.setProperty("color", paint.edge, "important");
     }
 
-    function renderOptions(question: StudyQuestionPrompt, savedAnswer?: StudyAnswer): void {
+    function renderOptions(question: StudyQuestionPrompt, savedAnswer?: StudyAnswer, mockActive = false, revealKey?: string): void {
       optionList!.replaceChildren();
+      const picked = mockSelections.get(question.id);
       question.options.forEach((option) => {
         const button = document.createElement("button");
         button.type = "button";
@@ -372,7 +654,8 @@ function updateAvailableCount(): void {
         text.className = "study-option__text";
         text.textContent = option.text;
         button.append(key, text);
-        button.setAttribute("aria-pressed", String(Boolean(savedAnswer && option.key === savedAnswer.selected)));
+        const isPicked = mockActive ? picked === option.key : Boolean(savedAnswer && option.key === savedAnswer.selected);
+        button.setAttribute("aria-pressed", String(isPicked));
         if (savedAnswer) {
           button.disabled = true;
           const mark = document.createElement("span");
@@ -390,6 +673,27 @@ function updateAvailableCount(): void {
             button.append(mark);
             paintAnswer(button, "incorrect");
           }
+        } else if (mockActive) {
+          button.disabled = isSubmitting;
+          if (isPicked) {
+            button.classList.add("is-selected");
+            const mark = document.createElement("span");
+            mark.className = "study-option__mark";
+            mark.textContent = "Selected";
+            button.append(mark);
+          }
+          button.addEventListener("click", () => selectMockOption(question, option.key));
+        } else if (revealKey) {
+          button.disabled = true;
+          if (option.key === revealKey) {
+            button.classList.add("is-correct");
+            const mark = document.createElement("span");
+            mark.className = "study-option__mark";
+            mark.textContent = "Correct";
+            mark.setAttribute("aria-label", "Correct answer");
+            button.append(mark);
+            paintAnswer(button, "correct");
+          }
         } else {
           button.disabled = isSubmitting;
           if (isSubmitting && option.key === pendingOptionKey) button.classList.add("is-pending");
@@ -399,16 +703,42 @@ function updateAvailableCount(): void {
       });
     }
 
+    function renderReveal(question: StudyQuestionPrompt, correctKey: string): void {
+      const key = keyFor(question);
+      feedback!.dataset.result = "incorrect";
+      feedbackTitle!.textContent = "Not answered";
+      feedbackAnswer!.textContent = "The correct answer is " + correctKey + ".";
+      if (feedbackIcon) feedbackIcon.textContent = "–";
+      feedbackPoints!.replaceChildren();
+      (key?.explanation ?? "").split(/\n+/).map((part) => part.trim()).filter(Boolean).forEach((part) => {
+        const item = document.createElement("li");
+        item.textContent = part;
+        feedbackPoints!.append(item);
+      });
+      takeaway!.textContent = key?.takeaway ?? "";
+      feedback!.hidden = false;
+    }
+
     function renderQuestion(moveFocus = false): void {
       const question = questions[questionIndex];
       if (!question) return;
       const savedAnswer = answers.get(question.id);
+      const mockActive = isDeferred() && quizStarted && !mockSubmitted;
+      const revealKey = !savedAnswer && isDeferred() && mockSubmitted ? keyFor(question)?.answer : undefined;
       number!.textContent = "QUESTION " + (questionIndex + 1) + " / " + questions.length;
       topic!.textContent = question.topic;
       prompt!.textContent = question.prompt;
       instruction!.textContent = savedAnswer
         ? "Answer checked. The correct choice is highlighted in green; an incorrect selection is marked red."
-        : question.instruction;
+        : mockActive
+          ? sessionType === "MOCK"
+            ? "Choose one answer. You can change it before you submit the mock."
+            : "Choose one answer. You can change it before you finish the check."
+          : revealKey
+            ? sessionType === "MOCK"
+              ? "Not answered in this mock. The correct choice is highlighted in green."
+              : "Not answered in this check. The correct choice is highlighted in green."
+            : question.instruction;
       const subject = root!.querySelector<HTMLElement>("[data-current-subject]");
       if (subject) subject.textContent = subjectLabel(displaySubjectCode(question));
       const exam = root!.querySelector<HTMLElement>("[data-current-exam]");
@@ -435,14 +765,16 @@ function updateAvailableCount(): void {
           ? [monthName, question.examYear, question.examSession, question.sourceNote].filter(Boolean).join(" · ")
           : question.sourceNote ?? "Original Arthic practice · not an official past-paper question";
       }
-      feedback!.hidden = !savedAnswer;
+      feedback!.hidden = !savedAnswer && !revealKey;
       feedbackPoints!.replaceChildren();
       if (savedAnswer) renderExplanation(savedAnswer);
-      renderOptions(question, savedAnswer);
+      else if (revealKey) renderReveal(question, revealKey);
+      renderOptions(question, savedAnswer, mockActive, revealKey);
       previousButton!.disabled = questionIndex === 0 || isSubmitting;
       nextButton!.disabled = questionIndex >= questions.length - 1 || isSubmitting;
       finishButton!.disabled = isSubmitting || questions.length === 0;
       updateProgress();
+      syncReportQuestion(question);
       if (moveFocus) prompt!.focus();
     }
 
@@ -478,8 +810,82 @@ function updateAvailableCount(): void {
       return undefined;
     }
 
+    function selectMockOption(question: StudyQuestionPrompt, optionKey: string): void {
+      if (isSubmitting || mockSubmitted) return;
+      mockSelections.set(question.id, optionKey);
+      renderOptions(question, undefined, true);
+      updateProgress();
+    }
+
+    async function checkOnServer(question: StudyQuestionPrompt, optionKey: string): Promise<StudyAnswer | null> {
+      try {
+        const response = await fetch("/api/study/check", {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({ questionId: question.id, selectedOption: optionKey }),
+        });
+        if (!response.ok) return null;
+        const result = await response.json() as {
+          questionId?: unknown; selectedOption?: unknown; correctOption?: unknown;
+          isCorrect?: unknown; explanation?: unknown; takeaway?: unknown;
+        };
+        if (
+          result.questionId !== question.id || result.selectedOption !== optionKey ||
+          typeof result.correctOption !== "string" || typeof result.isCorrect !== "boolean" ||
+          typeof result.explanation !== "string" || typeof result.takeaway !== "string" ||
+          !question.options.some((option) => option.key === result.correctOption)
+        ) return null;
+        return {
+          selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
+          explanation: result.explanation, takeaway: result.takeaway,
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    async function submitMock(auto = false): Promise<void> {
+      if (!isDeferred() || mockSubmitted || isSubmitting || !questions.length) return;
+      const unanswered = questions.length - mockSelections.size;
+      if (!auto && unanswered > 0) {
+        const ask = unanswered === 1
+          ? "1 question has no answer. Submit the mock now?"
+          : unanswered + " questions have no answer. Submit the mock now?";
+        if (!window.confirm(ask)) return;
+      }
+      stopMockTimer();
+      isSubmitting = true;
+      finishButton!.disabled = true;
+      await prefetchKeys(questions);
+      for (const question of questions) {
+        const optionKey = mockSelections.get(question.id);
+        if (!optionKey) continue;
+        const known = keyFor(question);
+        const marked: StudyAnswer | null = known
+          ? {
+              selected: optionKey,
+              correct: known.answer,
+              isCorrect: known.answer === optionKey,
+              explanation: known.explanation,
+              takeaway: known.takeaway,
+            }
+          : await checkOnServer(question, optionKey);
+        if (!marked) continue;
+        answers.set(question.id, marked);
+        progress = recordAnswer(progress, question.id, question.examCode, marked.isCorrect);
+      }
+      updateProgressSummary();
+      isSubmitting = false;
+      mockSubmitted = true;
+      finishButton!.disabled = false;
+      updateFinishLabel();
+      renderMockTimer();
+      showComplete();
+    }
+
     async function submitAnswer(question: StudyQuestionPrompt, optionKey: string): Promise<void> {
-      if (isSubmitting || answers.has(question.id)) return;
+      if (isDeferred() || isSubmitting || answers.has(question.id)) return;
 
       const known = keyFor(question);
       if (known) {
@@ -491,6 +897,8 @@ function updateAvailableCount(): void {
           explanation: known.explanation,
           takeaway: known.takeaway,
         });
+        progress = recordAnswer(progress, question.id, question.examCode, isCorrect);
+        updateProgressSummary();
         track("practice_answer", { exam: activeExam, correct: isCorrect });
         pendingOptionKey = null;
         renderQuestion();
@@ -533,6 +941,8 @@ function updateAvailableCount(): void {
           selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
           explanation: result.explanation, takeaway: result.takeaway,
         });
+        progress = recordAnswer(progress, question.id, question.examCode, result.isCorrect);
+        updateProgressSummary();
         track("practice_answer", { exam: activeExam, correct: result.isCorrect });
         isSubmitting = false;
         pendingOptionKey = null;
@@ -562,6 +972,7 @@ function updateAvailableCount(): void {
       questionIndex = index;
       questionScreen!.hidden = false;
       completeScreen!.hidden = true;
+      showQuestionChrome(true);
       renderQuestion(true);
     }
 
@@ -658,21 +1069,49 @@ function updateAvailableCount(): void {
       if (isSubmitting || !questions.length) return;
       questionScreen!.hidden = true;
       completeScreen!.hidden = false;
+      showQuestionChrome(false);
       setSaveNote("");
       updateSaveAction();
       const counts = getCounts();
-      track("practice_finish", { answered: counts.answered, total: counts.total });
+      const isMock = sessionType === "MOCK";
+      const isCheck = isReadiness();
+      resetButtons.forEach((button) => {
+        button.textContent = isCheck ? "Try another check" : isMock ? "Try another mock" : "Try another 10 questions";
+      });
+      track("practice_finish", {
+        answered: counts.answered,
+        total: counts.total,
+        mode: isMock ? "mock" : isCheck ? "readiness" : "practice",
+      });
       const percent = counts.answered ? Math.round((counts.correct / counts.answered) * 100) : 0;
-      completeHeading!.textContent = counts.answered === counts.total ? "Quiz complete." : "Your quiz review.";
-      completeLede!.textContent = counts.answered + " of " + counts.total +
-        " questions answered. Select any question to review its explanation or continue an unfinished question.";
+      if (completeEyebrow) completeEyebrow.textContent = isMock ? "Mock review" : isCheck ? "Readiness review" : "Quiz review";
+      let stats: [string, string][];
+      if (isMock || isCheck) {
+        const scorePercent = counts.total ? Math.round((counts.correct / counts.total) * 100) : 0;
+        completeHeading!.textContent = isMock ? "Mock complete." : "Readiness check complete.";
+        completeLede!.textContent = "You scored " + counts.correct + " out of " + counts.total +
+          " (" + scorePercent + "%)." +
+          (isCheck ? " Here is a rough readiness level for each subject." : "") +
+          " Select any question to review its answer and explanation.";
+        stats = [
+          ["Score", counts.correct + " / " + counts.total],
+          ["Correct", String(counts.correct)],
+          ["Incorrect", String(counts.incorrect)],
+          ["Unanswered", String(counts.total - counts.answered)],
+        ];
+      } else {
+        completeHeading!.textContent = counts.answered === counts.total ? "Quiz complete." : "Your quiz review.";
+        completeLede!.textContent = counts.answered + " of " + counts.total +
+          " questions answered. Select any question to review its explanation or continue an unfinished question.";
+        stats = [
+          ["Answered", counts.answered + " / " + counts.total],
+          ["Correct", String(counts.correct)],
+          ["Needs review", String(counts.incorrect)],
+          ["Accuracy", counts.answered ? percent + "%" : "—"],
+        ];
+      }
       completeStats!.replaceChildren();
-      [
-        ["Answered", counts.answered + " / " + counts.total],
-        ["Correct", String(counts.correct)],
-        ["Needs review", String(counts.incorrect)],
-        ["Accuracy", counts.answered ? percent + "%" : "—"],
-      ].forEach(([label, value]) => {
+      stats.forEach(([label, value]) => {
         const card = document.createElement("div");
         card.className = "study-complete__stat";
         const name = document.createElement("span");
@@ -682,6 +1121,50 @@ function updateAvailableCount(): void {
         card.append(name, amount);
         completeStats!.append(card);
       });
+      if (readinessBox) readinessBox.hidden = !isCheck;
+      if (readinessGrid) {
+        readinessGrid.replaceChildren();
+        if (isCheck) {
+          const bySubject = new Map<string, { total: number; correct: number }>();
+          questions.forEach((question) => {
+            const code = displaySubjectCode(question);
+            if (!bySubject.has(code)) bySubject.set(code, { total: 0, correct: 0 });
+            const entry = bySubject.get(code)!;
+            entry.total += 1;
+            if (answers.get(question.id)?.isCorrect) entry.correct += 1;
+          });
+          Array.from(bySubject.entries())
+            .sort((a, b) => subjectLabel(a[0]).localeCompare(subjectLabel(b[0])))
+            .forEach(([code, entry]) => {
+              const pct = entry.total ? Math.round((entry.correct / entry.total) * 100) : 0;
+              const level = pct >= 80 ? "Strong" : pct >= 50 ? "Getting there" : "Needs work";
+              const card = document.createElement("div");
+              card.className = "study-readiness__card";
+              card.dataset.level = pct >= 80 ? "strong" : pct >= 50 ? "mid" : "low";
+              const name = document.createElement("span");
+              name.className = "study-readiness__subject";
+              name.textContent = subjectLabel(code);
+              const badge = document.createElement("strong");
+              badge.className = "study-readiness__level";
+              badge.textContent = level;
+              const detail = document.createElement("span");
+              detail.className = "study-readiness__detail";
+              detail.textContent = entry.correct + " of " + entry.total + " correct (" + pct + "%)";
+              card.append(name, badge, detail);
+              readinessGrid.append(card);
+            });
+        }
+      }
+      if (shareWhatsApp) {
+        const examName = EXAM_LABELS[activeExam] ?? activeExam;
+        const page = activeExam.toLowerCase();
+        const label = isMock ? "a timed mock" : isCheck ? "a readiness check" : "practice";
+        shareWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(
+          "I scored " + counts.correct + "/" + counts.total + " on Arthic " + examName + " " + label +
+          ". Try it: https://www.arthic.tech/" + page + ".html",
+        );
+        shareWhatsApp.hidden = false;
+      }
       reviewList!.replaceChildren();
       questions.forEach((question, index) => {
         const answer = answers.get(question.id);
@@ -711,6 +1194,10 @@ function updateAvailableCount(): void {
 
     function clearIdleQuestion(): void {
       quizStarted = false;
+      stopMockTimer();
+      mockSubmitted = false;
+      mockSelections.clear();
+      renderMockTimer();
       questions = [];
       questionIndex = 0;
       number!.textContent = "Ready when you are";
@@ -733,6 +1220,7 @@ function updateAvailableCount(): void {
       nextButton!.disabled = true;
       finishButton!.disabled = true;
       updateProgress();
+      syncReportQuestion(undefined);
     }
 
     function shuffle<T>(items: T[]): T[] {
@@ -752,6 +1240,8 @@ function updateAvailableCount(): void {
         return;
       }
       activeSubject = subjectFilter!.value || "ALL";
+      quizMode = modeSelect!.value === "MISTAKES" ? "MISTAKES" : "ALL";
+      sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
       const candidates = questionsForSetup();
       if (!candidates.length) {
         setQuizStatus("No questions match those settings. Try a different subject or difficulty.", "error");
@@ -768,14 +1258,50 @@ function updateAvailableCount(): void {
         await QUESTION_FEED_READY;
         // Refresh the candidate pool after the live feed has completed.
         const readyCandidates = questionsForSetup();
-        const selected = shuffle(readyCandidates.length ? readyCandidates : candidates)
-          .slice(0, QUIZ_LENGTH);
+        const pool = readyCandidates.length ? readyCandidates : candidates;
+        let selected: StudyQuestionPrompt[];
+        if (sessionType === "READINESS") {
+          // Round-robin across subjects so a short check covers the whole track.
+          const groups = new Map<string, StudyQuestionPrompt[]>();
+          shuffle(pool).forEach((question) => {
+            const code = displaySubjectCode(question);
+            if (!groups.has(code)) groups.set(code, []);
+            groups.get(code)!.push(question);
+          });
+          const lists = shuffle(Array.from(groups.values()));
+          const picked: StudyQuestionPrompt[] = [];
+          const limit = Math.min(READINESS_LENGTH, pool.length);
+          for (let round = 0; picked.length < limit; round += 1) {
+            let added = false;
+            for (const list of lists) {
+              const next = list[round];
+              if (!next) continue;
+              picked.push(next);
+              added = true;
+              if (picked.length >= limit) break;
+            }
+            if (!added) break;
+          }
+          selected = shuffle(picked);
+        } else {
+          let ordered = shuffle(pool);
+          if (quizMode === "ALL") {
+            // New questions first, then questions already seen in this browser.
+            const unseen = ordered.filter((question) => !progress.seen[question.id]);
+            const seen = ordered.filter((question) => Boolean(progress.seen[question.id]));
+            ordered = [...unseen, ...seen];
+          }
+          selected = ordered.slice(0, QUIZ_LENGTH);
+        }
         questions = selected;
         // Ask for the whole set's keys now, so the first tap is instant.
         void prefetchKeys(questions);
         if (sessionLength) {
           sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
         }
+        mockSelections.clear();
+        mockSubmitted = false;
+        stopMockTimer();
         answers.clear();
         questionIndex = 0;
         quizStarted = true;
@@ -784,8 +1310,12 @@ function updateAvailableCount(): void {
         workspace!.dataset.stage = "practice";
         completeScreen!.hidden = true;
         questionScreen!.hidden = false;
+        showQuestionChrome(true);
         trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
         renderQuestion();
+        updateFinishLabel();
+        if (sessionType === "MOCK") startMockTimer();
+        else renderMockTimer();
         const chosenDifficulty = difficultySelect!.selectedOptions[0]?.textContent ?? "Mixed difficulty";
         track("practice_start", { exam: activeExam, questions: questions.length });
         setQuizStatus("Quiz ready · " + questions.length + " questions · " + chosenDifficulty + ".");
@@ -798,7 +1328,7 @@ function updateAvailableCount(): void {
     }
 
     function refreshBankCounts(): void {
-      if (bankTotal) bankTotal.textContent = questionFeedUnavailable || offlineMode ? "—" : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : QUESTION_FEED.length.toLocaleString("en-US");
       updateAvailableCount();
       if (!quizStarted) {
         const bankLine = root!.querySelector<HTMLElement>("[data-question-source]");
@@ -817,6 +1347,25 @@ function updateAvailableCount(): void {
       fillSubjectFilter();
       if (quizStarted) clearIdleQuestion();
       updateAvailableCount();
+      updateProgressSummary();
+    });
+    modeSelect!.addEventListener("change", () => {
+      quizMode = modeSelect!.value === "MISTAKES" ? "MISTAKES" : "ALL";
+      if (quizStarted) clearIdleQuestion();
+      updateAvailableCount();
+      updateProgressSummary();
+    });
+    typeSelect!.addEventListener("change", () => {
+      sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
+      if (quizStarted) clearIdleQuestion();
+      updateStartLabel();
+      updateAvailableCount();
+    });
+    clearProgressButton?.addEventListener("click", () => {
+      if (!window.confirm("Clear saved progress for all exams in this browser?")) return;
+      progress = clearProgress();
+      updateProgressSummary();
+      if (!quizStarted) updateAvailableCount();
     });
     subjectFilter!.addEventListener("change", () => {
       activeSubject = subjectFilter!.value || "ALL";
@@ -835,6 +1384,10 @@ function updateAvailableCount(): void {
     changeQuizButton!.addEventListener("click", () => {
       if (isSubmitting || isPreparingQuiz) return;
       quizStarted = false;
+      stopMockTimer();
+      mockSubmitted = false;
+      mockSelections.clear();
+      renderMockTimer();
       setupPanel!.hidden = false;
       studySession!.hidden = true;
       workspace!.dataset.stage = "setup";
@@ -846,15 +1399,25 @@ function updateAvailableCount(): void {
     });
     previousButton!.addEventListener("click", () => goToQuestion(questionIndex - 1));
     nextButton!.addEventListener("click", () => goToQuestion(questionIndex + 1));
-    finishButton!.addEventListener("click", showComplete);
+    finishButton!.addEventListener("click", () => {
+      if (isDeferred() && !mockSubmitted) void submitMock();
+      else showComplete();
+    });
     resetButtons.forEach((button) => button.addEventListener("click", () => {
       if (isSubmitting) return;
       questions.forEach((question) => answers.delete(question.id));
+      mockSelections.clear();
+      mockSubmitted = false;
+      stopMockTimer();
       questionIndex = 0;
       completeScreen!.hidden = true;
       questionScreen!.hidden = false;
+      showQuestionChrome(true);
       setSaveNote("");
       updateSaveAction();
+      if (sessionType === "MOCK" && quizStarted) startMockTimer();
+      else renderMockTimer();
+      updateFinishLabel();
       renderQuestion(true);
     }));
 
@@ -885,6 +1448,10 @@ function updateAvailableCount(): void {
     workspace!.dataset.stage = "setup";
     fillSubjectFilter();
     clearIdleQuestion();
+    sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
+    updateStartLabel();
+    updateFinishLabel();
+    updateProgressSummary();
     if (activeExam) updateAvailableCount();
     else setQuizStatus("Choose an exam board to see matching questions.");
     updateProgress();

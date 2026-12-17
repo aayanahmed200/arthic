@@ -25,6 +25,7 @@
     <nav class="app__tabs">
       <button class="app__tab is-active" data-tab="subscribers" type="button">waitlist</button>
       <button class="app__tab" data-tab="questions" type="button">question bank</button>
+      <button class="app__tab" data-tab="reports" type="button">reports <span id="reportTabCount"></span></button>
     </nav>
     <button class="app__signout" id="signOutBtn">sign out</button>
   </header>
@@ -112,6 +113,27 @@
           </section>
         </section>
       </div>
+    </section>
+
+    <!-- ===== REPORTS TAB ===== -->
+    <section class="panel" id="reportsPanel">
+      <div class="bank-heading">
+        <div>
+          <p class="panel__heading">student feedback</p>
+          <h1>Question reports <span id="reportOpenCount">0</span></h1>
+          <p class="bank-subtitle">Wrong-answer and unclear-explanation reports from practice. Each card shows the question as the student saw it.</p>
+        </div>
+        <div class="bank-toolbar">
+          <select id="reportFilter" aria-label="Filter reports">
+            <option value="open">open</option>
+            <option value="resolved">resolved</option>
+            <option value="all">all</option>
+          </select>
+          <button type="button" id="refreshReportsBtn">refresh</button>
+        </div>
+      </div>
+      <p class="panel__status" id="reportStatus" role="status"></p>
+      <div id="reportList" class="report-list" aria-live="polite"></div>
     </section>
   </main>
 </div>
