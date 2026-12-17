@@ -44,8 +44,8 @@ try {
   const { V20_SAMPLE_QUESTIONS } = await server.ssrLoadModule("/src/data/v20-sample-questions.ts");
   // One place for the bank totals; scripts/audit.mjs re-checks these against
   // the shipped copy, so a stale number fails the build instead of hiding.
-  const EXPECTED_TOTAL = 1176;
-  const EXPECTED_PER_EXAM = 294;
+  const EXPECTED_TOTAL = 1460;
+  const EXPECTED_PER_EXAM = 365;
   const { normalizeQuestionStem, classifyPracticeDifficulty } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
 
   const difficultyCases = [
@@ -88,7 +88,7 @@ try {
     ), omitted.id + " must be omitted only because the same stem already exists");
   }
   assert.equal(feed.res.body.questions.length, EXPECTED_TOTAL);
-  assert.equal(feed.res.body.dataVersion, "arthic-original-four-track-v22-1176");
+  assert.equal(feed.res.body.dataVersion, "arthic-original-four-track-v23-1460");
   assert.equal(feed.res.body.isOfficialPastPaper, false);
 
   const examCodes = ["LCAT", "NET", "CSS", "MDCAT"];

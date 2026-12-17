@@ -65,8 +65,8 @@
       <div class="study-intro__copy">
         <div class="content-hero__topline"><span>Arthic practice</span><span>LCAT · NET · CSS · MDCAT</span></div>
         <h1>Practice.</h1>
-        <p class="study-intro__lede">Pick an exam to begin. Ten questions per set. You can save your exam date, practise weak topics and review wrong answers in this browser.</p>
-        <p class="study-intro__count"><strong data-bank-total>1,176</strong> original questions · 294 questions in each exam track.</p>
+        <p class="study-intro__lede">Pick an exam to begin. Try ten-question practice sets, a quick timed mock, or a full-length mock that follows the exam's subject pattern. You can save your exam date, practise weak topics and review wrong answers in this browser.</p>
+        <p class="study-intro__count"><strong data-bank-total>1,460</strong> original questions · 365 questions in each exam track.</p>
       </div>
     </div>
   </section>
@@ -76,7 +76,7 @@
       <div class="study-rail__heading">
         <span class="study-rail__eyebrow">Practice setup</span>
         <strong class="study-rail__name">Choose your focus.</strong>
-        <p class="study-rail__intro">Select an exam board. Subject and difficulty filters are optional.</p>
+        <p class="study-rail__intro">Select an exam board. Subject and difficulty filters are optional; a full-length mock uses the whole paper pattern.</p>
       </div>
       <form class="study-quiz-form" data-quiz-setup>
         <div class="study-filter-field">
@@ -117,7 +117,8 @@
           <label class="study-filter-label" for="quizTypeSelect">Session type</label>
           <select class="study-filter-select" id="quizTypeSelect" data-quiz-type data-custom-select>
             <option value="PRACTICE">Practice</option>
-            <option value="MOCK">Timed mock</option>
+            <option value="MOCK">Timed mock (10 questions)</option>
+            <option value="FULL_MOCK">Full-length mock</option>
             <option value="READINESS">Readiness check</option>
           </select>
         </div>
@@ -232,9 +233,9 @@
         <p class="study-complete__lede" data-complete-lede></p>
         <div class="study-complete__stats" data-complete-stats></div>
         <div class="study-readiness" data-readiness hidden>
-          <p class="study-session__eyebrow">Rough readiness by subject</p>
+          <p class="study-session__eyebrow" data-readiness-title>Rough readiness by subject</p>
           <div class="study-readiness__grid" data-readiness-grid></div>
-          <p class="study-readiness__note">This is a rough guide from one short check. It is not a predicted exam score.</p>
+          <p class="study-readiness__note" data-readiness-note>This is a rough guide from one short check. It is not a predicted exam score.</p>
         </div>
         <p class="study-session__eyebrow">Question-by-question review</p>
         <div class="study-review-list" data-review-list></div>

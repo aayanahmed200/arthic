@@ -9,28 +9,32 @@ try {
   const { parseQuestionDraft, EXAM_CODES } = await server.ssrLoadModule("/api/_question-bank-validation.ts");
   const { SAMPLE_QUESTIONS } = await server.ssrLoadModule("/api/study/_sample-content.ts");
   const { normalizeQuestionStem } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
-  assert.equal(SAMPLE_QUESTIONS.length, 1176, "the published demo bank has 1,176 unique questions");
+  assert.equal(SAMPLE_QUESTIONS.length, 1460, "the published demo bank has 1,460 unique questions");
   for (const examCode of ["LCAT", "NET", "CSS", "MDCAT"]) {
-    assert.equal(SAMPLE_QUESTIONS.filter((question) => question.examCode === examCode).length, 294,
-      examCode + " should have 294 questions");
+    assert.equal(SAMPLE_QUESTIONS.filter((question) => question.examCode === examCode).length, 365,
+      examCode + " should have 365 questions");
   }
   assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => question.id)).size, SAMPLE_QUESTIONS.length,
     "question IDs must be unique");
   assert.equal(new Set(SAMPLE_QUESTIONS.map((question) => normalizeQuestionStem(question.prompt))).size, SAMPLE_QUESTIONS.length,
     "question stems must be unique after normalisation");
 
-  const newest = ["v20-", "v21-", "v22-"].flatMap((prefix) => {
+  const newest = ["v20-", "v21-", "v22-", "v23-"].flatMap((prefix) => {
     const set = SAMPLE_QUESTIONS.filter((question) => question.id.startsWith(prefix));
-    assert.equal(set.length, prefix === "v20-" ? 20 : 48, prefix + " should serve every question it authors");
+    assert.equal(set.length, prefix === "v20-" ? 20 : prefix === "v23-" ? 284 : 48, prefix + " should serve every question it authors");
     return set;
   });
+  for (const examCode of ["LCAT", "NET", "CSS", "MDCAT"]) {
+    assert.equal(newest.filter((question) => question.id.startsWith("v23-") && question.examCode === examCode).length, 71,
+      examCode + " should gain 71 questions in v23");
+  }
   for (const version of ["v21-", "v22-"]) {
     assert.equal(newest.filter((question) => question.id.startsWith(version)).length, 48,
       version + " adds twelve questions to each exam track");
   }
   // The newest sets must land reasoning, not recall: every item carries a
   // worked explanation long enough to teach the step it tests.
-  for (const question of newest.filter((entry) => entry.id.startsWith("v22-"))) {
+  for (const question of newest.filter((entry) => entry.id.startsWith("v22-") || entry.id.startsWith("v23-"))) {
     assert.ok(question.explanation.trim().length > 60, question.id + " needs a worked explanation");
   }
   for (const question of newest) {
@@ -61,8 +65,8 @@ try {
     };
     await questionsHandler({ method: "GET", headers: {} }, feedRes);
     assert.equal(feedRes.code, 200);
-    assert.equal(feedRes.body.dataVersion, "arthic-original-four-track-v22-1176");
-    assert.equal(feedRes.body.questions.length, 1176);
+    assert.equal(feedRes.body.dataVersion, "arthic-original-four-track-v23-1460");
+    assert.equal(feedRes.body.questions.length, 1460);
     assert.ok(feedRes.body.questions.every((question) =>
       !("answer" in question) && !("answerKey" in question) &&
       !("explanation" in question) && !("takeaway" in question)),
