@@ -3,6 +3,7 @@ import { RETIRED_NEAR_DUPLICATE_IDS, SAMPLE_QUESTIONS } from "./_sample-content.
 import { sql } from "../_db.js";
 import { checkRateLimit } from "../_rate_limit.js";
 import { guardApi } from "../_telemetry.js";
+import { handleReport } from "./_report-route.js";
 
 const QUESTION_ID_MAX = 100;
 const BATCH_MAX_IDS = 20;
@@ -12,6 +13,10 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "method not allowed" });
   }
+  const actionBody = req.body && typeof req.body === "object" && !Array.isArray(req.body)
+    ? req.body as Record<string, unknown> : {};
+  if (actionBody.action === "report") return handleReport(req, res);
+
   if (!(await checkRateLimit(req, res, "study-check", 30, 60))) return;
 
   res.setHeader("Cache-Control", "no-store");

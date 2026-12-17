@@ -2,7 +2,6 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { RETIRED_NEAR_DUPLICATE_IDS, SAMPLE_QUESTIONS } from "./_sample-content.js";
 import { sql, isUnavailableError } from "../_db.js";
 import { checkRateLimit } from "../_rate_limit.js";
-import { guardApi } from "../_telemetry.js";
 import { ensureReportTable, REPORT_REASONS, REPORT_NOTE_MAX } from "../_reports.js";
 
 const QUESTION_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
@@ -76,7 +75,7 @@ async function findQuestion(questionId: string): Promise<QuestionSnapshot | null
   };
 }
 
-async function handle(req: VercelRequest, res: VercelResponse) {
+export async function handleReport(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "method not allowed" });
@@ -144,6 +143,3 @@ async function handle(req: VercelRequest, res: VercelResponse) {
   }
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  await guardApi("study/report", req, res, () => handle(req, res));
-}

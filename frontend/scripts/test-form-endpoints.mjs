@@ -46,14 +46,14 @@ try {
 
   const apply = (await server.ssrLoadModule("/api/apply.ts")).default;
   const subscribe = (await server.ssrLoadModule("/api/subscribe.ts")).default;
-  const report = (await server.ssrLoadModule("/api/study/report.ts")).default;
+  const report = (await server.ssrLoadModule("/api/study/check.ts")).default;
 
   for (const [name, handler, message] of [
     ["apply", apply, /connected to storage/i],
     ["subscribe", subscribe, /connected to storage/i],
     ["report", report, /connected to storage/i],
   ]) {
-    const { req, res } = mockRequest({ body: { name: "Sam", email: "sam@example.com" } });
+    const { req, res } = mockRequest({ body: { action: "report", name: "Sam", email: "sam@example.com" } });
     await handler(req, res);
     assert.equal(res.code, 503, `${name} answers 503 without storage`);
     assert.match(String(res.body?.error), message,
@@ -64,7 +64,7 @@ try {
     assert.equal(getRes.code, 405, `${name} only accepts POST`);
     assert.equal(getRes.headers.Allow, "POST");
 
-    const { req: bugReq, res: bugRes } = mockRequest({ body: { name: "Sam", email: "sam@example.com", website: "spam" } });
+    const { req: bugReq, res: bugRes } = mockRequest({ body: { action: "report", name: "Sam", email: "sam@example.com", website: "spam" } });
     await handler(bugReq, bugRes);
     assert.equal(bugRes.code, 503, `${name} checks storage before the honeypot`);
     assert.equal(bugRes.body?.ok, undefined, `${name} does not claim success without storage`);

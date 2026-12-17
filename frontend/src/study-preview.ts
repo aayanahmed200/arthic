@@ -439,11 +439,12 @@ if (root) {
       setReportStatus("");
       renderReportUI();
       try {
-        const response = await fetch("/api/study/report", {
+        const response = await fetch("/api/study/check", {
           method: "POST",
           headers: { Accept: "application/json", "Content-Type": "application/json" },
           credentials: "same-origin",
           body: JSON.stringify({
+            action: "report",
             questionId: question.id,
             reason: reportReason,
             note: (reportNote?.value ?? "").trim(),
