@@ -25,7 +25,7 @@
   }
   function showApp() {
     $("loginView").hidden = true; $("appView").hidden = false;
-    loadSubscribers(); loadQuestions();
+    loadSubscribers(); loadQuestions(); loadReports();
   }
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -192,11 +192,92 @@
     $("questionPreview").hidden=false;
   }
 
+  let reports = [];
+  const REPORT_REASONS = { "wrong-answer": "Wrong answer", "unclear-explanation": "Unclear explanation" };
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const formatReportDate = (value) => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value || "") : date.toLocaleString();
+  };
+  function renderReports() {
+    const list = $("reportList");
+    list.replaceChildren();
+    if (!reports.length) { list.append(make("p", "empty-state", "No reports in this view yet.")); return; }
+    reports.forEach((report) => {
+      const card = make("article", "report-card");
+      const head = make("div", "report-card__head");
+      head.append(make("strong", "report-card__reason", REPORT_REASONS[report.reason] || report.reason));
+      head.append(make("span", "report-card__status" + (report.status === "open" ? " is-open" : ""), report.status));
+      if (report.sameQuestionReports > 1) {
+        head.append(make("span", "report-card__count", report.sameQuestionReports + " reports for this question"));
+      }
+      card.append(head);
+      card.append(make("p", "report-card__meta",
+        [report.examCode, report.subjectCode, report.topic, report.questionId].filter(Boolean).join(" · ")));
+      card.append(make("p", "report-card__prompt", report.question.prompt));
+      if (report.question.options.length) {
+        const options = make("ul", "report-card__options");
+        report.question.options.forEach((option) => {
+          const correct = option.key === report.question.answer;
+          options.append(make("li", correct ? "is-correct" : "", option.key + ". " + option.text + (correct ? "  ✓ correct" : "")));
+        });
+        card.append(options);
+      }
+      if (report.question.explanation) {
+        card.append(make("p", "report-card__explanation", "Explanation: " + report.question.explanation));
+      }
+      if (report.question.takeaway) {
+        card.append(make("p", "report-card__explanation", "Takeaway: " + report.question.takeaway));
+      }
+      if (report.note) card.append(make("p", "report-card__note", "Student note: " + report.note));
+      const foot = make("div", "report-card__foot");
+      foot.append(make("span", "report-card__date", "Reported " + formatReportDate(report.createdAt)));
+      const toggle = make("button", "report-card__action", report.status === "open" ? "mark reviewed" : "reopen");
+      toggle.type = "button";
+      toggle.addEventListener("click", () => { void updateReportStatus(report, report.status === "open" ? "resolved" : "open"); });
+      foot.append(toggle);
+      card.append(foot);
+      list.append(card);
+    });
+  }
+  async function updateReportStatus(report, status) {
+    try {
+      await api("/api/admin/reports", { method: "PATCH", body: JSON.stringify({ id: report.id, status }) });
+      await loadReports();
+      $("reportStatus").textContent = status === "resolved" ? "Report marked reviewed." : "Report reopened.";
+    } catch (error) {
+      if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again.");
+      else $("reportStatus").textContent = error.message;
+    }
+  }
+  async function loadReports() {
+    try {
+      const status = $("reportFilter") ? $("reportFilter").value : "open";
+      const result = await api("/api/admin/reports?status=" + encodeURIComponent(status));
+      reports = result.reports || [];
+      const open = Number(result.counts && result.counts.open || 0);
+      $("reportOpenCount").textContent = String(open);
+      $("reportTabCount").textContent = open ? "(" + open + ")" : "";
+      $("reportStatus").textContent = "";
+      renderReports();
+    } catch (error) {
+      if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again.");
+      else if ($("reportStatus")) $("reportStatus").textContent = error.message;
+    }
+  }
+  $("reportFilter").addEventListener("change", loadReports);
+  $("refreshReportsBtn").addEventListener("click", loadReports);
+
   document.querySelectorAll("[data-tab]").forEach((button)=>button.addEventListener("click",()=>{
     document.querySelectorAll("[data-tab]").forEach((item)=>item.classList.toggle("is-active",item===button));
-    $("subscribersPanel").classList.toggle("is-active",button.dataset.tab==="subscribers");
-    $("questionsPanel").classList.toggle("is-active",button.dataset.tab==="questions");
+    ["subscribers", "questions", "reports"].forEach((tab)=>$(tab+"Panel").classList.toggle("is-active", button.dataset.tab===tab));
     if(button.dataset.tab==="questions")loadQuestions();
+    if(button.dataset.tab==="reports")loadReports();
   }));
   $("questionFilter").addEventListener("change",renderList);
   $("newQuestionBtn").addEventListener("click",()=>edit(null));

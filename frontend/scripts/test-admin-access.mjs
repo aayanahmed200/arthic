@@ -22,7 +22,10 @@ const server = await createServer({
 const ADMIN_USER = "admin";
 const ADMIN_PASSWORD = "test-only-password";
 
+let visitor = 0;
+
 function mockRequest({ method = "GET", body = {}, headers = {} } = {}) {
+  visitor += 1;
   const res = {
     code: 200,
     headers: {},
@@ -39,7 +42,7 @@ function mockRequest({ method = "GET", body = {}, headers = {} } = {}) {
       method,
       body,
       query: {},
-      headers: { "x-forwarded-for": "203.0.113.10", "user-agent": "Mozilla/5.0", ...headers },
+      headers: { "x-forwarded-for": "203.0.113." + (10 + (visitor % 200)), "user-agent": "Mozilla/5.0", ...headers },
     },
     res,
   };
@@ -52,6 +55,7 @@ const ADMIN_ROUTES = [
   ["/api/admin/page.ts", "GET"],
   ["/api/admin/questions.ts", "GET"],
   ["/api/admin/analytics.ts", "GET"],
+  ["/api/admin/reports.ts", "GET"],
   ["/api/admin/student-schema.ts", "POST"],
   ["/api/subscribers.ts", "GET"],
 ];

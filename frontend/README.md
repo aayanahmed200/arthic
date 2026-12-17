@@ -16,7 +16,9 @@ It runs against the same-origin Vercel API in `api/`, and can alternatively be p
 - Subject, study-method, pricing, career, waitlist, application, privacy, terms and cookie pages, plus a custom 404.
 - Waitlist and job-application forms backed by server-side endpoints.
 - Responsive pages with progressive enhancement and reduced-motion support.
-- Interactive, browser-only study preview; answer keys stay server-side and are checked after submission.
+- Interactive study practice with answer checks, explanations and a question report button.
+- Free study tools: a one-week plan for each exam track, a timed mock, a readiness check that shows a rough level per subject, and progress with a mistakes-only pool saved in this browser.
+- Exam landing pages with subject study guides, topic lists and sample questions for LCAT, NUST NET, CSS and MDCAT.
 - Admin-protected question bank supporting creating, editing, previewing, publishing, unpublishing and archiving; editing a published item returns it to draft for review.
 
 ## Implementation
@@ -30,8 +32,10 @@ The build is what keeps the two halves honest: it type-checks the frontend and t
 ## Repository structure
 
 - `index.html`, `subjects.html`, `method.html`, `pricing.html`, `careers.html`, `waitlist.html`, `apply.html` — the marketing pages.
+- `lcat.html`, `net.html`, `css.html`, `mdcat.html` and the 24 `{exam}-{subject}.html` guides — exam landing pages and subject study guides.
+- `plan.html` — the free one-week study plan with four exam track tabs.
 - `privacy.html`, `terms.html`, `cookies.html`, `404.html` — policy and fallback pages.
-- `study-preview.html` — the interactive practice preview.
+- `study-preview.html` — the interactive practice page with practice, timed mock and readiness check modes.
 - `src/` — shared styles and page scripts.
 - `api/study/` — the versioned sample question sets, the question feed and the answer check.
 - `api/student/` — Supabase token verification, the current-student route and workspace status.
@@ -40,7 +44,7 @@ The build is what keeps the two halves honest: it type-checks the frontend and t
 
 ## Status and limitations
 
-Student sign-in is not open: it stays unavailable until sign-up UI, verified email and recovery, age-appropriate consent, privacy terms and deletion procedures are ready. The practice preview is illustrative — progress exists only for the current page view, nothing is saved or sent, and its questions are not official past-paper content; `api/study/questions.ts` serves the same versioned original sample set and remains the fallback until the database has published content.
+Student sign-in is not open: it stays unavailable until sign-up UI, verified email and recovery, age-appropriate consent, privacy terms and deletion procedures are ready. Practice works without an account: answered questions and mistakes stay in the browser's local storage, and a student can clear them from the practice page. Nothing is synced to a server. The questions are original Arthic content, not official past papers; `api/study/questions.ts` serves the versioned sample set and remains the fallback until the database has published content. Question reports are stored through `api/study/report.ts` and reviewed in the admin reports tab.
 
 The API needs a PostgreSQL connection string and the admin credentials from `.env.example` in its server environment, and Supabase settings belong only there, never in frontend variables. Without a database connection the site still loads and routes that need storage return a clear not-configured response. `VITE_API_BASE` exists solely for pointing the site at the standalone Express backend. The AI mentor and synced learner progress are still in development, and the product is English-only.
 
