@@ -65,7 +65,7 @@
       <div class="study-intro__copy">
         <div class="content-hero__topline"><span>Arthic practice</span><span>LCAT · NET · CSS · MDCAT</span></div>
         <h1>Practice.</h1>
-        <p class="study-intro__lede">Pick an exam to begin. Ten questions per set; subject and difficulty are optional.</p>
+        <p class="study-intro__lede">Pick an exam to begin. Ten questions per set. You can save your exam date, practise weak topics and review wrong answers in this browser.</p>
         <p class="study-intro__count"><strong data-bank-total>1,176</strong> original questions · 294 questions in each exam track.</p>
       </div>
     </div>
@@ -109,6 +109,8 @@
           <select class="study-filter-select" id="quizModeSelect" data-quiz-mode data-custom-select>
             <option value="ALL">All questions</option>
             <option value="MISTAKES">My mistakes only</option>
+            <option value="REVIEW">Spaced review due</option>
+            <option value="WEAK">Weak topics</option>
           </select>
         </div>
         <div class="study-filter-field">
@@ -122,6 +124,27 @@
         <button class="study-quiz-start" type="submit" data-start-quiz>Start 10-question quiz</button>
         <p class="study-quiz-form__status" data-quiz-status aria-live="polite">Choose an exam board to see matching questions.</p>
       </form>
+      <section class="study-loop" data-study-loop aria-labelledby="study-loop-title" hidden>
+        <p class="study-loop__label" id="study-loop-title">Your study loop</p>
+        <div class="study-loop__block">
+          <label class="study-loop__subhead" for="examDateInput">Exam date <span class="study-loop__optional">Local only</span></label>
+          <div class="study-loop__date-row">
+            <input class="study-loop__date" type="date" id="examDateInput" data-exam-date />
+            <button class="study-loop__clear-date" type="button" data-clear-exam-date hidden>Clear</button>
+          </div>
+          <p class="study-loop__countdown" data-exam-countdown aria-live="polite"></p>
+        </div>
+        <div class="study-loop__block">
+          <p class="study-loop__subhead">Weak topics</p>
+          <div class="study-loop__topics" data-weak-topics></div>
+          <button class="study-loop__action" type="button" data-loop-weak disabled>Practice weak topics</button>
+        </div>
+        <div class="study-loop__block">
+          <p class="study-loop__subhead">Spaced review</p>
+          <p class="study-loop__note" data-review-note></p>
+          <button class="study-loop__action" type="button" data-loop-review disabled>Review due questions</button>
+        </div>
+      </section>
       <div class="study-local-progress" data-local-progress>
         <p class="study-local-progress__label">Saved in this browser</p>
         <p class="study-local-progress__text" data-progress-summary aria-live="polite">Your seen questions and mistakes stay on this device. No account needed.</p>

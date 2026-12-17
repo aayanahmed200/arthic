@@ -1,7 +1,18 @@
 import type { StudyQuestionPrompt } from "./data/sample-questions";
 import { initCommon } from "./lib/common-init";
 import { readStudentToken, saveCompletedSession } from "./lib/student-session";
-import { clearProgress, loadProgress, progressCounts, recordAnswer, type LocalProgress } from "./lib/local-progress";
+import {
+  clearExamDate,
+  clearProgress,
+  dueReviewIds,
+  examCountdown,
+  loadProgress,
+  nextReviewDueAt,
+  progressCounts,
+  recordAnswer,
+  setExamDate,
+  type LocalProgress,
+} from "./lib/local-progress";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
 
@@ -215,6 +226,14 @@ if (root) {
   const questionActions = root.querySelector<HTMLElement>(".study-question__actions");
   const studyProgress = root.querySelector<HTMLElement>(".study-progress");
   const sessionHeading = root.querySelector<HTMLElement>("#study-session-heading");
+  const studyLoop = root.querySelector<HTMLElement>("[data-study-loop]");
+  const examDateInput = root.querySelector<HTMLInputElement>("[data-exam-date]");
+  const examDateClear = root.querySelector<HTMLButtonElement>("[data-clear-exam-date]");
+  const examCountdownText = root.querySelector<HTMLElement>("[data-exam-countdown]");
+  const weakTopicsList = root.querySelector<HTMLElement>("[data-weak-topics]");
+  const weakTopicsButton = root.querySelector<HTMLButtonElement>("[data-loop-weak]");
+  const reviewNote = root.querySelector<HTMLElement>("[data-review-note]");
+  const reviewButton = root.querySelector<HTMLButtonElement>("[data-loop-review]");
 
   const requiredElements = [
     questionScreen, completeScreen, number, topic, prompt, instruction, studySession,
@@ -227,6 +246,10 @@ if (root) {
 
   if (requiredElements.every(Boolean)) {
     type DifficultyBand = "EASY" | "STANDARD" | "CHALLENGING";
+    type QuizMode = "ALL" | "MISTAKES" | "REVIEW" | "WEAK";
+    function toQuizMode(value: string | null | undefined): QuizMode {
+      return value === "MISTAKES" || value === "REVIEW" || value === "WEAK" ? value : "ALL";
+    }
     const EXAM_CODES = ["LCAT", "NET", "CSS", "MDCAT"] as const;
     const QUIZ_LENGTH = 10;
     const READINESS_LENGTH = 20;
@@ -235,7 +258,7 @@ if (root) {
       ? (params.get("exam") as string)
       : "";
     let activeSubject = (params.get("subject") ?? "ALL").trim().toUpperCase() || "ALL";
-    let quizMode: "ALL" | "MISTAKES" = params.get("pool") === "MISTAKES" ? "MISTAKES" : "ALL";
+    let quizMode: QuizMode = toQuizMode(params.get("pool"));
     let sessionType: "PRACTICE" | "MOCK" | "READINESS" = params.get("type") === "MOCK" || params.get("type") === "READINESS"
       ? (params.get("type") as "MOCK" | "READINESS")
       : "PRACTICE";
@@ -309,6 +332,94 @@ if (root) {
         }
       }
       if (clearProgressButton) clearProgressButton.hidden = !hasSaved;
+      renderStudyLoop();
+    }
+
+    function renderStudyLoop(): void {
+      if (!studyLoop) return;
+      if (!activeExam) {
+        studyLoop.hidden = true;
+        return;
+      }
+      studyLoop.hidden = false;
+      const now = Date.now();
+      const savedDate = progress.examDates[activeExam] ?? "";
+      if (examDateInput && examDateInput.value !== savedDate) examDateInput.value = savedDate;
+      if (examDateClear) examDateClear.hidden = !savedDate;
+      if (examCountdownText) {
+        const countdown = examCountdown(savedDate, now);
+        if (countdown.state === "none") {
+          examCountdownText.textContent = "No exam date saved yet. Add your date to see the countdown.";
+        } else if (countdown.state === "today") {
+          examCountdownText.textContent = "Exam is today (" + countdown.dateLabel + "). Good luck!";
+        } else if (countdown.state === "future") {
+          examCountdownText.textContent = countdown.label + " (" + countdown.dateLabel + ")";
+        } else {
+          examCountdownText.textContent = "Exam date " + countdown.dateLabel + " has passed. Add a new date if you have one.";
+        }
+      }
+
+      const topics = weakTopicsForExam();
+      if (weakTopicsList) {
+        weakTopicsList.replaceChildren();
+        if (questionFeedLoading) {
+          const loading = document.createElement("p");
+          loading.className = "study-loop__note";
+          loading.textContent = "Loading your weak topics…";
+          weakTopicsList.append(loading);
+        } else if (!topics.length) {
+          const empty = document.createElement("p");
+          empty.className = "study-loop__note";
+          empty.textContent = "No weak topics yet. Wrong answers will show the topics to practise here.";
+          weakTopicsList.append(empty);
+        } else {
+          const list = document.createElement("ul");
+          list.className = "study-loop__topic-list";
+          topics.slice(0, 3).forEach((topic) => {
+            const item = document.createElement("li");
+            const name = document.createElement("span");
+            name.className = "study-loop__topic-name";
+            name.textContent = topic.topic;
+            const count = document.createElement("span");
+            count.className = "study-loop__topic-count";
+            count.textContent = topic.count + " wrong";
+            item.append(name, count);
+            list.append(item);
+          });
+          weakTopicsList.append(list);
+          if (topics.length > 3) {
+            const more = document.createElement("p");
+            more.className = "study-loop__note";
+            more.textContent = "+" + (topics.length - 3) + " more weak topic" + (topics.length - 3 === 1 ? "" : "s") + " will be included.";
+            weakTopicsList.append(more);
+          }
+        }
+      }
+      if (weakTopicsButton) {
+        weakTopicsButton.disabled = questionFeedLoading || questionFeedUnavailable || topics.length === 0 || isPreparingQuiz || isSubmitting;
+      }
+
+      const feedIds = new Set(QUESTION_FEED.filter((question) => question.examCode === activeExam).map((question) => question.id));
+      const dueCount = dueReviewIds(progress, activeExam, now).filter((questionId) => feedIds.has(questionId)).length;
+      const scheduled = Object.values(progress.review).some((entry) => entry.examCode === activeExam);
+      const nextAt = nextReviewDueAt(progress, activeExam, now);
+      if (reviewNote) {
+        if (questionFeedLoading) {
+          reviewNote.textContent = "Loading your review schedule…";
+        } else if (dueCount > 0) {
+          reviewNote.textContent = dueCount + (dueCount === 1 ? " review is" : " reviews are") + " due now.";
+        } else if (scheduled || nextAt !== null) {
+          reviewNote.textContent = "No reviews due now." +
+            (nextAt !== null ? " Next review " + relativeReviewTime(nextAt, now) + "." : "") +
+            " Wrong answers return after 10 minutes, then 1, 3, 7, 14 and 30 days.";
+        } else {
+          reviewNote.textContent = "Wrong answers return for review after 10 minutes, then 1, 3, 7, 14 and 30 days.";
+        }
+      }
+      if (reviewButton) {
+        reviewButton.disabled = questionFeedLoading || questionFeedUnavailable || dueCount === 0 || isPreparingQuiz || isSubmitting;
+        reviewButton.textContent = dueCount > 0 ? "Review due questions (" + dueCount + ")" : "Review due questions";
+      }
     }
 
     function formatClock(totalSeconds: number): string {
@@ -509,12 +620,72 @@ if (root) {
   }
 }
 
+interface WeakTopic {
+  key: string;
+  topic: string;
+  subject: string;
+  count: number;
+}
+
+function topicKey(question: StudyQuestionPrompt): string {
+  return question.subjectCode + "::" + question.topic;
+}
+
+function weakTopicsForExam(): WeakTopic[] {
+  if (!activeExam) return [];
+  const byId = new Map(QUESTION_FEED.map((question) => [question.id, question]));
+  const topics = new Map<string, WeakTopic>();
+  for (const [questionId, examCode] of Object.entries(progress.wrong)) {
+    if (examCode !== activeExam) continue;
+    const question = byId.get(questionId);
+    if (!question) continue;
+    const key = topicKey(question);
+    const existing = topics.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      topics.set(key, {
+        key,
+        topic: question.topic,
+        subject: subjectLabel(displaySubjectCode(question)),
+        count: 1,
+      });
+    }
+  }
+  return [...topics.values()].sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
+}
+
+function emptyPoolMessage(): string {
+  if (quizMode === "MISTAKES") return "No mistakes to review yet. Answer a set first, and wrong answers appear here.";
+  if (quizMode === "REVIEW") return "No spaced reviews are due yet. Wrong answers return after 10 minutes, then 1, 3, 7, 14 and 30 days.";
+  if (quizMode === "WEAK") return "No weak topics yet. Answer a set first, and weak topics appear here.";
+  return "No questions match these settings. Try a different subject or difficulty.";
+}
+
+function relativeReviewTime(dueAt: number, now = Date.now()): string {
+  const diff = Math.max(0, dueAt - now);
+  const minutes = Math.ceil(diff / 60000);
+  if (minutes < 60) return "in " + minutes + (minutes === 1 ? " minute" : " minutes");
+  const hours = Math.ceil(minutes / 60);
+  if (hours < 24) return "in " + hours + (hours === 1 ? " hour" : " hours");
+  const days = Math.ceil(hours / 24);
+  return "in " + days + (days === 1 ? " day" : " days");
+}
+
 function questionsForSetup(): StudyQuestionPrompt[] {
+  const weakKeys = quizMode === "WEAK" ? new Set(weakTopicsForExam().map((topic) => topic.key)) : null;
+  const now = Date.now();
   const candidates = QUESTION_FEED.filter((question) => {
     const examMatches = question.examCode === activeExam;
     const subjectMatches = activeSubject === "ALL" || displaySubjectCode(question) === activeSubject;
-    const mistakeMatches = quizMode === "ALL" || progress.wrong[question.id] === activeExam;
-    return examMatches && subjectMatches && mistakeMatches;
+    if (!examMatches || !subjectMatches) return false;
+    if (quizMode === "MISTAKES") return progress.wrong[question.id] === activeExam;
+    if (quizMode === "WEAK") return weakKeys?.has(topicKey(question)) ?? false;
+    if (quizMode === "REVIEW") {
+      const entry = progress.review[question.id];
+      return entry?.examCode === activeExam && entry.dueAt <= now;
+    }
+    return true;
   });
 
   const selectedDifficulty = difficultySelect!.value as "ALL" | DifficultyBand;
@@ -541,18 +712,14 @@ function updateAvailableCount(): void {
           const setSize = Math.min(QUIZ_LENGTH, count);
           setQuizStatus(activeExam
             ? count === 0
-              ? quizMode === "MISTAKES"
-                ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
-                : "No questions match these settings. Try a different subject or difficulty."
+              ? emptyPoolMessage()
               : "Timed mock: " + setSize + (setSize === 1 ? " question in 1 minute." : " questions in " + setSize + " minutes.") + " Score and review appear at the end."
             : "Choose an exam board to start a timed mock.", "info");
         } else if (sessionType === "READINESS") {
           const setSize = Math.min(READINESS_LENGTH, count);
           setQuizStatus(activeExam
             ? count === 0
-              ? quizMode === "MISTAKES"
-                ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
-                : "No questions match these settings. Try a different subject or difficulty."
+              ? emptyPoolMessage()
               : "Readiness check: " + setSize + " mixed questions across subjects. A rough level per subject appears at the end."
             : "Choose an exam board to start a readiness check.", "info");
         } else if (quizMode === "MISTAKES") {
@@ -561,6 +728,18 @@ function updateAvailableCount(): void {
               ? "No mistakes to review yet. Answer a set first, and wrong answers appear here."
               : count + (count === 1 ? " mistake" : " mistakes") + " ready to review. A practice session contains up to 10 questions."
             : "Choose an exam board to practise only your mistakes.", "info");
+        } else if (quizMode === "REVIEW") {
+          setQuizStatus(activeExam
+            ? count === 0
+              ? emptyPoolMessage()
+              : count + (count === 1 ? " review" : " reviews") + " due now. A practice session contains up to 10 questions."
+            : "Choose an exam board to review wrong answers at spaced times.", "info");
+        } else if (quizMode === "WEAK") {
+          setQuizStatus(activeExam
+            ? count === 0
+              ? emptyPoolMessage()
+              : count + (count === 1 ? " weak-topic question" : " weak-topic questions") + " ready to practise. A practice session contains up to 10 questions."
+            : "Choose an exam board to practise your weak topics.", "info");
         } else if (offlineMode) {
           setQuizStatus(activeExam
             ? "The question bank could not be reached. You can try " + count + " offline sample questions now."
@@ -1241,7 +1420,7 @@ function updateAvailableCount(): void {
         return;
       }
       activeSubject = subjectFilter!.value || "ALL";
-      quizMode = modeSelect!.value === "MISTAKES" ? "MISTAKES" : "ALL";
+      quizMode = toQuizMode(modeSelect!.value);
       sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
       const candidates = questionsForSetup();
       if (!candidates.length) {
@@ -1291,6 +1470,24 @@ function updateAvailableCount(): void {
             const unseen = ordered.filter((question) => !progress.seen[question.id]);
             const seen = ordered.filter((question) => Boolean(progress.seen[question.id]));
             ordered = [...unseen, ...seen];
+          } else if (quizMode === "REVIEW") {
+            // Oldest due review first, so nothing waits forever.
+            ordered = [...pool].sort((a, b) =>
+              (progress.review[a.id]?.dueAt ?? 0) - (progress.review[b.id]?.dueAt ?? 0));
+          } else if (quizMode === "WEAK") {
+            // Weakest topics first, then unseen questions in those topics.
+            const topics = weakTopicsForExam();
+            const priority = new Map(topics.map((topic, index) => [topic.key, index]));
+            const shuffledOrder = new Map(ordered.map((question, index) => [question.id, index]));
+            ordered.sort((a, b) => {
+              const aPriority = priority.get(topicKey(a)) ?? topics.length;
+              const bPriority = priority.get(topicKey(b)) ?? topics.length;
+              if (aPriority !== bPriority) return aPriority - bPriority;
+              const aSeen = progress.seen[a.id] ? 1 : 0;
+              const bSeen = progress.seen[b.id] ? 1 : 0;
+              if (aSeen !== bSeen) return aSeen - bSeen;
+              return (shuffledOrder.get(a.id) ?? 0) - (shuffledOrder.get(b.id) ?? 0);
+            });
           }
           selected = ordered.slice(0, QUIZ_LENGTH);
         }
@@ -1351,7 +1548,7 @@ function updateAvailableCount(): void {
       updateProgressSummary();
     });
     modeSelect!.addEventListener("change", () => {
-      quizMode = modeSelect!.value === "MISTAKES" ? "MISTAKES" : "ALL";
+      quizMode = toQuizMode(modeSelect!.value);
       if (quizStarted) clearIdleQuestion();
       updateAvailableCount();
       updateProgressSummary();
@@ -1363,11 +1560,40 @@ function updateAvailableCount(): void {
       updateAvailableCount();
     });
     clearProgressButton?.addEventListener("click", () => {
-      if (!window.confirm("Clear saved progress for all exams in this browser?")) return;
+      if (!window.confirm("Clear saved progress, review schedule and exam dates for all exams in this browser?")) return;
       progress = clearProgress();
       updateProgressSummary();
       if (!quizStarted) updateAvailableCount();
     });
+    examDateInput?.addEventListener("change", () => {
+      if (!activeExam) return;
+      progress = examDateInput.value
+        ? setExamDate(progress, activeExam, examDateInput.value)
+        : clearExamDate(progress, activeExam);
+      updateProgressSummary();
+    });
+    examDateClear?.addEventListener("click", () => {
+      if (!activeExam) return;
+      progress = clearExamDate(progress, activeExam);
+      updateProgressSummary();
+      examDateInput?.focus();
+    });
+    async function startLoopPool(mode: "REVIEW" | "WEAK"): Promise<void> {
+      if (isPreparingQuiz || isSubmitting || !activeExam) return;
+      subjectFilter!.value = "ALL";
+      activeSubject = "ALL";
+      subjectFilter!.dispatchEvent(new Event("change", { bubbles: true }));
+      difficultySelect!.value = "ALL";
+      difficultySelect!.dispatchEvent(new Event("change", { bubbles: true }));
+      typeSelect!.value = "PRACTICE";
+      sessionType = "PRACTICE";
+      typeSelect!.dispatchEvent(new Event("change", { bubbles: true }));
+      modeSelect!.value = mode;
+      modeSelect!.dispatchEvent(new Event("change", { bubbles: true }));
+      await startQuiz();
+    }
+    weakTopicsButton?.addEventListener("click", () => { void startLoopPool("WEAK"); });
+    reviewButton?.addEventListener("click", () => { void startLoopPool("REVIEW"); });
     subjectFilter!.addEventListener("change", () => {
       activeSubject = subjectFilter!.value || "ALL";
       if (quizStarted) clearIdleQuestion();
@@ -1461,6 +1687,7 @@ function updateAvailableCount(): void {
     void QUESTION_FEED_READY.then(() => {
       refreshBankCounts();
       fillSubjectFilter();
+      renderStudyLoop();
     });
   }
 }
