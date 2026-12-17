@@ -5758,3 +5758,153 @@ html body #main#main .study-session {
     padding: 18px;
   }
 }
+
+/* ---------- study loop: exam countdown, weak topics and spaced review ---------- */
+
+body .study-loop {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--plain-line);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+body .study-loop[hidden] {
+  display: none;
+}
+
+body .study-loop__label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plain-ink);
+}
+
+body .study-loop__block + .study-loop__block {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--plain-line);
+}
+
+body .study-loop__subhead {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--plain-ink);
+}
+
+body .study-loop__optional {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--plain-muted);
+}
+
+body .study-loop__date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body .study-loop__date {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+body .study-loop__clear-date {
+  flex: none;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body .study-loop__clear-date:hover {
+  background: #f4f3ef;
+}
+
+body .study-loop__clear-date[hidden] {
+  display: none;
+}
+
+body .study-loop__countdown,
+body .study-loop__note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--plain-muted);
+}
+
+body .study-loop__countdown:empty {
+  display: none;
+}
+
+body .study-loop__topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body .study-loop__topic-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--plain-ink);
+}
+
+body .study-loop__topic-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body .study-loop__topic-count {
+  flex: none;
+  color: var(--plain-muted);
+}
+
+body .study-loop__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--plain-line-strong);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--plain-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+body .study-loop__action:hover:not(:disabled) {
+  background: #f4f3ef;
+}
+
+body .study-loop__action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
