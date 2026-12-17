@@ -17,7 +17,7 @@ It runs against the same-origin Vercel API in `api/`, and can alternatively be p
 - Waitlist and job-application forms backed by server-side endpoints.
 - Responsive pages with progressive enhancement and reduced-motion support.
 - Interactive study practice with answer checks, explanations and a question report button.
-- Free study tools: a one-week plan for each exam track, a timed mock, a readiness check that shows a rough level per subject, and a local study loop with an exam countdown, weak-topic set, spaced review and mistakes-only pool saved in this browser.
+- Free study tools: a one-week plan for each exam track, a quick timed mock, a full-length mock that matches each exam's published subject pattern, a readiness check that shows a rough level per subject, and a local study loop with an exam countdown, weak-topic set, spaced review and mistakes-only pool saved in this browser.
 - Exam landing pages with subject study guides, topic lists and sample questions for LCAT, NUST NET, CSS and MDCAT.
 - Admin-protected question bank supporting creating, editing, previewing, publishing, unpublishing and archiving; editing a published item returns it to draft for review.
 
@@ -35,7 +35,7 @@ The build is what keeps the two halves honest: it type-checks the frontend and t
 - `lcat.html`, `net.html`, `css.html`, `mdcat.html` and the 24 `{exam}-{subject}.html` guides — exam landing pages and subject study guides.
 - `plan.html` — the free one-week study plan with four exam track tabs.
 - `privacy.html`, `terms.html`, `cookies.html`, `404.html` — policy and fallback pages.
-- `study-preview.html` — the interactive practice page with practice, timed mock and readiness check modes.
+- `study-preview.html` — the interactive practice page with practice, timed mock, full-length mock and readiness check modes.
 - `src/` — shared styles and page scripts.
 - `api/study/` — the versioned sample question sets, the question feed and the answer check.
 - `api/student/` — Supabase token verification, the current-student route and workspace status.

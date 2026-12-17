@@ -17,7 +17,7 @@ function refreshProgress(): void {
   const countdown = examCountdown(progress.examDates[examCode]);
   const parts: string[] = [];
   if (counts.seen > 0) {
-    parts.push("You have answered " + counts.seen + " of 294 " + examName + " questions in this browser." +
+    parts.push("You have answered " + counts.seen + " " + examName + (counts.seen === 1 ? " question" : " questions") + " in this browser." +
       (counts.wrong > 0 ? " " + counts.wrong + " ready to review in practice." : ""));
   }
   if (countdown.state === "today") {

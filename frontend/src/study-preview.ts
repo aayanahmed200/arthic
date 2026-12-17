@@ -1,4 +1,11 @@
-import type { StudyQuestionPrompt } from "./data/sample-questions";
+import type { StudyExamCode, StudyQuestionPrompt } from "./data/sample-questions";
+import {
+  EXAM_PATTERNS,
+  checkPatternCoverage,
+  patternSummary,
+  selectFullMockQuestions,
+  type ExamPattern,
+} from "./data/exam-patterns";
 import { initCommon } from "./lib/common-init";
 import { readStudentToken, saveCompletedSession } from "./lib/student-session";
 import {
@@ -190,7 +197,7 @@ if (root) {
   const questionBankCount = root.querySelector<HTMLElement>("[data-question-bank-count]");
   const questionTotal = root.querySelector<HTMLElement>("[data-question-total]");
   const bankTotal = root.querySelector<HTMLElement>("[data-bank-total]");
-  const bankTotalDefault = bankTotal?.textContent?.trim() || "1,176";
+  const bankTotalDefault = bankTotal?.textContent?.trim() || "1,460";
   const subjectFilter = root.querySelector<HTMLSelectElement>("[data-subject-filter]");
   const progressTrack = root.querySelector<HTMLElement>("[data-session-progress-track]");
   const progressFill = root.querySelector<HTMLElement>("[data-session-progress-fill]");
@@ -220,6 +227,8 @@ if (root) {
   const reportStatus = root.querySelector<HTMLElement>("[data-report-status]");
   const readinessBox = root.querySelector<HTMLElement>("[data-readiness]");
   const readinessGrid = root.querySelector<HTMLElement>("[data-readiness-grid]");
+  const readinessTitle = root.querySelector<HTMLElement>("[data-readiness-title]");
+  const readinessNote = root.querySelector<HTMLElement>("[data-readiness-note]");
   const shareWhatsApp = root.querySelector<HTMLAnchorElement>("[data-share-whatsapp]");
   const progressSummary = root.querySelector<HTMLElement>("[data-progress-summary]");
   const clearProgressButton = root.querySelector<HTMLButtonElement>("[data-clear-progress]");
@@ -247,8 +256,12 @@ if (root) {
   if (requiredElements.every(Boolean)) {
     type DifficultyBand = "EASY" | "STANDARD" | "CHALLENGING";
     type QuizMode = "ALL" | "MISTAKES" | "REVIEW" | "WEAK";
+    type SessionType = "PRACTICE" | "MOCK" | "READINESS" | "FULL_MOCK";
     function toQuizMode(value: string | null | undefined): QuizMode {
       return value === "MISTAKES" || value === "REVIEW" || value === "WEAK" ? value : "ALL";
+    }
+    function toSessionType(value: string | null | undefined): SessionType {
+      return value === "MOCK" || value === "READINESS" || value === "FULL_MOCK" ? value : "PRACTICE";
     }
     const EXAM_CODES = ["LCAT", "NET", "CSS", "MDCAT"] as const;
     const QUIZ_LENGTH = 10;
@@ -259,9 +272,7 @@ if (root) {
       : "";
     let activeSubject = (params.get("subject") ?? "ALL").trim().toUpperCase() || "ALL";
     let quizMode: QuizMode = toQuizMode(params.get("pool"));
-    let sessionType: "PRACTICE" | "MOCK" | "READINESS" = params.get("type") === "MOCK" || params.get("type") === "READINESS"
-      ? (params.get("type") as "MOCK" | "READINESS")
-      : "PRACTICE";
+    let sessionType: SessionType = toSessionType(params.get("type"));
     let mockSubmitted = false;
     let mockTimerId: number | null = null;
     let mockDeadline = 0;
@@ -283,6 +294,12 @@ if (root) {
     let pendingOptionKey: string | null = null;
     let questions: StudyQuestionPrompt[] = [];
     const answers = new Map<string, StudyAnswer>();
+
+    function currentPattern(): ExamPattern | null {
+      return (EXAM_CODES as readonly string[]).includes(activeExam)
+        ? EXAM_PATTERNS[activeExam as StudyExamCode]
+        : null;
+    }
 
     // Update native selects and their custom dropdown labels before listeners bind.
     if (activeExam) {
@@ -438,17 +455,19 @@ if (root) {
 
     function renderMockTimer(): void {
       if (!mockTimerChip) return;
-      const visible = sessionType === "MOCK" && quizStarted && !mockSubmitted;
+      const visible = (sessionType === "MOCK" || sessionType === "FULL_MOCK") && quizStarted && !mockSubmitted;
       mockTimerChip.hidden = !visible;
       if (visible) {
         mockTimerChip.textContent = formatClock(mockSecondsLeft) + " left";
-        mockTimerChip.dataset.low = mockSecondsLeft <= 60 ? "true" : "false";
+        const lowAt = sessionType === "FULL_MOCK" ? 300 : 60;
+        mockTimerChip.dataset.low = mockSecondsLeft <= lowAt ? "true" : "false";
       }
     }
 
     function startMockTimer(): void {
       stopMockTimer();
-      mockSecondsLeft = Math.max(1, questions.length) * 60;
+      const pattern = sessionType === "FULL_MOCK" ? currentPattern() : null;
+      mockSecondsLeft = pattern ? pattern.durationMinutes * 60 : Math.max(1, questions.length) * 60;
       mockDeadline = Date.now() + mockSecondsLeft * 1000;
       renderMockTimer();
       mockTimerId = window.setInterval(() => {
@@ -462,27 +481,35 @@ if (root) {
     }
 
     function isDeferred(): boolean {
-      return sessionType === "MOCK" || sessionType === "READINESS";
+      return sessionType === "MOCK" || sessionType === "READINESS" || sessionType === "FULL_MOCK";
     }
 
     function isReadiness(): boolean {
       return sessionType === "READINESS";
     }
 
+    function isFullMock(): boolean {
+      return sessionType === "FULL_MOCK";
+    }
+
     function updateStartLabel(): void {
-      startButton!.textContent = sessionType === "MOCK"
-        ? "Start timed mock"
-        : sessionType === "READINESS"
-          ? "Start readiness check"
-          : "Start 10-question quiz";
+      startButton!.textContent = sessionType === "FULL_MOCK"
+        ? "Start full-length mock"
+        : sessionType === "MOCK"
+          ? "Start timed mock"
+          : sessionType === "READINESS"
+            ? "Start readiness check"
+            : "Start 10-question quiz";
     }
 
     function updateFinishLabel(): void {
-      finishButton!.textContent = sessionType === "MOCK"
-        ? (mockSubmitted ? "Back to score" : "Submit mock")
-        : sessionType === "READINESS"
-          ? (mockSubmitted ? "Back to results" : "Finish check")
-          : "Finish quiz";
+      finishButton!.textContent = sessionType === "FULL_MOCK"
+        ? (mockSubmitted ? "Back to score" : "Submit full mock")
+        : sessionType === "MOCK"
+          ? (mockSubmitted ? "Back to score" : "Submit mock")
+          : sessionType === "READINESS"
+            ? (mockSubmitted ? "Back to results" : "Finish check")
+            : "Finish quiz";
     }
 
     function showQuestionChrome(visible: boolean): void {
@@ -673,6 +700,9 @@ function relativeReviewTime(dueAt: number, now = Date.now()): string {
 }
 
 function questionsForSetup(): StudyQuestionPrompt[] {
+  if (sessionType === "FULL_MOCK") {
+    return QUESTION_FEED.filter((question) => question.examCode === activeExam);
+  }
   const weakKeys = quizMode === "WEAK" ? new Set(weakTopicsForExam().map((topic) => topic.key)) : null;
   const now = Date.now();
   const candidates = QUESTION_FEED.filter((question) => {
@@ -694,20 +724,53 @@ function questionsForSetup(): StudyQuestionPrompt[] {
 }
 
 function updateAvailableCount(): void {
+      const pattern = currentPattern();
+      const coverage = pattern ? checkPatternCoverage(pattern.examCode, QUESTION_FEED) : null;
+      const fullMock = sessionType === "FULL_MOCK";
       const count = questionsForSetup().length;
-      questionBankCount!.textContent = questionFeedLoading
-        ? "Loading the question bank"
-        : questionFeedUnavailable
-          ? "Question bank unavailable"
-          : offlineMode
-            ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
-            : activeExam ? count + " matching questions available" : "Choose a board to begin";
-      questionTotal!.textContent = (sessionType === "READINESS" ? READINESS_LENGTH : QUIZ_LENGTH) + " questions";
+      const fullMockReady = Boolean(pattern && coverage?.ok && !offlineMode);
+      if (fullMock) {
+        questionBankCount!.textContent = questionFeedLoading
+          ? "Loading the question bank"
+          : questionFeedUnavailable
+            ? "Question bank unavailable"
+            : !activeExam || !pattern
+              ? "Choose a board to begin"
+              : offlineMode
+                ? "Full mock needs the full question bank"
+                : coverage?.ok
+                  ? pattern.paperName + " · " + pattern.totalQuestions + " questions · " + pattern.durationMinutes + " minutes"
+                  : "Full mock coverage is incomplete";
+        questionTotal!.textContent = pattern ? pattern.totalQuestions + " questions" : "Full mock";
+      } else {
+        questionBankCount!.textContent = questionFeedLoading
+          ? "Loading the question bank"
+          : questionFeedUnavailable
+            ? "Question bank unavailable"
+            : offlineMode
+              ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
+              : activeExam ? count + " matching questions available" : "Choose a board to begin";
+        questionTotal!.textContent = (sessionType === "READINESS" ? READINESS_LENGTH : QUIZ_LENGTH) + " questions";
+      }
       if (!quizStarted) {
         if (questionFeedLoading) {
           setQuizStatus("Loading practice questions…", "loading");
         } else if (questionFeedUnavailable) {
           setQuizStatus("Practice questions are unavailable right now. Try again shortly.", "error");
+        } else if (fullMock) {
+          if (!activeExam || !pattern || !coverage) {
+            setQuizStatus("Choose an exam board to start a full-length mock.", "info");
+          } else if (offlineMode) {
+            setQuizStatus("A full-length mock needs the complete question bank. Reconnect and reload to start one.", "error");
+          } else if (!coverage.ok) {
+            setQuizStatus("This exam's bank cannot fill its full mock yet. " + coverage.missing.join("; "), "error");
+          } else {
+            setQuizStatus(
+              pattern.paperName + ": " + pattern.totalQuestions + " questions in " + pattern.durationMinutes + " minutes. " +
+              patternSummary(pattern) + ". Subject, difficulty and pool filters do not apply. " + pattern.note,
+              "info",
+            );
+          }
         } else if (sessionType === "MOCK") {
           const setSize = Math.min(QUIZ_LENGTH, count);
           setQuizStatus(activeExam
@@ -752,7 +815,7 @@ function updateAvailableCount(): void {
       }
       if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : QUESTION_FEED.length.toLocaleString("en-US");
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
-        !activeExam || count === 0 || isPreparingQuiz || isSubmitting;
+        !activeExam || (fullMock ? !fullMockReady : count === 0) || isPreparingQuiz || isSubmitting;
     }
 
     function getCounts() {
@@ -768,7 +831,7 @@ function updateAvailableCount(): void {
 
     function updateProgress(): void {
       const counts = getCounts();
-      const displayTotal = counts.total || (isReadiness() ? READINESS_LENGTH : QUIZ_LENGTH);
+      const displayTotal = counts.total || (isFullMock() ? (currentPattern()?.totalQuestions ?? QUIZ_LENGTH) : isReadiness() ? READINESS_LENGTH : QUIZ_LENGTH);
       const percent = counts.total ? Math.round((counts.answered / counts.total) * 100) : 0;
       progressFill!.style.width = percent + "%";
       progressTrack!.setAttribute("aria-valuenow", String(counts.answered));
@@ -911,13 +974,17 @@ function updateAvailableCount(): void {
       instruction!.textContent = savedAnswer
         ? "Answer checked. The correct choice is highlighted in green; an incorrect selection is marked red."
         : mockActive
-          ? sessionType === "MOCK"
-            ? "Choose one answer. You can change it before you submit the mock."
-            : "Choose one answer. You can change it before you finish the check."
+          ? sessionType === "FULL_MOCK"
+            ? "Choose one answer. You can change it before you submit the full mock."
+            : sessionType === "MOCK"
+              ? "Choose one answer. You can change it before you submit the mock."
+              : "Choose one answer. You can change it before you finish the check."
           : revealKey
-            ? sessionType === "MOCK"
-              ? "Not answered in this mock. The correct choice is highlighted in green."
-              : "Not answered in this check. The correct choice is highlighted in green."
+            ? sessionType === "FULL_MOCK"
+              ? "Not answered in this full mock. The correct choice is highlighted in green."
+              : sessionType === "MOCK"
+                ? "Not answered in this mock. The correct choice is highlighted in green."
+                : "Not answered in this check. The correct choice is highlighted in green."
             : question.instruction;
       const subject = root!.querySelector<HTMLElement>("[data-current-subject]");
       if (subject) subject.textContent = subjectLabel(displaySubjectCode(question));
@@ -1029,9 +1096,10 @@ function updateAvailableCount(): void {
       if (!isDeferred() || mockSubmitted || isSubmitting || !questions.length) return;
       const unanswered = questions.length - mockSelections.size;
       if (!auto && unanswered > 0) {
+        const label = isFullMock() ? "full mock" : "mock";
         const ask = unanswered === 1
-          ? "1 question has no answer. Submit the mock now?"
-          : unanswered + " questions have no answer. Submit the mock now?";
+          ? "1 question has no answer. Submit the " + label + " now?"
+          : unanswered + " questions have no answer. Submit the " + label + " now?";
         if (!window.confirm(ask)) return;
       }
       stopMockTimer();
@@ -1255,23 +1323,26 @@ function updateAvailableCount(): void {
       const counts = getCounts();
       const isMock = sessionType === "MOCK";
       const isCheck = isReadiness();
+      const isFull = sessionType === "FULL_MOCK";
+      const pattern = isFull ? currentPattern() : null;
       resetButtons.forEach((button) => {
-        button.textContent = isCheck ? "Try another check" : isMock ? "Try another mock" : "Try another 10 questions";
+        button.textContent = isFull ? "Try another full mock" : isCheck ? "Try another check" : isMock ? "Try another mock" : "Try another 10 questions";
       });
       track("practice_finish", {
         answered: counts.answered,
         total: counts.total,
-        mode: isMock ? "mock" : isCheck ? "readiness" : "practice",
+        mode: isFull ? "full_mock" : isMock ? "mock" : isCheck ? "readiness" : "practice",
       });
       const percent = counts.answered ? Math.round((counts.correct / counts.answered) * 100) : 0;
-      if (completeEyebrow) completeEyebrow.textContent = isMock ? "Mock review" : isCheck ? "Readiness review" : "Quiz review";
+      if (completeEyebrow) completeEyebrow.textContent = isFull ? "Full mock review" : isMock ? "Mock review" : isCheck ? "Readiness review" : "Quiz review";
       let stats: [string, string][];
-      if (isMock || isCheck) {
+      if (isMock || isCheck || isFull) {
         const scorePercent = counts.total ? Math.round((counts.correct / counts.total) * 100) : 0;
-        completeHeading!.textContent = isMock ? "Mock complete." : "Readiness check complete.";
+        completeHeading!.textContent = isFull ? "Full mock complete." : isMock ? "Mock complete." : "Readiness check complete.";
         completeLede!.textContent = "You scored " + counts.correct + " out of " + counts.total +
           " (" + scorePercent + "%)." +
           (isCheck ? " Here is a rough readiness level for each subject." : "") +
+          (isFull && pattern ? " This paper followed the " + pattern.paperName + " pattern (" + pattern.totalQuestions + " questions in " + pattern.durationMinutes + " minutes)." : "") +
           " Select any question to review its answer and explanation.";
         stats = [
           ["Score", counts.correct + " / " + counts.total],
@@ -1301,10 +1372,37 @@ function updateAvailableCount(): void {
         card.append(name, amount);
         completeStats!.append(card);
       });
-      if (readinessBox) readinessBox.hidden = !isCheck;
+      if (readinessBox) readinessBox.hidden = !(isCheck || isFull);
+      if (readinessTitle) readinessTitle.textContent = isFull ? "Score by section" : "Rough readiness by subject";
+      if (readinessNote) {
+        readinessNote.textContent = isFull
+          ? "Correct answers by section for this full mock. It is a practice score, not a predicted exam result."
+          : "This is a rough guide from one short check. It is not a predicted exam score.";
+      }
       if (readinessGrid) {
         readinessGrid.replaceChildren();
-        if (isCheck) {
+        if (isFull && pattern) {
+          pattern.sections.forEach((section) => {
+            const sectionQuestions = questions.filter((question) => section.subjectCodes.includes(question.subjectCode));
+            const total = sectionQuestions.length;
+            const correct = sectionQuestions.filter((question) => answers.get(question.id)?.isCorrect).length;
+            const pct = total ? Math.round((correct / total) * 100) : 0;
+            const card = document.createElement("div");
+            card.className = "study-readiness__card";
+            card.dataset.level = pct >= 80 ? "strong" : pct >= 50 ? "mid" : "low";
+            const name = document.createElement("span");
+            name.className = "study-readiness__subject";
+            name.textContent = section.label;
+            const badge = document.createElement("strong");
+            badge.className = "study-readiness__level";
+            badge.textContent = correct + " / " + total;
+            const detail = document.createElement("span");
+            detail.className = "study-readiness__detail";
+            detail.textContent = pct + "% correct in this section";
+            card.append(name, badge, detail);
+            readinessGrid.append(card);
+          });
+        } else if (isCheck) {
           const bySubject = new Map<string, { total: number; correct: number }>();
           questions.forEach((question) => {
             const code = displaySubjectCode(question);
@@ -1338,7 +1436,7 @@ function updateAvailableCount(): void {
       if (shareWhatsApp) {
         const examName = EXAM_LABELS[activeExam] ?? activeExam;
         const page = activeExam.toLowerCase();
-        const label = isMock ? "a timed mock" : isCheck ? "a readiness check" : "practice";
+        const label = isFull ? "a full-length mock" : isMock ? "a timed mock" : isCheck ? "a readiness check" : "practice";
         shareWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(
           "I scored " + counts.correct + "/" + counts.total + " on Arthic " + examName + " " + label +
           ". Try it: https://www.arthic.tech/" + page + ".html",
@@ -1381,9 +1479,15 @@ function updateAvailableCount(): void {
       questions = [];
       questionIndex = 0;
       number!.textContent = "Ready when you are";
-      topic!.textContent = "10 questions · one at a time";
-      prompt!.textContent = "Choose an exam board to begin a practice session.";
-      instruction!.textContent = "Select an exam, optionally narrow by subject and difficulty, then start your 10-question quiz.";
+      if (sessionType === "FULL_MOCK") {
+        topic!.textContent = currentPattern() ? currentPattern()!.totalQuestions + " questions · timed" : "Full-length mock";
+        prompt!.textContent = "Choose an exam board to start a full-length mock.";
+        instruction!.textContent = "Select an exam board, then start a full-length mock that follows its subject pattern.";
+      } else {
+        topic!.textContent = "10 questions · one at a time";
+        prompt!.textContent = "Choose an exam board to begin a practice session.";
+        instruction!.textContent = "Select an exam, optionally narrow by subject and difficulty, then start your 10-question quiz.";
+      }
       const idleExam = root!.querySelector<HTMLElement>("[data-current-exam]");
       if (idleExam) idleExam.textContent = "Exam board";
       const idleSubject = root!.querySelector<HTMLElement>("[data-current-subject]");
@@ -1421,7 +1525,7 @@ function updateAvailableCount(): void {
       }
       activeSubject = subjectFilter!.value || "ALL";
       quizMode = toQuizMode(modeSelect!.value);
-      sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
+      sessionType = toSessionType(typeSelect!.value);
       const candidates = questionsForSetup();
       if (!candidates.length) {
         setQuizStatus("No questions match those settings. Try a different subject or difficulty.", "error");
@@ -1440,7 +1544,24 @@ function updateAvailableCount(): void {
         const readyCandidates = questionsForSetup();
         const pool = readyCandidates.length ? readyCandidates : candidates;
         let selected: StudyQuestionPrompt[];
-        if (sessionType === "READINESS") {
+        if (sessionType === "FULL_MOCK") {
+          const examCode = activeExam as StudyExamCode;
+          const coverage = checkPatternCoverage(examCode, pool);
+          if (offlineMode || !coverage.ok) {
+            setQuizStatus(
+              offlineMode
+                ? "A full-length mock needs the complete question bank. Reconnect and reload to start one."
+                : "This exam's bank cannot fill its full mock yet. " + coverage.missing.join("; "),
+              "error",
+            );
+            return;
+          }
+          selected = selectFullMockQuestions(examCode, pool);
+          if (selected.length !== EXAM_PATTERNS[examCode].totalQuestions) {
+            setQuizStatus("This exam's bank cannot fill its full mock yet.", "error");
+            return;
+          }
+        } else if (sessionType === "READINESS") {
           // Round-robin across subjects so a short check covers the whole track.
           const groups = new Map<string, StudyQuestionPrompt[]>();
           shuffle(pool).forEach((question) => {
@@ -1512,7 +1633,7 @@ function updateAvailableCount(): void {
         trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
         renderQuestion();
         updateFinishLabel();
-        if (sessionType === "MOCK") startMockTimer();
+        if (sessionType === "MOCK" || sessionType === "FULL_MOCK") startMockTimer();
         else renderMockTimer();
         const chosenDifficulty = difficultySelect!.selectedOptions[0]?.textContent ?? "Mixed difficulty";
         track("practice_start", { exam: activeExam, questions: questions.length });
@@ -1554,8 +1675,8 @@ function updateAvailableCount(): void {
       updateProgressSummary();
     });
     typeSelect!.addEventListener("change", () => {
-      sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
-      if (quizStarted) clearIdleQuestion();
+      sessionType = toSessionType(typeSelect!.value);
+      clearIdleQuestion();
       updateStartLabel();
       updateAvailableCount();
     });
@@ -1620,7 +1741,7 @@ function updateAvailableCount(): void {
       workspace!.dataset.stage = "setup";
       completeScreen!.hidden = true;
       questionScreen!.hidden = false;
-      setQuizStatus("Update your choices, then start a fresh 10-question quiz.");
+      setQuizStatus("Update your choices, then start a fresh session.");
       updateAvailableCount();
       setupPanel!.scrollIntoView({ behavior: "smooth", block: "center" });
     });
@@ -1642,7 +1763,7 @@ function updateAvailableCount(): void {
       showQuestionChrome(true);
       setSaveNote("");
       updateSaveAction();
-      if (sessionType === "MOCK" && quizStarted) startMockTimer();
+      if ((sessionType === "MOCK" || sessionType === "FULL_MOCK") && quizStarted) startMockTimer();
       else renderMockTimer();
       updateFinishLabel();
       renderQuestion(true);
@@ -1675,7 +1796,7 @@ function updateAvailableCount(): void {
     workspace!.dataset.stage = "setup";
     fillSubjectFilter();
     clearIdleQuestion();
-    sessionType = typeSelect!.value === "MOCK" ? "MOCK" : typeSelect!.value === "READINESS" ? "READINESS" : "PRACTICE";
+    sessionType = toSessionType(typeSelect!.value);
     updateStartLabel();
     updateFinishLabel();
     updateProgressSummary();
