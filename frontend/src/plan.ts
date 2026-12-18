@@ -1,4 +1,5 @@
 import { initCommon } from "./lib/common-init";
+import { dueReviewIds, examCountdown, loadProgress } from "./lib/local-progress";
 
 initCommon();
 
@@ -36,3 +37,42 @@ tabs.forEach((tab, index) => {
 const requested = (new URLSearchParams(window.location.search).get("exam") ?? "").toUpperCase();
 const initial = tabs.some((tab) => tab.dataset.planTab === requested) ? requested : "LCAT";
 selectPlan(initial);
+
+/**
+ * Show the saved exam-date countdown and due-review count for every track.
+ * The data is the same browser-only progress the practice page saves.
+ */
+function renderTrackStatus(): void {
+  const progress = loadProgress();
+  const now = Date.now();
+  panels.forEach((panel) => {
+    const code = panel.dataset.planPanel ?? "";
+    if (!code) return;
+    const countdownText = panel.querySelector<HTMLElement>("[data-plan-countdown]");
+    if (countdownText) {
+      const countdown = examCountdown(progress.examDates[code], now);
+      if (countdown.state === "none") {
+        countdownText.textContent = "No exam date saved yet. Set your date in practice.";
+      } else if (countdown.state === "today") {
+        countdownText.textContent = "Exam is today (" + countdown.dateLabel + ").";
+      } else if (countdown.state === "future") {
+        countdownText.textContent = countdown.label + " (" + countdown.dateLabel + ").";
+      } else {
+        countdownText.textContent = "Exam date " + countdown.dateLabel + " has passed.";
+      }
+    }
+    const dueText = panel.querySelector<HTMLElement>("[data-plan-due]");
+    if (dueText) {
+      const dueCount = dueReviewIds(progress, code, now).length;
+      dueText.textContent = dueCount === 0
+        ? "No reviews due now."
+        : dueCount + (dueCount === 1 ? " review due now." : " reviews due now.");
+    }
+  });
+}
+
+renderTrackStatus();
+window.addEventListener("pageshow", renderTrackStatus);
+window.addEventListener("storage", (event) => {
+  if (event.key === "arthic:practice-progress:v1") renderTrackStatus();
+});

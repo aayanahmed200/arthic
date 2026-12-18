@@ -5551,6 +5551,37 @@ body .plan-panel[hidden] {
   display: none;
 }
 
+body .plan-panel__status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+}
+
+body .plan-panel__status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+
+body .plan-panel__status-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--b-ink);
+}
+
+body .plan-panel__status-value {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4b4f54;
+}
+
 body .plan-day-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
