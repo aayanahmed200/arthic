@@ -38,6 +38,14 @@ const requested = (new URLSearchParams(window.location.search).get("exam") ?? ""
 const initial = tabs.some((tab) => tab.dataset.planTab === requested) ? requested : "LCAT";
 selectPlan(initial);
 
+function actionLink(href: string, label: string): HTMLAnchorElement {
+  const link = document.createElement("a");
+  link.className = "plan-panel__status-link";
+  link.href = href;
+  link.textContent = label;
+  return link;
+}
+
 /**
  * Show the saved exam-date countdown and due-review count for every track.
  * The data is the same browser-only progress the practice page saves.
@@ -48,11 +56,15 @@ function renderTrackStatus(): void {
   panels.forEach((panel) => {
     const code = panel.dataset.planPanel ?? "";
     if (!code) return;
+    const practiceUrl = "/study-preview.html?exam=" + encodeURIComponent(code);
     const countdownText = panel.querySelector<HTMLElement>("[data-plan-countdown]");
     if (countdownText) {
       const countdown = examCountdown(progress.examDates[code], now);
       if (countdown.state === "none") {
-        countdownText.textContent = "No exam date saved yet. Set your date in practice.";
+        countdownText.replaceChildren(
+          "No exam date saved yet. ",
+          actionLink(practiceUrl, "Set your date in practice"),
+        );
       } else if (countdown.state === "today") {
         countdownText.textContent = "Exam is today (" + countdown.dateLabel + ").";
       } else if (countdown.state === "future") {
@@ -64,9 +76,14 @@ function renderTrackStatus(): void {
     const dueText = panel.querySelector<HTMLElement>("[data-plan-due]");
     if (dueText) {
       const dueCount = dueReviewIds(progress, code, now).length;
-      dueText.textContent = dueCount === 0
-        ? "No reviews due now."
-        : dueCount + (dueCount === 1 ? " review due now." : " reviews due now.");
+      if (dueCount === 0) {
+        dueText.textContent = "No reviews due now.";
+      } else {
+        dueText.replaceChildren(
+          dueCount + (dueCount === 1 ? " review due now. " : " reviews due now. "),
+          actionLink(practiceUrl + "&pool=REVIEW", "Review due questions"),
+        );
+      }
     }
   });
 }
