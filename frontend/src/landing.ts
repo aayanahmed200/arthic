@@ -2,7 +2,9 @@ import { initNav } from "./lib/nav";
 import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 import { initPageTransitions } from "./lib/page-transition";
+import { forwardSigninFromHome } from "./lib/student-session";
 
+if (!forwardSigninFromHome()) {
 initNav();
 initPageTransitions();
 initCustomSelects();
@@ -289,4 +291,5 @@ if (homeCard) {
       trackEvent("client_error", { kind: "feed" });
       say("More sample questions load on the published site.");
     });
+}
 }

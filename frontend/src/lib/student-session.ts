@@ -14,6 +14,22 @@ function storage(): Storage | null {
   }
 }
 
+/**
+ * The Supabase email link generator can return students to the site root.
+ * Move a token or error hash to the sign-in page so sign-in finishes there.
+ */
+export function forwardSigninFromHome(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname;
+  if (path !== "/" && path !== "/index.html") return false;
+  const hash = window.location.hash;
+  if (hash.length < 2) return false;
+  const params = new URLSearchParams(hash.slice(1));
+  if (!params.get("access_token") && !params.get("error") && !params.get("error_description")) return false;
+  window.location.replace("/signin.html" + window.location.search + hash);
+  return true;
+}
+
 export function readStudentToken(): string | null {
   return storage()?.getItem(TOKEN_KEY) ?? null;
 }
