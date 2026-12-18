@@ -15,6 +15,8 @@ const server = await createServer({
 const originalFetch = globalThis.fetch;
 const originalUrl = process.env.SUPABASE_URL;
 const originalKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+const originalOpen = process.env.STUDENT_WORKSPACE_OPEN;
+const originalDb = process.env.POSTGRES_URL;
 
 function mockRequest(method, authorization) {
   const res = {
@@ -50,6 +52,8 @@ try {
 
   delete process.env.SUPABASE_URL;
   delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  delete process.env.STUDENT_WORKSPACE_OPEN;
+  delete process.env.POSTGRES_URL;
 
   const noToken = mockRequest("GET");
   await me(noToken.req, noToken.res);
@@ -69,7 +73,7 @@ try {
   assert.equal(invalidConfig.res.body.code, "not-configured");
 
   const invalidConfigStatus = mockRequest("GET");
-  status(invalidConfigStatus.req, invalidConfigStatus.res);
+  await status(invalidConfigStatus.req, invalidConfigStatus.res);
   assert.equal(invalidConfigStatus.res.body.identityVerificationConfigured, false);
 
   process.env.SUPABASE_URL = "https://arthic-test.supabase.co";
@@ -130,7 +134,7 @@ try {
   assert.equal(wrongMethod.res.headers.Allow, "GET");
 
   const availability = mockRequest("GET");
-  status(availability.req, availability.res);
+  await status(availability.req, availability.res);
   assert.equal(availability.res.code, 200);
   assert.equal(availability.res.body.identityProvider, "supabase");
   assert.equal(availability.res.body.identityVerificationConfigured, true);
@@ -138,7 +142,7 @@ try {
   assert.equal(availability.res.body.signInEnabled, false);
 
   const statusWrongMethod = mockRequest("POST");
-  status(statusWrongMethod.req, statusWrongMethod.res);
+  await status(statusWrongMethod.req, statusWrongMethod.res);
   assert.equal(statusWrongMethod.res.code, 405);
 
   assert.equal(providerCalls, 1, "only the verified success case should make one Auth request");
@@ -157,5 +161,9 @@ try {
   else process.env.SUPABASE_URL = originalUrl;
   if (originalKey === undefined) delete process.env.SUPABASE_PUBLISHABLE_KEY;
   else process.env.SUPABASE_PUBLISHABLE_KEY = originalKey;
+  if (originalOpen === undefined) delete process.env.STUDENT_WORKSPACE_OPEN;
+  else process.env.STUDENT_WORKSPACE_OPEN = originalOpen;
+  if (originalDb === undefined) delete process.env.POSTGRES_URL;
+  else process.env.POSTGRES_URL = originalDb;
   await server.close();
 }
