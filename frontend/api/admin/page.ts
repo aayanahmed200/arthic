@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { requireAdmin } from "../_auth.js";
 import { checkRateLimit } from "../_rate_limit.js";
 import { ADMIN_PAGE_HTML } from "./_page-assets.js";
+import { signinEmailStatus } from "../student/_signin.js";
 
 /**
  * GET /api/admin/page — the admin UI itself, behind the admin password.
@@ -25,6 +26,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "method not allowed" });
   }
 
+  const wantsStatus = req.method === "GET" && req.query?.view === "signin-email";
+
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -38,6 +41,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!(await checkRateLimit(req, res, "admin-auth", 12, 60))) return;
   if (!requireAdmin(req, res)) return;
+
+  if (wantsStatus) {
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(200).json({ signinEmail: signinEmailStatus() });
+  }
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   return res.status(200).send(ADMIN_PAGE_HTML);

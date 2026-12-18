@@ -24,7 +24,7 @@ const ADMIN_PASSWORD = "test-only-password";
 
 let visitor = 0;
 
-function mockRequest({ method = "GET", body = {}, headers = {} } = {}) {
+function mockRequest({ method = "GET", body = {}, headers = {}, query = {} } = {}) {
   visitor += 1;
   const res = {
     code: 200,
@@ -41,7 +41,7 @@ function mockRequest({ method = "GET", body = {}, headers = {} } = {}) {
     req: {
       method,
       body,
-      query: {},
+      query,
       headers: { "x-forwarded-for": "203.0.113." + (10 + (visitor % 200)), "user-agent": "Mozilla/5.0", ...headers },
     },
     res,
@@ -57,7 +57,6 @@ const ADMIN_ROUTES = [
   ["/api/admin/analytics.ts", "GET"],
   ["/api/admin/reports.ts", "GET"],
   ["/api/admin/student-schema.ts", "POST"],
-  ["/api/admin/status.ts", "GET"],
   ["/api/subscribers.ts", "GET"],
 ];
 
@@ -133,9 +132,16 @@ try {
     process.env.SIGNIN_EMAIL_FROM = "Arthic <no-reply@auth.arthic.tech>";
     process.env.SUPABASE_URL = "https://admin-status-test.supabase.co";
     process.env.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_admin_status_test";
-    const { req, res } = mockRequest({ headers: { authorization: basic(ADMIN_USER, ADMIN_PASSWORD) } });
-    await handlers.get("/api/admin/status.ts")(req, res);
-    assert.equal(res.code, 200, "the status endpoint answers an admin");
+    const unauth = mockRequest({ query: { view: "signin-email" } });
+    await handlers.get("/api/admin/page.ts")(unauth.req, unauth.res);
+    assert.equal(unauth.res.code, 401, "the status view refuses anonymous callers");
+    assert.ok(!JSON.stringify(unauth.res.body || {}).includes("activeSender"), "no status data reaches anonymous callers");
+    const { req, res } = mockRequest({
+      query: { view: "signin-email" },
+      headers: { authorization: basic(ADMIN_USER, ADMIN_PASSWORD) },
+    });
+    await handlers.get("/api/admin/page.ts")(req, res);
+    assert.equal(res.code, 200, "the status view answers an admin");
     assert.equal(res.body?.signinEmail?.activeSender, "resend");
     assert.deepEqual(res.body?.signinEmail?.resend?.settingsPresent, {
       RESEND_API_KEY: true,

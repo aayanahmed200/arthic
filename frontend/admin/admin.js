@@ -280,7 +280,7 @@
     message.textContent = "Checking sign-in email settings…";
     message.dataset.error = "false";
     try {
-      const result = await api("/api/admin/status");
+      const result = await api("/api/admin/page?view=signin-email");
       const status = result.signinEmail || {};
       $("activeSender").textContent = SENDER_LABELS[status.activeSender] || "Unknown";
       const settings = status.resend?.settingsPresent || {};
