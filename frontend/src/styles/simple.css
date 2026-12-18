@@ -5216,6 +5216,21 @@ body .study-local-progress__text {
   color: var(--plain-muted);
 }
 
+body .study-local-progress__text + .study-local-progress__text {
+  margin-top: 4px;
+}
+
+body .study-local-progress__text a {
+  color: var(--plain-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body .study-local-progress__text[hidden] {
+  display: none;
+}
+
 body .study-local-progress__clear {
   display: inline-flex;
   align-items: center;

@@ -124,7 +124,7 @@ try {
 
   // The four student routes share one function, so each action must reach its own handler.
   const router = (await server.ssrLoadModule("/api/student/[action].ts")).default;
-  for (const action of ["me", "status", "sessions", "signin"]) {
+  for (const action of ["me", "status", "sessions", "signin", "progress"]) {
     const routed = mockRequest("GET");
     routed.req.query = { action };
     await router(routed.req, routed.res);

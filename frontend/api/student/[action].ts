@@ -1,15 +1,16 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import me from "./_me.js";
+import progress from "./_progress.js";
 import sessions from "./_sessions.js";
 import signin from "./_signin-route.js";
 import status from "./_status.js";
 
 type Route = (req: VercelRequest, res: VercelResponse) => unknown;
 
-const ROUTES: Record<string, Route> = { me, sessions, signin, status };
+const ROUTES: Record<string, Route> = { me, progress, sessions, signin, status };
 
 /**
- * The four student routes share one serverless function, because a Hobby
+ * The five student routes share one serverless function, because a Hobby
  * deployment holds twelve. The URL is unchanged: /api/student/status and the
  * rest still answer from here.
  */

@@ -14,6 +14,7 @@ import {
   dueReviewIds,
   examCountdown,
   loadProgress,
+  PROGRESS_STORAGE_KEY,
   nextReviewDueAt,
   progressCounts,
   recordAnswer,
@@ -231,6 +232,7 @@ if (root) {
   const readinessNote = root.querySelector<HTMLElement>("[data-readiness-note]");
   const shareWhatsApp = root.querySelector<HTMLAnchorElement>("[data-share-whatsapp]");
   const progressSummary = root.querySelector<HTMLElement>("[data-progress-summary]");
+  const accountNote = root.querySelector<HTMLElement>("[data-account-note]");
   const clearProgressButton = root.querySelector<HTMLButtonElement>("[data-clear-progress]");
   const questionActions = root.querySelector<HTMLElement>(".study-question__actions");
   const studyProgress = root.querySelector<HTMLElement>(".study-progress");
@@ -339,7 +341,9 @@ if (root) {
       const hasSaved = Object.keys(progress.seen).length > 0 || Object.keys(progress.wrong).length > 0;
       if (progressSummary) {
         if (!activeExam) {
-          progressSummary.textContent = "Your seen questions and mistakes stay on this device. No account needed.";
+          progressSummary.textContent = readStudentToken()
+            ? "Your progress syncs with your account."
+            : "Your seen questions and mistakes stay on this device. No account needed.";
         } else {
           const counts = progressCounts(progress, activeExam);
           const examName = EXAM_LABELS[activeExam] ?? activeExam;
@@ -1236,6 +1240,24 @@ function updateAvailableCount(): void {
       saveSessionStatus.dataset.state = state;
     }
 
+    function renderAccountNote(): void {
+      if (!accountNote) return;
+      if (!accountsOpen) {
+        accountNote.hidden = true;
+        accountNote.textContent = "";
+        return;
+      }
+      accountNote.hidden = false;
+      if (readStudentToken()) {
+        accountNote.textContent = "Signed in. Your progress, exam dates and due reviews sync across devices.";
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = "/signin.html";
+      link.textContent = "Sign in";
+      accountNote.replaceChildren(link, " to sync your progress, exam dates and due reviews across devices.");
+    }
+
     /** The button asks for a sign-in when there is none, and saves when there is. */
     function updateSaveAction(): void {
       if (!saveSessionButton) return;
@@ -1263,6 +1285,7 @@ function updateAvailableCount(): void {
         accountsOpen = false;
       }
       updateSaveAction();
+      renderAccountNote();
     }
 
     async function saveSession(): Promise<void> {
@@ -1681,8 +1704,17 @@ function updateAvailableCount(): void {
       updateAvailableCount();
     });
     clearProgressButton?.addEventListener("click", () => {
-      if (!window.confirm("Clear saved progress, review schedule and exam dates for all exams in this browser?")) return;
+      const message = readStudentToken()
+        ? "Clear saved progress, review schedule and exam dates for all exams? This also clears the copy saved to your account."
+        : "Clear saved progress, review schedule and exam dates for all exams in this browser?";
+      if (!window.confirm(message)) return;
       progress = clearProgress();
+      updateProgressSummary();
+      if (!quizStarted) updateAvailableCount();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key !== PROGRESS_STORAGE_KEY) return;
+      progress = loadProgress();
       updateProgressSummary();
       if (!quizStarted) updateAvailableCount();
     });

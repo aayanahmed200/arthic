@@ -1,4 +1,5 @@
 import { initCommon } from "./lib/common-init";
+import { syncProgressNow } from "./lib/progress-sync";
 import { clearStudentToken, readStudentToken, takeTokenFromHash } from "./lib/student-session";
 
 initCommon();
@@ -134,6 +135,7 @@ if (root) {
 
     async function start(): Promise<void> {
       const fromLink = takeTokenFromHash();
+      if (fromLink === "saved") void syncProgressNow();
       if (fromLink === "failed") {
         setStatus("That sign-in link has been used or has expired. Ask for a new one.", "error");
       }
