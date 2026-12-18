@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <script>document.documentElement.setAttribute("data-theme", "light");</script>
-<title>One-week exam study plan | Arthic</title>
-<meta name="description" content="A free seven-day study plan for LCAT, NUST NET, CSS and MDCAT. Each day lists a subject and a short practice task." />
+<title>Daily study plan for exams | Arthic</title>
+<meta name="description" content="A free daily study plan for LCAT, NUST NET, CSS and MDCAT. Today's tasks adapt to your saved exam date, weak topics and due reviews." />
 <meta name="theme-color" content="#f7f6f2" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon-rock-a.svg" type="image/svg+xml" />
@@ -19,13 +19,13 @@
 <link rel="canonical" href="https://www.arthic.tech/plan.html" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Arthic" />
-<meta property="og:title" content="One-week exam study plan | Arthic" />
-<meta property="og:description" content="A free seven-day study plan for LCAT, NUST NET, CSS and MDCAT. Each day lists a subject and a short practice task." />
+<meta property="og:title" content="Daily study plan for exams | Arthic" />
+<meta property="og:description" content="A free daily study plan for LCAT, NUST NET, CSS and MDCAT. Today's tasks adapt to your saved exam date, weak topics and due reviews." />
 <meta property="og:image" content="https://www.arthic.tech/og-image.png" />
 <meta property="og:url" content="https://www.arthic.tech/plan.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="One-week exam study plan | Arthic" />
-<meta name="twitter:description" content="A free seven-day study plan for LCAT, NUST NET, CSS and MDCAT. Each day lists a subject and a short practice task." />
+<meta name="twitter:title" content="Daily study plan for exams | Arthic" />
+<meta name="twitter:description" content="A free daily study plan for LCAT, NUST NET, CSS and MDCAT. Today's tasks adapt to your saved exam date, weak topics and due reviews." />
 <meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
 <script type="application/ld+json">
 {
@@ -33,9 +33,9 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "One-week exam study plan | Arthic",
+      "name": "Daily study plan for exams | Arthic",
       "url": "https://www.arthic.tech/plan.html",
-      "description": "A free seven-day study plan for LCAT, NUST NET, CSS and MDCAT. Each day lists a subject and a short practice task.",
+      "description": "A free daily study plan for LCAT, NUST NET, CSS and MDCAT. Today's tasks adapt to your saved exam date, weak topics and due reviews.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "Arthic",
@@ -60,7 +60,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "One-week exam study plan",
+          "name": "Daily study plan for exams",
           "item": "https://www.arthic.tech/plan.html"
         }
       ]
@@ -105,15 +105,15 @@
 </div>
 <main id="main" class="content-main">
   <section class="content-hero content-container exam-landing-hero" id="top">
-    <div class="content-hero__topline"><span>Study plan</span><span>Free · no account</span><span>7 days</span></div>
-    <h1>One week before the exam.</h1>
-    <p class="content-hero__lede">Seven days of focused practice. Pick your exam track, then follow one day at a time. Each day takes about 20 minutes.</p>
+    <div class="content-hero__topline"><span>Study plan</span><span>Free · no account</span><span>Adapts daily</span></div>
+    <h1>Your daily study plan.</h1>
+    <p class="content-hero__lede">Today's tasks change with your saved exam date, weak topics and due reviews. Pick your exam track below. Each task links to practice with the right mode already selected.</p>
   </section>
 
   <section class="content-container exam-landing-section" id="plan">
     <div class="content-hero__topline"><span>Choose your track</span><span>LCAT · NET · CSS · MDCAT</span></div>
-    <h2>Your seven-day plan.</h2>
-    <p class="exam-landing-lede">Each day links to practice with the right exam, subject or mode already selected.</p>
+    <h2>Today's tasks for each track.</h2>
+    <p class="exam-landing-lede">Saved progress comes from this browser, or from your account when you sign in. The seven-day outline below each plan is still there for a full week.</p>
     <div class="plan-tabs" role="group" aria-label="Choose exam track">
       <button class="plan-tab is-active" type="button" data-plan-tab="LCAT" aria-pressed="true">LCAT</button>
       <button class="plan-tab" type="button" data-plan-tab="NET" aria-pressed="false">NUST NET</button>
@@ -121,6 +121,7 @@
       <button class="plan-tab" type="button" data-plan-tab="MDCAT" aria-pressed="false">MDCAT</button>
     </div>
     <section class="plan-panel" data-plan-panel="LCAT">
+      <div class="plan-today" data-plan-today aria-label="Today's study tasks"></div>
       <div class="plan-panel__status" aria-label="Your saved LCAT progress">
         <p class="plan-panel__status-item">
           <span class="plan-panel__status-label">Exam countdown</span>
@@ -193,6 +194,7 @@
       <div class="plan-panel__foot"><a class="home-button home-button--secondary" href="/study-preview.html?exam=LCAT&amp;type=READINESS">Check LCAT readiness <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="plan-panel" data-plan-panel="NET" hidden>
+      <div class="plan-today" data-plan-today aria-label="Today's study tasks"></div>
       <div class="plan-panel__status" aria-label="Your saved NUST NET progress">
         <p class="plan-panel__status-item">
           <span class="plan-panel__status-label">Exam countdown</span>
@@ -265,6 +267,7 @@
       <div class="plan-panel__foot"><a class="home-button home-button--secondary" href="/study-preview.html?exam=NET&amp;type=READINESS">Check NUST NET readiness <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="plan-panel" data-plan-panel="CSS" hidden>
+      <div class="plan-today" data-plan-today aria-label="Today's study tasks"></div>
       <div class="plan-panel__status" aria-label="Your saved CSS progress">
         <p class="plan-panel__status-item">
           <span class="plan-panel__status-label">Exam countdown</span>
@@ -338,6 +341,7 @@
       <div class="plan-panel__foot"><a class="home-button home-button--secondary" href="/study-preview.html?exam=CSS&amp;type=READINESS">Check CSS readiness <span aria-hidden="true">↗</span></a></div>
     </section>
     <section class="plan-panel" data-plan-panel="MDCAT" hidden>
+      <div class="plan-today" data-plan-today aria-label="Today's study tasks"></div>
       <div class="plan-panel__status" aria-label="Your saved MDCAT progress">
         <p class="plan-panel__status-item">
           <span class="plan-panel__status-label">Exam countdown</span>
@@ -409,7 +413,7 @@
       </div>
       <div class="plan-panel__foot"><a class="home-button home-button--secondary" href="/study-preview.html?exam=MDCAT&amp;type=READINESS">Check MDCAT readiness <span aria-hidden="true">↗</span></a></div>
     </section>
-    <p class="method-note">A plan is a guide, not a rule. If a subject feels weak, give it an extra day and move another day later.</p>
+    <p class="method-note">A plan is a guide, not a rule. Today's tasks use your saved exam date, weak topics and due reviews. If a subject feels weak, give it an extra day and move another day later.</p>
   </section>
 
   <section class="content-cta">
