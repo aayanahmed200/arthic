@@ -178,9 +178,13 @@ async function generateSignInLink(
     const payload = await response.json().catch(() => null) as {
       hashed_token?: unknown;
       action_link?: unknown;
+      verification_type?: unknown;
     } | null;
     const hashedToken = typeof payload?.hashed_token === "string" ? payload.hashed_token.trim() : "";
     const actionLink = typeof payload?.action_link === "string" ? payload.action_link.trim() : "";
+    const verificationType = payload?.verification_type === "signup" || payload?.verification_type === "magiclink"
+      ? payload.verification_type
+      : "magiclink";
 
     // Build the verify URL from the token and our own redirect target. Some
     // Supabase versions drop the path from redirect_to inside action_link, so
@@ -189,7 +193,7 @@ async function generateSignInLink(
     if (hashedToken) {
       const verifyUrl = new URL("/auth/v1/verify", baseUrl);
       verifyUrl.searchParams.set("token", hashedToken);
-      verifyUrl.searchParams.set("type", "magiclink");
+      verifyUrl.searchParams.set("type", verificationType);
       verifyUrl.searchParams.set("redirect_to", redirectTo);
       return verifyUrl.toString();
     }
