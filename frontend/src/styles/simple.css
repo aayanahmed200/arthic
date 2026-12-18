@@ -5582,13 +5582,6 @@ body .plan-panel__status-value {
   color: #4b4f54;
 }
 
-body .plan-panel__status-link {
-  color: var(--b-ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 body .plan-day-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
