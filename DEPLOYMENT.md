@@ -39,6 +39,23 @@ The question-bank editor is available at `/admin` → **question bank**. It uses
    All four are read at request time by the serverless functions (not baked in by Vite), so a change takes effect on the next request — though Vercel does need at least one deployment to exist before project environment variables take effect on it at all.
 3. Add the domain: Project Settings → Domains → add `arthic.tech` (and `www.arthic.tech` if you want that to work too). Vercel shows the exact DNS records to set — typically an `A` record on the root and a `CNAME` on `www`. Add those at whichever registrar manages the domain; Vercel's domain page confirms once they've propagated.
 
+## Sign-in email sender (Resend)
+
+Supabase's built-in mailer is for testing only and has a low hourly limit. Arthic sends sign-in links itself through Resend when three server-only variables are set:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key with sending access |
+| `SUPABASE_SECRET_KEY` | Supabase secret key (`sb_secret_...`) or legacy `service_role` key; never expose it to the browser |
+| `SIGNIN_EMAIL_FROM` | sender on a domain verified in Resend, for example `Arthic <no-reply@auth.arthic.tech>` |
+
+1. Create a Resend account and add the sending domain, for example `auth.arthic.tech`.
+2. Add the SPF, DKIM and MX/CNAME records Resend shows at the DNS provider for `arthic.tech`.
+3. Wait until Resend shows the domain as verified, then create an API key with sending access.
+4. Set the three variables in Vercel for Production and Preview, then redeploy.
+
+The server asks Supabase Auth for a one-time sign-in link and sends it through Resend's HTTPS API. If any of the three variables is missing, the server falls back to the Supabase default mailer so sign-in keeps working. Resend's free plan allows 100 emails per day and 3,000 per month. If a provider fails, the endpoint returns a generic error and logs only the provider status and error name, never the email address or sign-in link.
+
 ## HTTPS — free and automatic, nothing to buy
 
 Vercel provisions a free SSL certificate (via Let's Encrypt) for every domain on a project automatically, as soon as its DNS is verified and propagated. Nothing to configure beyond adding the domain and its DNS records in step 3 above.
