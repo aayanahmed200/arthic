@@ -25,7 +25,7 @@
   }
   function showApp() {
     $("loginView").hidden = true; $("appView").hidden = false;
-    loadSubscribers(); loadQuestions(); loadReports();
+    loadSubscribers(); loadQuestions(); loadReports(); loadStatus();
   }
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -273,11 +273,50 @@
   $("reportFilter").addEventListener("change", loadReports);
   $("refreshReportsBtn").addEventListener("click", loadReports);
 
+  const SENDER_LABELS = { resend: "Resend", "supabase-default": "Supabase default mailer", none: "Not configured" };
+  async function loadStatus() {
+    const message = $("statusMessage"), box = $("statusBox");
+    if (!message || !box) return;
+    message.textContent = "Checking sign-in email settings…";
+    message.dataset.error = "false";
+    try {
+      const result = await api("/api/admin/status");
+      const status = result.signinEmail || {};
+      $("activeSender").textContent = SENDER_LABELS[status.activeSender] || "Unknown";
+      const settings = status.resend?.settingsPresent || {};
+      const list = $("resendSettings");
+      list.replaceChildren();
+      [
+        ["RESEND_API_KEY", "Resend API key"],
+        ["SUPABASE_SECRET_KEY", "Supabase secret key"],
+        ["SIGNIN_EMAIL_FROM", "Sign-in sender address"],
+      ].forEach(([key, label]) => {
+        const present = Boolean(settings[key]);
+        const item = make("li");
+        item.append(make("span", "", label), make("span", "", present ? "present" : "missing"));
+        list.append(item);
+      });
+      const ready = Boolean(status.resend?.allPresent);
+      message.textContent = ready
+        ? (status.activeSender === "resend"
+            ? "Resend is active."
+            : "All Resend settings are present, but the active sender is " + (SENDER_LABELS[status.activeSender] || "unknown") + ".")
+        : "Resend is not ready. Missing settings are marked below.";
+      box.hidden = false;
+    } catch (error) {
+      box.hidden = true;
+      if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again.");
+      else { message.textContent = error.message; message.dataset.error = "true"; }
+    }
+  }
+  $("refreshStatusBtn").addEventListener("click", loadStatus);
+
   document.querySelectorAll("[data-tab]").forEach((button)=>button.addEventListener("click",()=>{
     document.querySelectorAll("[data-tab]").forEach((item)=>item.classList.toggle("is-active",item===button));
-    ["subscribers", "questions", "reports"].forEach((tab)=>$(tab+"Panel").classList.toggle("is-active", button.dataset.tab===tab));
+    ["subscribers", "questions", "reports", "status"].forEach((tab)=>$(tab+"Panel").classList.toggle("is-active", button.dataset.tab===tab));
     if(button.dataset.tab==="questions")loadQuestions();
     if(button.dataset.tab==="reports")loadReports();
+    if(button.dataset.tab==="status")loadStatus();
   }));
   $("questionFilter").addEventListener("change",renderList);
   $("newQuestionBtn").addEventListener("click",()=>edit(null));

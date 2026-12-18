@@ -57,6 +57,7 @@ const ADMIN_ROUTES = [
   ["/api/admin/analytics.ts", "GET"],
   ["/api/admin/reports.ts", "GET"],
   ["/api/admin/student-schema.ts", "POST"],
+  ["/api/admin/status.ts", "GET"],
   ["/api/subscribers.ts", "GET"],
 ];
 
@@ -123,6 +124,28 @@ try {
       assert.ok(res.body === null || typeof res.body.error === "string",
         `${route} returned something other than an error without valid credentials`);
     }
+  }
+
+  // The status endpoint shows sender flags only, never secret values.
+  {
+    process.env.RESEND_API_KEY = "re_admin_status_secret";
+    process.env.SUPABASE_SECRET_KEY = "sb_secret_admin_status_secret";
+    process.env.SIGNIN_EMAIL_FROM = "Arthic <no-reply@auth.arthic.tech>";
+    process.env.SUPABASE_URL = "https://admin-status-test.supabase.co";
+    process.env.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_admin_status_test";
+    const { req, res } = mockRequest({ headers: { authorization: basic(ADMIN_USER, ADMIN_PASSWORD) } });
+    await handlers.get("/api/admin/status.ts")(req, res);
+    assert.equal(res.code, 200, "the status endpoint answers an admin");
+    assert.equal(res.body?.signinEmail?.activeSender, "resend");
+    assert.deepEqual(res.body?.signinEmail?.resend?.settingsPresent, {
+      RESEND_API_KEY: true,
+      SUPABASE_SECRET_KEY: true,
+      SIGNIN_EMAIL_FROM: true,
+    });
+    assert.ok(!JSON.stringify(res.body).includes("re_admin_status_secret"), "the status payload never includes the API key");
+    assert.ok(!JSON.stringify(res.body).includes("sb_secret_admin_status_secret"), "the status payload never includes the secret key");
+    assert.equal(res.headers["Cache-Control"], "no-store");
+    for (const name of ["RESEND_API_KEY", "SUPABASE_SECRET_KEY", "SIGNIN_EMAIL_FROM", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY"]) delete process.env[name];
   }
 
   // A deployment with no password configured must not open the console.
