@@ -9,6 +9,8 @@ export interface ReviewEntry {
   /** Index of the interval used for the current due time. */
   step: number;
   lastResult: "wrong" | "correct";
+  /** When the answer that set this review entry was given. */
+  answeredAt?: number;
 }
 
 export interface LocalProgress {
@@ -36,9 +38,9 @@ export const REVIEW_STEPS_MS = [
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const STORAGE_KEY = "arthic:practice-progress:v1";
+export const PROGRESS_STORAGE_KEY = "arthic:practice-progress:v1";
 
-function emptyProgress(updatedAt = 0): LocalProgress {
+export function emptyProgress(updatedAt = 0): LocalProgress {
   return { seen: {}, wrong: {}, review: {}, examDates: {}, updatedAt };
 }
 
@@ -94,13 +96,17 @@ function parseReview(value: unknown, wrong: Record<string, string>): Record<stri
       const dueAt = raw.dueAt;
       const step = raw.step;
       const lastResult = raw.lastResult;
+      const answeredAt = raw.answeredAt;
       if (
         typeof examCode !== "string" ||
         typeof dueAt !== "number" || !Number.isFinite(dueAt) ||
         typeof step !== "number" || !Number.isInteger(step) || step < 0 ||
-        (lastResult !== "wrong" && lastResult !== "correct")
+        (lastResult !== "wrong" && lastResult !== "correct") ||
+        (typeof answeredAt !== "undefined" && (typeof answeredAt !== "number" || !Number.isFinite(answeredAt)))
       ) continue;
-      review[questionId] = { examCode, dueAt, step, lastResult };
+      const entry: ReviewEntry = { examCode, dueAt, step, lastResult };
+      if (typeof answeredAt === "number") entry.answeredAt = answeredAt;
+      review[questionId] = entry;
     }
   }
   // Progress saved before the review schedule existed starts due now.
@@ -112,23 +118,28 @@ function parseReview(value: unknown, wrong: Record<string, string>): Record<stri
   return review;
 }
 
+/** Turn a saved or synced object into progress, or null when its shape is wrong. */
+export function normalizeProgress(value: unknown): LocalProgress | null {
+  if (!isRecord(value)) return null;
+  const data = value as Partial<LocalProgress>;
+  if (!isStringMap(data.seen) || !isStringMap(data.wrong)) return null;
+  const seen = { ...data.seen };
+  const wrong = { ...data.wrong };
+  return {
+    seen,
+    wrong,
+    review: parseReview(data.review, wrong),
+    examDates: parseExamDates(data.examDates),
+    updatedAt: typeof data.updatedAt === "number" && Number.isFinite(data.updatedAt) ? data.updatedAt : 0,
+  };
+}
+
 export function loadProgress(): LocalProgress {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
     if (!raw) return memory;
-    const parsed: unknown = JSON.parse(raw);
-    if (!isRecord(parsed)) return memory;
-    const data = parsed as Partial<LocalProgress>;
-    if (!isStringMap(data.seen) || !isStringMap(data.wrong)) return memory;
-    const seen = { ...data.seen };
-    const wrong = { ...data.wrong };
-    memory = {
-      seen,
-      wrong,
-      review: parseReview(data.review, wrong),
-      examDates: parseExamDates(data.examDates),
-      updatedAt: typeof data.updatedAt === "number" ? data.updatedAt : 0,
-    };
+    const parsed = normalizeProgress(JSON.parse(raw));
+    if (parsed) memory = parsed;
   } catch {
     // Storage can be blocked or full: keep progress for this visit only.
   }
@@ -138,9 +149,29 @@ export function loadProgress(): LocalProgress {
 function saveProgress(progress: LocalProgress): void {
   memory = progress;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
   } catch {
     // Keep the progress in memory when storage is not available.
+  }
+  try {
+    window.dispatchEvent(new CustomEvent("arthic:progress-saved"));
+  } catch {
+    // A non-browser test context has no events; saving still worked.
+  }
+}
+
+/** Write a copy that came from the account without sending it back again. */
+export function applyProgressFromSync(progress: LocalProgress): void {
+  memory = progress;
+  try {
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // Keep the synced copy in memory when storage is not available.
+  }
+  try {
+    window.dispatchEvent(new StorageEvent("storage", { key: PROGRESS_STORAGE_KEY }));
+  } catch {
+    // A non-browser test context has no events; the copy is still in memory.
   }
 }
 
@@ -173,6 +204,7 @@ export function recordAnswer(
           dueAt: now + REVIEW_STEPS_MS[nextStep],
           step: nextStep,
           lastResult: "correct",
+          answeredAt: now,
         };
       }
     }
@@ -183,6 +215,7 @@ export function recordAnswer(
       dueAt: now + REVIEW_STEPS_MS[0],
       step: 0,
       lastResult: "wrong",
+      answeredAt: now,
     };
   }
   saveProgress(next);

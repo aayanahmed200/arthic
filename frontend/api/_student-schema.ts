@@ -46,6 +46,14 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
       `;
 
       await sql`
+        CREATE TABLE IF NOT EXISTS student_progress (
+          student_id UUID PRIMARY KEY REFERENCES student_accounts(id) ON DELETE CASCADE,
+          progress JSONB NOT NULL CHECK (jsonb_typeof(progress) = 'object'),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+        );
+      `;
+
+      await sql`
         CREATE TABLE IF NOT EXISTS question_bank (
           id TEXT PRIMARY KEY,
           exam_code TEXT NOT NULL,
@@ -206,7 +214,7 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
 
       await sql`
         INSERT INTO app_schema_migrations (version, name)
-        VALUES (1, 'student-workspace-foundation'), (2, 'question-bank-authoring'), (3, 'question-editorial-metadata')
+        VALUES (1, 'student-workspace-foundation'), (2, 'question-bank-authoring'), (3, 'question-editorial-metadata'), (4, 'student-practice-progress')
         ON CONFLICT (version) DO NOTHING;
       `;
     })().catch((error) => {

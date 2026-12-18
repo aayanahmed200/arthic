@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { authenticateStudent } from "./_supabase-auth.js";
+import { isWorkspaceOpen } from "./_workspace.js";
 
 /**
  * Auth verification only. This endpoint does not provision a student
@@ -35,8 +36,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       displayName: result.identity.displayName,
     },
     workspace: {
-      available: false,
-      reason: "Student workspace onboarding is not open yet.",
+      available: isWorkspaceOpen(),
+      reason: isWorkspaceOpen()
+        ? "Student accounts are open. Your progress can sync across devices."
+        : "Student workspace onboarding is not open yet.",
     },
   });
 }

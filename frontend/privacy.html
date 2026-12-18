@@ -72,9 +72,9 @@
   <article class="entry container" id="top">
     <header class="entry__head" data-reveal>
       <p class="eyebrow">Legal</p>
-      <span class="entry__date">Last updated November 2026</span>
+      <span class="entry__date">Last updated December 2026</span>
       <h1 class="entry__title">Privacy policy.</h1>
-      <p class="entry__lede">How Arthic handles information from the early-access list, applications and public study-preview pages.</p>
+      <p class="entry__lede">How Arthic handles information from the early-access list, applications, optional student accounts and practice pages.</p>
     </header>
 
     <div class="entry__body" data-reveal data-reveal-delay="100">
@@ -88,8 +88,8 @@
           <p>
         This Privacy Policy explains how Arthic ("<strong>we</strong>", "<strong>us</strong>",
         "<strong>our</strong>") collects, uses, shares, and protects information when you visit
-        arthic.tech, join the waitlist, apply for a role, or — once it launches — use the
-        Arthic exam-prep platform. If you're under 18, please read
+        arthic.tech, join the waitlist, apply for a role, or use the Arthic practice
+        pages and optional student account. If you're under 18, please read
         <a href="#minors" class="hover-underline">Section 8</a> as well, since a lot of our
         users are.
       </p>
@@ -99,14 +99,15 @@
       <details class="legal-fold">
         <summary><h2>2. what we collect today</h2></summary>
         <div class="legal-fold__body">
-          <p>Right now, the site has exactly two forms, and we only collect what you put into them:</p>
+          <p>Right now, the site has two forms and one optional account feature. We only collect what you put into them or create by using them:</p>
       <ul>
         <li><strong>waitlist signup</strong> — your email address. That's the only field.</li>
         <li><strong>job application</strong> — your name, email address, the role you're applying for, an optional link (portfolio, LinkedIn, GitHub, etc.), your message or cover note, and, if provided, your availability and preferred start window.</li>
+        <li><strong>student account (optional)</strong> — if you sign in, your email address, the time you signed in, and a copy of your practice progress: the question IDs you answered, wrong answers, spaced-review schedule and exam dates. Sign-in uses a one-time link sent to your email; we do not store a password. Your browser also keeps practice progress in local storage and works without an account; if you never sign in, that progress is not sent to us.</li>
       </ul>
       <p>
         We don't buy, scrape, or import data about you from anywhere else, and we don't ask for
-        anything beyond what these two forms request. Both forms include a hidden field that
+        anything beyond what these forms and the optional account request. Forms include a hidden field that
         real visitors never fill in — it exists only to catch automated spam submissions, and
         anything submitted through it is discarded, not stored against a real profile.
       </p>
@@ -116,7 +117,7 @@
       <details class="legal-fold">
         <summary><h2>3. information collected automatically</h2></summary>
         <div class="legal-fold__body">
-          <p>Our hosting provider records standard technical request information, such as the page requested, request time, browser details and IP address, for security and service reliability. The site runs its own cookie-less analytics and error monitoring: it records page views, whether a form was started and completed, which page sent someone to that form, whether a practice session was started or finished, and the route and status of any server error so a broken endpoint can be fixed. It sets no cookies and stores no device or browser identifiers, no email addresses and no free text. A visit is counted with a hash of a daily salt, your IP address and your browser string; the salt changes every day, so nobody can be followed across days or across other sites. These counts are kept for 90 days and are never sold or shared. Its typefaces are bundled with this site, so no third-party font request is made. The current site does not save a light/dark theme choice or other preference in localStorage.</p>
+          <p>Our hosting provider records standard technical request information, such as the page requested, request time, browser details and IP address, for security and service reliability. The site runs its own cookie-less analytics and error monitoring: it records page views, whether a form was started and completed, which page sent someone to that form, whether a practice session was started or finished, and the route and status of any server error so a broken endpoint can be fixed. It sets no cookies and stores no device or browser identifiers, no email addresses and no free text. A visit is counted with a hash of a daily salt, your IP address and your browser string; the salt changes every day, so nobody can be followed across days or across other sites. These counts are kept for 90 days and are never sold or shared. Its typefaces are bundled with this site, so no third-party font request is made. The site does not save a light/dark theme choice. Your browser keeps practice progress and, when you sign in, a sign-in token in local storage; the <a href="/cookies.html" class="hover-underline">cookies and browser storage</a> page explains what is stored and why.</p>
         </div>
       </details>
 
@@ -133,6 +134,7 @@
           <ul>
         <li>to add you to the waitlist and email you when early access opens, and occasionally with progress updates before then;</li>
         <li>to review your job application and contact you about it;</li>
+        <li>to sign you in by email and sync your practice progress, exam dates, weak topics and review schedule across your devices when you choose to create an account;</li>
         <li>to detect and prevent spam, abuse, or attempts to break the site's forms; and</li>
         <li>to keep the site secure and diagnose problems, using the automatic technical logs described in Section 3.</li>
       </ul>
@@ -146,8 +148,9 @@
           <p>
         We don't sell, rent, or share your information with advertisers or data brokers. It's
         currently stored in a Postgres database, hosted through Supabase, on infrastructure we
-        run through Vercel — both of which act as data processors on our behalf under their own
-        security and confidentiality commitments, not as independent owners of your data. We may
+        run through Vercel. Sign-in links and identity checks use Supabase Auth. Supabase and
+        Vercel act as data processors on our behalf under their own security and confidentiality
+        commitments, not as independent owners of your data. We may
         disclose information if required by law, a valid legal process, or to protect the
         rights, safety, or property of Arthic or others. If Arthic is ever acquired or merges
         with another company, your information may transfer as part of that deal, subject to
@@ -162,6 +165,7 @@
           <ul>
         <li><strong>waitlist emails</strong> — kept until you ask us to remove them or use the one-click unsubscribe link included in every email we send.</li>
         <li><strong>job applications</strong> — kept for as long as the role stays open, plus a short window afterward in case it reopens, then deleted; we may keep a minimal record (name and role applied for) longer if needed to demonstrate a fair hiring process.</li>
+        <li><strong>student account</strong> — your email address and synced practice progress are kept while your account is open and until you ask us to delete them. Sign-in links expire after a short time, and the sign-in token in your browser is removed when you sign out or when it expires.</li>
         <li><strong>technical/server logs</strong> — kept for a limited period for security purposes, then routinely cleared by our hosting provider.</li>
       </ul>
         </div>
@@ -174,9 +178,9 @@
         Many Arthic users are in their final years of school, preparing for exams like MDCAT or
         ECAT — which often means they're under 18. The Service isn't directed at children under
         13, and we don't knowingly collect information from anyone that young. If you're under
-        18, please check with a parent or guardian before joining the waitlist or applying for a
-        role, and don't include anyone else's personal information in a form without their
-        knowledge. If you believe a child has submitted information they shouldn't have, email
+        18, please check with a parent or guardian before joining the waitlist, applying for a
+        role or creating a student account, and don't include anyone else's personal information
+        in a form without their knowledge. If you believe a child has submitted information they shouldn't have, email
         us at the address in Section 12 and we'll remove it promptly.
       </p>
         </div>
@@ -201,8 +205,9 @@
           <p>
         Email <a href="mailto:hello@arthic.tech" class="hover-underline">hello@arthic.tech</a>
         and ask us to show you what we have on file about you, correct it, or delete it outright
-        — we handle these by hand, since we're small enough that "by hand" is still realistic,
-        and we'll confirm once it's done. Every waitlist email also has a one-click unsubscribe.
+        — including any synced practice progress and student account data. We handle these by
+        hand, since we're small enough that "by hand" is still realistic, and we'll confirm
+        once it's done. Every waitlist email also has a one-click unsubscribe.
         Where applicable data protection law gives you additional rights (such as data
         portability or the right to object to certain processing), the same email address is
         how to exercise them.

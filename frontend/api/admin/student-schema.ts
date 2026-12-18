@@ -21,9 +21,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await ensureStudentWorkspaceSchema();
     return res.status(200).json({
       ok: true,
-      schemaVersion: 3,
+      schemaVersion: 4,
       seededDraftQuestions: SAMPLE_QUESTIONS.length,
-      message: "Student workspace and question-bank tables are ready. Sample questions were seeded as drafts; student account access remains closed.",
+      message: "Student workspace, progress and question-bank tables are ready. Sample questions were seeded as drafts.",
     });
   } catch (error) {
     console.error("student workspace schema setup failed", error);
