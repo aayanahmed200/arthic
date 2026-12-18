@@ -8,6 +8,7 @@ import {
 } from "./data/exam-patterns";
 import { initCommon } from "./lib/common-init";
 import { readStudentToken, saveCompletedSession } from "./lib/student-session";
+import { clearHistory, recordAttempt, recordMockSession } from "./lib/local-history";
 import {
   clearExamDate,
   clearProgress,
@@ -286,6 +287,9 @@ if (root) {
     let reportReason: string | null = null;
     let reportSending = false;
     let progress: LocalProgress = loadProgress();
+    let questionShownAt: number | null = null;
+    let sessionStartedAt = 0;
+    let sessionRecorded = false;
     let isSubmitting = false;
     let isPreparingQuiz = false;
     let questionIndex = 0;
@@ -335,6 +339,22 @@ if (root) {
       });
       if (activeSubject !== "ALL" && available.length > 0 && !available.includes(activeSubject)) activeSubject = "ALL";
       subjectFilter!.value = activeSubject;
+    }
+
+    function recordSavedAttempt(question: StudyQuestionPrompt, isCorrect: boolean, timeMs?: number): void {
+      recordAttempt({
+        examCode: question.examCode,
+        subjectCode: displaySubjectCode(question),
+        topic: question.topic,
+        isCorrect,
+        timeMs,
+      });
+    }
+
+    function elapsedQuestionMs(): number | undefined {
+      if (questionShownAt === null) return undefined;
+      const elapsed = Date.now() - questionShownAt;
+      return elapsed > 0 ? elapsed : undefined;
     }
 
     function updateProgressSummary(): void {
@@ -972,6 +992,8 @@ function updateAvailableCount(): void {
       const savedAnswer = answers.get(question.id);
       const mockActive = isDeferred() && quizStarted && !mockSubmitted;
       const revealKey = !savedAnswer && isDeferred() && mockSubmitted ? keyFor(question)?.answer : undefined;
+      if (!savedAnswer && !isDeferred()) questionShownAt = Date.now();
+      else questionShownAt = null;
       number!.textContent = "QUESTION " + (questionIndex + 1) + " / " + questions.length;
       topic!.textContent = question.topic;
       prompt!.textContent = question.prompt;
@@ -1126,6 +1148,7 @@ function updateAvailableCount(): void {
         if (!marked) continue;
         answers.set(question.id, marked);
         progress = recordAnswer(progress, question.id, question.examCode, marked.isCorrect);
+        recordSavedAttempt(question, marked.isCorrect);
       }
       updateProgressSummary();
       isSubmitting = false;
@@ -1149,6 +1172,7 @@ function updateAvailableCount(): void {
           explanation: known.explanation,
           takeaway: known.takeaway,
         });
+        recordSavedAttempt(question, isCorrect, elapsedQuestionMs());
         progress = recordAnswer(progress, question.id, question.examCode, isCorrect);
         updateProgressSummary();
         track("practice_answer", { exam: activeExam, correct: isCorrect });
@@ -1193,6 +1217,7 @@ function updateAvailableCount(): void {
           selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
           explanation: result.explanation, takeaway: result.takeaway,
         });
+        recordSavedAttempt(question, result.isCorrect, elapsedQuestionMs());
         progress = recordAnswer(progress, question.id, question.examCode, result.isCorrect);
         updateProgressSummary();
         track("practice_answer", { exam: activeExam, correct: result.isCorrect });
@@ -1348,6 +1373,17 @@ function updateAvailableCount(): void {
       const isCheck = isReadiness();
       const isFull = sessionType === "FULL_MOCK";
       const pattern = isFull ? currentPattern() : null;
+      if ((isMock || isFull) && !sessionRecorded) {
+        sessionRecorded = true;
+        recordMockSession({
+          examCode: activeExam,
+          type: isFull ? "FULL_MOCK" : "MOCK",
+          correct: counts.correct,
+          total: counts.total,
+          answered: counts.answered,
+          durationMs: sessionStartedAt > 0 ? Math.max(0, Date.now() - sessionStartedAt) : 0,
+        });
+      }
       resetButtons.forEach((button) => {
         button.textContent = isFull ? "Try another full mock" : isCheck ? "Try another check" : isMock ? "Try another mock" : "Try another 10 questions";
       });
@@ -1495,6 +1531,7 @@ function updateAvailableCount(): void {
 
     function clearIdleQuestion(): void {
       quizStarted = false;
+      questionShownAt = null;
       stopMockTimer();
       mockSubmitted = false;
       mockSelections.clear();
@@ -1646,6 +1683,9 @@ function updateAvailableCount(): void {
         stopMockTimer();
         answers.clear();
         questionIndex = 0;
+        sessionStartedAt = Date.now();
+        sessionRecorded = false;
+        questionShownAt = null;
         quizStarted = true;
         setupPanel!.hidden = true;
         studySession!.hidden = false;
@@ -1705,10 +1745,11 @@ function updateAvailableCount(): void {
     });
     clearProgressButton?.addEventListener("click", () => {
       const message = readStudentToken()
-        ? "Clear saved progress, review schedule and exam dates for all exams? This also clears the copy saved to your account."
-        : "Clear saved progress, review schedule and exam dates for all exams in this browser?";
+        ? "Clear saved progress, local history, review schedule and exam dates for all exams? This also clears the copy saved to your account."
+        : "Clear saved progress, local history, review schedule and exam dates for all exams in this browser?";
       if (!window.confirm(message)) return;
       progress = clearProgress();
+      clearHistory();
       updateProgressSummary();
       if (!quizStarted) updateAvailableCount();
     });
@@ -1790,6 +1831,9 @@ function updateAvailableCount(): void {
       mockSubmitted = false;
       stopMockTimer();
       questionIndex = 0;
+      sessionStartedAt = Date.now();
+      sessionRecorded = false;
+      questionShownAt = null;
       completeScreen!.hidden = true;
       questionScreen!.hidden = false;
       showQuestionChrome(true);
