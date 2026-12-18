@@ -25,6 +25,7 @@ export default defineConfig({
         css: page("css"),
         mdcat: page("mdcat"),
         plan: page("plan"),
+        progress: page("progress"),
         "lcat-mathematics": page("lcat-mathematics"),
         "lcat-verbal-reasoning": page("lcat-verbal-reasoning"),
         "lcat-logical-reasoning": page("lcat-logical-reasoning"),
