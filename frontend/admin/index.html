@@ -26,6 +26,7 @@
       <button class="app__tab is-active" data-tab="subscribers" type="button">waitlist</button>
       <button class="app__tab" data-tab="questions" type="button">question bank</button>
       <button class="app__tab" data-tab="reports" type="button">reports <span id="reportTabCount"></span></button>
+      <button class="app__tab" data-tab="status" type="button">sign-in email</button>
     </nav>
     <button class="app__signout" id="signOutBtn">sign out</button>
   </header>
@@ -134,6 +135,27 @@
       </div>
       <p class="panel__status" id="reportStatus" role="status"></p>
       <div id="reportList" class="report-list" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== SIGN-IN EMAIL STATUS TAB ===== -->
+    <section class="panel" id="statusPanel">
+      <div class="bank-heading">
+        <div>
+          <p class="panel__heading">system status</p>
+          <h1>Sign-in email</h1>
+          <p class="bank-subtitle">Shows which email sender is active. It never shows secret values.</p>
+        </div>
+        <div class="bank-toolbar">
+          <button type="button" id="refreshStatusBtn">refresh</button>
+        </div>
+      </div>
+      <p class="panel__status" id="statusMessage" role="status"></p>
+      <div id="statusBox" hidden>
+        <p class="field-label">Active sender</p>
+        <p id="activeSender"></p>
+        <p class="field-label">Resend settings</p>
+        <ul id="resendSettings"></ul>
+      </div>
     </section>
   </main>
 </div>

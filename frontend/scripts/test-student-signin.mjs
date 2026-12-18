@@ -54,7 +54,7 @@ try {
   delete process.env.SUPABASE_SECRET_KEY;
   delete process.env.SIGNIN_EMAIL_FROM;
 
-  const { checkSigninEmail, signinRedirect, signinEmailSender } = await server.ssrLoadModule("/api/student/_signin.ts");
+  const { checkSigninEmail, signinRedirect, signinEmailSender, signinEmailStatus } = await server.ssrLoadModule("/api/student/_signin.ts");
   const signin = (await server.ssrLoadModule("/api/student/_signin-route.ts")).default;
 
   // The email check: one place, one answer.
@@ -106,9 +106,23 @@ try {
   assert.equal(noProvider.res.code, 503);
   assert.equal(noProvider.res.body.code, "not-configured");
   assert.equal(signinEmailSender(), "none");
+  assert.deepEqual(signinEmailStatus(), {
+    activeSender: "none",
+    resend: {
+      allPresent: false,
+      settingsPresent: { RESEND_API_KEY: false, SUPABASE_SECRET_KEY: false, SIGNIN_EMAIL_FROM: false },
+    },
+  });
 
   process.env.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_test_key";
   assert.equal(signinEmailSender(), "supabase-default");
+  assert.deepEqual(signinEmailStatus(), {
+    activeSender: "supabase-default",
+    resend: {
+      allPresent: false,
+      settingsPresent: { RESEND_API_KEY: false, SUPABASE_SECRET_KEY: false, SIGNIN_EMAIL_FROM: false },
+    },
+  });
   let sentBody = null;
   globalThis.fetch = async (url, options) => {
     assert.equal(String(url), "https://arthic-test.supabase.co/auth/v1/otp");
@@ -136,6 +150,16 @@ try {
   process.env.SUPABASE_SECRET_KEY = "sb_secret_test_key";
   process.env.SIGNIN_EMAIL_FROM = "Arthic <no-reply@auth.arthic.tech>";
   assert.equal(signinEmailSender(), "resend");
+  const status = signinEmailStatus();
+  assert.deepEqual(status, {
+    activeSender: "resend",
+    resend: {
+      allPresent: true,
+      settingsPresent: { RESEND_API_KEY: true, SUPABASE_SECRET_KEY: true, SIGNIN_EMAIL_FROM: true },
+    },
+  });
+  assert.ok(!JSON.stringify(status).includes("re_test_key"), "status never exposes the API key");
+  assert.ok(!JSON.stringify(status).includes("sb_secret_test_key"), "status never exposes the secret key");
   const calls = [];
   globalThis.fetch = async (url, options) => {
     calls.push({ url: String(url), options });

@@ -74,6 +74,36 @@ export function signinEmailSender(): "resend" | "supabase-default" | "none" {
   return supabasePublishableKey() ? "supabase-default" : "none";
 }
 
+export type SigninEmailStatus = {
+  activeSender: "resend" | "supabase-default" | "none";
+  resend: {
+    allPresent: boolean;
+    settingsPresent: {
+      RESEND_API_KEY: boolean;
+      SUPABASE_SECRET_KEY: boolean;
+      SIGNIN_EMAIL_FROM: boolean;
+    };
+  };
+};
+
+/** Safe admin view: sender name and presence flags, never setting values. */
+export function signinEmailStatus(): SigninEmailStatus {
+  const apiKey = Boolean(process.env.RESEND_API_KEY?.trim());
+  const secretKey = Boolean(process.env.SUPABASE_SECRET_KEY?.trim());
+  const from = Boolean(process.env.SIGNIN_EMAIL_FROM?.trim());
+  return {
+    activeSender: signinEmailSender(),
+    resend: {
+      allPresent: apiKey && secretKey && from,
+      settingsPresent: {
+        RESEND_API_KEY: apiKey,
+        SUPABASE_SECRET_KEY: secretKey,
+        SIGNIN_EMAIL_FROM: from,
+      },
+    },
+  };
+}
+
 const notConfigured: SigninSendResult = {
   ok: false,
   status: 503,
