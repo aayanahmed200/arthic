@@ -48,12 +48,12 @@ function initScrollState(header: HTMLElement | null): void {
   // up, so a reader keeps the whole width for the content.
   const update = () => {
     const y = window.scrollY;
-    const goingDown = y > lastY + 6;
-    const goingUp = y < lastY - 6;
+    const goingDown = y > lastY;
+    const goingUp = y < lastY;
 
     header.classList.toggle("is-scrolled", y > 8);
-    if (goingDown && y > 140) header.classList.add("is-hidden");
-    else if (goingUp || y <= 140) header.classList.remove("is-hidden");
+    if (goingDown && y > 8) header.classList.add("is-hidden");
+    else if (goingUp || y <= 8) header.classList.remove("is-hidden");
 
     lastY = y;
   };
