@@ -8574,3 +8574,75 @@ html body #main#main :is(.content-hero, .career-intro, .pricing-intro, .exam-lan
   margin-left: auto;
   margin-right: auto;
 }
+
+/* ---------- orange accents ---------- */
+
+html body #main :is(.op-hero, .content-hero, .method-hero, .study-intro, .oneprep-subhero, .pricing-intro, .career-intro) h1::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+html body #main section > h2::after,
+html body #main .op-section__head h2::after,
+html body #main .method-section-head h2::after,
+html body #main .oneprep-section-head h2::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+html body :is(.op-feature, .op-exam, .pricing-plan, .careers-role, .exam-track-card, .oneprep-route-strip a, .exam-subject-card, .plan-day, .plan-task, .progress-stat, .progress-block, .pricing-benchmark):hover {
+  border-color: #dfa084;
+}
+
+html body :is(.op-faq summary::after, .oneprep-faq-list summary::after, .pricing-faq-item summary::after) {
+  color: var(--accent);
+}
+
+html body .entry__body .legal-fold summary::after {
+  color: var(--accent);
+}
+
+html body .op-exam__arrow {
+  border-color: #ecc7b3;
+  color: var(--accent);
+}
+
+html body .op-stat strong {
+  color: var(--accent);
+}
+
+html body .op-feature__num,
+html body .method-step-list__number,
+html body .method-planned__list li > span:first-child {
+  background: #fbe7da;
+  color: #a84012;
+}
+
+html body .study-option:hover:not(:disabled) {
+  border-color: #dfa084;
+}
+
+html body .home-sample-option:hover:not(:disabled) {
+  border-color: #dfa084;
+}
+
+html body .study-local-progress__label,
+html body .study-loop__label {
+  color: #a84012;
+}
+
+html body .footer-column a:hover,
+html body .footer__col a:hover,
+html body .footer-email:hover {
+  color: var(--accent);
+}
