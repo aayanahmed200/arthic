@@ -22,6 +22,8 @@ if (root) {
   const closedPanel = root.querySelector<HTMLElement>("[data-signin-closed]");
   const signedInPanel = root.querySelector<HTMLElement>("[data-signin-signedin]");
   const emailLabel = root.querySelector<HTMLElement>("[data-signin-email-label]");
+  const planLine = root.querySelector<HTMLElement>("[data-signin-plan]");
+  const payLink = root.querySelector<HTMLAnchorElement>("[data-signin-pay]");
   const signOutButton = root.querySelector<HTMLButtonElement>("[data-signin-signout]");
 
   if (form && emailInput && submitButton && status && closedPanel && signedInPanel) {
@@ -40,6 +42,41 @@ if (root) {
       if (emailLabel) emailLabel.textContent = email;
     }
 
+    type AccessPayload = { active?: unknown; paidUntil?: unknown };
+    type PlanPayload = { pricePkr?: unknown; paymentLink?: unknown };
+
+    /** Shows plan status and points the pay button at the payment link when one exists. */
+    function showPlan(access: AccessPayload | undefined, plan: PlanPayload | undefined): void {
+      if (!planLine || !payLink) return;
+      const price = typeof plan?.pricePkr === "number" ? plan.pricePkr : 999;
+      const paidUntil = typeof access?.paidUntil === "string" ? access.paidUntil : "";
+      const day = (value: string): string => {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? value
+          : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      };
+      if (access?.active === true && paidUntil) {
+        planLine.textContent = "Self-paced plan active until " + day(paidUntil) + ".";
+      } else if (paidUntil) {
+        planLine.textContent = "Your self-paced plan ended on " + day(paidUntil) + ". Pay again to add 30 days.";
+      } else {
+        planLine.textContent = "No active plan yet. The self-paced plan costs Rs. " + price + " per month.";
+      }
+      planLine.hidden = false;
+      const link = typeof plan?.paymentLink === "string" ? plan.paymentLink : "";
+      if (link) {
+        payLink.href = link;
+        payLink.target = "_blank";
+        payLink.rel = "noopener noreferrer";
+        payLink.textContent = access?.active === true ? "Add 30 days" : "Pay Rs. " + price + " by card";
+      } else {
+        payLink.href = "/pricing.html";
+        payLink.textContent = "See the self-paced plan";
+      }
+      payLink.hidden = false;
+    }
+
     /** A stored token is an answer only while the server still accepts it. */
     async function signedInNow(): Promise<boolean> {
       const token = readStudentToken();
@@ -53,10 +90,16 @@ if (root) {
           if (response.status === 401 || response.status === 403) clearStudentToken();
           return false;
         }
-        const payload = await response.json() as { authenticated?: unknown; identity?: { email?: unknown } };
+        const payload = await response.json() as {
+          authenticated?: unknown;
+          identity?: { email?: unknown };
+          access?: AccessPayload;
+          plan?: PlanPayload;
+        };
         if (payload.authenticated !== true) return false;
         const email = typeof payload.identity?.email === "string" ? payload.identity.email : "your account";
         showSignedIn(email);
+        showPlan(payload.access, payload.plan);
         return true;
       } catch {
         return false;

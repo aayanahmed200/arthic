@@ -204,3 +204,29 @@ export async function provisionAccount(identity: {
 }
 
 export const SESSION_ANSWER_LIMIT = MAX_ANSWERS;
+
+/** The only paid plan: self-paced practice at Rs. 999 per month, PKR cards only. */
+export const SELF_PACED_PLAN = {
+  code: "SELF_PACED",
+  name: "Self-paced",
+  pricePkr: 999,
+  period: "month",
+  currency: "PKR",
+  cardsOnly: true,
+} as const;
+
+/** Only an https link from the environment is used. Empty means no link is set. */
+export function paymentLinkUrl(): string | null {
+  const raw = (process.env.SAFEPAY_PAYMENT_LINK ?? "").trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+export function planDetails() {
+  return { ...SELF_PACED_PLAN, paymentLink: paymentLinkUrl() };
+}

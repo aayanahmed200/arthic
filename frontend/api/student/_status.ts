@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ensureStudentWorkspaceSchema } from "../_student-schema.js";
 import { isSupabaseAuthConfigured } from "./_supabase-auth.js";
-import { isWorkspaceOpen } from "./_workspace.js";
+import { isWorkspaceOpen, planDetails } from "./_workspace.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") {
@@ -31,5 +31,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     reason: open
       ? "Accounts are open. Sign in with the link we email you."
       : "Student accounts remain closed while sign-up, account recovery, age-appropriate consent and student privacy controls are prepared.",
+    plan: planDetails(),
   });
 }

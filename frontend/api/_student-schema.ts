@@ -28,6 +28,8 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
         );
       `;
 
+      await sql`ALTER TABLE student_accounts ADD COLUMN IF NOT EXISTS paid_until TIMESTAMPTZ;`;
+
       await sql`
         CREATE TABLE IF NOT EXISTS student_sessions (
           id UUID PRIMARY KEY,
@@ -214,7 +216,7 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
 
       await sql`
         INSERT INTO app_schema_migrations (version, name)
-        VALUES (1, 'student-workspace-foundation'), (2, 'question-bank-authoring'), (3, 'question-editorial-metadata'), (4, 'student-practice-progress')
+        VALUES (1, 'student-workspace-foundation'), (2, 'question-bank-authoring'), (3, 'question-editorial-metadata'), (4, 'student-practice-progress'), (5, 'student-plan-access')
         ON CONFLICT (version) DO NOTHING;
       `;
     })().catch((error) => {

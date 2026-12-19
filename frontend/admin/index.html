@@ -26,6 +26,7 @@
       <button class="app__tab is-active" data-tab="subscribers" type="button">waitlist</button>
       <button class="app__tab" data-tab="questions" type="button">question bank</button>
       <button class="app__tab" data-tab="reports" type="button">reports <span id="reportTabCount"></span></button>
+      <button class="app__tab" data-tab="students" type="button">students</button>
       <button class="app__tab" data-tab="status" type="button">sign-in email</button>
     </nav>
     <button class="app__signout" id="signOutBtn">sign out</button>
@@ -135,6 +136,22 @@
       </div>
       <p class="panel__status" id="reportStatus" role="status"></p>
       <div id="reportList" class="report-list" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== STUDENTS TAB ===== -->
+    <section class="panel" id="studentsPanel">
+      <div class="bank-heading">
+        <div>
+          <p class="panel__heading">self-paced plan</p>
+          <h1>Students <span id="studentCount">0</span></h1>
+          <p class="bank-subtitle">Rs. 999 per month, PKR cards only. After a student pays, add 30 days by hand.</p>
+        </div>
+        <div class="bank-toolbar">
+          <button type="button" id="refreshStudentsBtn">refresh</button>
+        </div>
+      </div>
+      <p class="panel__status" id="studentsStatus" role="status"></p>
+      <ul id="studentList" class="student-list"></ul>
     </section>
 
     <!-- ===== SIGN-IN EMAIL STATUS TAB ===== -->

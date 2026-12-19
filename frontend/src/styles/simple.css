@@ -6383,3 +6383,15 @@ html body .waitlist-form__extra input[type="date"].field {
   font-family: inherit;
   font-size: 16px;
 }
+
+/* ---------- pricing single plan and sign-in plan line ---------- */
+html body .pricing-plan-grid.pricing-plan-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html body .signin-plan {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #141414;
+}
