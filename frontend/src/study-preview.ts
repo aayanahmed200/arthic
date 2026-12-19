@@ -367,7 +367,7 @@ if (root) {
         if (!activeExam) {
           progressSummary.textContent = readStudentToken()
             ? "Your progress syncs with your account."
-            : "Progress stays on this device.";
+            : "Your seen questions and mistakes stay on this device. No account needed.";
         } else {
           const counts = progressCounts(progress, activeExam);
           const examName = EXAM_LABELS[activeExam] ?? activeExam;
@@ -845,7 +845,7 @@ function updateAvailableCount(): void {
         } else if (offlineMode) {
           setQuizStatus(activeExam
             ? "The question bank could not be reached. You can try " + count + " offline sample questions now."
-            : "Choose an exam to start.", "info");
+            : "Choose an exam board to try the offline sample questions.", "info");
         } else {
           setQuizStatus(activeExam
             ? count + " questions match these settings. A practice session contains up to 10 questions."
@@ -885,7 +885,7 @@ function updateAvailableCount(): void {
       feedback!.dataset.result = answer.isCorrect ? "correct" : "incorrect";
       feedbackTitle!.textContent = answer.isCorrect ? "Correct answer" : "Not quite";
       feedbackAnswer!.textContent = answer.isCorrect
-        ? "You chose " + answer.selected + ". That is correct."
+        ? "You chose " + answer.selected + " — that is correct."
         : "You chose " + answer.selected + ". The correct answer is " + answer.correct + ".";
       if (feedbackIcon) feedbackIcon.textContent = answer.isCorrect ? "✓" : "×";
       feedbackPoints!.replaceChildren();
@@ -1295,7 +1295,7 @@ function updateAvailableCount(): void {
       const link = document.createElement("a");
       link.href = "/signin.html";
       link.textContent = "Sign in";
-      accountNote.replaceChildren(link, " to sync across devices.");
+      accountNote.replaceChildren(link, " to sync your progress, exam dates and due reviews across devices.");
     }
 
     /** The button asks for a sign-in when there is none, and saves when there is. */
