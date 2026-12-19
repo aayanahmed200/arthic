@@ -20,6 +20,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   await ensureTables();
-  const { rows } = await sql`SELECT email, created_at FROM subscribers ORDER BY created_at DESC`;
+  const { rows } = await sql`SELECT email, exam, exam_date, created_at FROM subscribers ORDER BY created_at DESC`;
   return res.status(200).json(rows);
 }

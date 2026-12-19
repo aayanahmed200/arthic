@@ -8646,3 +8646,130 @@ html body .footer__col a:hover,
 html body .footer-email:hover {
   color: var(--accent);
 }
+
+/* Account link, more options, daily done row and share controls. */
+html body .op-account {
+  display: inline-block;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a84012;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  vertical-align: middle;
+}
+
+html body .op-account:hover {
+  color: #7c2f0f;
+}
+
+html body .op-account--mobile {
+  display: block;
+  max-width: none;
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+html body .account-hint {
+  margin: 6px 0 14px;
+  font-size: 15px;
+  color: #4a4a46;
+}
+
+html body .account-hint a {
+  color: #a84012;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+html body .account-hint a:hover {
+  color: #7c2f0f;
+}
+
+html body .plan-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 18px;
+}
+
+html body .plan-share__status {
+  font-size: 14px;
+  color: #4a4a46;
+  overflow-wrap: anywhere;
+}
+
+html body .study-more {
+  margin: 8px 0 4px;
+  padding: 2px 0;
+}
+
+html body .study-more__summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a84012;
+}
+
+html body .study-more__summary:hover {
+  color: #7c2f0f;
+}
+
+html body .study-more__body {
+  padding-top: 6px;
+}
+
+html body .study-question__source {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5c5a54;
+}
+
+html body .plan-today__done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 4px;
+}
+
+html body .plan-today__done-status {
+  font-size: 14px;
+  color: #4a4a46;
+}
+
+html body .plan-today__done .home-button[disabled] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+html body .waitlist-form__extra {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+html body .waitlist-form__extra .field {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  html body .op-account {
+    max-width: 96px;
+    font-size: 13px;
+  }
+
+  html body .waitlist-form__extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

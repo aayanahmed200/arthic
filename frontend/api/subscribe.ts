@@ -3,6 +3,8 @@ import { sql, ensureTables, isUnavailableError } from "./_db.js";
 import { checkRateLimit } from "./_rate_limit.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EXAMS = new Set(["LCAT", "NET", "CSS", "MDCAT"]);
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 // POST /api/subscribe — public
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -35,9 +37,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: "please provide a valid email address" });
   }
 
+  const rawExam = String(body.exam ?? "").trim().toUpperCase();
+  const exam = EXAMS.has(rawExam) ? rawExam : null;
+  const rawDate = String(body.examDate ?? "").trim();
+  let examDate: string | null = null;
+  if (rawDate) {
+    const parsed = new Date(rawDate + "T00:00:00Z");
+    if (!DATE_RE.test(rawDate) || Number.isNaN(parsed.getTime()) || parsed.getUTCFullYear() < 2020 || parsed.getUTCFullYear() > 2100) {
+      return res.status(400).json({ error: "please enter a valid exam date" });
+    }
+    examDate = rawDate;
+  }
+
   try {
     await ensureTables();
-    await sql`INSERT INTO subscribers (email) VALUES (${email})`;
+    await sql`
+      INSERT INTO subscribers (email, exam, exam_date)
+      VALUES (${email}, ${exam}, ${examDate})
+      ON CONFLICT (email) DO UPDATE SET
+        exam = COALESCE(EXCLUDED.exam, subscribers.exam),
+        exam_date = COALESCE(EXCLUDED.exam_date, subscribers.exam_date)
+    `;
   } catch (err) {
     // already on the list — respond as success either way, don't leak state
     const message = String((err as Error)?.message).toLowerCase();

@@ -79,7 +79,7 @@
       <div class="study-rail__heading">
         <span class="study-rail__eyebrow">Practice setup</span>
         <strong class="study-rail__name">Choose your focus.</strong>
-        <p class="study-rail__intro">Choose an exam. Other filters are optional.</p>
+        <p class="study-rail__intro">Choose an exam to start. Open More options to narrow the set.</p>
       </div>
       <form class="study-quiz-form" data-quiz-setup>
         <div class="study-filter-field">
@@ -92,6 +92,9 @@
             <option value="MDCAT">MDCAT</option>
           </select>
         </div>
+        <details class="study-more">
+          <summary class="study-more__summary">More options</summary>
+          <div class="study-more__body">
         <div class="study-filter-field">
           <label class="study-filter-label" for="practiceSubjectFilter">Subject <span class="study-filter-optional">Optional</span></label>
           <select class="study-filter-select" id="practiceSubjectFilter" data-subject-filter>
@@ -125,6 +128,8 @@
             <option value="READINESS">Readiness check</option>
           </select>
         </div>
+          </div>
+        </details>
         <button class="study-quiz-start" type="submit" data-start-quiz>Start 10-question quiz</button>
         <p class="study-quiz-form__status" data-quiz-status aria-live="polite">Choose an exam to see matching questions.</p>
       </form>
@@ -152,6 +157,7 @@
       <div class="study-local-progress" data-local-progress>
         <p class="study-local-progress__label">Saved progress</p>
         <p class="study-local-progress__text" data-progress-summary aria-live="polite">Progress stays on this device.</p>
+        <p class="study-local-progress__text" data-review-due aria-live="polite"></p>
         <p class="study-local-progress__text" data-account-note><a href="/signin.html">Sign in</a> to sync across devices.</p>
         <p class="study-local-progress__text"><a href="/progress.html">See your progress report</a></p>
         <button class="study-local-progress__clear" type="button" data-clear-progress hidden>Clear saved progress</button>
@@ -200,6 +206,7 @@
           <button class="study-report-toggle" type="button" data-report-toggle aria-expanded="false" hidden>Report a problem</button>
         </div>
         <p class="study-question__meta-line" data-question-meta>Exam board · Subject</p>
+        <p class="study-question__source" data-question-source>Original Arthic practice · not an official past-paper question</p>
         <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Choose an exam board to begin a practice session.</h3>
         <p class="study-question__instruction" data-question-instruction>Tap an answer. It is marked at once, with the reason.</p>
         <div class="study-options" role="group" aria-label="Answer choices" data-question-options></div>

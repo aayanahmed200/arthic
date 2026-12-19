@@ -14,6 +14,8 @@ export function initSubscribeForm(): void {
   const input = form.querySelector<HTMLInputElement>("input[type='email']");
   const honeypot = form.querySelector<HTMLInputElement>("input[name='website']");
   const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+  const examSelect = form.querySelector<HTMLSelectElement>("select[name='exam']");
+  const examDateInput = form.querySelector<HTMLInputElement>("input[name='examDate']");
 
   let started = false;
   form.addEventListener("focusin", () => {
@@ -57,7 +59,11 @@ export function initSubscribeForm(): void {
       const response = await fetch(`${API_BASE}/api/subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: input.value }),
+        body: JSON.stringify({
+          email: input.value,
+          exam: examSelect?.value || undefined,
+          examDate: examDateInput?.value || undefined,
+        }),
       });
 
       const data = await response.json().catch(() => ({}));

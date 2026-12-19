@@ -19,6 +19,7 @@ export default defineConfig({
         pricing: page("pricing"),
         signIn: page("signin"),
         studyPreview: page("study-preview"),
+        sampleQuestions: page("sample-questions"),
         subjects: page("subjects"),
         lcat: page("lcat"),
         net: page("net"),

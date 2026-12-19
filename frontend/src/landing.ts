@@ -3,12 +3,14 @@ import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 import { initPageTransitions } from "./lib/page-transition";
 import { forwardSigninFromHome } from "./lib/student-session";
+import { initAccountLink } from "./lib/account-link";
 
 if (!forwardSigninFromHome()) {
 initNav();
 initPageTransitions();
 initCustomSelects();
 initTelemetry();
+initAccountLink();
 
 const challengeButtons = document.querySelectorAll<HTMLButtonElement>("[data-answer]");
 const challengeFeedback = document.querySelector<HTMLElement>("[data-challenge-feedback]");
@@ -231,25 +233,28 @@ if (homeCard) {
     });
 
     next.disabled = false;
+    next.textContent = index >= active.length - 1 ? "Continue in practice" : "Next question";
     resetFeedback();
     say("Choose an option to see instant feedback.");
     void prefetchKey(question.id);
   };
 
   const setTrack = (code: string): void => {
-    active = bank.filter((question) => question.examCode === code);
+    active = bank.filter((question) => question.examCode === code).slice(0, 3);
     index = 0;
+    if (next) next.textContent = "Next question";
     if (active.length) render();
     else say("No sample questions are available for this track yet.");
   };
 
   next?.addEventListener("click", () => {
-    if (active.length) {
-      index = (index + 1) % active.length;
+    if (active.length && index + 1 < active.length) {
+      index += 1;
       render();
-    } else {
-      say("More sample questions load on the published site.");
+      return;
     }
+    const code = track?.value || "LCAT";
+    window.location.href = "/study-preview.html?exam=" + encodeURIComponent(code);
   });
 
   // Delegated so the statically rendered sample stays responsive even when the

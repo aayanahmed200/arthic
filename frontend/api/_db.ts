@@ -163,6 +163,8 @@ export function ensureTables(): Promise<void> {
           created_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `;
+      await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS exam TEXT;`;
+      await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS exam_date TEXT;`;
     })().catch((err) => {
       if (isPermissionError(err)) {
         console.warn("storage already has the tables but the role cannot create them; continuing");
