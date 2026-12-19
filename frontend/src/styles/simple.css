@@ -8751,6 +8751,13 @@ html body .plan-today__done .home-button[disabled] {
   cursor: default;
 }
 
+html body .home-sample-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 html body .waitlist-form__extra {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
