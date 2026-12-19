@@ -276,6 +276,10 @@ if (root) {
     let activeSubject = (params.get("subject") ?? "ALL").trim().toUpperCase() || "ALL";
     let quizMode: QuizMode = toQuizMode(params.get("pool"));
     let sessionType: SessionType = toSessionType(params.get("type"));
+    if (params.get("subject") || params.get("pool") || params.get("type")) {
+      const more = root.querySelector<HTMLDetailsElement>("details.study-more");
+      if (more) more.open = true;
+    }
     let mockSubmitted = false;
     let mockTimerId: number | null = null;
     let mockDeadline = 0;
@@ -371,6 +375,17 @@ if (root) {
             ? "No saved progress for " + examName + " yet. Answer a question to start."
             : counts.seen + " seen · " + counts.wrong + " to review in " + examName + ".";
         }
+      }
+      const dueNote = root?.querySelector<HTMLElement>("[data-review-due]");
+      if (dueNote) {
+        const now = Date.now();
+        const dueCount = activeExam
+          ? dueReviewIds(progress, activeExam, now).length
+          : EXAM_CODES.reduce((total, code) => total + dueReviewIds(progress, code, now).length, 0);
+        dueNote.textContent = dueCount > 0
+          ? dueCount + (dueCount === 1 ? " question is" : " questions are") + " due for review."
+          : "";
+        dueNote.hidden = dueCount === 0;
       }
       if (clearProgressButton) clearProgressButton.hidden = !hasSaved;
       renderStudyLoop();

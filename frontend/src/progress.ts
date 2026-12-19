@@ -216,6 +216,38 @@ tabs.forEach((tab, index) => {
 });
 
 render();
+
+const shareProgress = document.querySelector<HTMLButtonElement>("[data-share-progress]");
+const shareProgressStatus = document.querySelector<HTMLElement>("[data-share-progress-status]");
+shareProgress?.addEventListener("click", async () => {
+  const report = buildProgressReport(loadHistory(), selectedTrack);
+  const accuracy = report.accuracy === null ? "no accuracy yet" : report.accuracy + "% accuracy";
+  const text = "My Arthic " + report.examName + " progress: " + report.answered + " questions answered, " +
+    accuracy + ", " + report.mocks.length + " mocks finished. Practise free at https://www.arthic.tech/study-preview.html?exam=" + selectedTrack;
+  const say = (message: string): void => {
+    if (shareProgressStatus) shareProgressStatus.textContent = message;
+  };
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Arthic progress summary", text });
+      say("Summary shared.");
+      return;
+    } catch {
+      // The reader closed the share sheet; try the clipboard instead.
+    }
+  }
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      say("Summary copied.");
+      return;
+    }
+  } catch {
+    // Fall through to the visible text.
+  }
+  say(text);
+});
+
 window.addEventListener("pageshow", render);
 window.addEventListener("storage", (event) => {
   if (event.key === HISTORY_STORAGE_KEY) render();

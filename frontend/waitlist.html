@@ -80,6 +80,22 @@
         <div class="visually-hidden" aria-hidden="true"><label for="waitlistWebsite">Leave this field blank</label><input type="text" id="waitlistWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
         <button class="home-button" type="submit">Join the list <span aria-hidden="true">↗</span></button>
       </div>
+      <div class="waitlist-form__extra">
+        <div>
+          <label for="waitlistExam" class="waitlist-form__label">Exam <span class="study-filter-optional">Optional</span></label>
+          <select class="field" id="waitlistExam" name="exam">
+            <option value="">Choose an exam</option>
+            <option value="LCAT">LUMS LCAT</option>
+            <option value="NET">NUST NET</option>
+            <option value="CSS">CSS</option>
+            <option value="MDCAT">MDCAT</option>
+          </select>
+        </div>
+        <div>
+          <label for="waitlistExamDate" class="waitlist-form__label">Exam date <span class="study-filter-optional">Optional</span></label>
+          <input class="field" type="date" id="waitlistExamDate" name="examDate" />
+        </div>
+      </div>
       <p class="waitlist-form__status" data-subscribe-status role="status" aria-live="polite"></p>
       <p class="waitlist-form__fineprint">No payment details are requested. Your email is used for Arthic updates; see our <a href="/privacy.html">privacy policy</a>.</p>
     </form>

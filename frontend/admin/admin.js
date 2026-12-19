@@ -46,7 +46,9 @@
       $("subList").replaceChildren();
       items.forEach((item) => {
         const li = document.createElement("li"), email = document.createElement("span"), date = document.createElement("span");
-        email.textContent = item.email; date.textContent = item.created_at; li.append(email, date); $("subList").append(li);
+        const details = [item.exam, item.exam_date].filter(Boolean).join(" · ");
+        email.textContent = item.email + (details ? " (" + details + ")" : "");
+        date.textContent = item.created_at; li.append(email, date); $("subList").append(li);
       });
     } catch (error) { if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again."); else $("subList").textContent = error.message; }
   }

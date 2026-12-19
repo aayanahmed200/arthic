@@ -13,6 +13,7 @@ import { initTelemetry } from "./telemetry";
 import { initPageTransitions } from "./page-transition";
 import { startProgressSync } from "./progress-sync";
 import { forwardSigninFromHome } from "./student-session";
+import { initAccountLink } from "./account-link";
 
 export function initCommon(): void {
   // The default mailer returns links to the site root. Send the token to the
@@ -30,4 +31,5 @@ export function initCommon(): void {
   initFaq();
   initExamFinder();
   initCustomSelects();
+  initAccountLink();
 }

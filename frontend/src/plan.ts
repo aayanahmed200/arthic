@@ -18,8 +18,83 @@ import "./styles/simple.css";
 
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-plan-tab]"));
 const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-plan-panel]"));
+const DONE_KEY = "arthic.plan.done.v1";
+type DoneEntry = { lastDone: string; streak: number };
+type DoneMap = Record<string, DoneEntry>;
+let selectedPlanCode = "LCAT";
+
+function todayKey(now = new Date()): string {
+  return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+function yesterdayKey(now = new Date()): string {
+  const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  return todayKey(yesterday);
+}
+
+function loadDone(): DoneMap {
+  try {
+    const raw = window.localStorage.getItem(DONE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? parsed as DoneMap : {};
+  } catch {
+    return {};
+  }
+}
+
+function markDoneToday(code: string): void {
+  const done = loadDone();
+  const today = todayKey();
+  const entry = done[code];
+  if (entry?.lastDone === today) return;
+  done[code] = {
+    lastDone: today,
+    streak: entry?.lastDone === yesterdayKey() ? (entry.streak || 0) + 1 : 1,
+  };
+  try {
+    window.localStorage.setItem(DONE_KEY, JSON.stringify(done));
+  } catch {
+    // The streak is a small extra; ignore storage errors.
+  }
+}
+
+function showShareStatus(message: string): void {
+  const status = document.querySelector<HTMLElement>("[data-share-plan-status]");
+  if (status) status.textContent = message;
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to the share sheet or a visible prompt.
+  }
+  return false;
+}
+
+document.querySelector<HTMLButtonElement>("[data-share-plan]")?.addEventListener("click", async () => {
+  const url = window.location.origin + "/plan.html?exam=" + encodeURIComponent(selectedPlanCode);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Arthic study plan", text: "My " + selectedPlanCode + " study plan on Arthic", url });
+      showShareStatus("Plan shared.");
+      return;
+    } catch {
+      // The reader closed the share sheet; try the clipboard instead.
+    }
+  }
+  if (await copyText(url)) {
+    showShareStatus("Plan link copied.");
+  } else {
+    showShareStatus("Copy this link: " + url);
+  }
+});
 
 function selectPlan(code: string, focus = false): void {
+  selectedPlanCode = code;
   tabs.forEach((tab) => {
     const active = tab.dataset.planTab === code;
     tab.classList.toggle("is-active", active);
@@ -185,7 +260,30 @@ function renderTodayTasks(progress: LocalProgress): void {
 
     const foot = element("p", "plan-today__foot");
     foot.textContent = plan.foot;
-    container.replaceChildren(head, list, foot);
+
+    const doneRow = element("div", "plan-today__done");
+    const doneEntry = loadDone()[code];
+    const doneToday = doneEntry?.lastDone === todayKey();
+    const doneStatus = element("span", "plan-today__done-status");
+    doneStatus.setAttribute("role", "status");
+    if (doneToday) {
+      doneStatus.textContent = "Done today. Streak: " + (doneEntry?.streak || 1) + " day" + ((doneEntry?.streak || 1) === 1 ? "" : "s") + ".";
+    } else if (doneEntry?.streak) {
+      doneStatus.textContent = "Current streak: " + doneEntry.streak + " day" + (doneEntry.streak === 1 ? "" : "s") + ".";
+    } else {
+      doneStatus.textContent = "Mark today done when you finish your tasks.";
+    }
+    const doneButton = document.createElement("button");
+    doneButton.type = "button";
+    doneButton.className = "home-button home-button--secondary";
+    doneButton.textContent = doneToday ? "Done today" : "Mark today done";
+    doneButton.disabled = doneToday;
+    doneButton.addEventListener("click", () => {
+      markDoneToday(code);
+      renderPlan();
+    });
+    doneRow.append(doneStatus, doneButton);
+    container.replaceChildren(head, list, foot, doneRow);
   });
 }
 
