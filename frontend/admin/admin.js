@@ -6,7 +6,7 @@
   // sessionStorage would outlive the tab's need for it and be readable by
   // any injected script.
   let auth = "";
-  let questions = [], selected = null, busy = false, dirty = false;
+  let questions = [], students = [], selected = null, busy = false, dirty = false;
 
   async function api(path, options = {}) {
     const response = await fetch(path, {
@@ -25,7 +25,7 @@
   }
   function showApp() {
     $("loginView").hidden = true; $("appView").hidden = false;
-    loadSubscribers(); loadQuestions(); loadReports(); loadStatus();
+    loadSubscribers(); loadQuestions(); loadReports(); loadStudents(); loadStatus();
   }
   $("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -313,11 +313,77 @@
   }
   $("refreshStatusBtn").addEventListener("click", loadStatus);
 
+  const formatStudentDay = (value) => {
+    if (!value) return "—";
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  };
+  function renderStudents() {
+    const list = $("studentList");
+    if (!list) return;
+    list.replaceChildren();
+    if (!students.length) { list.append(make("p", "empty-state", "No student accounts yet. An account appears after a signed-in student saves progress.")); return; }
+    students.forEach((student) => {
+      const row = make("li", "student-row");
+      const info = make("div", "student-row__info");
+      info.append(make("strong", "", student.email));
+      const meta = [
+        student.displayName,
+        "joined " + formatStudentDay(student.createdAt),
+        student.paidUntil ? "paid until " + formatStudentDay(student.paidUntil) : "no plan",
+      ].filter(Boolean).join(" · ");
+      info.append(make("span", "student-row__meta", meta));
+      const state = student.disabledAt ? "disabled" : student.active ? "active" : student.paidUntil ? "expired" : "no plan";
+      const badge = make("span", "student-row__status" + (student.active ? " is-active" : ""), state);
+      const actions = make("div", "student-row__actions");
+      const add = make("button", "button--accent", "add 30 days");
+      add.type = "button";
+      add.addEventListener("click", () => { void updateStudent(student.id, "activate"); });
+      const clear = make("button", "button--danger", "clear access");
+      clear.type = "button";
+      clear.disabled = !student.paidUntil;
+      clear.addEventListener("click", () => {
+        if (window.confirm("Clear plan access for " + student.email + "?")) void updateStudent(student.id, "deactivate");
+      });
+      actions.append(add, clear);
+      row.append(info, badge, actions);
+      list.append(row);
+    });
+  }
+  async function updateStudent(id, action) {
+    const status = $("studentsStatus");
+    try {
+      await api("/api/admin/student-schema", { method: "PATCH", body: JSON.stringify({ id, action }) });
+      await loadStudents();
+      if (status) { status.textContent = action === "activate" ? "30 days added." : "Access cleared."; status.dataset.error = "false"; }
+    } catch (error) {
+      if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again.");
+      else if (status) { status.textContent = error.message; status.dataset.error = "true"; }
+    }
+  }
+  async function loadStudents() {
+    const status = $("studentsStatus"), list = $("studentList");
+    if (!status || !list) return;
+    status.textContent = "Loading students…"; status.dataset.error = "false";
+    try {
+      const result = await api("/api/admin/student-schema");
+      students = result.students || [];
+      $("studentCount").textContent = String(students.length);
+      renderStudents();
+      status.textContent = "";
+    } catch (error) {
+      if (error.message === "UNAUTHORIZED") login("Session expired. Sign in again.");
+      else { status.textContent = error.message; status.dataset.error = "true"; }
+    }
+  }
+  $("refreshStudentsBtn").addEventListener("click", loadStudents);
+
   document.querySelectorAll("[data-tab]").forEach((button)=>button.addEventListener("click",()=>{
     document.querySelectorAll("[data-tab]").forEach((item)=>item.classList.toggle("is-active",item===button));
-    ["subscribers", "questions", "reports", "status"].forEach((tab)=>$(tab+"Panel").classList.toggle("is-active", button.dataset.tab===tab));
+    ["subscribers", "questions", "reports", "students", "status"].forEach((tab)=>$(tab+"Panel").classList.toggle("is-active", button.dataset.tab===tab));
     if(button.dataset.tab==="questions")loadQuestions();
     if(button.dataset.tab==="reports")loadReports();
+    if(button.dataset.tab==="students")loadStudents();
     if(button.dataset.tab==="status")loadStatus();
   }));
   $("questionFilter").addEventListener("change",renderList);
