@@ -6515,7 +6515,7 @@ body .pricing-plan-grid.pricing-plan-grid--single {
 
 /* Exam pages reuse the two-column intro; menu pages center theirs below. */
 @media (min-width: 940px) {
-  body:not(.career-page) .career-intro {
+  body:not(.career-page):not(.exam-landing-page) .career-intro {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
     gap: 40px;
@@ -6538,18 +6538,18 @@ body .pricing-plan-grid.pricing-plan-grid--single {
 }
 
 /* Menu pages: centered column and centered section text. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > section {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main > section {
   text-align: center;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > section > .content-container,
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > .content-container {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main > section > .content-container,
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main > .content-container {
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main :is(.exam-finder, .exam-track-card, .pricing-plan, .pricing-faq-item, .method-step-list li, .method-planned__list li, .careers-role, .plan-task, .plan-day, .progress-row) {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main :is(.exam-finder, .exam-track-card, .pricing-plan, .pricing-faq-item, .method-step-list li, .method-planned__list li, .careers-role, .plan-task, .plan-day, .progress-row, .exam-subject-card, .exam-sample-card, .oneprep-faq-list details, .waitlist-points, .waitlist-form, .apply-form) {
   text-align: left;
 }
 
@@ -6681,7 +6681,7 @@ html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :i
 }
 
 /* Chips sit centered and pick up the orange on menu pages. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow, .eyebrow) {
   margin-left: auto;
   margin-right: auto;
   border-color: #cf411f;
@@ -6689,13 +6689,13 @@ html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-p
   -webkit-text-fill-color: #a84012;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) span {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow, .eyebrow) span {
   color: #a84012;
   -webkit-text-fill-color: #a84012;
 }
 
 /* More orange: links, numbers, tags, step numbers and the plan price. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main :is(p, .oneprep-subhero__note, .method-note, .pricing-footnote) a:not(.home-button):not(.oneprep-button):not(.study-action),
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page, .exam-landing-page, .sample-questions-page, .not-found-page, .waitlist-page, .apply-page, .signin-page, .legal-page) #main :is(p, .oneprep-subhero__note, .method-note, .pricing-footnote) a:not(.home-button):not(.oneprep-button):not(.study-action),
 html body:is(.pathways-page, .pricing-page) #main .pricing-benchmark a {
   color: #a84012;
   font-weight: 600;
@@ -6721,6 +6721,355 @@ html body:is(.pathways-page, .pricing-page, .career-page) :is(.exam-track-card__
 
 html body.pricing-page .pricing-plan__price :is(strong, .pricing-plan__currency) {
   color: #cf411f;
+}
+
+/* ==========================================================================
+   Exam pages, forms and legal pages: centered columns with orange accents.
+   ========================================================================== */
+
+/* Exam pages: centered intro with the question bank card below it. */
+html body.exam-landing-page .career-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+html body.exam-landing-page .career-intro__copy {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+html body.exam-landing-page .career-intro__copy :is(h1, .content-hero__lede) {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+html body.exam-landing-page .career-intro__copy .content-hero__topline {
+  margin-left: auto;
+}
+
+html body.exam-landing-page .career-intro__aside {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+html body.exam-landing-page .career-intro__aside .career-intro__aside-label {
+  color: #a84012;
+}
+
+html body.exam-landing-page .career-intro__aside strong {
+  color: #cf411f;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-landing-hero__actions {
+  justify-content: center;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-landing-lede {
+  max-width: 58ch;
+  margin: 6px auto 16px;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .method-note {
+  max-width: 62ch;
+  margin: 20px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #4b4f54;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) :is(.method-step-list, .oneprep-faq-list) {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .method-step-list__number {
+  border-color: #cf411f;
+  background: #fcebe4;
+  color: #b53714;
+  -webkit-text-fill-color: #b53714;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-subject-grid {
+  max-width: 900px;
+  margin: 22px auto 0;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-subject-card__count {
+  border-color: #f0b8a4;
+  background: #fcebe4;
+  color: #8a3410;
+  -webkit-text-fill-color: #8a3410;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-subject-card__link {
+  height: auto;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #a84012;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-subject-card__link:hover {
+  background: transparent;
+  color: #7c2f0f;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-sample-card {
+  max-width: 760px;
+  margin: 20px auto 0;
+  text-align: left;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-sample-option {
+  background: var(--b-card);
+  box-shadow: none;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) .exam-sample-option > span:first-child {
+  border-color: #cf411f;
+  background: #fcebe4;
+  color: #a84012;
+  -webkit-text-fill-color: #a84012;
+}
+
+html body.exam-landing-page .oneprep-faq-list summary::after {
+  color: #cf411f;
+}
+
+html body.exam-landing-page .oneprep-faq-list summary:hover {
+  color: #a84012;
+}
+
+/* Waitlist: one centered column with orange step numbers. */
+html body.waitlist-page .waitlist-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 16px;
+  padding-bottom: 56px;
+}
+
+html body.waitlist-page .waitlist-layout > * {
+  width: 100%;
+  max-width: none;
+}
+
+html body.waitlist-page .waitlist-copy {
+  text-align: center;
+}
+
+html body.waitlist-page .waitlist-points {
+  max-width: 440px;
+  margin: 20px auto 0;
+}
+
+html body.waitlist-page .waitlist-points__number {
+  color: #b53714;
+}
+
+/* Application page: one centered column with orange section labels. */
+html body.apply-page .apply-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+
+html body.apply-page .apply-layout > * {
+  width: 100%;
+  max-width: none;
+}
+
+html body.apply-page .apply-role {
+  text-align: center;
+}
+
+html body.apply-page .apply-role__tag,
+html body.apply-page .apply-form__section-label {
+  color: #a84012;
+}
+
+html body.apply-page #main > div.content-container {
+  text-align: center;
+}
+
+/* Sign-in page: keep the single centered card, add orange notes. */
+html body.signin-page #main > .signin-layout {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html body.signin-page .signin-card .apply-form__section-label {
+  color: #a84012;
+}
+
+html body.signin-page .signin-card .apply-form__note a {
+  color: #a84012;
+  font-weight: 600;
+}
+
+html body.signin-page .signin-card .apply-form__note a:hover {
+  color: #7c2f0f;
+}
+
+/* 404 page: centered copy with the small logo card below it. */
+html body.not-found-page .not-found-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 64px;
+}
+
+html body.not-found-page .not-found-hero__copy {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+html body.not-found-page .not-found-hero :is(h1, .content-hero__lede) {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+html body.not-found-page .not-found-hero .content-hero__topline {
+  margin-left: auto;
+}
+
+html body.not-found-page .not-found-hero .content-hero__actions {
+  justify-content: center;
+}
+
+html body.not-found-page .not-found-card {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 22px 20px 20px;
+}
+
+html body.not-found-page .not-found-card img {
+  width: 112px;
+  height: 112px;
+}
+
+html body.not-found-page .not-found-card__code {
+  color: #cf411f;
+}
+
+/* Legal pages: centered head, readable body and orange marks. */
+html body.legal-page #main {
+  padding: 0 24px;
+}
+
+html body.legal-page .entry {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 0 64px;
+  background: transparent;
+}
+
+html body.legal-page .entry__head {
+  text-align: center;
+}
+
+html body.legal-page .entry__title {
+  text-align: center;
+}
+
+html body.legal-page .entry__head .eyebrow {
+  border-color: #cf411f;
+  color: #a84012;
+  -webkit-text-fill-color: #a84012;
+}
+
+html body.legal-page .entry__date {
+  color: #a84012;
+  font-weight: 600;
+}
+
+html body.legal-page .entry__lede {
+  max-width: 58ch;
+  margin: 14px auto 0;
+  color: #4b4f54;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+html body.legal-page .entry__body {
+  text-align: left;
+}
+
+html body.legal-page .entry__body .legal-tools {
+  margin: 22px 0 0;
+  text-align: center;
+}
+
+html body.legal-page .entry__foot {
+  margin-top: 24px;
+  text-align: center;
+}
+
+html body.legal-page .entry__body a {
+  color: #a84012;
+  font-weight: 600;
+}
+
+html body.legal-page .entry__body a:hover {
+  color: #7c2f0f;
+}
+
+html body.legal-page .entry__body .legal-fold summary::after {
+  color: #cf411f;
+}
+
+html body.legal-page .entry__body .legal-fold summary:hover,
+html body.legal-page .entry__body .legal-fold[open] summary {
+  color: #a84012;
+}
+
+html body.legal-page .entry__body .legal-fold summary:hover {
+  background: #fff7f3;
+}
+
+html body.legal-page .entry__body .legal-fold summary:hover h2,
+html body.legal-page .entry__body .legal-fold[open] summary h2 {
+  color: #a84012;
 }
 
 /* ==========================================================================
