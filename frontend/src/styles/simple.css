@@ -2872,8 +2872,14 @@ body :is(.op-wrap, .container, .content-container, .footer-inner, .op-header__in
   padding-right: 0;
 }
 
+/* One rhythm for every band. */
 body :is(.op-section, .content-container > section, main > section) {
-  padding: 72px 0;
+  padding: 48px 0;
+}
+
+/* The home page gives each band a little more air. */
+body .home-page > .op-section {
+  padding: 64px 0;
 }
 
 body :is(.op-section__head, .oneprep-section-head, .method-section-head) {
@@ -2892,6 +2898,39 @@ body :is(.op-section__head p, .oneprep-section-head p, .method-section-head p) {
   max-width: 60ch;
 }
 
+/* Home section heads: the title and its copy share one row. */
+body .op-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: end;
+  gap: 10px 44px;
+  max-width: none;
+  margin: 0 0 30px;
+}
+
+body .op-section__head h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.8vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+body .op-section__head h2::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 5px;
+  margin: 0 0 16px;
+  border-radius: 99px;
+  background: var(--b-accent);
+}
+
+body .op-section__head p {
+  margin: 0 0 4px;
+  max-width: 46ch;
+  font-size: 17px;
+}
+
 /* ---------- header ---------- */
 
 body :is(.op-header, .nav, .site-header) {
@@ -2900,12 +2939,26 @@ body :is(.op-header, .nav, .site-header) {
   border-bottom: 2px solid var(--b-ink);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+  will-change: transform;
+}
+
+/* The bar hides while the page moves down and returns on any move up. */
+body :is(.op-header, .nav, .site-header).is-hidden {
+  transform: translateY(-104%);
+}
+
+body :is(.op-header, .nav, .site-header).is-scrolled {
+  box-shadow: 0 2px 0 rgba(20, 20, 20, 0.08);
 }
 
 body :is(.op-header__inner, .nav__inner) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
   height: 84px;
   min-height: 84px;
-  gap: 32px;
 }
 
 body :is(.op-brand, .nav__mark, .brand-wordmark) {
@@ -2916,21 +2969,48 @@ body :is(.op-brand, .nav__mark, .brand-wordmark) {
   letter-spacing: -0.04em;
 }
 
+body :is(.op-brand, .nav__mark) {
+  justify-self: start;
+}
+
 body :is(.op-nav, .nav__links) {
-  gap: 30px;
+  justify-self: center;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: nowrap;
 }
 
 body :is(.op-nav a, .nav__links a) {
+  position: relative;
   color: var(--b-ink);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
   padding: 4px 0;
   border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+/* The underline grows from the left on hover and marks the current page. */
+body :is(.op-nav a, .nav__links a)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--b-accent-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 body :is(.op-nav a:hover, .nav__links a:hover) {
-  color: var(--b-accent);
+  color: #b53714;
   border-bottom-color: var(--b-accent);
   text-decoration: none;
 }
@@ -2941,7 +3021,15 @@ body :is(.op-nav a.is-active, .nav__links a.is-active) {
   text-decoration: none;
 }
 
+body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a.is-active, .nav__links a.is-active)::after {
+  transform: scaleX(1);
+}
+
 body :is(.op-actions, .nav__utility, .nav__cta) {
+  justify-self: end;
+  margin: 0;
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -2969,13 +3057,19 @@ body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action,
   text-decoration: none;
   box-shadow: var(--b-shadow-lg);
   transform: none;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   width: auto;
 }
 
-body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:is(:hover, :active) {
+body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:is(:hover, :active) {
   transform: translate(2px, 2px);
   box-shadow: var(--b-shadow);
+}
+
+/* A press pushes the button down and removes its shadow. */
+body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--b-ink);
 }
 
 body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .apply-form__submit, .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
@@ -3001,17 +3095,17 @@ body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta)::after {
   display: none;
 }
 
-body :is(a, button):focus-visible {
-  outline: 3px solid var(--b-ink);
-  outline-offset: 3px;
-}
-
 /* ---------- hero ---------- */
 
 body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
-  padding: 76px 0 64px;
+  padding: 56px 0 40px;
   background: var(--b-paper);
   text-align: center;
+}
+
+/* The home hero has a little more room than the inner page heroes. */
+body .home-page .op-hero {
+  padding: 64px 0 56px;
 }
 
 body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1) {
@@ -3021,12 +3115,32 @@ body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .s
   text-align: center;
 }
 
+/* Home headline: bigger, tighter, and the last line in orange. */
+body .op-hero h1 {
+  max-width: 22ch;
+  margin-bottom: 24px;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+body .home-hero__accent {
+  display: inline-block;
+  color: #cf411f;
+  -webkit-text-fill-color: #cf411f;
+}
+
 body :is(.op-hero__lede, .content-hero__lede, .oneprep-lede, .method-hero__lede, .study-intro__lede, .op-hero p) {
   margin: 0 auto 32px;
   max-width: 54ch;
   font-size: 19px;
   line-height: 1.55;
   color: var(--b-ink-soft);
+}
+
+body .home-page .op-hero__lede {
+  max-width: 48ch;
+  margin-bottom: 30px;
 }
 
 body :is(.op-hero__actions, .content-hero__actions) {
@@ -3053,6 +3167,15 @@ body :is(.op-eyebrow, .oneprep-eyebrow, .content-hero__topline, .page-eyebrow, .
   letter-spacing: 0.1em;
 }
 
+body .op-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--b-accent);
+}
+
 body :is(.content-hero__topline span, .op-eyebrow span, .oneprep-eyebrow span) {
   color: var(--b-ink);
 }
@@ -3066,12 +3189,23 @@ body .op-hero > .op-wrap:first-child {
 body .op-hero__panel {
   width: min(820px, calc(100% - 48px));
   max-width: 820px;
-  margin: 52px auto 0;
+  margin: 44px auto 0;
 }
 
 /* ---------- cards ---------- */
 
-body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .career-intro__aside, .study-rail, .study-session, .study-feedback, .oneprep-route-strip a) {
+body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .career-intro__aside, .study-rail, .study-session, .study-feedback) {
+  background: var(--b-card);
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  box-shadow: var(--b-shadow);
+  padding: 26px;
+  text-align: left;
+  transform: none;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
+}
+
+body .oneprep-route-strip a {
   background: var(--b-card);
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
@@ -3112,8 +3246,8 @@ body .method-step-list__number {
   border: 2px solid var(--b-ink);
   border-radius: 999px;
   background: var(--b-paper);
-  color: var(--b-ink);
-  font-size: 14px;
+  color: var(--b-accent);
+  font-size: 18px;
   font-weight: 900;
 }
 
@@ -3137,16 +3271,27 @@ body .op-features {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+body :is(.op-exams, .op-soon) {
+  gap: 18px;
+}
+
 body .op-soon {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+body .op-feature {
+  padding: 24px;
+}
+
 body .op-soon > div {
+  display: flex;
+  flex-direction: column;
   background: var(--b-card);
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
-  padding: 26px;
+  padding: 24px;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
 }
 
 body .op-feature__num {
@@ -3165,7 +3310,13 @@ body .op-feature__num {
   letter-spacing: 0;
 }
 
-body :is(.op-feature h3, .op-soon h3) {
+body .op-feature h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+
+body .op-soon h3 {
   margin: 0 0 8px;
 }
 
@@ -3180,16 +3331,17 @@ body .op-exam {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  padding: 24px 26px;
   color: var(--b-ink);
   text-decoration: none;
 }
 
 body .op-exam strong {
   display: block;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 900;
-  letter-spacing: -0.03em;
-  margin: 0 0 4px;
+  letter-spacing: -0.04em;
+  margin: 0 0 2px;
 }
 
 /* The exam name and its full title use the whole card, not a narrow column. */
@@ -3200,53 +3352,72 @@ body .op-exam > span:first-child {
 
 body .op-exam span span {
   display: block;
+  font-size: 15px;
 }
 
 body .op-exam__arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
   border: 2px solid var(--b-ink);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-ink);
-  font-size: 18px;
+  font-size: 20px;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-/* ---------- figures ---------- */
+body .op-exam:hover .op-exam__arrow {
+  background: var(--b-accent-fill);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* ---------- figures: one strip with dividers ---------- */
 
 body .op-stats {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-body .op-stat {
+  gap: 0;
   background: var(--b-card);
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
-  padding: 24px;
+  overflow: hidden;
+}
+
+body .op-stat {
+  padding: 26px 22px;
+  border: 0;
+  border-left: 2px solid var(--b-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   text-align: center;
+}
+
+body .op-stat:first-child {
+  border-left: 0;
 }
 
 body .op-stat strong {
   display: block;
   font-family: var(--b-font);
-  font-size: clamp(34px, 3.6vw, 48px);
+  font-size: clamp(38px, 4vw, 54px);
   font-weight: 900;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.05em;
   line-height: 1;
-  margin: 0 0 8px;
-  color: var(--b-ink);
+  margin: 0 0 6px;
+  color: #cf411f;
 }
 
 body .op-stat span {
   display: block;
   color: var(--b-ink-soft);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ---------- sample question card ---------- */
@@ -3273,7 +3444,7 @@ body .home-sample-card h2 {
 
 body .home-sample-card__instruction {
   color: var(--b-muted);
-  font-size: 14px;
+  font-size: 15px;
   margin: 0 0 16px;
 }
 
@@ -3289,7 +3460,7 @@ body .home-sample-option {
   font-size: 16px;
   font-weight: 500;
   padding: 14px 16px;
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 body .home-sample-option:hover:not(:disabled) {
@@ -3354,6 +3525,10 @@ body :is(.op-faq, .oneprep-faq-list, .pricing-faq-list) {
   gap: 14px;
 }
 
+body .op-faq {
+  gap: 12px;
+}
+
 body :is(.op-faq details, .oneprep-faq-list details, .pricing-faq-item) {
   border: 2px solid var(--b-ink);
   border-radius: var(--b-radius);
@@ -3362,13 +3537,53 @@ body :is(.op-faq details, .oneprep-faq-list details, .pricing-faq-item) {
   padding: 20px 24px;
 }
 
-body :is(.op-faq summary, .oneprep-faq-list summary) {
+/* Home FAQ rows: the summary is the whole row, with a plus mark on the right. */
+body .op-faq details {
+  padding: 0;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+body .op-faq details[open] {
+  border-color: var(--b-ink);
+  box-shadow: var(--b-shadow-lg);
+}
+
+body .op-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: color 150ms ease;
+}
+
+body .op-faq summary:hover {
+  color: #a84012;
+}
+
+body .op-faq summary::after {
+  content: "+";
+  flex: none;
+  color: var(--b-accent-fill);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+body .op-faq details[open] summary::after {
+  content: "–";
+}
+
+body .oneprep-faq-list summary {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-body :is(.op-faq summary::after, .oneprep-faq-list summary::after) {
+body .oneprep-faq-list summary::after {
   color: var(--b-ink);
   font-size: 22px;
   font-weight: 900;
@@ -3378,6 +3593,11 @@ body :is(.op-faq details p, .oneprep-faq-list details p) {
   font-size: 16px;
   margin: 12px 0 0;
   color: var(--b-ink-soft);
+}
+
+body .op-faq details p {
+  margin: 0;
+  padding: 0 24px 20px;
 }
 
 /* ---------- closing band ---------- */
@@ -3496,6 +3716,17 @@ body :is(input, select, textarea):focus {
   border-color: var(--b-ink);
 }
 
+/* Orange focus ring for keyboard users. */
+body :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid #b53714;
+  outline-offset: 3px;
+}
+
+/* Calm colour and press motion for fields. */
+body :is(.field, .study-filter-select, .study-loop__date) {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 body :is(label, .field label, .waitlist-form__label, .apply-form__field label) {
   font-size: 14px;
   font-weight: 700;
@@ -3567,6 +3798,7 @@ body .study-option {
   box-shadow: var(--b-shadow);
   font-size: 16px;
   padding: 16px 18px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 body .study-option:hover {
@@ -3711,20 +3943,56 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
   body .op-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  body .op-stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  body .op-stat:nth-child(n + 3) {
+    border-top: 2px solid var(--b-ink);
+  }
 }
 
 @media (max-width: 760px) {
   body :is(.op-header__inner, .nav__inner) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     height: 64px;
     min-height: 64px;
   }
 
-  body :is(.op-section, .content-container > section, main > section) {
-    padding: 44px 0;
+  body :is(.op-nav, .nav__links, .op-actions) {
+    display: none;
   }
 
-  body :is(.op-hero, .content-hero, .oneprep-subhero, .method-hero, .study-intro) {
-    padding: 44px 0 32px;
+  body .op-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  body :is(.op-brand, .nav__mark) {
+    justify-self: auto;
+  }
+
+  body :is(.op-section, .content-container > section, main > section) {
+    padding: 36px 0;
+  }
+
+  body .home-page > .op-section {
+    padding: 48px 0;
+  }
+
+  body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
+    padding: 36px 0 28px;
+  }
+
+  body .home-page .op-hero {
+    padding: 44px 0 40px;
+  }
+
+  body .op-hero__panel {
+    margin-top: 32px;
   }
 
   body h1,
@@ -3732,8 +4000,28 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
     font-size: 34px;
   }
 
-  body :is(.home-sample-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .study-session, .study-rail, .waitlist-form, .apply-form) {
+  body .op-section__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  body .op-section__head p {
+    margin: 0;
+  }
+
+  body :is(.home-sample-card, .op-exam, .pricing-plan, .careers-role, .study-rail, .waitlist-form, .apply-form) {
     padding: 20px;
+  }
+
+  body .op-stat {
+    padding: 20px 16px;
+  }
+
+  body .op-faq summary,
+  body .op-faq details p {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .apply-form__submit, .waitlist-form button) {
@@ -3756,46 +4044,8 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
 }
 
 /* ==========================================================================
-   Masthead layout and the practice figure.
+   Practice figure and helper lines.
    ========================================================================== */
-
-/* The bar hides while the page moves down and returns on any move up. */
-body :is(.op-header, .nav, .site-header) {
-  transition: transform 220ms ease;
-  will-change: transform;
-}
-
-body :is(.op-header, .nav, .site-header).is-hidden {
-  transform: translateY(-104%);
-}
-
-body :is(.op-header__inner, .nav__inner) {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  column-gap: 24px;
-}
-
-body :is(.op-brand, .nav__mark) {
-  justify-self: start;
-}
-
-body :is(.op-nav, .nav__links) {
-  justify-self: center;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: nowrap;
-}
-
-body :is(.op-actions, .nav__utility) {
-  justify-self: end;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
 /* Helper lines read as one paragraph under the heading, with no indent. */
 body :is(.home-sample-card__instruction, .study-question__instruction, .study-intro__count, .study-intro__lede, .op-hero__lede) {
@@ -3807,25 +4057,10 @@ body :is(.home-sample-card__instruction, .study-question__instruction, .study-in
   text-align: inherit;
 }
 
-body .home-sample-card__instruction {
-  margin: 0 0 16px;
-  color: var(--b-muted);
-  font-size: 15px;
-}
-
 body .study-question__instruction {
   margin: 10px 0 18px;
   color: var(--b-muted);
   font-size: 15px;
-}
-
-/* The session card keeps real inner padding at every width. */
-body .study-session {
-  padding: 26px;
-  background: var(--b-card);
-  border: 2px solid var(--b-ink);
-  border-radius: var(--b-radius);
-  box-shadow: var(--b-shadow);
 }
 
 body .study-session__top {
@@ -3981,49 +4216,9 @@ body .study-figure__caption {
   body .study-figure {
     order: 2;
   }
-
-  body .study-session {
-    padding: 18px;
-  }
-}
-
-@media (max-width: 760px) {
-  body :is(.op-header__inner, .nav__inner) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  body :is(.op-nav, .nav__links, .op-actions) {
-    display: none;
-  }
-
-  body .op-menu-toggle {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
-  body :is(.op-brand, .nav__mark) {
-    justify-self: auto;
-  }
 }
 
 /* ---------- skeletons the skin does not redraw ---------- */
-
-body .op-stats {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-}
-
-body .op-stats .op-stat {
-  margin: 0;
-  padding: 20px 22px;
-  background: var(--b-card);
-  border: 2px solid var(--b-ink);
-  border-radius: var(--b-radius);
-  box-shadow: var(--b-shadow);
-}
 
 body :is(.method-step-list, .method-planned__list) {
   display: grid;
@@ -4053,12 +4248,6 @@ body :is(.method-step-list, .method-planned__list) li p {
   margin: 0;
 }
 
-body .method-step-list__number {
-  color: var(--b-accent);
-  font-size: 18px;
-  font-weight: 900;
-}
-
 body .apply-form__submit {
   display: flex;
   flex-wrap: wrap;
@@ -4077,10 +4266,6 @@ body .apply-form__note {
 }
 
 @media (max-width: 760px) {
-  body .op-stats {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   body :is(.method-step-list, .method-planned__list) li {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -4268,7 +4453,6 @@ body .pricing-footnote {
 
 /* The heading sits on the page; each competitor is its own card. */
 body .pricing-benchmarks {
-  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -4342,82 +4526,6 @@ body .content-hero__topline span + span::before {
   font-weight: 700;
 }
 
-/* One rhythm for every band, and a shorter pause under the hero. */
-body :is(.op-section, .content-container > section, main > section) {
-  padding: 56px 0;
-}
-
-body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
-  padding: 64px 0 44px;
-}
-
-@media (max-width: 760px) {
-  body :is(.op-section, .content-container > section, main > section) {
-    padding: 40px 0;
-  }
-
-  body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
-    padding: 40px 0 32px;
-  }
-}
-
-/* Three plans share one row, so no plan is left alone in half a row. */
-@media (min-width: 1000px) {
-  body .pricing-plan-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* The pricing intro reads as copy beside its note, not a wide empty band. */
-@media (min-width: 940px) {
-  body .pricing-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
-    gap: 40px;
-    align-items: center;
-  }
-
-  body .pricing-intro :is(h1, .content-hero__lede) {
-    margin-left: 0;
-    margin-right: 0;
-    text-align: left;
-  }
-
-  body .pricing-intro .content-hero__topline {
-    margin-left: 0;
-  }
-
-  body .pricing-intro__copy {
-    margin: 0;
-  }
-
-  body .career-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
-    gap: 40px;
-    align-items: center;
-  }
-
-  body .career-intro :is(h1, .content-hero__lede) {
-    margin-left: 0;
-    margin-right: 0;
-    text-align: left;
-  }
-
-  body .career-intro .content-hero__topline {
-    margin-left: 0;
-  }
-
-  body .career-intro__copy {
-    margin: 0;
-  }
-}
-
-/* A question in the FAQ is a line of reading, not small print. */
-body :is(.op-faq summary, .oneprep-faq-list summary) {
-  font-size: 18px;
-}
-
 /* ---------- reading pass ---------- */
 
 /* The planned features are a list too, so their numbers get a ring. */
@@ -4449,25 +4557,6 @@ body .method-current__copy p {
 /* A comparison line stops at a readable width inside its card. */
 body .pricing-benchmark p {
   max-width: 82ch;
-}
-
-/* Slightly shorter bands, so a page reads as one column of blocks. */
-body :is(.op-section, .content-container > section, main > section) {
-  padding: 48px 0;
-}
-
-body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
-  padding: 56px 0 40px;
-}
-
-@media (max-width: 760px) {
-  body :is(.op-section, .content-container > section, main > section) {
-    padding: 36px 0;
-  }
-
-  body :is(.op-hero, .content-hero, .career-intro, .pricing-intro, .oneprep-subhero, .method-hero, .study-intro) {
-    padding: 36px 0 28px;
-  }
 }
 
 /* ---------- card pass ---------- */
@@ -4526,21 +4615,6 @@ body .oneprep-route-strip strong {
 
 body .oneprep-route-strip small {
   font-size: 13px;
-}
-
-/* The arrow on an exam link is a control, so it gets the same ring. */
-body .op-exam__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 2px solid var(--b-ink);
-  border-radius: 999px;
-  background: var(--b-paper);
-  color: var(--b-ink);
-  font-size: 18px;
-  font-weight: 900;
 }
 
 /* The count section starts on the same left edge as every other band. */
@@ -4602,8 +4676,10 @@ html body .signin-layout {
 
 html body .signin-card {
   display: grid;
+  justify-items: stretch;
   gap: 14px;
   padding: 28px;
+  text-align: center;
 }
 
 
@@ -4626,13 +4702,31 @@ html body .signin-card__lead {
 }
 
 
+html body .signin-card :is(.apply-form__section-label, .apply-form__field label, .signin-card__lead, .apply-form__note, .apply-form__status, .signin-plan) {
+  text-align: center;
+}
+
+
+html body .signin-card :is(input, textarea) {
+  text-align: left;
+}
+
+
+html body .signin-plan {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #141414;
+}
+
+
 html body .signin-card__actions,
 html body .signin-card .apply-form__submit {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 
@@ -4720,7 +4814,7 @@ html body .study-intro {
   }
 
   body .mobile-menu__actions .op-btn {
-    flex: 1 1 0;
+    flex: 1 1 100%;
     height: 46px;
     min-height: 46px;
     padding: 0 16px;
@@ -5004,15 +5098,11 @@ body .op-nav a {
 /* The phone menu scrolls on short screens instead of cutting off the button. */
 @media (max-width: 760px) {
   body .mobile-menu {
-    max-height: calc(100vh - 64px);
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 56px);
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-  }
-
-  body .mobile-menu__actions .op-btn {
-    flex: 1 1 100%;
   }
 }
 
@@ -5932,8 +6022,19 @@ body .study-complete__heading:focus-visible {
 
 /* ---------- formatting fixes and free tools ---------- */
 
+body .op-soon > div p {
+  margin-bottom: 20px;
+}
+
+/* Free tool cards keep their buttons on the bottom edge. */
 body .op-soon > div .home-button {
-  margin-top: 14px;
+  align-self: flex-start;
+  margin-top: auto;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  box-shadow: var(--b-shadow);
 }
 
 body .op-cta__actions {
@@ -5967,6 +6068,7 @@ body .pricing-faq-item summary {
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--b-ink);
+  transition: color 150ms ease;
 }
 
 body .pricing-faq-item summary::-webkit-details-marker {
@@ -5983,6 +6085,11 @@ body .pricing-faq-item summary::after {
 
 body .pricing-faq-item[open] summary::after {
   content: "–";
+}
+
+body .pricing-faq-item[open] summary,
+body .pricing-faq-item summary:hover {
+  color: #a84012;
 }
 
 body .exam-subject-card__link {
@@ -6384,56 +6491,50 @@ html body .waitlist-form__extra input[type="date"].field {
   font-size: 16px;
 }
 
-/* ---------- pricing single plan and sign-in plan line ---------- */
-html body .pricing-plan-grid.pricing-plan-grid--single {
-  grid-template-columns: minmax(0, 1fr);
-}
+/* ==========================================================================
+   Page-specific layouts: centered menu pages, single plan, practice setup.
+   ========================================================================== */
 
-html body .signin-plan {
-  margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #141414;
+/* One plan card: a single centered column. */
+body .pricing-plan-grid.pricing-plan-grid--single {
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
 }
 
 /* Practice setup: center the form now that the sample card is removed. */
-body :is(.op-header, .nav, .site-header) {
-  transition: transform 140ms ease;
-}
-
 @media (min-width: 901px) {
-  html body .study-workspace[data-stage="setup"] {
+  body .study-workspace[data-stage="setup"] {
     grid-template-columns: minmax(0, 560px);
     justify-content: center;
   }
 
-  html body .study-workspace[data-stage="setup"] .study-rail {
+  body .study-workspace[data-stage="setup"] .study-rail {
     grid-column: 1;
   }
 }
 
-/* ==========================================================================
-   Menu pages: centered content, softer layout and more orange.
-   Waitlist and sign in keep their current layout.
-   ========================================================================== */
+/* Exam pages reuse the two-column intro; menu pages center theirs below. */
+@media (min-width: 940px) {
+  body:not(.career-page) .career-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
 
-/* Sign in card: content lines up with the centered hero. */
-html body .signin-card {
-  justify-items: stretch;
-  text-align: center;
-}
+  body :is(.pricing-intro, .career-intro) :is(h1, .content-hero__lede) {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
 
-html body .signin-card :is(.apply-form__section-label, .apply-form__field label, .signin-card__lead, .apply-form__note, .apply-form__status, .signin-plan) {
-  text-align: center;
-}
+  body :is(.pricing-intro, .career-intro) .content-hero__topline {
+    margin-left: 0;
+  }
 
-html body .signin-card :is(input, textarea) {
-  text-align: left;
-}
-
-html body .signin-card__actions,
-html body .signin-card .apply-form__submit {
-  justify-content: center;
+  body :is(.pricing-intro__copy, .career-intro__copy) {
+    margin: 0;
+  }
 }
 
 /* Menu pages: centered column and centered section text. */
@@ -6452,7 +6553,7 @@ html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :i
   text-align: left;
 }
 
-/* Pricing: a single centered plan and centered free cards. */
+/* Pricing: centered intro, plan and free cards. */
 html body.pricing-page .pricing-intro {
   display: flex;
   flex-direction: column;
@@ -6465,11 +6566,6 @@ html body.pricing-page .pricing-intro__aside {
   width: 100%;
   margin-left: auto;
   margin-right: auto;
-}
-
-html body.pricing-page .pricing-plan-grid--single {
-  grid-template-columns: minmax(0, 640px);
-  justify-content: center;
 }
 
 html body.pricing-page .pricing-plan {
@@ -6527,7 +6623,35 @@ html body.method-page :is(.method-step-list, .method-planned__list) {
   margin-right: auto;
 }
 
-/* Careers: centered role cards and note. */
+html body.method-page .method-note {
+  text-align: center;
+}
+
+/* How it works: the question count under the hero heading. */
+html body.method-page .method-hero h2 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  margin: 18px auto 6px;
+}
+
+html body.method-page .method-hero__count {
+  color: var(--b-muted);
+  font-size: 16px;
+  margin: 0 auto 22px;
+}
+
+/* Careers: centered intro, role cards and note. */
+html body.career-page .career-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+html body.career-page .career-intro__copy {
+  max-width: 760px;
+  width: 100%;
+}
+
 html body.career-page .career-intro__note {
   max-width: 560px;
   margin: 18px auto 0;
@@ -6545,18 +6669,32 @@ html body.career-page .careers-note {
   text-align: center;
 }
 
-/* More orange: chips, links, numbers, tags and the plan price. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
+/* Menu pages: center the intro copy and the top line chips. */
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.pricing-intro__copy, .career-intro__copy, .pathways-intro__copy) {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.pricing-intro__copy, .career-intro__copy, .pathways-intro__copy, .method-hero .content-container) :is(h1, h2, p) {
+  text-align: center;
+}
+
+/* Chips sit centered and pick up the orange on menu pages. */
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
+  margin-left: auto;
+  margin-right: auto;
   border-color: #cf411f;
   color: #a84012;
   -webkit-text-fill-color: #a84012;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) span {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) span {
   color: #a84012;
   -webkit-text-fill-color: #a84012;
 }
 
+/* More orange: links, numbers, tags, step numbers and the plan price. */
 html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(p, .oneprep-subhero__note, .method-note, .pricing-footnote) a:not(.home-button):not(.oneprep-button):not(.study-action),
 html body:is(.pathways-page, .pricing-page) #main .pricing-benchmark a {
   color: #a84012;
@@ -6585,99 +6723,11 @@ html body.pricing-page .pricing-plan__price :is(strong, .pricing-plan__currency)
   color: #cf411f;
 }
 
-/* How it works: the question count under the hero heading. */
-html body.method-page .method-hero h2 {
-  font-size: clamp(22px, 2.6vw, 30px);
-  margin: 18px auto 6px;
-}
-
-html body.method-page .method-hero__count {
-  color: var(--b-muted);
-  font-size: 16px;
-  margin: 0 auto 22px;
-}
-
-/* Menu pages: center the intro copy and the top line chips. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.pricing-intro__copy, .career-intro__copy, .pathways-intro__copy) {
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Careers: the intro is one centered column now that the aside is gone. */
-html body.career-page .career-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-html body.career-page .career-intro__copy {
-  max-width: 760px;
-  width: 100%;
-}
-
-html body.method-page .method-note {
-  text-align: center;
-}
-
-/* Menu pages: hero copy stays centered even where an older rule aligns headings left. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.pricing-intro__copy, .career-intro__copy, .pathways-intro__copy, .method-hero .content-container) :is(h1, h2, p) {
-  text-align: center;
-}
-
 /* ==========================================================================
-   Motion pass: menu button, phone menu, links, buttons and cards.
+   Phone menu button, scrim and panel motion.
    ========================================================================== */
 
-/* Header: quick hide with a clean ease, plus a soft edge when scrolled. */
-html body :is(.op-header, .nav, .site-header) {
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
-}
-
-html body :is(.op-header, .nav, .site-header).is-scrolled {
-  box-shadow: 0 2px 0 rgba(20, 20, 20, 0.08);
-}
-
-/* Desktop nav links: colour and an underline that grows from the left. */
-html body :is(.op-nav a, .nav__links a) {
-  position: relative;
-  transition: color 150ms ease;
-}
-
-html body :is(.op-nav a, .nav__links a)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--b-accent-fill);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html body :is(.op-nav a:hover, .nav__links a:hover) {
-  color: #b53714;
-  text-decoration: none;
-}
-
-html body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a.is-active, .nav__links a.is-active) {
-  text-decoration: none;
-}
-
-html body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a.is-active, .nav__links a.is-active)::after {
-  transform: scaleX(1);
-}
-
-/* Phone menu button: a chunky rounded key that morphs into an X. */
+/* The menu button is a rounded key that morphs into an X. */
 html body .op-menu-toggle {
   position: relative;
   width: 42px;
@@ -6691,17 +6741,14 @@ html body .op-menu-toggle {
   transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
 }
 
-html body .op-menu-toggle:hover {
+html body .op-menu-toggle:hover,
+html body .op-menu-toggle.is-open {
   background: #fcebe4;
 }
 
 html body .op-menu-toggle:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--b-ink);
-}
-
-html body .op-menu-toggle.is-open {
-  background: #fcebe4;
 }
 
 html body .op-menu-toggle span:not(.sr-only) {
@@ -6758,8 +6805,6 @@ html body .mobile-menu__scrim.is-open {
 @media (max-width: 760px) {
   html body .mobile-menu {
     inset: 56px 0 auto;
-    max-height: calc(100vh - 56px);
-    max-height: calc(100dvh - 56px);
     padding: 14px 24px 22px;
     border: 2px solid var(--b-ink);
     border-top: 0;
@@ -6820,35 +6865,25 @@ html body .mobile-menu__scrim.is-open {
   }
 }
 
-/* Buttons: smooth colour and a deeper press. */
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class] {
-  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+/* ==========================================================================
+   Interaction details: answer press, text link hover and calmer motion.
+   ========================================================================== */
+
+/* A tap on an answer row or reason button nudges it in place. */
+body :is(.study-option, .home-sample-option):not([disabled]):active,
+body .study-report__reason:active {
+  transform: translate(1px, 1px);
 }
 
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--b-ink);
-}
-
-/* Cards: a small lift on hover with a smooth shadow change. */
-html body :is(.op-feature, .op-exam, .pricing-plan, .careers-role, .exam-track-card, .home-sample-card, .op-soon > div, .study-rail, .study-session)[class] {
-  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
-}
-
-/* Orange focus ring for keyboard users. */
-html body :is(a, button, summary, input, select, textarea):focus-visible {
-  outline: 2px solid #b53714;
-  outline-offset: 3px;
-}
-
-/* FAQ rows: open state picks up the orange. */
-html body .pricing-faq-item summary {
+/* Text links inside page content: calm colour change on hover. */
+body #main p a,
+body #main li a:not([class]) {
   transition: color 150ms ease;
 }
 
-html body .pricing-faq-item[open] summary,
-html body .pricing-faq-item summary:hover {
-  color: #a84012;
+body #main p a:hover,
+body #main li a:not([class]):hover {
+  color: #7c2f0f;
 }
 
 /* Calm down motion for people who ask for it. */
@@ -6864,312 +6899,3 @@ html body .pricing-faq-item summary:hover {
   }
 }
 
-/* Answer rows and fields: smooth state changes and a small tap press. */
-html body :is(.study-option, .home-sample-option, .study-report__reason, .study-filter-select, .study-loop__date, .field) {
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html body :is(.study-option, .home-sample-option):not([disabled]):active,
-html body .study-report__reason:active {
-  transform: translate(1px, 1px);
-}
-
-/* Text links inside page content: calm colour change on hover. */
-html body #main p a,
-html body #main li a:not([class]) {
-  transition: color 150ms ease;
-}
-
-html body #main p a:hover,
-html body #main li a:not([class]):hover {
-  color: #7c2f0f;
-}
-
-/* ==========================================================================
-   Home page: tighter section layout, bolder type and sharper accents.
-   ========================================================================== */
-
-/* Hero: bigger headline, tighter rhythm, orange dot on the exam chip. */
-html body .home-page .op-hero {
-  padding: 64px 0 56px;
-}
-
-html body .home-page .op-eyebrow::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--b-accent);
-}
-
-html body .home-page .op-hero h1 {
-  max-width: 22ch;
-  margin-bottom: 24px;
-  font-size: clamp(38px, 6vw, 76px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-}
-
-html body .home-page .home-hero__accent {
-  display: inline-block;
-  color: #cf411f;
-  -webkit-text-fill-color: #cf411f;
-}
-
-html body .home-page .op-hero__lede {
-  max-width: 48ch;
-  font-size: 19px;
-  margin-bottom: 30px;
-}
-
-html body .home-page .op-hero__panel {
-  margin-top: 44px;
-}
-
-/* Sections: one-line head with the copy beside the title. */
-html body .home-page > .op-section {
-  padding: 64px 0;
-}
-
-html body .home-page .op-section__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  align-items: end;
-  gap: 10px 44px;
-  max-width: none;
-  margin: 0 0 30px;
-}
-
-html body .home-page .op-section__head h2 {
-  margin: 0;
-  font-size: clamp(28px, 3.8vw, 46px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-html body .home-page .op-section__head h2::before {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 5px;
-  margin: 0 0 16px;
-  border-radius: 99px;
-  background: var(--b-accent);
-}
-
-html body .home-page .op-section__head p {
-  margin: 0 0 4px;
-  max-width: 46ch;
-  font-size: 17px;
-}
-
-/* How it works: slightly larger step titles. */
-html body .home-page .op-feature {
-  padding: 24px;
-}
-
-html body .home-page .op-feature h3 {
-  font-size: 21px;
-  letter-spacing: -0.03em;
-}
-
-/* Figures: one strip with dividers, not four loose boxes. */
-html body .home-page .op-stats {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  background: var(--b-card);
-  border: 2px solid var(--b-ink);
-  border-radius: var(--b-radius);
-  box-shadow: var(--b-shadow);
-  overflow: hidden;
-}
-
-html body .home-page .op-stat {
-  padding: 26px 22px;
-  border: 0;
-  border-left: 2px solid var(--b-ink);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-html body .home-page .op-stat:first-child {
-  border-left: 0;
-}
-
-html body .home-page .op-stat strong {
-  margin: 0 0 6px;
-  font-size: clamp(38px, 4vw, 54px);
-  letter-spacing: -0.05em;
-  color: #cf411f;
-  -webkit-text-fill-color: #cf411f;
-}
-
-html body .home-page .op-stat span {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* Exams: bigger names and an arrow that fills on hover. */
-html body .home-page .op-exams {
-  gap: 18px;
-}
-
-html body .home-page .op-exam {
-  padding: 24px 26px;
-}
-
-html body .home-page .op-exam strong {
-  margin-bottom: 2px;
-  font-size: 26px;
-  letter-spacing: -0.04em;
-}
-
-html body .home-page .op-exam span span {
-  font-size: 15px;
-}
-
-html body .home-page .op-exam__arrow {
-  width: 46px;
-  height: 46px;
-  flex-basis: 46px;
-  font-size: 20px;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
-}
-
-html body .home-page .op-exam:hover .op-exam__arrow {
-  background: var(--b-accent-fill);
-  color: #ffffff;
-  transform: translate(2px, -2px);
-}
-
-/* Free tools: equal cards with the button pinned to the bottom. */
-html body .home-page .op-soon {
-  gap: 18px;
-}
-
-html body .home-page .op-soon > div {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-}
-
-html body .home-page .op-soon > div p {
-  margin-bottom: 20px;
-}
-
-html body .home-page .op-soon > div .home-button {
-  align-self: flex-start;
-  margin-top: auto;
-  height: 46px;
-  min-height: 46px;
-  padding: 0 20px;
-  font-size: 15px;
-  box-shadow: var(--b-shadow);
-}
-
-/* FAQ: plus marks and a stronger open state. */
-html body .home-page .op-faq {
-  gap: 12px;
-}
-
-html body .home-page .op-faq details {
-  padding: 0;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
-}
-
-html body .home-page .op-faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 18px 24px;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  transition: color 150ms ease;
-}
-
-html body .home-page .op-faq summary:hover {
-  color: #a84012;
-}
-
-html body .home-page .op-faq summary::after {
-  content: "+";
-  flex: none;
-  font-size: 24px;
-  font-weight: 900;
-  line-height: 1;
-  color: var(--b-accent-fill);
-}
-
-html body .home-page .op-faq details[open] summary::after {
-  content: "–";
-}
-
-html body .home-page .op-faq details[open] {
-  border-color: var(--b-ink);
-  box-shadow: var(--b-shadow-lg);
-}
-
-html body .home-page .op-faq details p {
-  margin: 0;
-  padding: 0 24px 20px;
-}
-
-@media (max-width: 900px) {
-  html body .home-page .op-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  html body .home-page .op-stat:nth-child(odd) {
-    border-left: 0;
-  }
-
-  html body .home-page .op-stat:nth-child(n + 3) {
-    border-top: 2px solid var(--b-ink);
-  }
-}
-
-@media (max-width: 760px) {
-  html body .home-page .op-hero {
-    padding: 44px 0 40px;
-  }
-
-  html body .home-page .op-hero h1 {
-    font-size: 34px;
-  }
-
-  html body .home-page .op-hero__panel {
-    margin-top: 32px;
-  }
-
-  html body .home-page > .op-section {
-    padding: 48px 0;
-  }
-
-  html body .home-page .op-section__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  html body .home-page .op-section__head p {
-    margin: 0;
-  }
-
-  html body .home-page .op-stat {
-    padding: 20px 16px;
-  }
-
-  html body .home-page .op-exam {
-    padding: 20px;
-  }
-
-  html body .home-page .op-faq summary,
-  html body .home-page .op-faq details p {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-}
