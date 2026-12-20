@@ -6538,18 +6538,18 @@ body .pricing-plan-grid.pricing-plan-grid--single {
 }
 
 /* Menu pages: centered column and centered section text. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main > section {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > section {
   text-align: center;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main > section > .content-container,
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main > .content-container {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > section > .content-container,
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main > .content-container {
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.exam-finder, .exam-track-card, .pricing-plan, .pricing-faq-item, .method-step-list li, .method-planned__list li, .careers-role) {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main :is(.exam-finder, .exam-track-card, .pricing-plan, .pricing-faq-item, .method-step-list li, .method-planned__list li, .careers-role, .plan-task, .plan-day, .progress-row) {
   text-align: left;
 }
 
@@ -6681,7 +6681,7 @@ html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :i
 }
 
 /* Chips sit centered and pick up the orange on menu pages. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) {
   margin-left: auto;
   margin-right: auto;
   border-color: #cf411f;
@@ -6689,13 +6689,13 @@ html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-p
   -webkit-text-fill-color: #a84012;
 }
 
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) span {
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .study-preview-page, .plan-page, .progress-page) #main :is(.oneprep-eyebrow, .content-hero__topline, .study-intro__eyebrow) span {
   color: #a84012;
   -webkit-text-fill-color: #a84012;
 }
 
 /* More orange: links, numbers, tags, step numbers and the plan price. */
-html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(p, .oneprep-subhero__note, .method-note, .pricing-footnote) a:not(.home-button):not(.oneprep-button):not(.study-action),
+html body:is(.pathways-page, .method-page, .pricing-page, .career-page, .plan-page, .progress-page) #main :is(p, .oneprep-subhero__note, .method-note, .pricing-footnote) a:not(.home-button):not(.oneprep-button):not(.study-action),
 html body:is(.pathways-page, .pricing-page) #main .pricing-benchmark a {
   color: #a84012;
   font-weight: 600;
@@ -6721,6 +6721,404 @@ html body:is(.pathways-page, .pricing-page, .career-page) :is(.exam-track-card__
 
 html body.pricing-page .pricing-plan__price :is(strong, .pricing-plan__currency) {
   color: #cf411f;
+}
+
+/* ==========================================================================
+   Plan and progress: centered columns with orange accents.
+   ========================================================================== */
+
+/* Shared centered heads, tabs and notes. */
+html body:is(.plan-page, .progress-page) .exam-landing-hero + .exam-landing-section {
+  padding-top: 16px;
+}
+
+html body:is(.plan-page, .progress-page) .exam-landing-lede {
+  max-width: 58ch;
+  margin: 6px auto 16px;
+}
+
+html body:is(.plan-page, .progress-page) .account-hint {
+  margin: 0 auto 2px;
+  text-align: center;
+}
+
+html body:is(.plan-page, .progress-page) .plan-share {
+  justify-content: center;
+  margin: 14px 0 2px;
+}
+
+html body:is(.plan-page, .progress-page) .plan-tabs {
+  justify-content: center;
+  margin: 22px 0 26px;
+}
+
+html body:is(.plan-page, .progress-page) .plan-tab {
+  height: 42px;
+  padding: 0 20px;
+  font-size: 15px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+html body:is(.plan-page, .progress-page) .plan-tab:hover {
+  border-color: #cf411f;
+  background: #fcebe4;
+  color: #a84012;
+}
+
+html body:is(.plan-page, .progress-page) .plan-tab.is-active {
+  border-color: #cf411f;
+  background: #cf411f;
+  color: #ffffff;
+}
+
+html body:is(.plan-page, .progress-page) .plan-tab.is-active:hover {
+  border-color: #b53714;
+  background: #b53714;
+  color: #ffffff;
+}
+
+html body:is(.plan-page, .progress-page) .method-note {
+  max-width: 62ch;
+  margin: 22px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #4b4f54;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Plan: one orange panel for today, flat day cards and orange text links. */
+html body.plan-page .plan-today {
+  margin: 0 0 24px;
+  padding: 26px 24px 24px;
+  border-color: #cf411f;
+  background: #fff7f3;
+  box-shadow: var(--b-shadow);
+}
+
+html body.plan-page .plan-today__head {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+html body.plan-page .plan-today__title {
+  font-size: 24px;
+}
+
+html body.plan-page .plan-today__note {
+  max-width: 52ch;
+  color: #4b4f54;
+  text-align: center;
+}
+
+html body.plan-page .plan-today__list {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+html body.plan-page .plan-task,
+html body.plan-page .plan-day {
+  gap: 6px;
+  padding: 20px 22px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: none;
+}
+
+html body.plan-page .plan-task__label,
+html body.plan-page .plan-day__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b53714;
+}
+
+html body.plan-page .plan-task h4 {
+  font-size: 18px;
+}
+
+html body.plan-page .plan-task p,
+html body.plan-page .plan-day p {
+  color: #33373b;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+html body.plan-page .plan-day-grid {
+  max-width: 820px;
+  margin: 0 auto;
+  gap: 14px;
+}
+
+html body.plan-page .plan-task__actions,
+html body.plan-page .plan-day__actions {
+  gap: 6px 18px;
+  padding-top: 8px;
+}
+
+/* Task links read as orange text links, not as more buttons. */
+html body.plan-page :is(.plan-task__actions, .plan-day__actions) .home-button[class] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: auto;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #a84012;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transform: none;
+}
+
+html body.plan-page :is(.plan-task__actions, .plan-day__actions) .home-button[class]:is(:hover, :active, :focus-visible) {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #7c2f0f;
+  transform: none;
+}
+
+html body.plan-page .plan-panel__status {
+  justify-content: center;
+  gap: 8px 36px;
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html body.plan-page .plan-panel__status-item {
+  align-items: center;
+  text-align: center;
+}
+
+html body.plan-page .plan-panel__status-label {
+  color: #b53714;
+  font-size: 12px;
+}
+
+html body.plan-page .plan-panel__status-value {
+  color: #4b4f54;
+  font-size: 15px;
+}
+
+html body.plan-page .plan-today__done {
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 0;
+  text-align: center;
+}
+
+html body.plan-page .plan-today__done .home-button[class] {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-color: var(--b-ink);
+  background: #cf411f;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+html body.plan-page .plan-today__done .home-button[class]:is(:hover, :active):not(:disabled) {
+  border-color: var(--b-ink);
+  background: #b53714;
+  color: #ffffff;
+}
+
+html body.plan-page .plan-panel__foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+html body.plan-page .plan-panel__foot .home-button[class] {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-color: var(--b-ink);
+  background: #cf411f;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+html body.plan-page .plan-panel__foot .home-button[class]:is(:hover, :active) {
+  border-color: var(--b-ink);
+  background: #b53714;
+  color: #ffffff;
+}
+
+/* Progress: one summary strip, open blocks, flat rows with orange bars. */
+html body.progress-page .progress-panel {
+  gap: 30px;
+}
+
+html body.progress-page .progress-summary {
+  gap: 0;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+  overflow: hidden;
+}
+
+html body.progress-page .progress-stat {
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 22px 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+html body.progress-page .progress-stat + .progress-stat {
+  border-left: 1px solid #e6e1d8;
+}
+
+html body.progress-page .progress-stat__label {
+  color: #4b4f54;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+html body.progress-page .progress-stat__value {
+  color: #cf411f;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+html body.progress-page .progress-stat__note {
+  color: #4b4f54;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+html body.progress-page .progress-block {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html body.progress-page .progress-block__head {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+html body.progress-page .progress-block__head h3 {
+  font-size: 23px;
+}
+
+html body.progress-page .progress-block__head p {
+  max-width: 52ch;
+  color: #4b4f54;
+  font-size: 15px;
+}
+
+html body.progress-page .progress-list {
+  gap: 10px;
+}
+
+html body.progress-page .progress-row {
+  gap: 6px;
+  padding: 16px 18px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: none;
+  text-align: left;
+}
+
+html body.progress-page .progress-row__name {
+  font-size: 16px;
+}
+
+html body.progress-page .progress-row__score {
+  color: #b53714;
+  font-size: 17px;
+}
+
+html body.progress-page .progress-row__detail {
+  color: #4b4f54;
+}
+
+html body.progress-page .progress-row__bar {
+  height: 7px;
+  background: #f4e3dc;
+}
+
+html body.progress-page .progress-row__bar span {
+  background: #cf411f;
+}
+
+html body.progress-page .progress-empty {
+  padding: 16px;
+  border: 1px solid #ddd5c7;
+  border-radius: 12px;
+  background: var(--b-paper);
+  color: #4b4f54;
+  text-align: center;
+}
+
+html body.progress-page .progress-panel__foot {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 940px) {
+  html body.plan-page .plan-today__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  html body.progress-page .progress-stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  html body.progress-page .progress-stat:nth-child(n + 3) {
+    border-top: 1px solid #e6e1d8;
+  }
+}
+
+@media (max-width: 700px) {
+  html body.plan-page .plan-day-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  html body.progress-page .progress-stat + .progress-stat {
+    border-left: 0;
+    border-top: 1px solid #e6e1d8;
+  }
 }
 
 /* ==========================================================================
