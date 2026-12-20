@@ -6630,3 +6630,257 @@ html body.method-page .method-note {
 html body:is(.pathways-page, .method-page, .pricing-page, .career-page) #main :is(.pricing-intro__copy, .career-intro__copy, .pathways-intro__copy, .method-hero .content-container) :is(h1, h2, p) {
   text-align: center;
 }
+
+/* ==========================================================================
+   Motion pass: menu button, phone menu, links, buttons and cards.
+   ========================================================================== */
+
+/* Header: quick hide with a clean ease, plus a soft edge when scrolled. */
+html body :is(.op-header, .nav, .site-header) {
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+}
+
+html body :is(.op-header, .nav, .site-header).is-scrolled {
+  box-shadow: 0 2px 0 rgba(20, 20, 20, 0.08);
+}
+
+/* Desktop nav links: colour and an underline that grows from the left. */
+html body :is(.op-nav a, .nav__links a) {
+  position: relative;
+  transition: color 150ms ease;
+}
+
+html body :is(.op-nav a, .nav__links a)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--b-accent-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html body :is(.op-nav a:hover, .nav__links a:hover) {
+  color: #b53714;
+  text-decoration: none;
+}
+
+html body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a.is-active, .nav__links a.is-active) {
+  text-decoration: none;
+}
+
+html body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a.is-active, .nav__links a.is-active)::after {
+  transform: scaleX(1);
+}
+
+/* Phone menu button: a chunky rounded key that morphs into an X. */
+html body .op-menu-toggle {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid var(--b-ink);
+  border-radius: 12px;
+  background: var(--b-card);
+  box-shadow: 2px 2px 0 var(--b-ink);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
+}
+
+html body .op-menu-toggle:hover {
+  background: #fcebe4;
+}
+
+html body .op-menu-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--b-ink);
+}
+
+html body .op-menu-toggle.is-open {
+  background: #fcebe4;
+}
+
+html body .op-menu-toggle span:not(.sr-only) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  margin: 0;
+  background: var(--b-ink);
+  border-radius: 2px;
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html body .op-menu-toggle span:nth-child(1) {
+  transform: translate(-50%, calc(-50% - 3px));
+}
+
+html body .op-menu-toggle span:nth-child(2) {
+  transform: translate(-50%, calc(-50% + 3px));
+}
+
+html body .op-menu-toggle.is-open span:nth-child(1) {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+html body .op-menu-toggle.is-open span:nth-child(2) {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Dim layer behind the phone menu. */
+html body .mobile-menu__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: rgba(20, 20, 20, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+html body .mobile-menu__scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (min-width: 761px) {
+  html body .mobile-menu__scrim {
+    display: none;
+  }
+}
+
+/* Phone menu: slides down, fades in, and the links come in one after another. */
+@media (max-width: 760px) {
+  html body .mobile-menu {
+    inset: 56px 0 auto;
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 56px);
+    padding: 14px 24px 22px;
+    border: 2px solid var(--b-ink);
+    border-top: 0;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 14px 24px rgba(20, 20, 20, 0.12);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html body .mobile-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  html body .mobile-menu nav a,
+  html body .mobile-menu .mobile-menu__actions {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 170ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), color 150ms ease;
+  }
+
+  html body .mobile-menu.is-open nav a,
+  html body .mobile-menu.is-open .mobile-menu__actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  html body .mobile-menu.is-open nav a:nth-child(1) {
+    transition-delay: 40ms;
+  }
+
+  html body .mobile-menu.is-open nav a:nth-child(2) {
+    transition-delay: 70ms;
+  }
+
+  html body .mobile-menu.is-open nav a:nth-child(3) {
+    transition-delay: 100ms;
+  }
+
+  html body .mobile-menu.is-open nav a:nth-child(4) {
+    transition-delay: 130ms;
+  }
+
+  html body .mobile-menu.is-open nav a:nth-child(5) {
+    transition-delay: 160ms;
+  }
+
+  html body .mobile-menu.is-open .mobile-menu__actions {
+    transition-delay: 190ms;
+  }
+
+  html body .mobile-menu nav a:hover,
+  html body .mobile-menu nav a.is-active {
+    color: #b53714;
+  }
+}
+
+/* Buttons: smooth colour and a deeper press. */
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class] {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--b-ink);
+}
+
+/* Cards: a small lift on hover with a smooth shadow change. */
+html body :is(.op-feature, .op-exam, .pricing-plan, .careers-role, .exam-track-card, .home-sample-card, .op-soon > div, .study-rail, .study-session)[class] {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease;
+}
+
+/* Orange focus ring for keyboard users. */
+html body :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid #b53714;
+  outline-offset: 3px;
+}
+
+/* FAQ rows: open state picks up the orange. */
+html body .pricing-faq-item summary {
+  transition: color 150ms ease;
+}
+
+html body .pricing-faq-item[open] summary,
+html body .pricing-faq-item summary:hover {
+  color: #a84012;
+}
+
+/* Calm down motion for people who ask for it. */
+@media (prefers-reduced-motion: reduce) {
+  html body .op-menu-toggle,
+  html body .op-menu-toggle span:not(.sr-only),
+  html body .mobile-menu,
+  html body .mobile-menu nav a,
+  html body .mobile-menu__scrim,
+  html body :is(.op-header, .nav, .site-header),
+  html body :is(.op-nav a, .nav__links a)::after {
+    transition: none !important;
+  }
+}
+
+/* Answer rows and fields: smooth state changes and a small tap press. */
+html body :is(.study-option, .home-sample-option, .study-report__reason, .study-filter-select, .study-loop__date, .field) {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html body :is(.study-option, .home-sample-option):not([disabled]):active,
+html body .study-report__reason:active {
+  transform: translate(1px, 1px);
+}
+
+/* Text links inside page content: calm colour change on hover. */
+html body #main p a,
+html body #main li a:not([class]) {
+  transition: color 150ms ease;
+}
+
+html body #main p a:hover,
+html body #main li a:not([class]):hover {
+  color: #7c2f0f;
+}

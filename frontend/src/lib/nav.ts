@@ -44,8 +44,8 @@ function initScrollState(header: HTMLElement | null): void {
   if (!header) return;
   let lastY = window.scrollY;
 
-  // The masthead hides while the page moves down and comes back on any move
-  // up, so a reader keeps the whole width for the content.
+  // The masthead hides as soon as the page moves down and comes back on any
+  // move up, so a reader keeps the whole width for the content.
   const update = () => {
     const y = window.scrollY;
     const goingDown = y > lastY;
@@ -75,6 +75,14 @@ function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | n
   panel.setAttribute("aria-hidden", "true");
   panel.inert = true;
 
+  // A soft dim layer behind the panel. It fades with the panel and closes it on tap.
+  const scrim = document.createElement("div");
+  scrim.className = "mobile-menu__scrim";
+  scrim.setAttribute("aria-hidden", "true");
+  panel.parentElement?.insertBefore(scrim, panel);
+
+  let closeTimer = 0;
+
   const getFocusableItems = (): HTMLElement[] =>
     Array.from(
       panel.querySelectorAll<HTMLElement>(
@@ -82,30 +90,46 @@ function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | n
       ),
     ).filter((item) => !item.hasAttribute("hidden"));
 
-  const close = (restoreFocus = false) => {
+  const close = (restoreFocus = false, instant = false) => {
+    window.clearTimeout(closeTimer);
     panel.classList.remove("is-open");
-    panel.hidden = true;
+    scrim.classList.remove("is-open");
+    toggle.classList.remove("is-open");
     panel.inert = true;
     panel.setAttribute("aria-hidden", "true");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
     document.body.style.removeProperty("overflow");
+    const finish = () => {
+      if (!panel.classList.contains("is-open")) panel.hidden = true;
+    };
+    if (instant) finish();
+    else closeTimer = window.setTimeout(finish, 300);
     if (restoreFocus) toggle.focus();
   };
 
   const open = (focusFirst: boolean) => {
+    window.clearTimeout(closeTimer);
     panel.hidden = false;
     panel.inert = false;
     panel.setAttribute("aria-hidden", "false");
-    panel.classList.add("is-open");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Close menu");
     document.body.style.overflow = "hidden";
+    // Next frame: the browser paints the closed state first, so the panel
+    // slides and fades in instead of snapping open.
+    window.requestAnimationFrame(() => {
+      panel.classList.add("is-open");
+      scrim.classList.add("is-open");
+      toggle.classList.add("is-open");
+    });
 
     if (!focusFirst) return;
     window.requestAnimationFrame(() => {
-      if (!panel.classList.contains("is-open")) return;
-      getFocusableItems()[0]?.focus();
+      window.requestAnimationFrame(() => {
+        if (!panel.classList.contains("is-open")) return;
+        getFocusableItems()[0]?.focus();
+      });
     });
   };
 
@@ -155,6 +179,6 @@ function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | n
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 760 && panel.classList.contains("is-open")) close(false);
+    if (window.innerWidth > 760 && panel.classList.contains("is-open")) close(false, true);
   });
 }
