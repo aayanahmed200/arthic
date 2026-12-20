@@ -6884,3 +6884,292 @@ html body #main p a:hover,
 html body #main li a:not([class]):hover {
   color: #7c2f0f;
 }
+
+/* ==========================================================================
+   Home page: tighter section layout, bolder type and sharper accents.
+   ========================================================================== */
+
+/* Hero: bigger headline, tighter rhythm, orange dot on the exam chip. */
+html body .home-page .op-hero {
+  padding: 64px 0 56px;
+}
+
+html body .home-page .op-eyebrow::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--b-accent);
+}
+
+html body .home-page .op-hero h1 {
+  max-width: 22ch;
+  margin-bottom: 24px;
+  font-size: clamp(38px, 6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+html body .home-page .home-hero__accent {
+  display: inline-block;
+  color: #cf411f;
+  -webkit-text-fill-color: #cf411f;
+}
+
+html body .home-page .op-hero__lede {
+  max-width: 48ch;
+  font-size: 19px;
+  margin-bottom: 30px;
+}
+
+html body .home-page .op-hero__panel {
+  margin-top: 44px;
+}
+
+/* Sections: one-line head with the copy beside the title. */
+html body .home-page > .op-section {
+  padding: 64px 0;
+}
+
+html body .home-page .op-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: end;
+  gap: 10px 44px;
+  max-width: none;
+  margin: 0 0 30px;
+}
+
+html body .home-page .op-section__head h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.8vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+html body .home-page .op-section__head h2::before {
+  content: "";
+  display: block;
+  width: 38px;
+  height: 5px;
+  margin: 0 0 16px;
+  border-radius: 99px;
+  background: var(--b-accent);
+}
+
+html body .home-page .op-section__head p {
+  margin: 0 0 4px;
+  max-width: 46ch;
+  font-size: 17px;
+}
+
+/* How it works: slightly larger step titles. */
+html body .home-page .op-feature {
+  padding: 24px;
+}
+
+html body .home-page .op-feature h3 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+
+/* Figures: one strip with dividers, not four loose boxes. */
+html body .home-page .op-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  background: var(--b-card);
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  box-shadow: var(--b-shadow);
+  overflow: hidden;
+}
+
+html body .home-page .op-stat {
+  padding: 26px 22px;
+  border: 0;
+  border-left: 2px solid var(--b-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html body .home-page .op-stat:first-child {
+  border-left: 0;
+}
+
+html body .home-page .op-stat strong {
+  margin: 0 0 6px;
+  font-size: clamp(38px, 4vw, 54px);
+  letter-spacing: -0.05em;
+  color: #cf411f;
+  -webkit-text-fill-color: #cf411f;
+}
+
+html body .home-page .op-stat span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Exams: bigger names and an arrow that fills on hover. */
+html body .home-page .op-exams {
+  gap: 18px;
+}
+
+html body .home-page .op-exam {
+  padding: 24px 26px;
+}
+
+html body .home-page .op-exam strong {
+  margin-bottom: 2px;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+
+html body .home-page .op-exam span span {
+  font-size: 15px;
+}
+
+html body .home-page .op-exam__arrow {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  font-size: 20px;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+html body .home-page .op-exam:hover .op-exam__arrow {
+  background: var(--b-accent-fill);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+/* Free tools: equal cards with the button pinned to the bottom. */
+html body .home-page .op-soon {
+  gap: 18px;
+}
+
+html body .home-page .op-soon > div {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+html body .home-page .op-soon > div p {
+  margin-bottom: 20px;
+}
+
+html body .home-page .op-soon > div .home-button {
+  align-self: flex-start;
+  margin-top: auto;
+  height: 46px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  box-shadow: var(--b-shadow);
+}
+
+/* FAQ: plus marks and a stronger open state. */
+html body .home-page .op-faq {
+  gap: 12px;
+}
+
+html body .home-page .op-faq details {
+  padding: 0;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html body .home-page .op-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  transition: color 150ms ease;
+}
+
+html body .home-page .op-faq summary:hover {
+  color: #a84012;
+}
+
+html body .home-page .op-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--b-accent-fill);
+}
+
+html body .home-page .op-faq details[open] summary::after {
+  content: "–";
+}
+
+html body .home-page .op-faq details[open] {
+  border-color: var(--b-ink);
+  box-shadow: var(--b-shadow-lg);
+}
+
+html body .home-page .op-faq details p {
+  margin: 0;
+  padding: 0 24px 20px;
+}
+
+@media (max-width: 900px) {
+  html body .home-page .op-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body .home-page .op-stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  html body .home-page .op-stat:nth-child(n + 3) {
+    border-top: 2px solid var(--b-ink);
+  }
+}
+
+@media (max-width: 760px) {
+  html body .home-page .op-hero {
+    padding: 44px 0 40px;
+  }
+
+  html body .home-page .op-hero h1 {
+    font-size: 34px;
+  }
+
+  html body .home-page .op-hero__panel {
+    margin-top: 32px;
+  }
+
+  html body .home-page > .op-section {
+    padding: 48px 0;
+  }
+
+  html body .home-page .op-section__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  html body .home-page .op-section__head p {
+    margin: 0;
+  }
+
+  html body .home-page .op-stat {
+    padding: 20px 16px;
+  }
+
+  html body .home-page .op-exam {
+    padding: 20px;
+  }
+
+  html body .home-page .op-faq summary,
+  html body .home-page .op-faq details p {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
