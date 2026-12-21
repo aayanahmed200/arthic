@@ -28,7 +28,7 @@ if (payButton) {
       payButton.href = link;
       payButton.target = "_blank";
       payButton.rel = "noopener noreferrer";
-      payButton.textContent = "Pay Rs. " + price + " by card ↗";
+      payButton.textContent = "Pay Rs. " + price + " by card";
       payButton.hidden = false;
       if (payNote) {
         payNote.textContent = "Use the same email as your Arthic sign-in. We turn on your account by hand after payment.";

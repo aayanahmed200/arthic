@@ -106,7 +106,8 @@
         <div class="op-stage">
           <article class="home-sample-card" data-home-preview aria-labelledby="home-sample-question">
             <div class="home-sample-card__top"><span>Try 3 free questions</span><label class="home-sample-track"><span class="sr-only">Choose an exam track</span><select data-home-track data-custom-select aria-label="Choose exam track"><option value="LCAT">LCAT</option><option value="NET">NET</option><option value="CSS">CSS</option><option value="MDCAT">MDCAT</option></select></label></div>
-            <div class="home-sample-card__meta"><span data-home-topic>LCAT / Argument structure</span><span data-home-counter>Sample 1 of 3</span></div>
+            <div class="home-sample-progress" aria-hidden="true"><span data-home-progress></span></div>
+            <div class="home-sample-card__meta"><span data-home-topic>LCAT / Argument structure</span><span class="home-sample-tag" data-home-difficulty hidden></span><span data-home-counter>Sample 1 of 3</span></div>
             <h2 id="home-sample-question" data-home-prompt>A proposal says a school should add bicycle racks because more students will cycle if secure parking is available. Which assumption does the proposal rely on?</h2>
             <p class="home-sample-card__instruction" data-home-instruction>Choose one answer.</p>
             <div class="home-sample-options" data-home-options role="group" aria-label="Answer choices">
@@ -116,8 +117,23 @@
               <button type="button" class="home-sample-option" data-home-option="D" aria-pressed="false"><span>D</span><span>All students already own bicycles</span></button>
             </div>
             <div class="home-sample-feedback" data-home-feedback aria-live="polite" hidden><h3 data-home-feedback-title></h3><ul data-home-feedback-points></ul><p><strong>Key takeaway</strong> <span data-home-takeaway></span></p></div>
-            <div class="home-sample-card__bottom"><span data-home-status>Answer three questions, then keep going in practice.</span><div class="home-sample-card__actions"><button type="button" class="home-sample-next" data-home-next>Next question</button></div></div>
+            <div class="home-sample-card__bottom"><span data-home-status>Answer three questions, then keep going in practice.</span><div class="home-sample-card__actions"><button type="button" class="home-sample-share" data-home-share>Share</button><button type="button" class="home-sample-next" data-home-next>Next question</button></div></div>
+            <p class="home-sample-report-line"><a class="home-sample-report" href="mailto:hello@arthic.tech?subject=Arthic%20question%20report">Found an error? Tell the team.</a></p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-section" id="tools">
+      <div class="op-wrap">
+        <div class="op-section__head">
+          <h2>Free study tools</h2>
+          <p>All three work now, with no account needed.</p>
+        </div>
+        <div class="op-soon">
+          <div><h3>One-week study plan</h3><p>Seven days of practice for your exam, with a topic and target for each day.</p><a class="home-button home-button--secondary" href="/plan.html">Start the one-week plan</a></div>
+          <div class="op-soon__featured"><span class="op-soon__badge">Start here</span><h3>Readiness check</h3><p>Find your weak subjects in about 12 minutes. Twenty mixed questions, with an estimated score band for each subject.</p><a class="home-button home-button--secondary" href="/study-preview.html?type=READINESS">Take the readiness check</a></div>
+          <div><h3>Progress and review</h3><p>Your answers and exam date stay in this browser. See your weak topics and review missed questions later.</p><a class="home-button home-button--secondary" href="/progress.html">Open your progress</a></div>
         </div>
       </div>
     </section>
@@ -170,27 +186,14 @@
           <p>Each track follows the subjects and question style of its test.</p>
         </div>
         <div class="op-exams">
-          <a class="op-exam" href="/study-preview.html?exam=LCAT"><span><strong>LCAT</strong><span>LUMS Common Admission Test · English, maths, verbal, logical and analytical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
-          <a class="op-exam" href="/study-preview.html?exam=NET"><span><strong>NUST NET</strong><span>NUST Entry Test · Maths, physics, chemistry, English, biology and computer science</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
-          <a class="op-exam" href="/study-preview.html?exam=CSS"><span><strong>CSS</strong><span>Central Superior Services · General studies, Pakistan studies, English and analytical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
-          <a class="op-exam" href="/study-preview.html?exam=MDCAT"><span><strong>MDCAT</strong><span>Medical and Dental College Admission Test · Biology, chemistry, physics, English and logical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
+          <a class="op-exam op-exam--lcat" href="/study-preview.html?exam=LCAT"><span><strong>LCAT</strong><span>LUMS Common Admission Test · English, maths, verbal, logical and analytical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
+          <a class="op-exam op-exam--net" href="/study-preview.html?exam=NET"><span><strong>NUST NET</strong><span>NUST Entry Test · Maths, physics, chemistry, English, biology and computer science</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
+          <a class="op-exam op-exam--css" href="/study-preview.html?exam=CSS"><span><strong>CSS</strong><span>Central Superior Services · General studies, Pakistan studies, English and analytical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
+          <a class="op-exam op-exam--mdcat" href="/study-preview.html?exam=MDCAT"><span><strong>MDCAT</strong><span>Medical and Dental College Admission Test · Biology, chemistry, physics, English and logical reasoning</span></span><span class="op-exam__arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <section class="op-section" id="tools">
-      <div class="op-wrap">
-        <div class="op-section__head">
-          <h2>Free study tools</h2>
-          <p>All three work now, with no account needed.</p>
-        </div>
-        <div class="op-soon">
-          <div><h3>One-week study plan</h3><p>Seven days of practice for your exam, with a topic and target for each day.</p><a class="home-button home-button--secondary" href="/plan.html">Start the one-week plan</a></div>
-          <div><h3>Readiness check</h3><p>Twenty mixed questions that show an estimated score band for each subject.</p><a class="home-button home-button--secondary" href="/study-preview.html?type=READINESS">Take the readiness check</a></div>
-          <div><h3>Progress and review</h3><p>Your answers and exam date stay in this browser. See your weak topics and review missed questions later.</p><a class="home-button home-button--secondary" href="/progress.html">Open your progress</a></div>
-        </div>
-      </div>
-    </section>
 
     <section class="op-section" id="faq">
       <div class="op-wrap">
@@ -199,10 +202,10 @@
           <p>Short answers to common questions.</p>
         </div>
         <div class="op-faq">
-          <details><summary>Can I practise now?</summary><p>Yes. Each track has 365 original questions, ten-question sets, timed mocks and a readiness check. The one-week study plan and sample questions stay free.</p></details>
-          <details><summary>Is there a diagnostic test?</summary><p>Yes. The free readiness check uses 20 mixed questions and shows an estimated score band for each subject.</p></details>
-          <details><summary>Can I save my progress?</summary><p>Yes. Your answers, exam date and review list stay in this browser. Open the Progress page to see weak topics and missed questions. Synced accounts across devices are coming later.</p></details>
-          <details><summary>Are these official past papers?</summary><p>No. Every question is written for Arthic.</p></details>
+          <details><summary>Can I practise now?</summary><p><strong>Yes.</strong> Each track has 365 original questions, ten-question sets, timed mocks and a readiness check. The one-week study plan and sample questions stay free.</p></details>
+          <details><summary>Is there a diagnostic test?</summary><p><strong>Yes.</strong> The free readiness check uses 20 mixed questions and shows an estimated score band for each subject.</p></details>
+          <details><summary>Can I save my progress?</summary><p><strong>Yes.</strong> Your answers, exam date and review list stay in this browser. Open the Progress page to see weak topics and missed questions. Synced accounts across devices are coming later.</p></details>
+          <details><summary>Are these official past papers?</summary><p><strong>No.</strong> Every question is written for Arthic.</p></details>
         </div>
       </div>
     </section>
@@ -212,7 +215,6 @@
         <h2>Start with ten questions.</h2>
         <div class="op-cta__actions">
           <a class="op-btn op-btn--solid op-btn--lg" href="/study-preview.html">Start practising</a>
-          <a class="op-btn op-btn--ghost op-btn--lg" href="/plan.html">Start the one-week plan</a>
         </div>
       </div>
     </section>

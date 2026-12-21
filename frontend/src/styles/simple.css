@@ -8111,3 +8111,164 @@ html body .mobile-menu__scrim {
   }
 }
 
+/* ==========================================================================
+   Second pass: exam colours, sample progress, shortcuts and backup box.
+   ========================================================================== */
+
+/* One colour per exam: LCAT crimson, NET navy, CSS teal, MDCAT green. */
+html body.pathways-page .exam-track-card--lcat { border-top: 8px solid #a61b3d; }
+html body.pathways-page .exam-track-card--net { border-top: 8px solid #1d3f8f; }
+html body.pathways-page .exam-track-card--css { border-top: 8px solid #0f5f56; }
+html body.pathways-page .exam-track-card--mdcat { border-top: 8px solid #15734a; }
+
+html body.pathways-page .exam-track-card--lcat .exam-track-card__tags span { background: #fbe9ee; border-color: #e7b9c5; color: #8a1230; }
+html body.pathways-page .exam-track-card--net .exam-track-card__tags span { background: #e8eefa; border-color: #b9c8e7; color: #16306e; }
+html body.pathways-page .exam-track-card--css .exam-track-card__tags span { background: #e4f2ef; border-color: #b6d8d2; color: #0d4a43; }
+html body.pathways-page .exam-track-card--mdcat .exam-track-card__tags span { background: #e6f3ec; border-color: #b7d9c5; color: #105a3a; }
+
+html body .op-exam--lcat { border-left: 8px solid #a61b3d; }
+html body .op-exam--net { border-left: 8px solid #1d3f8f; }
+html body .op-exam--css { border-left: 8px solid #0f5f56; }
+html body .op-exam--mdcat { border-left: 8px solid #15734a; }
+html body .op-exam--lcat .op-exam__arrow { color: #8a1230; background: #fbe9ee; }
+html body .op-exam--net .op-exam__arrow { color: #16306e; background: #e8eefa; }
+html body .op-exam--css .op-exam__arrow { color: #0d4a43; background: #e4f2ef; }
+html body .op-exam--mdcat .op-exam__arrow { color: #105a3a; background: #e6f3ec; }
+
+html body.exam-landing-page--lcat .content-hero__topline { border-color: #a61b3d; color: #8a1230; -webkit-text-fill-color: #8a1230; }
+html body.exam-landing-page--net .content-hero__topline { border-color: #1d3f8f; color: #16306e; -webkit-text-fill-color: #16306e; }
+html body.exam-landing-page--css .content-hero__topline { border-color: #0f5f56; color: #0d4a43; -webkit-text-fill-color: #0d4a43; }
+html body.exam-landing-page--mdcat .content-hero__topline { border-color: #15734a; color: #105a3a; -webkit-text-fill-color: #105a3a; }
+html body.exam-landing-page--lcat .career-intro__aside strong { color: #a61b3d; }
+html body.exam-landing-page--net .career-intro__aside strong { color: #1d3f8f; }
+html body.exam-landing-page--css .career-intro__aside strong { color: #0f5f56; }
+html body.exam-landing-page--mdcat .career-intro__aside strong { color: #15734a; }
+
+/* Readiness check: the featured free tool. */
+html body .home-page .op-soon__featured {
+  border-color: #cf411f;
+  background: #fff7f3;
+  box-shadow: var(--b-shadow);
+}
+html body .op-soon__badge {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #cf411f;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* Sample widget: progress bar, difficulty tag, share and report links. */
+html body .home-sample-progress {
+  height: 6px;
+  margin: 12px 0 0;
+  border-radius: 999px;
+  background: #f4e3dc;
+  overflow: hidden;
+}
+html body .home-sample-progress span {
+  display: block;
+  height: 100%;
+  width: 33.33%;
+  border-radius: 999px;
+  background: #cf411f;
+  transition: width 200ms ease;
+}
+html body .home-sample-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+html body .home-sample-card__meta > :last-child {
+  margin-left: auto;
+}
+html body .home-sample-tag {
+  padding: 2px 10px;
+  border: 1px solid #f0b8a4;
+  border-radius: 999px;
+  background: #fcebe4;
+  color: #8a3410;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+html body .home-sample-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html body .home-sample-share {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #a84012;
+  font-family: var(--b-font);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transform: none;
+  cursor: pointer;
+}
+html body .home-sample-share:hover {
+  background: transparent;
+  color: #7c2f0f;
+  box-shadow: none;
+}
+html body .home-sample-report-line {
+  margin: 14px 0 0;
+  text-align: right;
+  font-size: 14px;
+}
+html body .home-sample-report-line a {
+  color: #4b4f54;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Keyboard shortcut hint shows on desktop only. */
+html body .study-keyboard-hint {
+  display: none;
+  color: #4b4f54;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (min-width: 761px) {
+  html body .study-keyboard-hint {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Progress backup box. */
+html body .progress-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: #fff7f3;
+}
+html body .progress-backup p {
+  flex: 1 1 280px;
+  margin: 0;
+  color: #4b4f54;
+  font-size: 14px;
+  line-height: 1.5;
+}
+

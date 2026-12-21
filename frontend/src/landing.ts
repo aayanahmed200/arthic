@@ -45,6 +45,7 @@ type HomeQuestion = {
   prompt: string;
   instruction: string;
   options: Array<{ key: string; text: string }>;
+  difficulty?: string;
 };
 
 const homeCard = document.querySelector<HTMLElement>("[data-home-preview]");
@@ -62,6 +63,10 @@ if (homeCard) {
   const feedbackList = homeCard.querySelector<HTMLUListElement>("[data-home-feedback-points]");
   const takeaway = homeCard.querySelector<HTMLElement>("[data-home-takeaway]");
   const status = homeCard.querySelector<HTMLElement>("[data-home-status]");
+  const progressBar = homeCard.querySelector<HTMLElement>("[data-home-progress]");
+  const difficultyTag = homeCard.querySelector<HTMLElement>("[data-home-difficulty]");
+  const share = homeCard.querySelector<HTMLButtonElement>("[data-home-share]");
+  const ctaLink = document.querySelector<HTMLAnchorElement>(".home-page .op-cta .op-btn");
 
   // Keys arrive while the reader is still reading, so the tap is marked at once.
   const keyCache = new Map<string, { answer: string; explanation: string; takeaway: string }>();
@@ -119,7 +124,7 @@ if (homeCard) {
 
     feedbackTitle.textContent = result.isCorrect
       ? "That’s correct."
-      : "Not quite. Here’s why.";
+      : "Common trap. Here’s how to spot it next time.";
 
     result.explanation
       .split(/\n+/)
@@ -144,7 +149,7 @@ if (homeCard) {
 
     answered = true;
     pending = false;
-    say(result.isCorrect ? "Correct answer." : "Review the explanation, then try another question.");
+    say(result.isCorrect ? "Correct answer." : "Common trap. Read why, then try another question.");
   };
 
   const checkAnswer = async (question: HomeQuestion, optionKey: string): Promise<void> => {
@@ -212,6 +217,13 @@ if (homeCard) {
     prompt.textContent = question.prompt;
     topic.textContent = question.examCode + " / " + question.topic;
     counter.textContent = "Sample " + (index + 1) + " of " + active.length;
+    if (progressBar) progressBar.style.width = Math.round(((index + 1) / active.length) * 100) + "%";
+    if (difficultyTag) {
+      const labels: Record<string, string> = { EASY: "Easy", STANDARD: "Exam level", CHALLENGING: "Tricky" };
+      const label = labels[(question.difficulty ?? "").toUpperCase()];
+      difficultyTag.hidden = !label;
+      difficultyTag.textContent = label ?? "";
+    }
     instruction.textContent = question.instruction || "Choose one answer.";
     choices.replaceChildren();
 
@@ -234,13 +246,21 @@ if (homeCard) {
     next.disabled = false;
     next.textContent = index >= active.length - 1 ? "Continue in practice" : "Next question";
     resetFeedback();
-    say("Choose an option to see instant feedback.");
+    const examName = question.examCode === "NET" ? "NUST NET" : question.examCode;
+    say(index >= active.length - 1
+      ? "Ready for a full 10-question " + examName + " set? Answer this one first."
+      : "Choose an option to see instant feedback.");
     void prefetchKey(question.id);
   };
 
   const setTrack = (code: string): void => {
     active = bank.filter((question) => question.examCode === code).slice(0, 3);
     index = 0;
+    const examName = code === "NET" ? "NUST NET" : code;
+    if (ctaLink) {
+      ctaLink.href = "/study-preview.html?exam=" + encodeURIComponent(code);
+      ctaLink.textContent = "Start " + examName + " practice";
+    }
     if (next) next.textContent = "Next question";
     if (active.length) render();
     else say("No sample questions are available for this track yet.");
@@ -275,6 +295,26 @@ if (homeCard) {
       return;
     }
     void checkAnswer(question, optionKey);
+  });
+  share?.addEventListener("click", async () => {
+    const question = active[index];
+    if (!question) return;
+    const text = question.prompt + " — practise this " + question.examCode + " question on Arthic: https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(question.examCode);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "Arthic " + question.examCode + " question", text });
+        say("Question shared.");
+        return;
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        say("Question copied. Paste it in your study group.");
+        return;
+      }
+    } catch {
+      // The reader closed the share sheet.
+    }
+    say(text);
   });
   track?.addEventListener("change", () => setTrack(track.value));
 
