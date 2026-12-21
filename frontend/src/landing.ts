@@ -5,6 +5,7 @@ import { initPageTransitions } from "./lib/page-transition";
 import { forwardSigninFromHome } from "./lib/student-session";
 import { initAccountLink } from "./lib/account-link";
 import { initKeyDates } from "./lib/key-dates";
+import { initFooterMotion } from "./lib/footer-motion";
 
 if (!forwardSigninFromHome()) {
 initNav();
@@ -13,6 +14,7 @@ initCustomSelects();
 initTelemetry();
 initAccountLink();
 initKeyDates();
+initFooterMotion();
 
 const challengeButtons = document.querySelectorAll<HTMLButtonElement>("[data-answer]");
 const challengeFeedback = document.querySelector<HTMLElement>("[data-challenge-feedback]");

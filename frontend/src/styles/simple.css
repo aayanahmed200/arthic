@@ -8395,3 +8395,303 @@ html body .study-feedback__urdu-text {
   font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
 }
 
+/* ==========================================================================
+   White single-line footer with an animated brand mark.
+   ========================================================================== */
+
+html body .site-footer {
+  background: #ffffff;
+  border-top: 2px solid var(--b-ink);
+  margin-top: 0;
+  padding: 18px 0 20px;
+  color: #3f3c38;
+}
+html body .site-footer .footer-inner {
+  padding: 0;
+}
+html body .ar-footer__bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  min-height: 44px;
+}
+html body .ar-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  color: var(--b-ink);
+  text-decoration: none;
+}
+html body .ar-footer__logo {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+html body .ar-footer__mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  transform-origin: 50% 85%;
+}
+html body .ar-footer__name {
+  color: var(--b-ink);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+html body .ar-footer__links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 13px;
+  min-width: 0;
+}
+html body .ar-footer__links a {
+  color: #3f3c38;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 4px 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+html body .ar-footer__links a:hover {
+  color: #a84012;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html body .ar-footer__note {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #4b4f54;
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Footer motion plays once when the footer scrolls into view. */
+@keyframes ar-footer-rock {
+  0% { transform: rotate(0deg) translateY(0); }
+  18% { transform: rotate(-12deg) translateY(-3px); }
+  38% { transform: rotate(9deg) translateY(-1px); }
+  58% { transform: rotate(-5deg); }
+  76% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+@keyframes ar-footer-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ar-footer-shine {
+  from { background-position: 140% 0; }
+  to { background-position: -140% 0; }
+}
+html body .site-footer.is-inview .ar-footer__mark {
+  animation: ar-footer-rock 900ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+html body .site-footer.is-inview .ar-footer__brand {
+  animation: ar-footer-rise 460ms ease both;
+}
+html body .site-footer.is-inview .ar-footer__links {
+  animation: ar-footer-rise 460ms 80ms ease both;
+}
+html body .site-footer.is-inview .ar-footer__note {
+  animation: ar-footer-rise 460ms 150ms ease both;
+}
+html body .ar-footer__brand:hover .ar-footer__mark,
+html body .ar-footer__brand:focus-visible .ar-footer__mark {
+  animation: ar-footer-rock 700ms cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@supports ((mask: url("/arthic-rock-a.svg")) or (-webkit-mask: url("/arthic-rock-a.svg"))) {
+  html body .ar-footer__logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.9) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 140% 0;
+    -webkit-mask: url("/arthic-rock-a.svg") center / contain no-repeat;
+    mask: url("/arthic-rock-a.svg") center / contain no-repeat;
+  }
+  html body .site-footer.is-inview .ar-footer__logo::after {
+    animation: ar-footer-shine 1400ms ease 250ms 1 both;
+  }
+}
+
+@media (max-width: 1359px) {
+  html body .ar-footer__bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+  }
+  html body .ar-footer__links {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  html body .ar-footer__note {
+    text-align: left;
+    white-space: normal;
+  }
+}
+@media (max-width: 760px) {
+  html body .site-footer {
+    padding: 20px 0 24px;
+  }
+  html body .ar-footer__bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  html body .ar-footer__links {
+    flex: none;
+    gap: 6px 16px;
+  }
+  html body .ar-footer__note {
+    text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .site-footer.is-inview .ar-footer__mark,
+  html body .site-footer.is-inview .ar-footer__brand,
+  html body .site-footer.is-inview .ar-footer__links,
+  html body .site-footer.is-inview .ar-footer__note,
+  html body .site-footer.is-inview .ar-footer__logo::after,
+  html body .ar-footer__brand:hover .ar-footer__mark,
+  html body .ar-footer__brand:focus-visible .ar-footer__mark {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Wide-page layout fixes: careers cards, waitlist and apply columns,
+   single pricing plan and full-width sample question cards.
+   ========================================================================== */
+
+@media (min-width: 761px) {
+  html body.career-page #main .careers-role {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
+    column-gap: 0;
+  }
+  html body.career-page #main .careers-role__index {
+    margin: 0 0 2px;
+    padding-top: 0;
+  }
+  html body.career-page #main .careers-role__content {
+    width: 100%;
+    max-width: none;
+    padding-bottom: 18px;
+  }
+  html body.career-page #main .careers-role__details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  html body.career-page #main .careers-role > .home-button {
+    margin-top: auto;
+    align-self: flex-start;
+    white-space: normal;
+  }
+}
+
+html body.waitlist-page #main#main .waitlist-layout,
+html body.apply-page #main#main .apply-layout {
+  width: min(900px, calc(100% - 72px));
+  max-width: 900px;
+  margin-left: max(36px, calc((100% - 1400px) / 2));
+  margin-right: auto;
+}
+@media (max-width: 760px) {
+  html body.waitlist-page #main#main .waitlist-layout,
+  html body.apply-page #main#main .apply-layout {
+    width: calc(100% - 32px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+html body.pricing-page #main#main .pricing-plan-grid.pricing-plan-grid--single {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+
+html body:is(.exam-landing-page, .sample-questions-page) #main#main .exam-sample-card {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ==========================================================================
+   Footer fit and hero alignment on waitlist, apply and pricing.
+   ========================================================================== */
+
+html body .ar-footer__links {
+  flex-shrink: 0;
+}
+
+html body:is(.waitlist-page, .apply-page) #main .content-hero {
+  text-align: left;
+}
+html body:is(.waitlist-page, .apply-page) #main .content-hero :is(h1, .content-hero__lede) {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html body.waitlist-page #main .content-hero .content-hero__lede {
+  max-width: 62ch;
+}
+html body.apply-page #main .apply-form__submit {
+  justify-content: flex-start;
+}
+html body.apply-page #main .apply-form__submit button {
+  margin-left: 0;
+}
+
+html body.pricing-page #main .pricing-plan-section > .content-hero__topline {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Practice page polish: centered topline, spaced review actions.
+   ========================================================================== */
+
+html body .study-intro .content-hero__topline {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+html body .study-complete__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+html body.study-preview-page #main .study-intro .content-hero__topline {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
