@@ -13,6 +13,10 @@ export interface V23Question {
   answerIndex: 0 | 1 | 2 | 3;
   explanation: string;
   takeaway: string;
+  /** Pilot: one reviewed note per wrong option, keyed by the exact option text. */
+  optionNotes?: Record<string, string>;
+  /** Pilot: Urdu meaning hint for a hard word in the question. */
+  urduHint?: { word: string; urdu: string };
 }
 
 /** Build one question and rotate the choices deterministically by its id. */

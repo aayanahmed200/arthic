@@ -32,6 +32,10 @@ export interface PrivateStudyQuestion {
   answer: string;
   explanation: string;
   takeaway: string;
+  /** Pilot: one reviewed note for each wrong option, keyed by answer letter. */
+  optionNotes?: Array<{ key: string; note: string }>;
+  /** Pilot: Urdu meaning hint for a hard word in the question. */
+  urduHint?: { word: string; urdu: string };
   sourceKind: "original-sample" | "licensed" | "public-domain" | "past-paper";
   difficulty?: "EASY" | "STANDARD" | "CHALLENGING";
   sourceNote?: string;
