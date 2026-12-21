@@ -17,9 +17,11 @@ export function initKeyDates(): void {
     if (Number.isNaN(target.getTime())) return;
 
     const days = Math.round((target.getTime() - todayStart) / 86400000);
-    if (days > 1) node.textContent = days + " days to go";
-    else if (days === 1) node.textContent = "Tomorrow";
-    else if (days === 0) node.textContent = "Today";
-    else node.textContent = "Date passed. Check for a new date.";
+    const label = node.dataset.countdownLabel;
+    let text = "Date passed. Check for a new date.";
+    if (days > 1) text = days + " days to go";
+    else if (days === 1) text = "Tomorrow";
+    else if (days === 0) text = "Today";
+    node.textContent = label && days >= 0 ? label + ": " + text : text;
   });
 }
