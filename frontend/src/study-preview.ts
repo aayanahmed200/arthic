@@ -1415,8 +1415,9 @@ function updateAvailableCount(): void {
         completeHeading!.textContent = isFull ? "Full mock complete." : isMock ? "Mock complete." : "Readiness check complete.";
         completeLede!.textContent = "You scored " + counts.correct + " out of " + counts.total +
           " (" + scorePercent + "%)." +
-          (isCheck ? " Here is a rough readiness level for each subject." : "") +
+          (isCheck ? " Here is an estimated score band for each subject." : "") +
           (isFull && pattern ? " This paper followed the " + pattern.paperName + " pattern (" + pattern.totalQuestions + " questions in " + pattern.durationMinutes + " minutes)." : "") +
+          " Arthic scores +1 for a correct answer and 0 for a wrong answer; a blank scores 0." +
           " Select any question to review its answer and explanation.";
         stats = [
           ["Score", counts.correct + " / " + counts.total],

@@ -93,6 +93,16 @@ document.querySelector<HTMLButtonElement>("[data-share-plan]")?.addEventListener
   }
 });
 
+document.querySelector<HTMLButtonElement>("[data-email-plan]")?.addEventListener("click", () => {
+  const url = window.location.origin + "/plan.html?exam=" + encodeURIComponent(selectedPlanCode);
+  const examName = selectedPlanCode === "NET" ? "NUST NET" : selectedPlanCode;
+  const subject = "My " + examName + " study plan on Arthic";
+  const body = "My " + examName + " one-week study plan:\n\n" + url +
+    "\n\nEach day shows a topic and a 10-question set. Mark the day done when you finish.";
+  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  showShareStatus("Your email app opens with the plan. Enter your own address to send it.");
+});
+
 function selectPlan(code: string, focus = false): void {
   selectedPlanCode = code;
   tabs.forEach((tab) => {

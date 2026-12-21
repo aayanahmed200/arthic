@@ -46,5 +46,37 @@
       "source": "/admin/",
       "destination": "/api/admin/page"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/lcat-practice",
+      "destination": "/lcat.html",
+      "permanent": true
+    },
+    {
+      "source": "/nust-net-practice",
+      "destination": "/net.html",
+      "permanent": true
+    },
+    {
+      "source": "/css-mpt-practice",
+      "destination": "/css.html",
+      "permanent": true
+    },
+    {
+      "source": "/mdcat-practice",
+      "destination": "/mdcat.html",
+      "permanent": true
+    },
+    {
+      "source": "/net-practice",
+      "destination": "/net.html",
+      "permanent": true
+    },
+    {
+      "source": "/css-practice",
+      "destination": "/css.html",
+      "permanent": true
+    }
   ]
 }
