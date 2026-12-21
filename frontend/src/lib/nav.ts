@@ -42,20 +42,11 @@ function normalizePath(pathname: string): string {
 
 function initScrollState(header: HTMLElement | null): void {
   if (!header) return;
-  let lastY = window.scrollY;
-
-  // The masthead hides as soon as the page moves down and comes back on any
-  // move up, so a reader keeps the whole width for the content.
+  // The masthead stays in place; it only gains a soft shadow once the page moves.
   const update = () => {
     const y = window.scrollY;
-    const goingDown = y > lastY;
-    const goingUp = y < lastY;
-
+    header.classList.remove("is-hidden");
     header.classList.toggle("is-scrolled", y > 8);
-    if (goingDown && y > 8) header.classList.add("is-hidden");
-    else if (goingUp || y <= 8) header.classList.remove("is-hidden");
-
-    lastY = y;
   };
 
   update();
@@ -104,7 +95,7 @@ function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | n
       if (!panel.classList.contains("is-open")) panel.hidden = true;
     };
     if (instant) finish();
-    else closeTimer = window.setTimeout(finish, 300);
+    else closeTimer = window.setTimeout(finish, 340);
     if (restoreFocus) toggle.focus();
   };
 
