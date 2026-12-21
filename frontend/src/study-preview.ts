@@ -227,9 +227,9 @@ if (root) {
   const feedback = root.querySelector<HTMLElement>("[data-question-feedback]");
   const feedbackTitle = root.querySelector<HTMLElement>("[data-feedback-title]");
   const feedbackAnswer = root.querySelector<HTMLElement>("[data-feedback-answer]");
-  const feedbackIcon = root.querySelector<HTMLElement>("[data-feedback-icon]");
-  const feedbackPoints = root.querySelector<HTMLUListElement>("[data-feedback-points]");
-  const takeaway = root.querySelector<HTMLElement>("[data-feedback-takeaway]");
+  const feedbackPoints = root.querySelector<HTMLElement>("[data-feedback-points]");
+  const feedbackNotes = root.querySelector<HTMLDetailsElement>("[data-feedback-notes]");
+  const feedbackNotesList = root.querySelector<HTMLUListElement>("[data-feedback-notes-list]");
   const feedbackUrdu = root.querySelector<HTMLElement>("[data-feedback-urdu]");
   const feedbackUrduWord = root.querySelector<HTMLElement>("[data-feedback-urdu-word]");
   const feedbackUrduText = root.querySelector<HTMLElement>("[data-feedback-urdu-text]");
@@ -297,7 +297,7 @@ if (root) {
   const requiredElements = [
     questionScreen, completeScreen, number, topic, prompt, instruction, studySession,
     boardLoading, boardLoadingLabel, optionList, feedback, feedbackTitle, feedbackAnswer,
-    feedbackPoints, takeaway, quizForm, setupPanel, workspace, changeQuizButton, examSelect, difficultySelect, quizStatus, startButton,
+    feedbackPoints, quizForm, setupPanel, workspace, changeQuizButton, examSelect, difficultySelect, quizStatus, startButton,
     subjectFilter, progressTrack, progressFill, progressLabel,
     previousButton, nextButton, finishButton,
     completeHeading, completeLede, completeStats, reviewList, modeSelect, typeSelect,
@@ -835,7 +835,7 @@ function updateAvailableCount(): void {
             ? "Question bank unavailable"
             : offlineMode
               ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
-              : activeExam ? count + " matching questions available" : "Choose a board to begin";
+              : activeExam ? count + (count === 1 ? " matching question available" : " matching questions available") : "Choose a board to begin";
         questionTotal!.textContent = (sessionType === "READINESS" ? READINESS_LENGTH : QUIZ_LENGTH) + " questions";
       }
       if (!quizStarted) {
@@ -895,7 +895,7 @@ function updateAvailableCount(): void {
             : "Choose an exam board to try the offline sample questions.", "info");
         } else {
           setQuizStatus(activeExam
-            ? count + " questions match these settings. A practice session contains up to 10 questions."
+            ? (count === 1 ? "1 question matches these settings." : count + " questions match these settings.") + " A practice session contains up to 10 questions."
             : "Choose an exam board to see matching questions.");
         }
       }
@@ -925,20 +925,24 @@ function updateAvailableCount(): void {
       progressLabel!.textContent = counts.total
         ? counts.answered + " of " + counts.total + " answered"
         : "Progress appears when your quiz starts";
-      questionTotal!.textContent = displayTotal + " questions";
+      questionTotal!.textContent = displayTotal === 1 ? "1 question" : displayTotal + " questions";
     }
 
     function renderReviewExtras(notes: StudyOptionNote[] | undefined, urduHint: StudyUrduHint | undefined): void {
-      if (notes && notes.length) {
-        const heading = document.createElement("li");
-        heading.className = "study-feedback__subhead";
-        heading.textContent = "Why the other options are wrong";
-        feedbackPoints!.append(heading);
-        notes.forEach((entry) => {
-          const item = document.createElement("li");
-          item.textContent = entry.key + " — " + entry.note;
-          feedbackPoints!.append(item);
-        });
+      if (feedbackNotes && feedbackNotesList) {
+        const hasNotes = Boolean(notes && notes.length);
+        feedbackNotes.hidden = !hasNotes;
+        feedbackNotes.open = false;
+        feedbackNotesList.replaceChildren();
+        if (hasNotes) {
+          notes!.forEach((entry) => {
+            const item = document.createElement("li");
+            const key = document.createElement("strong");
+            key.textContent = entry.key;
+            item.append(key, " — " + entry.note);
+            feedbackNotesList.append(item);
+          });
+        }
       }
       if (feedbackUrdu && feedbackUrduWord && feedbackUrduText) {
         const hasHint = Boolean(urduHint && urduHint.word && urduHint.urdu);
@@ -948,21 +952,16 @@ function updateAvailableCount(): void {
       }
     }
 
+    function explanationText(explanation: string | undefined): string {
+      return (explanation ?? "").split(/\n+/).map((part) => part.trim()).filter(Boolean).join(" ");
+    }
+
     function renderExplanation(answer: StudyAnswer): void {
       feedback!.dataset.result = answer.isCorrect ? "correct" : "incorrect";
-      feedbackTitle!.textContent = answer.isCorrect ? "Correct answer" : "Common trap";
-      feedbackAnswer!.textContent = answer.isCorrect
-        ? "You chose " + answer.selected + " — that is correct."
-        : "You chose " + answer.selected + ". The correct answer is " + answer.correct + ".";
-      if (feedbackIcon) feedbackIcon.textContent = answer.isCorrect ? "✓" : "×";
-      feedbackPoints!.replaceChildren();
-      answer.explanation.split(/\n+/).map((part) => part.trim()).filter(Boolean).forEach((part) => {
-        const item = document.createElement("li");
-        item.textContent = part;
-        feedbackPoints!.append(item);
-      });
+      feedbackTitle!.textContent = answer.isCorrect ? "Correct" : "Incorrect";
+      feedbackAnswer!.textContent = "Answer: " + answer.correct;
+      feedbackPoints!.textContent = explanationText(answer.explanation);
       renderReviewExtras(answer.optionNotes, answer.urduHint);
-      takeaway!.textContent = answer.takeaway;
       feedback!.hidden = false;
     }
 
@@ -1057,16 +1056,9 @@ function updateAvailableCount(): void {
       const key = keyFor(question);
       feedback!.dataset.result = "incorrect";
       feedbackTitle!.textContent = "Not answered";
-      feedbackAnswer!.textContent = "The correct answer is " + correctKey + ".";
-      if (feedbackIcon) feedbackIcon.textContent = "–";
-      feedbackPoints!.replaceChildren();
-      (key?.explanation ?? "").split(/\n+/).map((part) => part.trim()).filter(Boolean).forEach((part) => {
-        const item = document.createElement("li");
-        item.textContent = part;
-        feedbackPoints!.append(item);
-      });
+      feedbackAnswer!.textContent = "Answer: " + correctKey;
+      feedbackPoints!.textContent = explanationText(key?.explanation);
       renderReviewExtras(key?.optionNotes, key?.urduHint);
-      takeaway!.textContent = key?.takeaway ?? "";
       feedback!.hidden = false;
     }
 
@@ -1274,11 +1266,10 @@ function updateAvailableCount(): void {
       isSubmitting = true;
       pendingOptionKey = optionKey;
       feedback!.dataset.result = "pending";
-      feedbackTitle!.textContent = "Checking your answer…";
-      feedbackAnswer!.textContent = "Your selected option will be marked as soon as the check returns.";
-      if (feedbackIcon) feedbackIcon.textContent = "…";
-      feedbackPoints!.replaceChildren();
-      takeaway!.textContent = "";
+      feedbackTitle!.textContent = "Checking…";
+      feedbackAnswer!.textContent = "";
+      feedbackPoints!.textContent = "";
+      if (feedbackNotes) feedbackNotes.hidden = true;
       if (feedbackUrdu) feedbackUrdu.hidden = true;
       feedback!.hidden = false;
       renderOptions(question);
@@ -1321,14 +1312,10 @@ function updateAvailableCount(): void {
         isSubmitting = false;
         pendingOptionKey = null;
         feedback!.dataset.result = "error";
-        feedbackTitle!.textContent = "We couldn't check that answer.";
-        feedbackAnswer!.textContent = "No result was recorded. Try selecting an option again.";
-        if (feedbackIcon) feedbackIcon.textContent = "!";
-        feedbackPoints!.replaceChildren();
-        const item = document.createElement("li");
-        item.textContent = "Your answer has not been recorded. Choose an option again to retry.";
-        feedbackPoints!.append(item);
-        takeaway!.textContent = "";
+        feedbackTitle!.textContent = "Not checked";
+        feedbackAnswer!.textContent = "";
+        feedbackPoints!.textContent = "Could not check this answer. Choose an option again.";
+        if (feedbackNotes) feedbackNotes.hidden = true;
         if (feedbackUrdu) feedbackUrdu.hidden = true;
         feedback!.hidden = false;
         renderOptions(questions[questionIndex]);

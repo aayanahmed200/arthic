@@ -64,8 +64,8 @@ if (homeCard) {
   const next = homeCard.querySelector<HTMLButtonElement>("[data-home-next]");
   const feedback = homeCard.querySelector<HTMLElement>("[data-home-feedback]");
   const feedbackTitle = homeCard.querySelector<HTMLElement>("[data-home-feedback-title]");
-  const feedbackList = homeCard.querySelector<HTMLUListElement>("[data-home-feedback-points]");
-  const takeaway = homeCard.querySelector<HTMLElement>("[data-home-takeaway]");
+  const feedbackPoints = homeCard.querySelector<HTMLElement>("[data-home-feedback-points]");
+  const feedbackAnswer = homeCard.querySelector<HTMLElement>("[data-home-feedback-answer]");
   const status = homeCard.querySelector<HTMLElement>("[data-home-status]");
   const progressBar = homeCard.querySelector<HTMLElement>("[data-home-progress]");
   const difficultyTag = homeCard.querySelector<HTMLElement>("[data-home-difficulty]");
@@ -110,12 +110,12 @@ if (homeCard) {
   };
 
   const resetFeedback = (): void => {
-    if (!feedback || !feedbackTitle || !feedbackList || !takeaway) return;
+    if (!feedback || !feedbackTitle || !feedbackPoints || !feedbackAnswer) return;
     feedback.hidden = true;
     feedback.removeAttribute("data-result");
     feedbackTitle.textContent = "";
-    feedbackList.replaceChildren();
-    takeaway.textContent = "";
+    feedbackAnswer.textContent = "";
+    feedbackPoints.textContent = "";
   };
 
   const reveal = (result: {
@@ -124,23 +124,15 @@ if (homeCard) {
     explanation: string;
     takeaway: string;
   }): void => {
-    if (!feedback || !feedbackTitle || !feedbackList || !takeaway || !choices) return;
+    if (!feedback || !feedbackTitle || !feedbackAnswer || !feedbackPoints || !choices) return;
 
-    feedbackTitle.textContent = result.isCorrect
-      ? "That’s correct."
-      : "Common trap. Here’s how to spot it next time.";
-
-    result.explanation
+    feedbackTitle.textContent = result.isCorrect ? "Correct" : "Incorrect";
+    feedbackAnswer.textContent = "Answer: " + result.correctOption;
+    feedbackPoints.textContent = result.explanation
       .split(/\n+/)
       .map((line) => line.trim())
       .filter(Boolean)
-      .forEach((line) => {
-        const item = document.createElement("li");
-        item.textContent = line;
-        feedbackList.append(item);
-      });
-
-    takeaway.textContent = result.takeaway;
+      .join(" ");
     feedback.dataset.result = result.isCorrect ? "correct" : "incorrect";
     feedback.hidden = false;
 
@@ -153,7 +145,7 @@ if (homeCard) {
 
     answered = true;
     pending = false;
-    say(result.isCorrect ? "Correct answer." : "Common trap. Read why, then try another question.");
+    say("");
   };
 
   const checkAnswer = async (question: HomeQuestion, optionKey: string): Promise<void> => {
