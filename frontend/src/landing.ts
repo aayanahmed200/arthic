@@ -211,8 +211,7 @@ if (homeCard) {
     pending = false;
     prompt.textContent = question.prompt;
     topic.textContent = question.examCode + " / " + question.topic;
-    counter.textContent = String(index + 1).padStart(2, "0") + " / " +
-      String(active.length).padStart(2, "0");
+    counter.textContent = "Sample " + (index + 1) + " of " + active.length;
     instruction.textContent = question.instruction || "Choose one answer.";
     choices.replaceChildren();
 
