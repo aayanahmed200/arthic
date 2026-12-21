@@ -8825,3 +8825,147 @@ html body .home-sample-feedback__points {
 html body .study-feedback:not([data-result="correct"]):not([data-result="incorrect"]) .study-feedback__badge {
   background: #3f3c38;
 }
+
+/* ==========================================================================
+   Pricing page: one wide plan card, two-column FAQ, left-aligned section heads.
+   ========================================================================== */
+
+html body.pricing-page #main#main .pricing-plan-grid.pricing-plan-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+}
+html body.pricing-page #main .pricing-plan-section > .content-hero__topline {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 14px;
+  text-align: left;
+}
+html body.pricing-page #main .pricing-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-areas:
+    "title features"
+    "intro features"
+    "price features"
+    "status pay"
+    "status note";
+  column-gap: 56px;
+  row-gap: 10px;
+  align-items: start;
+  padding: 34px 36px 30px;
+  text-align: left;
+}
+html body.pricing-page #main .pricing-plan [hidden] {
+  display: none !important;
+}
+html body.pricing-page #main .pricing-plan > h2 {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.1;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__intro {
+  grid-area: intro;
+  max-width: 46ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 6px 0 2px;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__price > * {
+  display: inline;
+  margin: 0;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__price strong {
+  font-size: 40px;
+  line-height: 1;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__price .pricing-plan__term {
+  flex: 0 0 auto;
+  font-size: 14px;
+  white-space: normal;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__status:not([data-plan-pay-note]) {
+  grid-area: status;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+html body.pricing-page #main .pricing-plan > ul {
+  grid-area: features;
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html body.pricing-page #main .pricing-plan > .oneprep-button {
+  grid-area: pay;
+  justify-self: start;
+  align-self: end;
+  margin-top: 10px;
+}
+html body.pricing-page #main .pricing-plan > .pricing-plan__status[data-plan-pay-note] {
+  grid-area: note;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+html body.pricing-page #main .pricing-footnote {
+  max-width: 82ch;
+  margin: 14px 0 0;
+  text-align: left;
+}
+html body.pricing-page #main .pricing-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  html body.pricing-page #main#main .pricing-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 0 20px;
+  }
+  html body.pricing-page #main#main .pricing-intro__copy {
+    margin-bottom: 0;
+  }
+  html body.pricing-page #main#main .pricing-intro__aside {
+    max-width: none;
+    margin: 0;
+  }
+  html body.pricing-page #main .pricing-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 20px 20px;
+  }
+  html body.pricing-page #main .pricing-plan > h2,
+  html body.pricing-page #main .pricing-plan > .pricing-plan__intro,
+  html body.pricing-page #main .pricing-plan > .pricing-plan__price,
+  html body.pricing-page #main .pricing-plan > .pricing-plan__status:not([data-plan-pay-note]),
+  html body.pricing-page #main .pricing-plan > ul,
+  html body.pricing-page #main .pricing-plan > .oneprep-button,
+  html body.pricing-page #main .pricing-plan > .pricing-plan__status[data-plan-pay-note] {
+    grid-area: auto;
+  }
+  html body.pricing-page #main .pricing-plan > .oneprep-button {
+    margin-top: 8px;
+  }
+  html body.pricing-page #main .pricing-faq-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
