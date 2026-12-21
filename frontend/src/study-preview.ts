@@ -822,7 +822,7 @@ function updateAvailableCount(): void {
           setQuizStatus(activeExam
             ? count === 0
               ? emptyPoolMessage()
-              : "Readiness check: " + setSize + " mixed questions across subjects. A rough level per subject appears at the end."
+              : "Readiness check: " + setSize + " mixed questions across subjects. An estimated score band per subject appears at the end."
             : "Choose an exam board to start a readiness check.", "info");
         } else if (quizMode === "MISTAKES") {
           setQuizStatus(activeExam
@@ -883,7 +883,7 @@ function updateAvailableCount(): void {
 
     function renderExplanation(answer: StudyAnswer): void {
       feedback!.dataset.result = answer.isCorrect ? "correct" : "incorrect";
-      feedbackTitle!.textContent = answer.isCorrect ? "Correct answer" : "Not quite";
+      feedbackTitle!.textContent = answer.isCorrect ? "Correct answer" : "Common trap";
       feedbackAnswer!.textContent = answer.isCorrect
         ? "You chose " + answer.selected + " — that is correct."
         : "You chose " + answer.selected + ". The correct answer is " + answer.correct + ".";
@@ -1859,6 +1859,41 @@ function updateAvailableCount(): void {
       updateFinishLabel();
       renderQuestion(true);
     }));
+
+    // Desktop keys: A to D pick an option, Enter moves on.
+    window.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
+      if (setupPanel && !setupPanel.hidden) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      const letter = event.key.toUpperCase();
+      if (letter === "A" || letter === "B" || letter === "C" || letter === "D") {
+        const option = Array.from(root.querySelectorAll<HTMLButtonElement>(".study-option")).find((button) =>
+          !button.disabled && button.querySelector(".study-option__key")?.textContent?.trim().toUpperCase() === letter);
+        if (option) {
+          event.preventDefault();
+          option.click();
+        }
+        return;
+      }
+      if (event.key === "Enter" && !(target && target.matches("button, a"))) {
+        if (nextButton && nextButton.offsetParent !== null && !nextButton.disabled) {
+          event.preventDefault();
+          nextButton.click();
+        } else if (finishButton && finishButton.offsetParent !== null && !finishButton.disabled) {
+          event.preventDefault();
+          finishButton.click();
+        }
+      }
+    });
+
+    const sessionTools = root.querySelector<HTMLElement>(".study-session__tools");
+    if (sessionTools && !sessionTools.querySelector(".study-keyboard-hint")) {
+      const hint = document.createElement("span");
+      hint.className = "study-keyboard-hint";
+      hint.textContent = "Keys: A B C D to answer, Enter for next";
+      sessionTools.append(hint);
+    }
 
     root.querySelector<HTMLButtonElement>("[data-share-result]")?.addEventListener("click", () => {
       const counts = getCounts();

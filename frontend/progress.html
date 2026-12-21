@@ -113,6 +113,12 @@
       <button class="plan-tab" type="button" data-progress-tab="MDCAT" aria-pressed="false">MDCAT</button>
     </div>
     <div class="progress-panel" data-progress-panel aria-live="polite">
+      <div class="progress-backup">
+        <p>Keep a backup of your progress. Copy a code and paste it on another phone or laptop.</p>
+        <button class="home-button home-button--secondary" type="button" data-export-progress>Copy progress code</button>
+        <button class="home-button home-button--secondary" type="button" data-import-progress>Use a saved code</button>
+        <span class="plan-share__status" data-progress-backup-status role="status" aria-live="polite"></span>
+      </div>
       <div class="progress-summary" data-progress-summary></div>
       <section class="progress-block" aria-labelledby="progress-subject-title">
         <div class="progress-block__head">
@@ -136,7 +142,7 @@
         <div class="progress-list" data-progress-mocks></div>
       </section>
       <div class="progress-panel__foot">
-        <a class="home-button home-button--secondary" href="/study-preview.html?exam=LCAT" data-progress-practice>Open LCAT practice <span aria-hidden="true">↗</span></a>
+        <a class="home-button home-button--secondary" href="/study-preview.html?exam=LCAT" data-progress-practice>Open LCAT practice</a>
         <button class="home-button home-button--secondary" type="button" data-share-progress>Share summary</button>
         <span class="plan-share__status" data-share-progress-status role="status" aria-live="polite"></span>
       </div>
@@ -151,7 +157,7 @@
         <h2>Plan your next session.</h2>
         <p>Use today's tasks on the study plan page, or go back to practice to improve a weak topic.</p>
       </div>
-      <a class="home-button" href="/plan.html">Open the study plan <span aria-hidden="true">↗</span></a>
+      <a class="home-button" href="/plan.html">Open the study plan</a>
     </div>
   </section>
 </main>

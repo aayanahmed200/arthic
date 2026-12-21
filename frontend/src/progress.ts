@@ -1,5 +1,6 @@
 import { initCommon } from "./lib/common-init";
-import { HISTORY_STORAGE_KEY, loadHistory } from "./lib/local-history";
+import { HISTORY_STORAGE_KEY, loadHistory, normalizeHistory } from "./lib/local-history";
+import { PROGRESS_STORAGE_KEY, normalizeProgress } from "./lib/local-progress";
 import {
   buildProgressReport,
   formatDuration,
@@ -185,10 +186,10 @@ function render(): void {
   renderMocks(report);
   if (practiceLink) {
     practiceLink.href = "/study-preview.html?exam=" + selectedTrack;
-    practiceLink.replaceChildren("Open " + report.examName + " practice ");
+    practiceLink.replaceChildren("Start " + report.examName + " practice ");
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
+    arrow.textContent = "";
     practiceLink.append(arrow);
   }
 }
@@ -246,6 +247,60 @@ shareProgress?.addEventListener("click", async () => {
     // Fall through to the visible text.
   }
   say(text);
+});
+
+const exportButton = document.querySelector<HTMLButtonElement>("[data-export-progress]");
+const importButton = document.querySelector<HTMLButtonElement>("[data-import-progress]");
+const backupStatus = document.querySelector<HTMLElement>("[data-progress-backup-status]");
+const sayBackup = (message: string): void => {
+  if (backupStatus) backupStatus.textContent = message;
+};
+const readStorage = (key: string): string | null => {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+exportButton?.addEventListener("click", async () => {
+  const payload = JSON.stringify({
+    progress: readStorage(PROGRESS_STORAGE_KEY),
+    history: readStorage(HISTORY_STORAGE_KEY),
+  });
+  const code = "ARTHIC1." + btoa(unescape(encodeURIComponent(payload)));
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(code);
+      sayBackup("Progress code copied. Keep it safe.");
+      return;
+    }
+  } catch {
+    // Fall back to the visible box below.
+  }
+  window.prompt("Copy this progress code:", code);
+  sayBackup("Copy the code in the box, then keep it safe.");
+});
+
+importButton?.addEventListener("click", () => {
+  const code = window.prompt("Paste your progress code:");
+  if (!code) return;
+  try {
+    const clean = code.trim().replace(/^ARTHIC1\./, "");
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(clean)))) as { progress?: string | null; history?: string | null };
+    const nextProgress = parsed.progress ? normalizeProgress(JSON.parse(parsed.progress)) : null;
+    const nextHistory = parsed.history ? normalizeHistory(JSON.parse(parsed.history)) : null;
+    if (!nextProgress && !nextHistory) {
+      sayBackup("That code has no Arthic progress in it.");
+      return;
+    }
+    if (nextProgress) window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(nextProgress));
+    if (nextHistory) window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(nextHistory));
+    render();
+    sayBackup("Progress restored in this browser.");
+  } catch {
+    sayBackup("That code is not valid. Check that you copied all of it.");
+  }
 });
 
 window.addEventListener("pageshow", render);

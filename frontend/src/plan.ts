@@ -227,7 +227,7 @@ function renderTask(task: PlanTask, index: number): HTMLLIElement {
     link.append(action.label + " ");
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "↗";
+    arrow.textContent = "";
     link.append(arrow);
     actions.append(link);
   });
