@@ -8353,3 +8353,45 @@ html body .method-about__lede {
   html body .op-dates { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ==========================================================================
+   Review notes on the practice feedback: wrong-option notes and Urdu hint.
+   ========================================================================== */
+
+html body .study-feedback__subhead {
+  margin-top: 6px;
+  color: #111315;
+  font-weight: 700;
+}
+html body .study-feedback__takeaway strong {
+  margin-right: 6px;
+}
+html body .study-feedback__urdu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border: 1px solid #d9d4c8;
+  border-radius: 10px;
+  background: #fbf9f3;
+  color: #4b4f54;
+  font-size: 14px;
+}
+html body .study-feedback__urdu[hidden] {
+  display: none;
+}
+html body .study-feedback__urdu strong {
+  color: #111315;
+}
+html body .study-feedback__urdu-word {
+  color: #111315;
+  font-weight: 700;
+}
+html body .study-feedback__urdu-text {
+  color: #111315;
+  font-size: 18px;
+  line-height: 1.8;
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif;
+}
+

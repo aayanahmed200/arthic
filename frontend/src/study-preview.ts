@@ -27,12 +27,54 @@ import { OFFLINE_SAMPLES } from "./data/offline-samples";
 
 initCommon();
 
+interface StudyOptionNote {
+  key: string;
+  note: string;
+}
+
+interface StudyUrduHint {
+  word: string;
+  urdu: string;
+}
+
 interface StudyAnswer {
   selected: string;
   correct: string;
   isCorrect: boolean;
   explanation: string;
   takeaway: string;
+  optionNotes?: StudyOptionNote[];
+  urduHint?: StudyUrduHint;
+}
+
+function parseOptionNotes(value: unknown): StudyOptionNote[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const notes = value.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const raw = entry as Record<string, unknown>;
+    if (typeof raw.key !== "string" || typeof raw.note !== "string") return [];
+    const key = raw.key.trim();
+    const note = raw.note.trim();
+    return key && note ? [{ key, note }] : [];
+  });
+  return notes.length ? notes : undefined;
+}
+
+function parseUrduHint(value: unknown): StudyUrduHint | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const raw = value as Record<string, unknown>;
+  if (typeof raw.word !== "string" || typeof raw.urdu !== "string") return undefined;
+  const word = raw.word.trim();
+  const urdu = raw.urdu.trim();
+  return word && urdu ? { word, urdu } : undefined;
+}
+
+interface StudyKey {
+  answer: string;
+  explanation: string;
+  takeaway: string;
+  optionNotes?: StudyOptionNote[];
+  urduHint?: StudyUrduHint;
 }
 
 const SUBJECT_LABELS: Record<string, string> = {
@@ -53,7 +95,7 @@ let offlineMode = false;
 const OFFLINE_BY_ID = new Map(OFFLINE_SAMPLES.map((question) => [question.id, question]));
 // Keys for the questions already on the board, loaded in one request, so a tap
 // is marked at once instead of waiting on a round trip.
-const PREFETCHED = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+const PREFETCHED = new Map<string, StudyKey>();
 
 async function prefetchKeys(questionList: StudyQuestionPrompt[]): Promise<void> {
   const ids = questionList
@@ -79,6 +121,8 @@ async function prefetchKeys(questionList: StudyQuestionPrompt[]): Promise<void> 
         answer: key.answer,
         explanation: typeof key.explanation === "string" ? key.explanation : "",
         takeaway: typeof key.takeaway === "string" ? key.takeaway : "",
+        optionNotes: parseOptionNotes(key.optionNotes),
+        urduHint: parseUrduHint(key.urduHint),
       });
     }
   } catch {
@@ -186,6 +230,9 @@ if (root) {
   const feedbackIcon = root.querySelector<HTMLElement>("[data-feedback-icon]");
   const feedbackPoints = root.querySelector<HTMLUListElement>("[data-feedback-points]");
   const takeaway = root.querySelector<HTMLElement>("[data-feedback-takeaway]");
+  const feedbackUrdu = root.querySelector<HTMLElement>("[data-feedback-urdu]");
+  const feedbackUrduWord = root.querySelector<HTMLElement>("[data-feedback-urdu-word]");
+  const feedbackUrduText = root.querySelector<HTMLElement>("[data-feedback-urdu-text]");
   const quizForm = root.querySelector<HTMLFormElement>("[data-quiz-setup]");
   const setupPanel = root.querySelector<HTMLElement>("[data-quiz-setup-panel]");
   const workspace = root.querySelector<HTMLElement>("[data-quiz-workspace]");
@@ -881,6 +928,26 @@ function updateAvailableCount(): void {
       questionTotal!.textContent = displayTotal + " questions";
     }
 
+    function renderReviewExtras(notes: StudyOptionNote[] | undefined, urduHint: StudyUrduHint | undefined): void {
+      if (notes && notes.length) {
+        const heading = document.createElement("li");
+        heading.className = "study-feedback__subhead";
+        heading.textContent = "Why the other options are wrong";
+        feedbackPoints!.append(heading);
+        notes.forEach((entry) => {
+          const item = document.createElement("li");
+          item.textContent = entry.key + " — " + entry.note;
+          feedbackPoints!.append(item);
+        });
+      }
+      if (feedbackUrdu && feedbackUrduWord && feedbackUrduText) {
+        const hasHint = Boolean(urduHint && urduHint.word && urduHint.urdu);
+        feedbackUrdu.hidden = !hasHint;
+        feedbackUrduWord.textContent = hasHint ? urduHint!.word : "";
+        feedbackUrduText.textContent = hasHint ? urduHint!.urdu : "";
+      }
+    }
+
     function renderExplanation(answer: StudyAnswer): void {
       feedback!.dataset.result = answer.isCorrect ? "correct" : "incorrect";
       feedbackTitle!.textContent = answer.isCorrect ? "Correct answer" : "Common trap";
@@ -894,6 +961,7 @@ function updateAvailableCount(): void {
         item.textContent = part;
         feedbackPoints!.append(item);
       });
+      renderReviewExtras(answer.optionNotes, answer.urduHint);
       takeaway!.textContent = answer.takeaway;
       feedback!.hidden = false;
     }
@@ -997,6 +1065,7 @@ function updateAvailableCount(): void {
         item.textContent = part;
         feedbackPoints!.append(item);
       });
+      renderReviewExtras(key?.optionNotes, key?.urduHint);
       takeaway!.textContent = key?.takeaway ?? "";
       feedback!.hidden = false;
     }
@@ -1070,7 +1139,7 @@ function updateAvailableCount(): void {
      * The key that came with the question. It makes a tap instant: no spinner,
      * no round trip. Only a question without a key falls back to the checker.
      */
-    function keyFor(question: StudyQuestionPrompt) {
+    function keyFor(question: StudyQuestionPrompt): StudyKey | undefined {
       const offline = OFFLINE_BY_ID.get(question.id);
       if (offline) {
         return {
@@ -1117,6 +1186,7 @@ function updateAvailableCount(): void {
         const result = await response.json() as {
           questionId?: unknown; selectedOption?: unknown; correctOption?: unknown;
           isCorrect?: unknown; explanation?: unknown; takeaway?: unknown;
+          optionNotes?: unknown; urduHint?: unknown;
         };
         if (
           result.questionId !== question.id || result.selectedOption !== optionKey ||
@@ -1127,6 +1197,7 @@ function updateAvailableCount(): void {
         return {
           selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
           explanation: result.explanation, takeaway: result.takeaway,
+          optionNotes: parseOptionNotes(result.optionNotes), urduHint: parseUrduHint(result.urduHint),
         };
       } catch {
         return null;
@@ -1158,6 +1229,8 @@ function updateAvailableCount(): void {
               isCorrect: known.answer === optionKey,
               explanation: known.explanation,
               takeaway: known.takeaway,
+              optionNotes: known.optionNotes,
+              urduHint: known.urduHint,
             }
           : await checkOnServer(question, optionKey);
         if (!marked) continue;
@@ -1186,6 +1259,8 @@ function updateAvailableCount(): void {
           isCorrect,
           explanation: known.explanation,
           takeaway: known.takeaway,
+          optionNotes: known.optionNotes,
+          urduHint: known.urduHint,
         });
         recordSavedAttempt(question, isCorrect, elapsedQuestionMs());
         progress = recordAnswer(progress, question.id, question.examCode, isCorrect);
@@ -1204,6 +1279,7 @@ function updateAvailableCount(): void {
       if (feedbackIcon) feedbackIcon.textContent = "…";
       feedbackPoints!.replaceChildren();
       takeaway!.textContent = "";
+      if (feedbackUrdu) feedbackUrdu.hidden = true;
       feedback!.hidden = false;
       renderOptions(question);
       previousButton!.disabled = true;
@@ -1220,6 +1296,7 @@ function updateAvailableCount(): void {
         const result = await response.json() as {
           questionId?: unknown; selectedOption?: unknown; correctOption?: unknown;
           isCorrect?: unknown; explanation?: unknown; takeaway?: unknown;
+          optionNotes?: unknown; urduHint?: unknown;
         };
         if (
           result.questionId !== question.id || result.selectedOption !== optionKey ||
@@ -1231,6 +1308,7 @@ function updateAvailableCount(): void {
         answers.set(question.id, {
           selected: optionKey, correct: result.correctOption, isCorrect: result.isCorrect,
           explanation: result.explanation, takeaway: result.takeaway,
+          optionNotes: parseOptionNotes(result.optionNotes), urduHint: parseUrduHint(result.urduHint),
         });
         recordSavedAttempt(question, result.isCorrect, elapsedQuestionMs());
         progress = recordAnswer(progress, question.id, question.examCode, result.isCorrect);
@@ -1251,6 +1329,7 @@ function updateAvailableCount(): void {
         item.textContent = "Your answer has not been recorded. Choose an option again to retry.";
         feedbackPoints!.append(item);
         takeaway!.textContent = "";
+        if (feedbackUrdu) feedbackUrdu.hidden = true;
         feedback!.hidden = false;
         renderOptions(questions[questionIndex]);
         previousButton!.disabled = questionIndex === 0;

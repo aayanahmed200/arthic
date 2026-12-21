@@ -37,7 +37,13 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     )].slice(0, BATCH_MAX_IDS);
     if (!ids.length) return res.status(400).json({ error: "provide at least one question ID." });
 
-    const keys = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+    const keys = new Map<string, {
+      answer: string;
+      explanation: string;
+      takeaway: string;
+      optionNotes?: Array<{ key: string; note: string }>;
+      urduHint?: { word: string; urdu: string };
+    }>();
     if (process.env.POSTGRES_URL) {
       try {
         const { rows } = await sql`
@@ -61,6 +67,15 @@ async function handle(req: VercelRequest, res: VercelResponse) {
       if (keys.has(id)) continue;
       const sample = SAMPLE_QUESTIONS.find((item) => item.id === id);
       if (sample) keys.set(id, { answer: sample.answer, explanation: sample.explanation, takeaway: sample.takeaway });
+    }
+    // Pilot review notes live with the bundled bank. Attach them even when the
+    // published database row supplies the explanation, so the screen shows them.
+    for (const id of ids) {
+      const key = keys.get(id);
+      const reviewed = SAMPLE_QUESTIONS.find((item) => item.id === id);
+      if (!key || !reviewed) continue;
+      if (reviewed.optionNotes?.length) key.optionNotes = reviewed.optionNotes;
+      if (reviewed.urduHint) key.urduHint = reviewed.urduHint;
     }
     return res.status(200).json({
       answers: ids
@@ -133,6 +148,7 @@ async function handle(req: VercelRequest, res: VercelResponse) {
   }
 
   const isCorrect = selectedOption === question.answer;
+  const reviewed = SAMPLE_QUESTIONS.find((item) => item.id === question.id);
   return res.status(200).json({
     questionId: question.id,
     selectedOption,
@@ -140,6 +156,8 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     isCorrect,
     explanation: question.explanation,
     takeaway: question.takeaway,
+    ...(reviewed?.optionNotes?.length ? { optionNotes: reviewed.optionNotes } : {}),
+    ...(reviewed?.urduHint ? { urduHint: reviewed.urduHint } : {}),
   });
 }
 

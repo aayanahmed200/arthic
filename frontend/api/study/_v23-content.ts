@@ -13,6 +13,14 @@ export const V23_PRIVATE_QUESTIONS: PrivateStudyQuestion[] = V23_BANK.map((quest
   answer: "ABCD"[question.answerIndex],
   explanation: question.explanation,
   takeaway: question.takeaway,
+  ...(question.optionNotes
+    ? {
+        optionNotes: question.choices
+          .map((text, index) => ({ key: "ABCD"[index], note: question.optionNotes?.[text] ?? "" }))
+          .filter((entry) => entry.note.length > 0),
+      }
+    : {}),
+  ...(question.urduHint ? { urduHint: question.urduHint } : {}),
   sourceKind: "original-sample",
   sourceNote: "Original Arthic practice question; not taken from an official past paper.",
 }));
