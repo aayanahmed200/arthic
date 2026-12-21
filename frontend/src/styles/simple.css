@@ -8272,3 +8272,84 @@ html body .progress-backup p {
   line-height: 1.5;
 }
 
+/* ==========================================================================
+   Key exam date cards, founder note and email plan button.
+   ========================================================================== */
+
+html body .op-dates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+html body .op-date-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+html body .op-date-card--lcat { border-top: 8px solid #a61b3d; }
+html body .op-date-card--net { border-top: 8px solid #1d3f8f; }
+html body .op-date-card--css { border-top: 8px solid #0f5f56; }
+html body .op-date-card--mdcat { border-top: 8px solid #15734a; }
+html body .op-date-card__tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid #f0b8a4;
+  border-radius: 999px;
+  background: #fcebe4;
+  color: #8a3410;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+html body .op-date-card h3 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+html body .op-date-card p {
+  margin: 0;
+  color: #3f3c38;
+  font-size: 15px;
+  line-height: 1.55;
+}
+html body .op-date-card .op-date-card__rule {
+  color: #4b4f54;
+  font-size: 14px;
+}
+html body .op-date-card__count {
+  margin: 0;
+  color: #a84012;
+  font-size: 14px;
+  font-weight: 800;
+}
+html body .op-date-card__link {
+  margin-top: auto;
+  padding-top: 6px;
+  color: #a84012;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html body .op-date-card__link:hover { color: #7c2f0f; }
+
+html body .method-about__lede {
+  max-width: 62ch;
+  margin: 0 0 14px;
+  color: #3f3c38;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1040px) {
+  html body .op-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  html body .op-dates { grid-template-columns: minmax(0, 1fr); }
+}
+

@@ -4,6 +4,7 @@ import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 import { initPageTransitions } from "./lib/page-transition";
 import { forwardSigninFromHome } from "./lib/student-session";
 import { initAccountLink } from "./lib/account-link";
+import { initKeyDates } from "./lib/key-dates";
 
 if (!forwardSigninFromHome()) {
 initNav();
@@ -11,6 +12,7 @@ initPageTransitions();
 initCustomSelects();
 initTelemetry();
 initAccountLink();
+initKeyDates();
 
 const challengeButtons = document.querySelectorAll<HTMLButtonElement>("[data-answer]");
 const challengeFeedback = document.querySelector<HTMLElement>("[data-challenge-feedback]");

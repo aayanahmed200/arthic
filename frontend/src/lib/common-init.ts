@@ -14,6 +14,7 @@ import { initPageTransitions } from "./page-transition";
 import { startProgressSync } from "./progress-sync";
 import { forwardSigninFromHome } from "./student-session";
 import { initAccountLink } from "./account-link";
+import { initKeyDates } from "./key-dates";
 
 export function initCommon(): void {
   // The default mailer returns links to the site root. Send the token to the
@@ -32,4 +33,5 @@ export function initCommon(): void {
   initExamFinder();
   initCustomSelects();
   initAccountLink();
+  initKeyDates();
 }
