@@ -1,25 +1,69 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { RETIRED_NEAR_DUPLICATE_IDS, SAMPLE_QUESTIONS } from "./_sample-content.js";
+import type { PrivateStudyQuestion } from "./_sample-content.js";
+import { sql } from "../_db.js";
+import { guardApi } from "../_telemetry.js";
+import { classifyPracticeDifficulty } from "../../src/data/question-difficulty.js";
 
 const SUPPORTED_EXAMS = new Set(["LCAT", "NET", "CSS", "MDCAT"]);
-const DATA_VERSION = "arthic-original-four-track-v23-1460";
+const DATA_VERSION = "arthic-original-four-track-v24-10000";
+const SOURCE_NOTE = "Original Arthic practice question; not taken from an official past paper.";
 
 function normalizedSubjectCode(examCode: string, subjectCode: string): string {
   return examCode === "LCAT" && ["ENGLISH", "LOGIC", "ANALYTICAL"].includes(subjectCode)
     ? "VERBAL"
     : subjectCode;
 }
-import { sql } from "../_db.js";
-import { guardApi } from "../_telemetry.js";
-import { classifyPracticeDifficulty } from "../../src/data/question-difficulty.js";
 
-function toPublicQuestion(row: Record<string, unknown>) {
+interface PublicQuestion {
+  id: string;
+  examCode: string;
+  subjectCode: string;
+  topic: string;
+  prompt: string;
+  instruction: string;
+  options: Array<{ key: string; text: string }>;
+  sourceKind: string;
+  sourceNote: string;
+  difficulty: string;
+  examYear: number | null;
+  examMonth: number | null;
+  examSession: string | null;
+}
+
+let samplePublicCache: PublicQuestion[] | null = null;
+
+function publicFromSample(question: PrivateStudyQuestion): PublicQuestion {
+  return {
+    id: question.id,
+    examCode: question.examCode,
+    subjectCode: normalizedSubjectCode(question.examCode, question.subjectCode),
+    topic: question.topic,
+    prompt: question.prompt,
+    instruction: question.instruction,
+    options: question.options,
+    sourceKind: question.sourceKind,
+    sourceNote: question.sourceNote ?? SOURCE_NOTE,
+    difficulty: question.difficulty ?? classifyPracticeDifficulty(question),
+    examYear: question.examYear ?? null,
+    examMonth: question.examMonth ?? null,
+    examSession: question.examSession ?? null,
+  };
+}
+
+function allSamplePublic(): PublicQuestion[] {
+  if (!samplePublicCache) samplePublicCache = SAMPLE_QUESTIONS.map(publicFromSample);
+  return samplePublicCache;
+}
+
+function toPublishedQuestion(row: Record<string, unknown>): PublicQuestion | null {
   const rawOptions = typeof row.options === "string" ? JSON.parse(row.options) : row.options;
   if (!Array.isArray(rawOptions)) return null;
+  const examCode = String(row.exam_code);
   return {
     id: String(row.id),
-    examCode: String(row.exam_code),
-    subjectCode: normalizedSubjectCode(String(row.exam_code), String(row.subject_code)),
+    examCode,
+    subjectCode: normalizedSubjectCode(examCode, String(row.subject_code)),
     topic: String(row.topic),
     prompt: String(row.prompt),
     instruction: String(row.instruction || "Choose one answer."),
@@ -28,11 +72,11 @@ function toPublicQuestion(row: Record<string, unknown>) {
       return { key: String(option.key), text: String(option.text) };
     }),
     sourceKind: String(row.source_kind),
-    sourceNote: typeof row.source_note === "string" ? row.source_note : null,
+    sourceNote: typeof row.source_note === "string" ? row.source_note : SOURCE_NOTE,
     difficulty: ["EASY", "STANDARD", "CHALLENGING"].includes(String(row.difficulty))
       ? String(row.difficulty)
       : classifyPracticeDifficulty({
-          examCode: String(row.exam_code),
+          examCode,
           subjectCode: String(row.subject_code),
           topic: String(row.topic),
           prompt: String(row.prompt),
@@ -43,12 +87,10 @@ function toPublicQuestion(row: Record<string, unknown>) {
   };
 }
 
-async function handle(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== "GET") {
-    res.setHeader("Allow", "GET");
-    return res.status(405).json({ error: "method not allowed" });
-  }
-  res.setHeader("X-Content-Type-Options", "nosniff");
+async function mergedQuestions(examCode?: string): Promise<PublicQuestion[]> {
+  const base = allSamplePublic().filter((question) => !examCode || question.examCode === examCode);
+  const merged = new Map<string, PublicQuestion>();
+  base.forEach((question) => merged.set(question.id, question));
 
   if (process.env.POSTGRES_URL) {
     try {
@@ -61,69 +103,111 @@ async function handle(req: VercelRequest, res: VercelResponse) {
         ORDER BY exam_code, subject_code, topic, id
         LIMIT 900
       `;
-      const published = rows
-        .map((row) => toPublicQuestion(row as Record<string, unknown>))
-        .filter((question): question is NonNullable<ReturnType<typeof toPublicQuestion>> =>
+      rows
+        .map((row) => toPublishedQuestion(row as Record<string, unknown>))
+        .filter((question): question is PublicQuestion =>
           question !== null &&
           SUPPORTED_EXAMS.has(question.examCode) &&
-          !RETIRED_NEAR_DUPLICATE_IDS.has(question.id)
-        );
-      const merged = new Map<string, NonNullable<ReturnType<typeof toPublicQuestion>>>();
-      SAMPLE_QUESTIONS.forEach((question) => merged.set(question.id, {
-        id: question.id,
-        examCode: question.examCode,
-        subjectCode: normalizedSubjectCode(question.examCode, question.subjectCode),
-        topic: question.topic,
-        prompt: question.prompt,
-        instruction: question.instruction,
-        options: question.options,
-        sourceKind: question.sourceKind,
-        sourceNote: question.sourceNote ?? "Original Arthic practice question; not taken from an official past paper.",
-        difficulty: question.difficulty ?? classifyPracticeDifficulty(question),
-        examYear: question.examYear ?? null,
-        examMonth: question.examMonth ?? null,
-        examSession: question.examSession ?? null,
-      }));
-      published.forEach((question) => merged.set(question.id, question));
-      if (merged.size) {
-        res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
-        return res.status(200).json({
-          dataVersion: DATA_VERSION,
-          sourceKind: "mixed-original-and-curated",
-          isOfficialPastPaper: Array.from(merged.values()).some((question) =>
-            question.sourceKind === "past-paper" &&
-            Number.isInteger(question.examYear) &&
-            Number.isInteger(question.examMonth)
-          ),
-          questions: Array.from(merged.values()),
-        });
-      }
+          !RETIRED_NEAR_DUPLICATE_IDS.has(question.id) &&
+          (!examCode || question.examCode === examCode)
+        )
+        .forEach((question) => merged.set(question.id, question));
     } catch (error) {
       console.error("published question bank read failed", error);
     }
   }
+  return Array.from(merged.values());
+}
 
-  // Keep a clearly labelled demo feed available until questions are published.
-  res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
-  return res.status(200).json({
-    dataVersion: DATA_VERSION,
-    sourceKind: "original-sample",
-    isOfficialPastPaper: false,
-    questions: SAMPLE_QUESTIONS.map((question) => ({
+function sampleQuestions(perExam: number): PublicQuestion[] {
+  const out: PublicQuestion[] = [];
+  for (const examCode of ["LCAT", "NET", "CSS", "MDCAT"]) {
+    const pool = allSamplePublic().filter((question) => question.examCode === examCode);
+    for (let index = pool.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [pool[index], pool[swap]] = [pool[swap], pool[index]];
+    }
+    out.push(...pool.slice(0, Math.min(perExam, pool.length)));
+  }
+  return out;
+}
+
+function metaQuestions(examCode?: string): Array<{ id: string; examCode: string; subjectCode: string; topic: string }> {
+  return SAMPLE_QUESTIONS
+    .filter((question) => !examCode || question.examCode === examCode)
+    .map((question) => ({
       id: question.id,
       examCode: question.examCode,
       subjectCode: normalizedSubjectCode(question.examCode, question.subjectCode),
       topic: question.topic,
-      prompt: question.prompt,
-      instruction: question.instruction,
-      options: question.options,
-      sourceKind: question.sourceKind,
-      sourceNote: question.sourceNote ?? "Original Arthic practice question; not taken from an official past paper.",
-      difficulty: question.difficulty ?? classifyPracticeDifficulty(question),
-      examYear: question.examYear ?? null,
-      examMonth: question.examMonth ?? null,
-      examSession: question.examSession ?? null,
-    })),
+    }));
+}
+
+async function handle(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== "GET") {
+    res.setHeader("Allow", "GET");
+    return res.status(405).json({ error: "method not allowed" });
+  }
+  res.setHeader("X-Content-Type-Options", "nosniff");
+
+  const query = (req.query ?? {}) as Record<string, string | string[] | undefined>;
+  const single = (value: string | string[] | undefined): string =>
+    (Array.isArray(value) ? value[0] : value ?? "").trim();
+  const examCode = single(query.exam).toUpperCase();
+  if (examCode && !SUPPORTED_EXAMS.has(examCode)) {
+    return res.status(400).json({ error: "exam must be LCAT, NET, CSS or MDCAT." });
+  }
+  const rawSample = single(query.sample);
+  const sampleCount = rawSample === "" ? 0 : Number.parseInt(rawSample, 10);
+  const metaOnly = single(query.meta) === "1";
+  const total = SAMPLE_QUESTIONS.length;
+
+  if (metaOnly) {
+    res.setHeader("Cache-Control", "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400");
+    return res.status(200).json({
+      dataVersion: DATA_VERSION,
+      sourceKind: "original-sample",
+      isOfficialPastPaper: false,
+      totalQuestions: total,
+      questions: metaQuestions(examCode || undefined),
+    });
+  }
+
+  // No mode parameter: return a small rotating sample (old clients still get valid questions).
+  const effectiveSample = Number.isFinite(sampleCount) && sampleCount > 0 ? Math.min(sampleCount, 10) : (examCode ? 0 : 3);
+  if (effectiveSample > 0 && !examCode) {
+    res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
+    return res.status(200).json({
+      dataVersion: DATA_VERSION,
+      sourceKind: "original-sample",
+      isOfficialPastPaper: false,
+      totalQuestions: total,
+      questions: sampleQuestions(effectiveSample),
+    });
+  }
+
+  const questions = await mergedQuestions(examCode || undefined);
+  if (!questions.length) {
+    res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
+    return res.status(200).json({
+      dataVersion: DATA_VERSION,
+      sourceKind: "original-sample",
+      isOfficialPastPaper: false,
+      totalQuestions: total,
+      questions: [],
+    });
+  }
+  res.setHeader("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=300");
+  return res.status(200).json({
+    dataVersion: DATA_VERSION,
+    sourceKind: "original-sample",
+    isOfficialPastPaper: questions.some((question) =>
+      question.sourceKind === "past-paper" &&
+      Number.isInteger(question.examYear) &&
+      Number.isInteger(question.examMonth)
+    ),
+    totalQuestions: total,
+    questions,
   });
 }
 

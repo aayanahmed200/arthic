@@ -84,10 +84,14 @@ const SUBJECT_LABELS: Record<string, string> = {
   PAKISTAN: "Pakistan studies", ECONOMICS: "Economics", INTERNATIONAL: "International relations",
   URDU: "Urdu", ISLAMIC: "Islamic studies", CIVICS: "Civics & ethics",
   GENERAL_ABILITIES: "General abilities", GENERAL_KNOWLEDGE: "General knowledge",
+  ENVIRONMENT: "Environment", GEOGRAPHY: "Geography", DEVELOPMENT: "Development studies",
+  SCIENCE: "General science", GOVERNANCE: "Governance",
 };
 const EXAM_LABELS: Record<string, string> = { MDCAT: "MDCAT", LCAT: "LCAT", NET: "NUST NET", CSS: "CSS", ALL: "All tracks" };
 
 let QUESTION_FEED: StudyQuestionPrompt[] = [];
+let QUESTION_FEED_READY: Promise<void> = Promise.resolve();
+let BANK_TOTAL = 0;
 let questionFeedLoading = true;
 let questionFeedUnavailable = false;
 // True when the board is serving the bundled questions because the API failed.
@@ -166,51 +170,36 @@ function buildResultCard(input: { correct: number; total: number; exam: string }
   return canvas;
 }
 
-async function loadQuestionFeed(): Promise<void> {
-  try {
-    const response = await fetch("/api/study/questions", {
-      headers: { Accept: "application/json" },
-      credentials: "same-origin",
-    });
-    if (!response.ok) throw new Error("Question feed request failed with " + response.status);
-    const payload: unknown = await response.json();
-    if (!payload || typeof payload !== "object" || !("questions" in payload)) {
-      throw new Error("Question feed response was incomplete");
-    }
-    const incoming = (payload as { questions?: unknown }).questions;
-    if (!Array.isArray(incoming) || incoming.length === 0) {
-      throw new Error("Question feed was empty");
-    }
-    const valid = incoming.every((raw): raw is StudyQuestionPrompt => {
-      if (!raw || typeof raw !== "object") return false;
-      const q = raw as Partial<StudyQuestionPrompt>;
-      return typeof q.id === "string" &&
-        ["LCAT", "NET", "CSS", "MDCAT"].includes(String(q.examCode)) &&
-        typeof q.subjectCode === "string" && typeof q.topic === "string" &&
-        typeof q.prompt === "string" &&
-        ["EASY", "STANDARD", "CHALLENGING"].includes(String(q.difficulty)) &&
-        typeof q.sourceKind === "string" && typeof q.sourceNote === "string" &&
-        Array.isArray(q.options) && q.options.length === 4 &&
-        q.options.every((o) => o && typeof o.key === "string" && typeof o.text === "string");
-    });
-    if (!valid) throw new Error("Question feed contained invalid records");
-    QUESTION_FEED = incoming;
-  } catch {
-    track("client_error", { kind: "feed" });
-    // A network fault must not leave the board empty: fall back to the
-    // bundled sample set, which is checked in the browser.
-    if (OFFLINE_SAMPLES.length) {
-      QUESTION_FEED = OFFLINE_SAMPLES;
-      offlineMode = true;
-    } else {
-      questionFeedUnavailable = true;
-    }
-  } finally {
-    questionFeedLoading = false;
+async function loadQuestionFeed(examCode: string): Promise<{ questions: StudyQuestionPrompt[]; totalQuestions: number }> {
+  const response = await fetch("/api/study/questions?exam=" + encodeURIComponent(examCode), {
+    headers: { Accept: "application/json" },
+    credentials: "same-origin",
+  });
+  if (!response.ok) throw new Error("Question feed request failed with " + response.status);
+  const payload: unknown = await response.json();
+  if (!payload || typeof payload !== "object" || !("questions" in payload)) {
+    throw new Error("Question feed response was incomplete");
   }
+  const incoming = (payload as { questions?: unknown }).questions;
+  if (!Array.isArray(incoming) || incoming.length === 0) {
+    throw new Error("Question feed was empty");
+  }
+  const valid = incoming.every((raw): raw is StudyQuestionPrompt => {
+    if (!raw || typeof raw !== "object") return false;
+    const q = raw as Partial<StudyQuestionPrompt>;
+    return typeof q.id === "string" &&
+      ["LCAT", "NET", "CSS", "MDCAT"].includes(String(q.examCode)) &&
+      typeof q.subjectCode === "string" && typeof q.topic === "string" &&
+      typeof q.prompt === "string" &&
+      ["EASY", "STANDARD", "CHALLENGING"].includes(String(q.difficulty)) &&
+      typeof q.sourceKind === "string" && typeof q.sourceNote === "string" &&
+      Array.isArray(q.options) && q.options.length === 4 &&
+      q.options.every((o) => o && typeof o.key === "string" && typeof o.text === "string");
+  });
+  if (!valid) throw new Error("Question feed contained invalid records");
+  const totalQuestions = Number((payload as { totalQuestions?: unknown }).totalQuestions);
+  return { questions: incoming, totalQuestions: Number.isFinite(totalQuestions) ? totalQuestions : 0 };
 }
-
-const QUESTION_FEED_READY = loadQuestionFeed();
 
 const root = document.querySelector<HTMLElement>("[data-study-preview]");
 if (root) {
@@ -246,7 +235,7 @@ if (root) {
   const questionBankCount = root.querySelector<HTMLElement>("[data-question-bank-count]");
   const questionTotal = root.querySelector<HTMLElement>("[data-question-total]");
   const bankTotal = root.querySelector<HTMLElement>("[data-bank-total]");
-  const bankTotalDefault = bankTotal?.textContent?.trim() || "1,460";
+  const bankTotalDefault = bankTotal?.textContent?.trim() || "10,000";
   const subjectFilter = root.querySelector<HTMLSelectElement>("[data-subject-filter]");
   const progressTrack = root.querySelector<HTMLElement>("[data-session-progress-track]");
   const progressFill = root.querySelector<HTMLElement>("[data-session-progress-fill]");
@@ -351,6 +340,55 @@ if (root) {
     let pendingOptionKey: string | null = null;
     let questions: StudyQuestionPrompt[] = [];
     const answers = new Map<string, StudyAnswer>();
+    const FEED_CACHE = new Map<string, StudyQuestionPrompt[]>();
+    let feedSequence = 0;
+
+    function ensureActiveFeed(): Promise<void> {
+      const code = activeExam;
+      if (!code) {
+        QUESTION_FEED = [];
+        questionFeedLoading = false;
+        questionFeedUnavailable = false;
+        offlineMode = false;
+        return Promise.resolve();
+      }
+      const cached = FEED_CACHE.get(code);
+      if (cached) {
+        QUESTION_FEED = cached;
+        questionFeedLoading = false;
+        questionFeedUnavailable = false;
+        offlineMode = false;
+        return Promise.resolve();
+      }
+      const sequence = ++feedSequence;
+      QUESTION_FEED = [];
+      questionFeedLoading = true;
+      questionFeedUnavailable = false;
+      offlineMode = false;
+      QUESTION_FEED_READY = loadQuestionFeed(code)
+        .then((result) => {
+          if (sequence !== feedSequence || activeExam !== code) return;
+          FEED_CACHE.set(code, result.questions);
+          QUESTION_FEED = result.questions;
+          if (result.totalQuestions > 0) BANK_TOTAL = result.totalQuestions;
+        })
+        .catch(() => {
+          if (sequence !== feedSequence || activeExam !== code) return;
+          track("client_error", { kind: "feed" });
+          // A network fault must not leave the board empty: fall back to the
+          // bundled sample set, which is checked in the browser.
+          if (OFFLINE_SAMPLES.length) {
+            QUESTION_FEED = OFFLINE_SAMPLES;
+            offlineMode = true;
+          } else {
+            questionFeedUnavailable = true;
+          }
+        })
+        .finally(() => {
+          if (sequence === feedSequence && activeExam === code) questionFeedLoading = false;
+        });
+      return QUESTION_FEED_READY;
+    }
 
     function currentPattern(): ExamPattern | null {
       return (EXAM_CODES as readonly string[]).includes(activeExam)
@@ -899,7 +937,7 @@ function updateAvailableCount(): void {
             : "Choose an exam board to see matching questions.");
         }
       }
-      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedLoading ? "…" : questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : (BANK_TOTAL || Number(bankTotalDefault.replace(/[^0-9]/g, "")) || QUESTION_FEED.length).toLocaleString("en-US");
       startButton!.disabled = questionFeedLoading || questionFeedUnavailable ||
         !activeExam || (fullMock ? !fullMockReady : count === 0) || isPreparingQuiz || isSubmitting;
     }
@@ -1638,7 +1676,8 @@ function updateAvailableCount(): void {
       if (idleSource) {
         idleSource.textContent = questionFeedLoading ? "Loading the practice bank…" :
           questionFeedUnavailable ? "Practice bank temporarily unavailable" :
-            QUESTION_FEED.length + " original practice questions available";
+            !activeExam ? "Pick an exam to load its question bank" :
+              QUESTION_FEED.length + " original practice questions available";
       }
       optionList!.replaceChildren();
       feedback!.hidden = true;
@@ -1665,17 +1704,20 @@ function updateAvailableCount(): void {
         examSelect!.focus();
         return;
       }
+      isPreparingQuiz = true;
+      startButton!.disabled = true;
+      await ensureActiveFeed();
       activeSubject = subjectFilter!.value || "ALL";
       quizMode = toQuizMode(modeSelect!.value);
       sessionType = toSessionType(typeSelect!.value);
       const candidates = questionsForSetup();
       if (!candidates.length) {
-        setQuizStatus("No questions match those settings. Try a different subject or difficulty.", "error");
+        isPreparingQuiz = false;
+        updateAvailableCount();
+        setQuizStatus(offlineMode ? "The question bank could not be reached. Offline sample questions do not match these settings." : "No questions match those settings. Try a different subject or difficulty.", "error");
         return;
       }
 
-      isPreparingQuiz = true;
-      startButton!.disabled = true;
       boardLoadingLabel!.textContent = "Preparing " + (EXAM_LABELS[activeExam] ?? activeExam) + " quiz";
       boardLoading!.hidden = false;
       studySession!.setAttribute("aria-busy", "true");
@@ -1792,14 +1834,15 @@ function updateAvailableCount(): void {
     }
 
     function refreshBankCounts(): void {
-      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : QUESTION_FEED.length.toLocaleString("en-US");
+      if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : (BANK_TOTAL || Number(bankTotalDefault.replace(/[^0-9]/g, "")) || QUESTION_FEED.length).toLocaleString("en-US");
       updateAvailableCount();
       if (!quizStarted) {
         const bankLine = root!.querySelector<HTMLElement>("[data-question-source]");
         if (bankLine) {
           bankLine.textContent = questionFeedLoading ? "Loading the practice bank…" :
             questionFeedUnavailable ? "Practice bank temporarily unavailable" :
-              QUESTION_FEED.length + " original practice questions available";
+              !activeExam ? "Pick an exam to load its question bank" :
+                QUESTION_FEED.length + " original practice questions available";
         }
       }
     }
@@ -1808,10 +1851,16 @@ function updateAvailableCount(): void {
       activeExam = examSelect!.value;
       activeSubject = "ALL";
       subjectFilter!.value = "ALL";
+      QUESTION_FEED_READY = ensureActiveFeed();
       fillSubjectFilter();
       if (quizStarted) clearIdleQuestion();
       updateAvailableCount();
       updateProgressSummary();
+      void QUESTION_FEED_READY.then(() => {
+        fillSubjectFilter();
+        refreshBankCounts();
+        renderStudyLoop();
+      });
     });
     modeSelect!.addEventListener("change", () => {
       quizMode = toQuizMode(modeSelect!.value);
@@ -1987,6 +2036,7 @@ function updateAvailableCount(): void {
     setupPanel!.hidden = false;
     studySession!.hidden = true;
     workspace!.dataset.stage = "setup";
+    QUESTION_FEED_READY = ensureActiveFeed();
     fillSubjectFilter();
     clearIdleQuestion();
     sessionType = toSessionType(typeSelect!.value);

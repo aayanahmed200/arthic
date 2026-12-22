@@ -164,7 +164,7 @@ function parsePlanMeta(payload: unknown): Map<string, PlanQuestionMeta> | null {
 
 async function requestPlanQuestions(): Promise<void> {
   try {
-    const response = await fetch("/api/study/questions", {
+    const response = await fetch("/api/study/questions?meta=1", {
       headers: { Accept: "application/json" },
       credentials: "same-origin",
     });
