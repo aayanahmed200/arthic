@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <script>document.documentElement.setAttribute("data-theme", "light");</script>
 <title>Cookies and browser storage | Arthic</title>
-<meta name="description" content="What arthic.tech actually stores in your browser, in plain language — and it's less than you'd think." />
+<meta name="description" content="What Arthic stores in your browser and how to clear it." />
 <meta name="theme-color" content="#f7f6f2" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -22,18 +22,18 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Arthic" />
 <meta property="og:title" content="Cookies and browser storage | Arthic" />
-<meta property="og:description" content="What arthic.tech actually stores in your browser, in plain language — and it's less than you'd think." />
+<meta property="og:description" content="What Arthic stores in your browser and how to clear it." />
 <meta property="og:image" content="https://www.arthic.tech/og-image.png" />
 <meta property="og:url" content="https://www.arthic.tech/cookies.html" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Cookies and browser storage | Arthic" />
-<meta name="twitter:description" content="What arthic.tech actually stores in your browser, in plain language — and it's less than you'd think." />
+<meta name="twitter:description" content="What Arthic stores in your browser and how to clear it." />
 <meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
 </head>
 <body class="content-page legal-page">
 
 <div class="grain" aria-hidden="true"></div>
-<a class="skip-link" href="#main">skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="op-header" data-header data-nav>
   <div class="op-header__inner">
@@ -72,69 +72,58 @@
       <p class="eyebrow">Legal</p>
       <span class="entry__date">Last updated December 2026</span>
       <h1 class="entry__title">Cookies and browser storage.</h1>
-      <p class="entry__lede">What the Arthic exam-preparation site stores in your browser, what an optional student account keeps, and which external requests the site makes.</p>
+      <p class="entry__lede">What Arthic stores in your browser and how to clear it.</p>
     </header>
 
     <div class="entry__body" data-reveal data-reveal-delay="100">
-      <p>
-        Most cookie policies are long because most sites use a lot of cookies — analytics,
-        advertising, third-party trackers, session management across a dozen services. Arthic
-        doesn't do any of that today, so this page says exactly what's true and stops there
-        rather than padding it out to look more official.
-      </p>
-
       <div class="legal-tools"><button class="home-button home-button--secondary" type="button" data-legal-toggle>Open all sections</button></div>
 
       <details class="legal-fold">
-        <summary><h2>1. browser storage</h2></summary>
+        <summary><h2>1. cookies and local storage</h2></summary>
         <div class="legal-fold__body">
-          <p>Arthic sets no cookies. It stores a few things in your browser's local storage (localStorage):</p>
+          <p>Arthic sets no cookies. It stores a few items in localStorage so practice works without an account:</p>
           <ul>
-            <li><strong>Practice progress</strong> (key <code>arthic:practice-progress:v1</code>) — the questions you have answered, wrong answers, exam dates and spaced-review schedule. This lets practice, the plan page and exam pages remember your progress without an account. It stays on your device and is not sent to our servers unless you sign in.</li>
-            <li><strong>Practice history</strong> (key <code>arthic:practice-history:v1</code>) — accuracy by subject and topic, past mock scores and time per question for the progress page. It stays in this browser and is never sent to your account or our servers.</li>
-            <li><strong>Sign-in token</strong> (key <code>arthic.student.token</code>) — only when you choose to sign in. It keeps you signed in and lets the site sync your progress with your account. It is removed when you sign out or when it expires.</li>
+            <li><strong>Practice progress</strong> (<code>arthic:practice-progress:v1</code>): answered questions, wrong answers, exam dates and your review schedule. It stays on your device. It is sent to our servers only if you sign in.</li>
+            <li><strong>Practice history</strong> (<code>arthic:practice-history:v1</code>): accuracy by subject and topic, past mock scores and time per question. It stays in this browser and is never sent to your account or our servers.</li>
+            <li><strong>Saved session</strong> (<code>arthic:active-session:v1</code>): an unfinished practice set or mock, so you can resume after a reload. It is cleared when you finish the set, submit a mock or clear your progress.</li>
+            <li><strong>Plan checkmarks</strong> (<code>arthic.plan.done.v1</code>): which study-plan days you marked as done. Local only.</li>
+            <li><strong>Sign-in token</strong> (<code>arthic.student.token</code>): only when you sign in. It keeps you signed in and is removed when you sign out or when it expires.</li>
           </ul>
-          <p>If you sign in, your email address and a copy of your practice progress (answered question IDs, wrong answers, review schedule and exam dates) are stored on Arthic's servers so you can continue on another device. The separate practice history key stays local and is not synced. Practice works without an account; in that case your progress stays in this browser only. You can clear local progress and history on the practice page, clear them in your browser settings, or ask us to delete your account and synced progress at <a href="mailto:hello@arthic.tech" class="hover-underline">hello@arthic.tech</a>.</p>
+          <p>To clear this data, use Clear saved progress on the practice page or clear site data in your browser. You can also email <a href="mailto:hello@arthic.tech">hello@arthic.tech</a> to ask us to delete your account and synced progress.</p>
         </div>
       </details>
 
       <details class="legal-fold">
         <summary><h2>2. analytics and advertising</h2></summary>
         <div class="legal-fold__body">
-          <p>The site measures its own usage without cookies. A small beacon posts event names — page viewed, form started, form completed, practice question checked, server error — to /api/track, which counts them in Arthic's own database. It sets no cookie, writes nothing to localStorage, and keeps no identifier for the visitor or device, so there is nothing to accept or refuse. There are no advertising or retargeting pixels and no third-party trackers. Those counts are kept for 90 days. Student accounts are optional: signing in uses an emailed link and the sign-in token described in Section 1. Practice still works without an account, and signing in does not enable advertising or tracking.</p>
+          <p>Our analytics counts page views, form events, practice events and server errors without cookies or visitor IDs. Events go to /api/track and are stored in our own database for 90 days. There are no advertising pixels, no retargeting and no third-party trackers. Signing in does not change this.</p>
         </div>
       </details>
 
       <details class="legal-fold">
         <summary><h2>3. third-party requests</h2></summary>
         <div class="legal-fold__body">
-          <p>Arthic serves its typefaces from this site, so opening a page makes no font request to Google Fonts or any other third party. The browser talks only to this site; our servers use Supabase for database hosting and identity checks, and Resend to deliver sign-in emails. The <a href="/privacy.html" class="hover-underline">privacy policy</a> describes those services.</p>
+          <p>Fonts come from this site, so pages make no font requests to Google or other third parties. Your browser talks only to arthic.tech. Our servers use Supabase for the database and sign-in, and Resend to send sign-in emails. See the <a href="/privacy.html">privacy policy</a>.</p>
         </div>
       </details>
 
       <details class="legal-fold">
-        <summary><h2>4. the waitlist and job applications</h2></summary>
+        <summary><h2>4. updates list and job applications</h2></summary>
         <div class="legal-fold__body">
-          <p>
-        Submitting the waitlist form or a job application sends that information to Arthic's own
-        servers to act on it (see the <a href="/privacy.html" class="hover-underline">privacy
-        policy</a> for what happens to it there) — that's a direct request you make by submitting
-        a form, not a cookie or browser-storage mechanism, so it isn't covered by this page.
-      </p>
+          <p>Submitting the updates form or a job application sends those details to our servers. It is a direct request you make through a form, not a cookie. The <a href="/privacy.html">privacy policy</a> explains how we use it.</p>
         </div>
       </details>
 
       <details class="legal-fold">
         <summary><h2>5. questions</h2></summary>
         <div class="legal-fold__body">
-          <p>
-        If something on this page stops being accurate — because Arthic adds a feature that
-        changes any of this — we'll update it rather than leave a stale policy up. In the
-        meantime, if anything here is unclear, email
-        <a href="mailto:hello@arthic.tech" class="hover-underline">hello@arthic.tech</a>.
-      </p>
+          <p>If something on this page is unclear or out of date, email <a href="mailto:hello@arthic.tech">hello@arthic.tech</a>. We will update the page.</p>
         </div>
       </details>
+    </div>
+
+    <div class="entry__foot" data-reveal data-reveal-delay="180">
+      <a class="home-button home-button--secondary" href="/privacy.html">Privacy policy</a>
     </div>
   </article>
 </main>

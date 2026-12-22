@@ -187,23 +187,49 @@ const vocabFrames = [
   (w: string) => "Give the meaning of the word “" + w + "”.",
 ];
 
+const CLOSE_WORD_GROUPS: string[][] = [
+  ["evident", "obvious", "apparent", "lucid", "transparent"],
+  ["brief", "concise"],
+  ["thorough", "rigorous", "meticulous"],
+  ["essential", "vital", "crucial", "fundamental"],
+  ["reliable", "dependable"],
+  ["accurate", "precise"],
+  ["scarce", "insufficient"],
+  ["decline", "diminish", "deteriorate"],
+  ["complex", "sophisticated"],
+  ["chronic", "durable", "stable"],
+  ["preliminary", "initial"],
+  ["facilitate", "enable"],
+  ["compensate", "mitigate"],
+  ["sustain", "maintain", "preserve", "retain"],
+];
+
+function wordsAreClose(a: string, b: string): boolean {
+  return CLOSE_WORD_GROUPS.some((group) => group.includes(a) && group.includes(b));
+}
+
 export function vocabPool(): RawItem[] {
   const items: RawItem[] = [];
   for (let f = 0; f < vocabFrames.length; f += 1) {
     for (let i = 0; i < WORDS.length; i += 1) {
       const [word, meaning] = WORDS[i];
-      const wrong: [string, string, string] = [
-        WORDS[(i + 13) % WORDS.length][1],
-        WORDS[(i + 29) % WORDS.length][1],
-        WORDS[(i + 47) % WORDS.length][1],
-      ];
-      if (new Set([meaning, ...wrong]).size < 4) continue;
+      const wrong: string[] = [];
+      const taken = new Set([meaning]);
+      // Skip candidate meanings that are too close to the word or to each other.
+      for (const offset of [13, 29, 47, 7, 19, 37, 53, 59, 67, 73, 83, 97]) {
+        const [otherWord, otherMeaning] = WORDS[(i + offset) % WORDS.length];
+        if (taken.has(otherMeaning) || wordsAreClose(word, otherWord)) continue;
+        taken.add(otherMeaning);
+        wrong.push(otherMeaning);
+        if (wrong.length === 3) break;
+      }
+      if (wrong.length < 3) continue;
       items.push({
         topic: "Vocabulary in context",
         difficulty: "EASY",
         prompt: vocabFrames[f](word),
         correct: meaning,
-        wrong,
+        wrong: [wrong[0], wrong[1], wrong[2]],
         explanation: "“" + word[0].toUpperCase() + word.slice(1) + "” means " + meaning + ". The other choices describe different ideas.",
         takeaway: "Learn each word with a short meaning you can recall quickly.",
       });
@@ -338,7 +364,7 @@ export function grammarPool(): RawItem[] {
       make: (n, p) => "Each of the " + n + (p ? " " + p : "") + " ___ verified before submission.",
       correct: "was",
       wrong: ["were", "are", "have"],
-      explain: "“Each” is singular, so the past passive form “was checked” is correct.",
+      explain: "“Each” is singular, so the past passive form “was verified” is correct.",
       rule: "Keep the verb singular after “each of the …”.",
     },
     {
@@ -446,20 +472,20 @@ export function grammarPool(): RawItem[] {
     }
   }
   buckets.push(prepositions);
-  const connectors: Array<[string, string, string[]]> = [
-    ["The road was flooded; ___, the bus took a longer route.", "as a result", ["in contrast", "for instance", "similarly"]],
-    ["The proposal was rejected; ___, the team revised it.", "however", ["therefore", "for example", "meanwhile"]],
-    ["The room was small; ___, it was bright and clean.", "nevertheless", ["because", "so", "for instance"]],
-    ["The lecture was long; ___, several students took notes.", "meanwhile", ["however", "therefore", "for example"]],
-    ["Students must bring a card; ___, they cannot enter the hall.", "otherwise", ["moreover", "similarly", "for instance"]],
-    ["The test was easy; ___, most students finished early.", "consequently", ["however", "instead", "besides"]],
-    ["The first plan was costly; ___, the second was cheaper.", "in contrast", ["as a result", "for example", "therefore"]],
-    ["He worked late; ___, he missed the last bus.", "as a result", ["however", "for instance", "similarly"]],
-    ["The library opens early; ___, it closes at six.", "in addition", ["however", "because", "otherwise"]],
-    ["The sample was small; ___, the results are only a guide.", "therefore", ["for example", "similarly", "meanwhile"]],
+  const connectors: Array<[string, string, string[], string]> = [
+    ["The road was flooded; ___, the bus took a longer route.", "as a result", ["in contrast", "for instance", "similarly"], "The flooded road causes the longer route, so the link shows a result."],
+    ["The proposal was rejected; ___, the team revised it.", "however", ["therefore", "for example", "meanwhile"], "Rejecting the proposal contrasts with revising it, so the link shows contrast."],
+    ["The room was small; ___, it was bright and clean.", "nevertheless", ["because", "so", "for instance"], "The second clause contrasts with the first, so the link shows contrast."],
+    ["The lecture was long; ___, several students took notes.", "meanwhile", ["however", "therefore", "for example"], "The note-taking happened during the long lecture, so the link shows time."],
+    ["Students must bring a card; ___, they cannot enter the hall.", "otherwise", ["moreover", "similarly", "for instance"], "The card is a condition for entry, so the link shows what happens without it."],
+    ["The test was easy; ___, most students finished early.", "consequently", ["however", "instead", "besides"], "Finishing early is a result of the easy test, so the link shows a result."],
+    ["The first plan was costly; ___, the second was cheaper.", "in contrast", ["as a result", "for example", "therefore"], "The two plans are compared as opposites, so the link shows contrast."],
+    ["He worked late; ___, he missed the last bus.", "as a result", ["however", "for instance", "similarly"], "Missing the bus is a result of working late, so the link shows a result."],
+    ["The library opens early; ___, it closes at six.", "in addition", ["however", "because", "otherwise"], "The closing time adds a second fact, so the link adds information."],
+    ["The sample was small; ___, the results are only a guide.", "therefore", ["for example", "similarly", "meanwhile"], "The small sample is the reason for the caution, so the link shows a result."],
   ];
   const links: RawItem[] = [];
-  for (const [sentence, correct, wrong] of connectors) {
+  for (const [sentence, correct, wrong, reason] of connectors) {
     for (let v = 0; v < 6; v += 1) {
       const prefix = ["", "Read the sentence carefully: ", "Select the best connector: ", "Choose the correct link: ", "Pick the best word: ", "Complete the sentence: "][v];
       links.push({
@@ -468,7 +494,7 @@ export function grammarPool(): RawItem[] {
         prompt: prefix + "“" + sentence + "”",
         correct,
         wrong: [wrong[0], wrong[1], wrong[2]],
-        explanation: "The two clauses need the link “" + correct + "”. The other connectors point to a different relationship between the ideas.",
+        explanation: "The two clauses need the link “" + correct + "”. " + reason + " The other connectors do not fit this relationship.",
         takeaway: "Check whether two clauses agree, contrast or show a cause-and-effect link.",
       });
     }

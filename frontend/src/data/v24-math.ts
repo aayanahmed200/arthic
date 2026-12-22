@@ -89,7 +89,8 @@ function ratioGroup(exam: V24Exam): Group {
         const total = k * 10;
         const larger = (total / sum) * b;
         const prompt = wraps[exam].replace("{total}", fmt(total)).replace("{a}", String(a)).replace("{b}", String(b));
-        add(group, [prompt, "Rs " + fmt(larger), numeric(larger, total / sum, "Rs ", 0).wrong.map((v) => v.replace("Rs ", "Rs ")) as [string, string, string],
+        const ratioWrong = numeric(larger, total / sum, "", 0).wrong.map((v) => "Rs " + v) as [string, string, string];
+        add(group, [prompt, "Rs " + fmt(larger), ratioWrong,
           "Add the ratio parts: " + a + " + " + b + " = " + sum + ". One part is " + fmt(total) + " / " + sum +
             " = " + fmt(total / sum) + ". The larger share is " + b + " x " + fmt(total / sum) + " = Rs " + fmt(larger) + ".",
           "Add the ratio parts first, find one part, then multiply."]);
@@ -171,7 +172,8 @@ function discountGroup(exam: V24Exam): Group {
       if (!Number.isInteger(cut)) continue;
       const sale = p - cut;
       const prompt = wraps[exam].replace("{p}", fmt(p)).replace("{r}", String(r));
-      add(group, [prompt, "Rs " + fmt(sale), numeric(sale, Math.max(10, p / 25), "Rs ", 0).wrong,
+      const saleWrong = numeric(sale, Math.max(10, p / 25), "", 0).wrong.map((v) => "Rs " + v) as [string, string, string];
+      add(group, [prompt, "Rs " + fmt(sale), saleWrong,
         "The discount is " + r + "% of Rs " + fmt(p) + " = Rs " + fmt(cut) + ". Sale price = " + fmt(p) + " - " + fmt(cut) +
           " = Rs " + fmt(sale) + ".",
         "Subtract the discount from the original price."]);
@@ -211,6 +213,7 @@ function probabilityGroup(exam: V24Exam): Group {
     CSS: "An urn has {r} red, {b} blue and {y} yellow balls. One ball is taken at random. What is the probability that it is blue?",
     MDCAT: "A jar contains {r} red, {b} blue and {y} yellow beads. One bead is selected at random. What is the probability it is blue?",
   };
+  const itemNoun: Record<V24Exam, string> = { LCAT: "counters", NET: "tokens", CSS: "balls", MDCAT: "beads" };
   for (let r = 2; r <= 9; r += 1) {
     for (let b = 2; b <= 9; b += 1) {
       for (let y = 1; y <= 5; y += 1) {
@@ -221,9 +224,10 @@ function probabilityGroup(exam: V24Exam): Group {
         const wrong: [string, string, string] = [(r / gcd(r, total)) + "/" + (total / gcd(r, total)), ((b + 1) / total).toFixed(2), ((b - 1) / total).toFixed(2)];
         if (new Set([correct, ...wrong]).size < 4) continue;
         const prompt = wraps[exam].replace("{r}", String(r)).replace("{b}", String(b)).replace("{y}", String(y));
+        const frac = b + "/" + total;
         add(group, [prompt, correct, wrong,
-          "Total counters = " + r + " + " + b + " + " + y + " = " + total + ". Blue counters = " + b +
-            ", so probability = " + b + "/" + total + " = " + correct + ".",
+          "Total " + itemNoun[exam] + " = " + r + " + " + b + " + " + y + " = " + total + ". Blue " + itemNoun[exam] + " = " + b +
+            ", so probability = " + frac + (correct === frac ? "" : " = " + correct) + ".",
           "Probability is favourable outcomes divided by total outcomes."]);
         if (group.items.length >= 100) return group;
       }

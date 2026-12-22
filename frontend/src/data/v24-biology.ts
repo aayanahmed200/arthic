@@ -51,17 +51,17 @@ const TABLES: Record<string, Row[]> = {
     ["melatonin", "the regulation of the sleep-wake cycle"],
   ],
   vitamins: [
-    ["vitamin A", "night blindness when deficient"],
-    ["vitamin C", "scurvy when deficient"],
-    ["vitamin D", "rickets when deficient"],
-    ["vitamin K", "poor blood clotting when deficient"],
-    ["vitamin B1", "beriberi when deficient"],
-    ["vitamin B2", "cracked lips and sore tongue when deficient"],
-    ["vitamin B3", "pellagra when deficient"],
-    ["vitamin B6", "anaemia and nerve irritation when deficient"],
-    ["vitamin B9", "megaloblastic anaemia when deficient"],
-    ["vitamin B12", "pernicious anaemia when deficient"],
-    ["vitamin E", "increased oxidative damage when deficient"],
+    ["vitamin A", "its deficiency causes night blindness"],
+    ["vitamin C", "its deficiency causes scurvy"],
+    ["vitamin D", "its deficiency causes rickets"],
+    ["vitamin K", "its deficiency causes poor blood clotting"],
+    ["vitamin B1", "its deficiency causes beriberi"],
+    ["vitamin B2", "its deficiency causes cracked lips and a sore tongue"],
+    ["vitamin B3", "its deficiency causes pellagra"],
+    ["vitamin B6", "its deficiency causes anaemia and nerve irritation"],
+    ["vitamin B9", "its deficiency causes megaloblastic anaemia"],
+    ["vitamin B12", "its deficiency causes pernicious anaemia"],
+    ["vitamin E", "its deficiency increases oxidative damage"],
   ],
   diseases: [
     ["malaria", "caused by Plasmodium and spread by female Anopheles mosquitoes"],
@@ -145,7 +145,7 @@ const TABLES: Record<string, Row[]> = {
   ],
   classification: [
     ["Mammalia", "animals that have hair and feed their young with milk"],
-    ["Aves", "feathery egg-laying animals with wings"],
+    ["Aves", "animals with feathers, wings and beaks that lay eggs"],
     ["Reptilia", "scaly animals that usually lay eggs on land"],
     ["Amphibia", "animals with moist skin that live partly in water and partly on land"],
     ["Pisces", "fish that breathe with gills and live in water"],
@@ -197,25 +197,24 @@ function factGroup(exam: V24Exam, category: string, rows: Row[]): Group {
       "It is responsible for " + others[1][1] + ".",
       "It is responsible for " + others[2][1] + ".",
     ];
-    // Facts in the table are fragments without a leading verb phrase in every row,
-    // so standardise the statement as "It relates to ...".
-    const cleanFact = "It relates to " + fact + ".";
+    const cap = (text: string) => text[0].toUpperCase() + text.slice(1) + ".";
+    const cleanFact = cap(fact);
     const wrongClean: [string, string, string] = [
-      "It relates to " + others[0][1] + ".",
-      "It relates to " + others[1][1] + ".",
-      "It relates to " + others[2][1] + ".",
+      cap(others[0][1]),
+      cap(others[1][1]),
+      cap(others[2][1]),
     ];
     const askTerm = exam === "NET"
       ? "In biology, which term matches this description: " + fact + "?"
       : "Which structure, process or substance is best described as: " + fact + "?";
     const wrongTerms: [string, string, string] = [others[0][0], others[1][0], others[2][0]];
     group.items.push([askTerm, term, wrongTerms,
-      term[0].toUpperCase() + term.slice(1) + " is linked with " + fact + ".", "Match the key term to its exact biological role."]);
+      "The description matches " + term + ": " + fact + ".", "Match the key term to its exact biological role."]);
     const describe = exam === "NET"
       ? "In biology, which statement correctly describes " + term + "?"
       : "Which statement best describes the role or feature of " + term + "?";
     group.items.push([describe, cleanFact, wrongClean,
-      term[0].toUpperCase() + term.slice(1) + " is linked with " + fact + ".", "Learn the specific term linked with each function."]);
+      "The correct statement about " + term + " is: " + cleanFact, "Learn the specific term linked with each function."]);
     void wrongFacts;
   }
   return group;

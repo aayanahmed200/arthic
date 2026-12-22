@@ -93,6 +93,7 @@ async function checkBank() {
     fail("bank", "-", "tracks are unbalanced: " + tracks.map(([e, n]) => e + "=" + n).join(", "));
   }
   const perExam = tracks.length ? tracks[0][1] : 0;
+  const perExamPretty = perExam.toLocaleString("en-US");
 
   const ids = new Set();
   const stems = new Set();
@@ -139,9 +140,9 @@ async function checkBank() {
   // Copy that quotes the counts has to keep up with the bank.
   const pretty = total.toLocaleString("en-US");
   const copy = [
-    ["index.html", ["<h1>" + pretty + " questions"], ["<strong>" + pretty + "</strong>"], ["<strong>" + perExam + "</strong>"]],
-    ["method.html", ["<h2>" + pretty + " questions.</h2>"], [perExam + " for each exam"]],
-    ["study-preview.html", ["data-bank-total>" + pretty + "<"], [perExam + " questions in each exam track"]],
+    ["index.html", ["<h1>" + pretty + " questions"], ["<strong>" + pretty + "</strong>"], ["<strong>" + perExamPretty + "</strong>"]],
+    ["method.html", ["<h2>" + pretty + " questions.</h2>"], [perExamPretty + " for each exam"]],
+    ["study-preview.html", ["data-bank-total>" + pretty + "<"], [perExamPretty + " questions in each exam track"]],
   ];
   for (const [file, ...groups] of copy) {
     const html = await readFile(join(root, file), "utf8");
