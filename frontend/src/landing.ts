@@ -6,6 +6,7 @@ import { forwardSigninFromHome } from "./lib/student-session";
 import { initAccountLink } from "./lib/account-link";
 import { initKeyDates } from "./lib/key-dates";
 import { initFooterMotion } from "./lib/footer-motion";
+import { loadProgress, recordAnswer } from "./lib/local-progress";
 
 if (!forwardSigninFromHome()) {
 initNav();
@@ -148,6 +149,14 @@ if (homeCard) {
     say("");
   };
 
+  const saveHomeAnswer = (question: HomeQuestion, isCorrect: boolean): void => {
+    try {
+      recordAnswer(loadProgress(), question.id, question.examCode, isCorrect);
+    } catch {
+      // Local progress is a bonus on the home card; feedback still shows.
+    }
+  };
+
   const checkAnswer = async (question: HomeQuestion, optionKey: string): Promise<void> => {
     if (answered || pending) return;
     selected = optionKey;
@@ -155,7 +164,9 @@ if (homeCard) {
 
     const known = keyCache.get(question.id);
     if (known) {
-      trackEvent("practice_answer", { surface: "home", correct: known.answer === optionKey });
+      const isCorrect = known.answer === optionKey;
+      trackEvent("practice_answer", { surface: "home", correct: isCorrect });
+      saveHomeAnswer(question, isCorrect);
       reveal({
         isCorrect: known.answer === optionKey,
         correctOption: known.answer,
@@ -190,6 +201,7 @@ if (homeCard) {
       };
       if (!response.ok) throw new Error(result.error || "Answer checking is unavailable.");
       trackEvent("practice_answer", { surface: "home", correct: result.isCorrect });
+      saveHomeAnswer(question, result.isCorrect);
       reveal(result);
     } catch (error) {
       pending = false;
@@ -314,7 +326,7 @@ if (homeCard) {
   });
   track?.addEventListener("change", () => setTrack(track.value));
 
-  fetch("/api/study/questions", {
+  fetch("/api/study/questions?sample=3", {
     headers: { Accept: "application/json" },
     credentials: "same-origin",
   })

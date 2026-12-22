@@ -18,7 +18,7 @@ const originalError = console.error;
 // these tests is the answer logic, not the throttle.
 let visitor = 0;
 
-function mockRequest(method, body) {
+function mockRequest(method, body, query = {}) {
   visitor += 1;
   const res = {
     code: 200,
@@ -28,8 +28,8 @@ function mockRequest(method, body) {
     status(code) { this.code = code; return this; },
     json(value) { this.body = value; return this; },
   };
-  const ip = "198.51.100." + (1 + (visitor % 250));
-  return { req: { method, body, headers: { "x-forwarded-for": ip } }, res };
+  const ip = "198.51." + (1 + Math.floor(visitor / 250)) + "." + (1 + (visitor % 250));
+  return { req: { method, body, query, headers: { "x-forwarded-for": ip } }, res };
 }
 
 try {
@@ -44,8 +44,8 @@ try {
   const { V20_SAMPLE_QUESTIONS } = await server.ssrLoadModule("/src/data/v20-sample-questions.ts");
   // One place for the bank totals; scripts/audit.mjs re-checks these against
   // the shipped copy, so a stale number fails the build instead of hiding.
-  const EXPECTED_TOTAL = 1460;
-  const EXPECTED_PER_EXAM = 365;
+  const EXPECTED_TOTAL = 10000;
+  const EXPECTED_PER_EXAM = 2500;
   const { normalizeQuestionStem, classifyPracticeDifficulty } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
 
   const difficultyCases = [
@@ -63,9 +63,33 @@ try {
       "difficulty should fit task: " + question.prompt);
   }
 
-  const feed = mockRequest("GET");
-  await questionsHandler(feed.req, feed.res);
-  assert.equal(feed.res.code, 200);
+  const examCodes = ["LCAT", "NET", "CSS", "MDCAT"];
+  const feedQuestions = [];
+  for (const examCode of examCodes) {
+    const examFeed = mockRequest("GET", undefined, { exam: examCode });
+    await questionsHandler(examFeed.req, examFeed.res);
+    assert.equal(examFeed.res.code, 200);
+    assert.equal(examFeed.res.body.questions.length, EXPECTED_PER_EXAM, examCode);
+    assert.equal(examFeed.res.body.dataVersion, "arthic-original-four-track-v24-10000");
+    assert.equal(examFeed.res.body.isOfficialPastPaper, false);
+    assert.ok(examFeed.res.body.questions.every((item) => item.examCode === examCode), examCode + " feed must be scoped");
+    feedQuestions.push(...examFeed.res.body.questions);
+  }
+  const sampleFeed = mockRequest("GET", undefined, { sample: "3" });
+  await questionsHandler(sampleFeed.req, sampleFeed.res);
+  assert.equal(sampleFeed.res.code, 200);
+  assert.equal(sampleFeed.res.body.questions.length, 12);
+  for (const examCode of examCodes) {
+    assert.equal(sampleFeed.res.body.questions.filter((item) => item.examCode === examCode).length, 3, examCode + " sample count");
+  }
+  const metaFeed = mockRequest("GET", undefined, { meta: "1" });
+  await questionsHandler(metaFeed.req, metaFeed.res);
+  assert.equal(metaFeed.res.code, 200);
+  assert.equal(metaFeed.res.body.questions.length, EXPECTED_TOTAL);
+  assert.equal("options" in metaFeed.res.body.questions[0], false);
+  const badExam = mockRequest("GET", undefined, { exam: "ECAT" });
+  await questionsHandler(badExam.req, badExam.res);
+  assert.equal(badExam.res.code, 400);
   const survivingIds = new Set(SAMPLE_QUESTIONS.map((question) => question.id));
   const missingV18 = V18_SAMPLE_QUESTIONS.filter((question) => !survivingIds.has(question.id));
   const expectedDuplicateV18 = [
@@ -87,15 +111,9 @@ try {
       normalizeQuestionStem(question.prompt) === normalizeQuestionStem(omitted.prompt)
     ), omitted.id + " must be omitted only because the same stem already exists");
   }
-  assert.equal(feed.res.body.questions.length, EXPECTED_TOTAL);
-  assert.equal(feed.res.body.dataVersion, "arthic-original-four-track-v23-1460");
-  assert.equal(feed.res.body.isOfficialPastPaper, false);
-
-  const examCodes = ["LCAT", "NET", "CSS", "MDCAT"];
-  for (const examCode of examCodes) {
-    assert.equal(feed.res.body.questions.filter((item) => item.examCode === examCode).length, EXPECTED_PER_EXAM, examCode);
-  }
-  assert.deepEqual([...new Set(feed.res.body.questions.map((item) => item.examCode))].sort(), [...examCodes].sort());
+  assert.equal(feedQuestions.length, EXPECTED_TOTAL);
+  assert.equal(new Set(feedQuestions.map((item) => item.id)).size, EXPECTED_TOTAL, "public feed IDs must be unique");
+  assert.deepEqual([...new Set(feedQuestions.map((item) => item.examCode))].sort(), [...examCodes].sort());
 
   const expectedRetiredNearDuplicates = [
     "v11-lcat-001", "v11-lcat-009",
@@ -107,7 +125,7 @@ try {
   assert.deepEqual([...RETIRED_NEAR_DUPLICATE_IDS].sort(), expectedRetiredNearDuplicates.sort());
   for (const retiredId of RETIRED_NEAR_DUPLICATE_IDS) {
     assert.equal(survivingIds.has(retiredId), false, retiredId + " should have been retired");
-    assert.equal(feed.res.body.questions.some((question) => question.id === retiredId), false,
+    assert.equal(feedQuestions.some((question) => question.id === retiredId), false,
       retiredId + " must not appear in the public feed");
   }
 
@@ -183,15 +201,20 @@ try {
     assert.ok(check.res.body.takeaway, question.id);
   }
 
-  // Test server-side keys and explanations for every original question.
-  for (const question of SAMPLE_QUESTIONS) {
-    const check = mockRequest("POST", { questionId: question.id, selectedOption: question.answer });
+  // Test server-side keys and explanations for every original question in batches.
+  for (let start = 0; start < SAMPLE_QUESTIONS.length; start += 20) {
+    const chunk = SAMPLE_QUESTIONS.slice(start, start + 20);
+    const check = mockRequest("POST", { ids: chunk.map((question) => question.id) });
     await checkHandler(check.req, check.res);
-    assert.equal(check.res.code, 200, question.id);
-    assert.equal(check.res.body.isCorrect, true, question.id);
-    assert.equal(check.res.body.correctOption, question.answer, question.id);
-    assert.ok(check.res.body.explanation, question.id);
-    assert.ok(check.res.body.takeaway, question.id);
+    assert.equal(check.res.code, 200, "batch " + start);
+    const answers = new Map(check.res.body.answers.map((entry) => [entry.id, entry]));
+    for (const question of chunk) {
+      const entry = answers.get(question.id);
+      assert.ok(entry, question.id + " missing from key batch");
+      assert.equal(entry.answer, question.answer, question.id);
+      assert.ok(entry.explanation, question.id);
+      assert.ok(entry.takeaway, question.id);
+    }
   }
 
   const representative = SAMPLE_QUESTIONS.find((question) => question.id === "v18-lcat-006");
@@ -205,7 +228,7 @@ try {
   assert.equal(incorrect.res.body.correctOption, representative.answer);
   assert.equal(incorrect.res.headers["Cache-Control"], "no-store");
 
-  for (const question of feed.res.body.questions) {
+  for (const question of feedQuestions) {
     assert.ok(["EASY", "STANDARD", "CHALLENGING"].includes(question.difficulty), question.id + " public difficulty missing");
     assert.ok(typeof question.sourceNote === "string" && question.sourceNote.trim(), question.id + " public provenance missing");
     assert.equal(question.sourceKind, "original-sample", question.id + " should be labelled as original Arthic practice");
@@ -255,8 +278,9 @@ try {
 
   console.log("Difficulty distribution:", JSON.stringify(difficultyDistribution));
   console.log("Study question API tests passed (" + EXPECTED_TOTAL + " unique questions; " + EXPECTED_PER_EXAM + " per exam track):");
-  console.log("- 127 unique V18 additions, 18 V19 replacements and 20 V20 additions are present with worked answers");
-  console.log("- 18 near-duplicate prompts are retired and hidden from the feed and answer-check API");
+  console.log("- 8,540 V24 additions and the older sets are present with worked answers");
+  console.log("- 20 near-duplicate prompts are retired and hidden from the feed and answer-check API");
+  console.log("- exam-scoped, sample and metadata feed modes stay within the response limit");
   console.log("- every item has a subject, topic, four distinct options, explanation and explicit difficulty");
   console.log("- question stems are unique across all four tracks");
   console.log("- original practice questions have no invented past-paper dates");
