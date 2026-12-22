@@ -277,11 +277,11 @@ export function cssFactsPool(subject: string): RawItem[] {
     const wrongTerms: [string, string, string] = [others[0].term, others[1].term, others[2].term];
     const topic = row.topic;
     out.push(raw(topic, "STANDARD", "Which statement best describes " + row.term + "?", row.fact, wrongFacts,
-      row.term + " is linked with the fact that " + row.fact + ".", "Match each key term with its exact role."));
+      "The correct statement about " + row.term + " is: " + row.fact + ".", "Match each key term with its exact role."));
     out.push(raw(topic, "STANDARD", "Which term matches this description: " + row.fact + "?", row.term, wrongTerms,
-      row.term + " is the term linked with the fact that " + row.fact + ".", "Remember the exact name for each fact."));
+      "The description matches " + row.term + ": " + row.fact + ".", "Remember the exact name for each fact."));
     out.push(raw(topic, "STANDARD", "Which of the following is true about " + row.term + "?", row.fact, wrongFacts,
-      row.term + " is linked with the fact that " + row.fact + ".", "Keep one clear fact for each term."));
+      "The correct statement about " + row.term + " is: " + row.fact + ".", "Keep one clear fact for each term."));
   }
   return out;
 }

@@ -105,11 +105,11 @@ try {
       .replace(/\b\d{1,3}(?:,\d{3})+(?= original questions)/g, format(total))
       .replace(/data-bank-total>\s*[\d,]+/g, `data-bank-total>${format(total)}`)
       .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>original questions)/g, `$1${format(total)}`)
-      .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>questions per exam)/g, `$1${perExam}`)
+      .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>questions per exam)/g, `$1${format(perExam)}`)
       .replace(/\bEach exam has [\d,]+(?= questions)/g, `Each exam has ${format(perExam)}`)
       .replace(/\bEach track has [\d,]+(?= original questions)/g, `Each track has ${format(perExam)}`)
-      .replace(/\b\d[\d,]*(?= for each exam)/g, String(perExam))
-      .replace(/\b\d[\d,]*(?= questions in each exam track)/g, String(perExam))
+      .replace(/\b\d[\d,]*(?= for each exam)/g, format(perExam))
+      .replace(/\b\d[\d,]*(?= questions in each exam track)/g, format(perExam))
       .replace(/(data-home-counter>01 \/ )[\d,]+/g, `$1${perExam}`);
     // Topic counts inside guide/landing cards are handled below; leave the rest.
     if (after !== before) {

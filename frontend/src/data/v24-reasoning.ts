@@ -228,30 +228,30 @@ export function analyticalPool(): RawItem[] {
     "a new online system", "a fee discount", "a new feedback form", "a shorter working week",
   ];
   const outcomes = [
-    ["test scores improved", "scores", "higher scores"],
-    ["staff attendance rose", "attendance", "higher attendance"],
-    ["reported errors fell", "error rates", "fewer errors"],
-    ["customer numbers increased", "customer numbers", "more customers"],
-    ["response times dropped", "response times", "faster responses"],
+    { clause: "test scores improved", effect: "a rise in test scores", measure: "scores" },
+    { clause: "staff attendance rose", effect: "a rise in staff attendance", measure: "attendance" },
+    { clause: "reported errors fell", effect: "a fall in reported errors", measure: "error rates" },
+    { clause: "customer numbers increased", effect: "an increase in customer numbers", measure: "customer numbers" },
+    { clause: "response times dropped", effect: "a drop in response times", measure: "response times" },
   ];
   const weaken = bucket();
   const testClaim = bucket();
   for (const inst of institutions) {
     for (const change of interventions) {
-      for (const [outcome, measure, benefit] of outcomes) {
+      for (const { clause: outcome, effect, measure } of outcomes) {
         const who = inst.toLowerCase().replace(/^a /, "the ");
         weaken.push({
           topic: "Evaluating evidence", difficulty: "CHALLENGING",
           prompt: inst + " introduced " + change + ". Soon after, " + outcome + ". Which fact most weakens the claim that " + change + " caused the change in " + measure + "?",
-          correct: "Similar places that did not use " + change + " showed " + benefit + " over the same period.",
+          correct: "Similar places that did not use " + change + " showed the same trend in " + measure + " over the same period.",
           wrong: ["The change was described in a short notice.", "Some people heard about the change by email.", "The change was announced by the head of " + who + "."],
-          explanation: "If places without the change showed the same improvement at the same time, another shared cause may explain it. The other details do not affect whether the change caused the result.",
+          explanation: "If places without the change showed the same trend in " + measure + " at the same time, another shared cause may explain it. The other details do not affect whether the change caused the result.",
           takeaway: "Look for a control comparison or an alternative cause before crediting a change.",
         });
         testClaim.push({
           topic: "Research design", difficulty: "CHALLENGING",
-          prompt: inst + " says " + change + " led to " + outcome + ". Which evidence would best test that claim?",
-          correct: "Compare " + measure + " before and after the change with similar places that did not make it.",
+          prompt: inst + " says " + change + " led to " + effect + ". Which evidence would best test that claim?",
+          correct: "Compare " + measure + " before and after the change with similar places that did not make the change.",
           wrong: ["Ask the manager whether the change felt useful.", "Read a slogan about how modern the change is.", "Count the number of pages in the change plan."],
           explanation: "A before-and-after comparison with a similar control group tests the claim directly. Opinions and descriptions do not measure the effect.",
           takeaway: "Test a causal claim with outcome data and a fair comparison group.",

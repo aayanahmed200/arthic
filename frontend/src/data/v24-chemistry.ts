@@ -80,10 +80,10 @@ function molesGroup(exam: V24Exam): Group {
       const mass = c.mass * factor;
       const moles = factor;
       const prompt = exam === "MDCAT"
-        ? "How many moles are present in " + fmt(mass, 1) + " g of " + c.name + " (" + c.formula + ", M = " + fmt(c.mass, 1) + " g/mol)?"
-        : "Calculate the amount in moles in " + fmt(mass, 1) + " g of " + c.name + " (" + c.formula + ", M = " + fmt(c.mass, 1) + " g/mol).";
+        ? "How many moles are present in " + fmt(mass, 2) + " g of " + c.name + " (" + c.formula + ", M = " + fmt(c.mass, 1) + " g/mol)?"
+        : "Calculate the amount in moles in " + fmt(mass, 2) + " g of " + c.name + " (" + c.formula + ", M = " + fmt(c.mass, 1) + " g/mol).";
       group.items.push([prompt, fmt(moles, 1) + " mol", numeric(moles, 0.5, " mol", 1).wrong,
-        "Moles = mass / molar mass = " + fmt(mass, 1) + " / " + fmt(c.mass, 1) + " = " + fmt(moles, 1) + " mol.",
+        "Moles = mass / molar mass = " + fmt(mass, 2) + " / " + fmt(c.mass, 1) + " = " + fmt(moles, 1) + " mol.",
         "Convert grams to moles by dividing by molar mass."]);
       if (group.items.length >= 140) break;
     }
@@ -100,7 +100,7 @@ function massGroup(exam: V24Exam): Group {
       const prompt = exam === "MDCAT"
         ? "What mass of " + c.name + " is present in " + fmt(moles, 1) + " mol? (M = " + fmt(c.mass, 1) + " g/mol)"
         : "Find the mass of " + fmt(moles, 1) + " mol of " + c.name + " (M = " + fmt(c.mass, 1) + " g/mol).";
-      group.items.push([prompt, fmt(mass, 1) + " g", numeric(mass, Math.max(1, c.mass / 2), " g", 1).wrong,
+      group.items.push([prompt, fmt(mass, 2) + " g", numeric(mass, Math.max(1, c.mass / 2), " g", 2).wrong,
         "Mass = moles x molar mass = " + fmt(moles, 1) + " x " + fmt(c.mass, 1) + " = " + fmt(mass, 2) + " g.",
         "Multiply moles by molar mass to find mass."]);
       if (group.items.length >= 55) break;
@@ -267,13 +267,18 @@ function outerElectronGroup(exam: V24Exam): Group {
   const group: Group = { topic: "Atomic structure", difficulty: "STANDARD", items: [] };
   for (const e of ELEMENTS) {
     if (e.group > 2 && e.group < 13) continue;
-    const outer = e.group <= 2 ? e.group : e.group - 10;
+    const outer = e.symbol === "He" ? 2 : e.group <= 2 ? e.group : e.group - 10;
     const prompt = exam === "MDCAT"
       ? "How many electrons are in the outermost shell of a neutral " + e.name + " atom?"
       : "Find the number of valence electrons in a neutral atom of " + e.name + " (" + e.symbol + ").";
+    const explainOuter = e.symbol === "He"
+      ? "Helium lies in group 18, but its only shell holds 2 electrons, so it has 2 outermost electrons."
+      : e.name[0].toUpperCase() + e.name.slice(1) + " lies in group " + e.group + ", so a neutral atom has " + outer + " electron(s) in its outermost shell.";
+    const takeawayOuter = e.symbol === "He"
+      ? "Helium is the group 18 exception: its only shell holds 2 electrons."
+      : "Main-group elements have valence electrons equal to their group number (or group minus 10 for groups 13 to 18).";
     group.items.push([prompt, String(outer), numeric(outer, 1, "", 0).wrong,
-      e.name[0].toUpperCase() + e.name.slice(1) + " lies in group " + e.group + ", so a neutral atom has " + outer + " electron(s) in its outermost shell.",
-      "Main-group elements have valence electrons equal to their group number (or group minus 10 for groups 13 to 18)."]);
+      explainOuter, takeawayOuter]);
   }
   return group;
 }
