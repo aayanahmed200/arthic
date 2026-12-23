@@ -1,7 +1,23 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const page = (name: string) => fileURLToPath(new URL(`./${name}.html`, import.meta.url));
+const footerPath = fileURLToPath(new URL("./src/partials/footer.html", import.meta.url));
+const footerMarker = "<!-- site-footer -->";
+
+function siteFooter(): Plugin {
+  return {
+    name: "site-footer",
+    transformIndexHtml(html) {
+      if (!html.includes(footerMarker)) {
+        throw new Error("Page is missing the shared footer placeholder: " + footerMarker);
+      }
+      const footer = readFileSync(footerPath, "utf8").trim();
+      return html.replace(footerMarker, () => footer);
+    },
+  };
+}
 
 export default defineConfig({
   appType: "mpa",
@@ -57,5 +73,6 @@ export default defineConfig({
       },
     },
   },
+  plugins: [siteFooter()],
   server: { port: 5173 },
 });

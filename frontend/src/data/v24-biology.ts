@@ -189,15 +189,10 @@ const TABLES: Record<string, Row[]> = {
 
 function factGroup(exam: V24Exam, category: string, rows: Row[]): Group {
   const group: Group = { topic: category[0].toUpperCase() + category.slice(1), difficulty: "STANDARD", items: [] };
+  const cap = (text: string) => text[0].toUpperCase() + text.slice(1) + ".";
   for (let i = 0; i < rows.length; i += 1) {
     const [term, fact] = rows[i];
     const others = rows.filter((_, j) => j !== i).slice(0, 3);
-    const wrongFacts: [string, string, string] = [
-      "It is responsible for " + others[0][1] + ".",
-      "It is responsible for " + others[1][1] + ".",
-      "It is responsible for " + others[2][1] + ".",
-    ];
-    const cap = (text: string) => text[0].toUpperCase() + text.slice(1) + ".";
     const cleanFact = cap(fact);
     const wrongClean: [string, string, string] = [
       cap(others[0][1]),
@@ -215,7 +210,6 @@ function factGroup(exam: V24Exam, category: string, rows: Row[]): Group {
       : "Which statement best describes the role or feature of " + term + "?";
     group.items.push([describe, cleanFact, wrongClean,
       "The correct statement about " + term + " is: " + cleanFact, "Learn the specific term linked with each function."]);
-    void wrongFacts;
   }
   return group;
 }

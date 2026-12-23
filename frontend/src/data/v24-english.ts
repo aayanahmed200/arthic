@@ -325,85 +325,152 @@ export function readingPool(): RawItem[] {
 
 /* -------------------------------------------------------------------- Grammar */
 
-const PLURAL_NOUNS = [
-  "reports", "letters", "applications", "proposals", "invoices", "parcels", "students", "teachers",
-  "books", "folders", "schedules", "notices", "requests", "payments", "records", "samples",
-  "devices", "tickets", "forms", "plans", "projects", "surveys", "results", "claims",
-  "answers", "messages", "chapters", "charts", "essays", "posters", "diagrams", "summaries",
+const AGREEMENT_NOUNS = [
+  "reports", "letters", "applications", "proposals", "invoices", "forms", "records", "notices",
+  "requests", "messages", "essays", "summaries", "chapters", "plans", "projects", "surveys",
+  "claims", "answers", "schedules", "tickets", "books", "folders", "parcels", "samples",
+  "devices", "payments", "charts", "diagrams", "posters", "results", "booklets", "leaflets",
+  "receipts", "statements", "memos", "drafts", "notes", "handouts", "worksheets", "contracts",
+  "boxes", "bottles", "containers", "files",
 ];
-const PLACE_PHRASES = [
-  "", "on the main desk", "in the office", "from the first group", "sent last week",
-  "listed in the guide", "shared with the class", "on the noticeboard", "in the archive",
-  "from the senior team", "for the new term", "in the folder",
+
+type AgreementKind = "be" | "past" | "have" | "do";
+
+interface AgreementPredicate {
+  kind: AgreementKind;
+  complement: string;
+  nouns: number[];
+}
+
+const AGREEMENT_VERB: Record<AgreementKind, { sing: string; plur: string }> = {
+  be: { sing: "is", plur: "are" },
+  past: { sing: "was", plur: "were" },
+  have: { sing: "has", plur: "have" },
+  do: { sing: "does", plur: "do" },
+};
+
+const AGREEMENT_WRONG: Record<AgreementKind, { sing: [string, string, string]; plur: [string, string, string] }> = {
+  be: { sing: ["are", "were", "have been"], plur: ["is", "was", "has been"] },
+  past: { sing: ["were", "are", "have"], plur: ["was", "is", "has"] },
+  have: { sing: ["have", "are", "were"], plur: ["has", "is", "was"] },
+  do: { sing: ["do", "are", "were"], plur: ["does", "is", "was"] },
+};
+
+const AGREEMENT_PREDICATES: AgreementPredicate[] = [
+  { kind: "be", complement: "ready for review", nouns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 26, 27, 28, 29, 30, 31, 34, 35, 36, 37, 38, 39] },
+  { kind: "be", complement: "due on Friday", nouns: [0, 2, 3, 4, 5, 8, 10, 11, 13, 14, 15, 16, 17, 18, 25, 35, 38, 39] },
+  { kind: "be", complement: "useful for new students", nouns: [0, 5, 7, 10, 11, 12, 17, 18, 20, 26, 27, 28, 30, 31, 36, 37, 38] },
+  { kind: "be", complement: "easy to read", nouns: [0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 17, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] },
+  { kind: "be", complement: "available online", nouns: [0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 18, 19, 20, 30, 31, 32, 33, 36, 37, 38, 39] },
+  { kind: "be", complement: "important for the project", nouns: [0, 3, 5, 8, 10, 11, 13, 14, 15, 17, 18, 20, 26, 27, 29, 30, 35, 36, 39] },
+  { kind: "past", complement: "sent to the office", nouns: [0, 1, 2, 3, 4, 5, 7, 8, 16, 19, 22, 23, 24, 30, 31, 32, 33, 34, 35, 39] },
+  { kind: "past", complement: "checked by the teacher", nouns: [0, 1, 10, 11, 12, 14, 15, 17, 26, 27, 28, 30, 31, 35, 36, 37, 38] },
+  { kind: "past", complement: "discussed at the meeting", nouns: [0, 2, 3, 7, 8, 13, 14, 15, 16, 18, 26, 27, 29, 33, 34, 35, 39] },
+  { kind: "past", complement: "prepared by the team", nouns: [0, 2, 3, 8, 11, 13, 14, 15, 18, 26, 27, 28, 30, 31, 34, 35, 37, 38, 39] },
+  { kind: "past", complement: "printed this morning", nouns: [0, 1, 2, 4, 5, 7, 10, 11, 18, 19, 30, 31, 32, 33, 34, 37, 38, 39] },
+  { kind: "past", complement: "approved by the head", nouns: [2, 3, 5, 8, 13, 14, 16, 18, 30, 33, 34, 39] },
+  { kind: "have", complement: "a clear label", nouns: [0, 5, 19, 20, 21, 22, 23, 24, 30, 40, 41, 42, 43] },
+  { kind: "have", complement: "a short summary", nouns: [0, 3, 12, 13, 14, 15, 20, 30, 34, 35] },
+  { kind: "have", complement: "a unique number", nouns: [2, 4, 5, 6, 16, 19, 22, 23, 24, 25, 32, 33, 39, 40, 42, 43] },
+  { kind: "have", complement: "two separate parts", nouns: [2, 5, 10, 11, 12, 13, 14, 15, 20, 30, 38, 39] },
+  { kind: "have", complement: "a valid signature", nouns: [1, 2, 3, 4, 5, 8, 13, 16, 39] },
+  { kind: "do", complement: "not include a cover page", nouns: [0, 2, 3, 10, 11, 12, 13, 14, 15, 30, 31, 34, 35, 37, 38, 39] },
+  { kind: "do", complement: "not list a contact number", nouns: [7, 18, 19, 28, 30, 31, 34, 37, 39] },
+  { kind: "do", complement: "not need a second check", nouns: [0, 2, 5, 8, 16, 17, 19, 23, 25, 32, 38] },
+  { kind: "be", complement: "part of the final file", nouns: [0, 2, 3, 5, 6, 10, 11, 12, 13, 14, 15, 17, 26, 27, 29, 33, 34, 35, 36, 38, 39] },
+  { kind: "be", complement: "kept in the archive", nouns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 20, 30, 31, 33, 34, 35, 36, 37, 38, 39] },
+  { kind: "be", complement: "new this term", nouns: [7, 13, 14, 15, 18, 20, 30, 31, 37, 38] },
+  { kind: "past", complement: "added to the file", nouns: [0, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 33, 34, 35, 36, 37, 38, 39] },
+  { kind: "past", complement: "removed from the list", nouns: [2, 5, 7, 8, 13, 14, 15, 16, 17, 18, 19, 25, 30, 31, 32, 33, 43] },
 ];
-const REGULAR_VERBS: Array<[base: string, past: string]> = [
-  ["complete", "completed"], ["submit", "submitted"], ["finish", "finished"], ["review", "reviewed"],
-  ["prepare", "prepared"], ["deliver", "delivered"], ["discuss", "discussed"], ["repair", "repaired"],
-  ["design", "designed"], ["test", "tested"], ["present", "presented"], ["collect", "collected"],
-  ["arrange", "arranged"], ["confirm", "confirmed"], ["update", "updated"], ["check", "checked"],
-  ["publish", "published"], ["solve", "solved"],
+const REGULAR_VERBS: Array<[base: string, past: string, objects: string[]]> = [
+  ["complete", "completed", ["report", "project", "assignment"]],
+  ["submit", "submitted", ["report", "assignment", "application"]],
+  ["finish", "finished", ["report", "project", "assignment"]],
+  ["review", "reviewed", ["report", "proposal", "application"]],
+  ["prepare", "prepared", ["report", "proposal", "presentation"]],
+  ["deliver", "delivered", ["parcel", "presentation", "order"]],
+  ["discuss", "discussed", ["proposal", "report", "plan"]],
+  ["repair", "repaired", ["device", "machine", "computer"]],
+  ["design", "designed", ["poster", "website", "survey"]],
+  ["test", "tested", ["device", "sample", "system"]],
+  ["present", "presented", ["report", "proposal", "plan"]],
+  ["collect", "collected", ["sample", "form", "parcel"]],
+  ["confirm", "confirmed", ["booking", "order", "plan"]],
+  ["update", "updated", ["record", "report", "schedule"]],
+  ["check", "checked", ["form", "report", "record"]],
+  ["publish", "published", ["report", "article", "survey"]],
+  ["solve", "solved", ["equation", "problem", "puzzle"]],
 ];
 const MONTHS = ["January", "March", "June", "September", "December"];
-const OBJECTS = ["report", "project", "survey", "assignment", "review", "schedule"];
 
 export function grammarPool(): RawItem[] {
   const items: RawItem[] = [];
   const buckets: RawItem[][] = [];
 
-  // Subject-verb agreement
+  // Subject-verb agreement: natural sentences with varied nouns and predicates.
   const agreement: RawItem[] = [];
-  const frames: Array<{ make: (n: string, p: string) => string; correct: string; wrong: [string, string, string]; explain: string; rule: string }> = [
-    {
-      make: (n, p) => "Each of the " + n + (p ? " " + p : "") + " ___ ready for review.",
-      correct: "is",
-      wrong: ["are", "were", "have been"],
-      explain: "The subject is “each”, which is singular, so the present verb “is” agrees with it.",
-      rule: "Words such as each and every take a singular verb.",
-    },
-    {
-      make: (n, p) => "Each of the " + n + (p ? " " + p : "") + " ___ verified before submission.",
-      correct: "was",
-      wrong: ["were", "are", "have"],
-      explain: "“Each” is singular, so the past passive form “was verified” is correct.",
-      rule: "Keep the verb singular after “each of the …”.",
-    },
-    {
-      make: (n, p) => "Every one of the " + n + (p ? " " + p : "") + " ___ a separate label.",
-      correct: "has",
-      wrong: ["have", "are", "were"],
-      explain: "“Every one” is singular and takes “has”, not “have”.",
-      rule: "“Every one of …” is singular even before a plural noun.",
-    },
-    {
-      make: (n, p) => "One of the " + n + (p ? " " + p : "") + " ___ missing from the file.",
-      correct: "is",
-      wrong: ["are", "were", "have"],
-      explain: "The subject is “one”, which is singular; the plural noun after “of” does not change it.",
-      rule: "In “one of the + plural noun”, the verb agrees with “one”.",
-    },
+  const singularFrames: Array<{ make: (n: string) => string; why: string }> = [
+    { make: (n) => "Each of the " + n, why: "The subject is “each”, so the verb must be singular." },
+    { make: (n) => "Every one of the " + n, why: "The subject is “every one”, so the verb must be singular." },
+    { make: (n) => "One of the " + n, why: "The subject is “one”, so the verb must be singular." },
+    { make: (n) => "Each one of the " + n, why: "The subject is “each one”, so the verb must be singular." },
+    { make: (n) => "Not one of the " + n, why: "The subject is “not one”, so the verb must be singular." },
   ];
-  for (const n of PLURAL_NOUNS.slice(0, 16)) {
-    for (const p of PLACE_PHRASES) {
-      for (const frame of frames) {
-        agreement.push({
-          topic: "Subject–verb agreement",
-          difficulty: "EASY",
-          prompt: "Choose the correct verb: “" + frame.make(n, p) + "”",
-          correct: frame.correct,
-          wrong: frame.wrong,
-          explanation: frame.explain,
-          takeaway: frame.rule,
-        });
-      }
+  const pluralFrames: Array<(n: string) => string> = [
+    (n) => "All of the " + n,
+    (n) => "Most of the " + n,
+    (n) => "Many of the " + n,
+    (n) => "Several of the " + n,
+    (n) => "Both of the " + n,
+    (n) => "A few of the " + n,
+    (n) => "Some of the " + n,
+    (n) => "The rest of the " + n,
+    (n) => "These " + n,
+  ];
+  const pairs: Array<{ noun: string; pred: AgreementPredicate }> = [];
+  const maxCols = Math.max(...AGREEMENT_PREDICATES.map((pred) => pred.nouns.length));
+  for (let col = 0; col < maxCols; col += 1) {
+    for (const pred of AGREEMENT_PREDICATES) {
+      const nounIndex = pred.nouns[col];
+      if (nounIndex === undefined) continue;
+      pairs.push({ noun: AGREEMENT_NOUNS[nounIndex], pred });
     }
+  }
+  const chosenPairs = pairs.slice(0, 360);
+  if (chosenPairs.length < 360) throw new Error("Agreement pool short: " + chosenPairs.length);
+  for (let k = 0; k < chosenPairs.length; k += 1) {
+    const { noun, pred } = chosenPairs[k];
+    const verb = AGREEMENT_VERB[pred.kind];
+    const wrong = AGREEMENT_WRONG[pred.kind];
+    const sFrame = singularFrames[k % singularFrames.length];
+    agreement.push({
+      topic: "Subject–verb agreement",
+      difficulty: "EASY",
+      prompt: "Choose the correct verb: “" + sFrame.make(noun) + " ___ " + pred.complement + ".”",
+      correct: verb.sing,
+      wrong: wrong.sing,
+      explanation: sFrame.why + " In this sentence, “" + verb.sing + " " + pred.complement + "” is correct.",
+      takeaway: "Find the true subject before you choose the verb.",
+    });
+    const pFrame = pluralFrames[k % pluralFrames.length];
+    agreement.push({
+      topic: "Subject–verb agreement",
+      difficulty: "EASY",
+      prompt: "Choose the correct verb: “" + pFrame(noun) + " ___ " + pred.complement + ".”",
+      correct: verb.plur,
+      wrong: wrong.plur,
+      explanation: "The subject is plural, so “" + verb.plur + " " + pred.complement + "” is correct.",
+      takeaway: "Find the true subject before you choose the verb.",
+    });
   }
   buckets.push(agreement);
 
   // Future perfect and third conditional
   const tenses: RawItem[] = [];
-  for (const [base, past] of REGULAR_VERBS) {
+  for (const [base, past, objects] of REGULAR_VERBS) {
     for (const month of MONTHS) {
-      for (const noun of OBJECTS.slice(0, 3)) {
+      for (const noun of objects) {
         tenses.push({
           topic: "Verb tense",
           difficulty: "STANDARD",
@@ -418,8 +485,8 @@ export function grammarPool(): RawItem[] {
   }
   buckets.push(tenses);
   const conditionals: RawItem[] = [];
-  for (const [base, past] of REGULAR_VERBS) {
-    for (const noun of OBJECTS) {
+  for (const [base, past, objects] of REGULAR_VERBS) {
+    for (const noun of objects) {
       conditionals.push({
         topic: "Conditional structures",
         difficulty: "STANDARD",
@@ -433,40 +500,179 @@ export function grammarPool(): RawItem[] {
   }
   buckets.push(conditionals);
 
-  // Prepositions and connectors
+  // Prepositions: fixed phrases in natural sentences.
   const prepositions: RawItem[] = [];
-  const preps: Array<[string, string, string[]]> = [
-    ["interested", "in", ["on", "at", "with"]],
-    ["good", "at", ["in", "on", "for"]],
-    ["afraid", "of", ["from", "with", "at"]],
-    ["capable", "of", ["to", "for", "in"]],
-    ["responsible", "for", ["of", "to", "with"]],
-    ["similar", "to", ["with", "for", "from"]],
-    ["different", "from", ["to", "than", "with"]],
-    ["ready", "for", ["to", "with", "at"]],
-    ["famous", "for", ["of", "with", "by"]],
-    ["worried", "about", ["of", "for", "with"]],
-    ["satisfied", "with", ["of", "for", "about"]],
-    ["aware", "of", ["to", "with", "for"]],
-    ["proud", "of", ["for", "with", "in"]],
-    ["keen", "on", ["for", "at", "in"]],
-    ["suitable", "for", ["to", "with", "in"]],
-    ["familiar", "with", ["of", "to", "for"]],
-    ["serious", "about", ["of", "for", "on"]],
-    ["open", "to", ["for", "at", "with"]],
-    ["useful", "for", ["to", "with", "at"]],
-    ["close", "to", ["with", "for", "from"]],
+  const prepSets: Array<[word: string, correct: string, wrong: [string, string, string], sentences: string[]]> = [
+    ["interested", "in", ["on", "at", "with"], [
+      "The student is interested ___ the new robotics course.",
+      "Several parents were interested ___ the after-school club.",
+      "My cousin is interested ___ learning Japanese.",
+      "The team is interested ___ working with local schools.",
+      "She is interested ___ the history of art.",
+      "The company is interested ___ opening a branch here.",
+    ]],
+    ["good", "at", ["in", "on", "for"], [
+      "Mina is good ___ solving number puzzles.",
+      "Our team is good ___ planning short projects.",
+      "He is good ___ explaining difficult ideas.",
+      "The new teacher is good ___ keeping students focused.",
+      "She is good ___ drawing maps.",
+      "They are good ___ working under pressure.",
+    ]],
+    ["afraid", "of", ["from", "with", "at"], [
+      "The little boy is afraid ___ the dark.",
+      "Many students are afraid ___ making mistakes.",
+      "She is afraid ___ dogs.",
+      "The team is afraid ___ missing the deadline.",
+      "He is afraid ___ speaking in public.",
+      "The puppy is afraid ___ loud noises.",
+    ]],
+    ["capable", "of", ["to", "for", "in"], [
+      "The team is capable ___ finishing the task on time.",
+      "She is capable ___ leading the group.",
+      "The old machine is capable ___ printing 100 pages a minute.",
+      "The students are capable ___ better work.",
+      "He is capable ___ fixing the fault alone.",
+      "Our office is capable ___ handling more cases.",
+    ]],
+    ["responsible", "for", ["of", "to", "with"], [
+      "The manager is responsible ___ the weekly report.",
+      "Each monitor is responsible ___ one group.",
+      "The team is responsible ___ checking the final figures.",
+      "She is responsible ___ training new staff.",
+      "The office is responsible ___ issuing the cards.",
+      "Who is responsible ___ booking the room?",
+    ]],
+    ["similar", "to", ["with", "for", "from"], [
+      "This design is similar ___ the first one.",
+      "Her answer is similar ___ mine.",
+      "The new rules are similar ___ the old ones.",
+      "This fruit tastes similar ___ a pear.",
+      "His writing style is similar ___ his sister's.",
+      "The second plan is similar ___ the first plan.",
+    ]],
+    ["different", "from", ["to", "than", "with"], [
+      "Her answer is different ___ mine.",
+      "This plan is different ___ the first one.",
+      "The two systems are different ___ each other.",
+      "Life in a village is different ___ life in a city.",
+      "His second book is different ___ his first.",
+      "The new rule is different ___ the old rule.",
+    ]],
+    ["ready", "for", ["to", "with", "at"], [
+      "The players are ready ___ the final match.",
+      "Dinner is ready ___ the guests.",
+      "She is ready ___ the interview.",
+      "The report is ready ___ review.",
+      "We are ready ___ the next step.",
+      "The team is ready ___ the challenge.",
+    ]],
+    ["famous", "for", ["of", "with", "by"], [
+      "The city is famous ___ its old gardens.",
+      "This town is famous ___ its handmade carpets.",
+      "The writer is famous ___ her short stories.",
+      "The restaurant is famous ___ its fresh bread.",
+      "The country is famous ___ its mountain roads.",
+      "He is famous ___ his work on climate.",
+    ]],
+    ["worried", "about", ["of", "for", "with"], [
+      "The parents are worried ___ the exam results.",
+      "She is worried ___ missing the bus.",
+      "The team is worried ___ the short deadline.",
+      "He is worried ___ his sick friend.",
+      "Many people are worried ___ rising prices.",
+      "The teacher is worried ___ the low attendance.",
+    ]],
+    ["satisfied", "with", ["of", "for", "about"], [
+      "The customer is satisfied ___ the service.",
+      "The teacher was satisfied ___ our progress.",
+      "The manager is satisfied ___ the final report.",
+      "Are you satisfied ___ your new room?",
+      "The team is satisfied ___ the test results.",
+      "She was satisfied ___ the quick reply.",
+    ]],
+    ["aware", "of", ["to", "with", "for"], [
+      "The staff are aware ___ the new rule.",
+      "She is aware ___ the risk.",
+      "The students are aware ___ the change in date.",
+      "He was not aware ___ the mistake.",
+      "The driver is aware ___ the road closure.",
+      "We are aware ___ the problem.",
+    ]],
+    ["proud", "of", ["for", "with", "in"], [
+      "The teacher is proud ___ her students.",
+      "The team is proud ___ its clean record.",
+      "He is proud ___ his new shop.",
+      "She was proud ___ finishing the race.",
+      "The school is proud ___ its science lab.",
+      "They are proud ___ their local team.",
+    ]],
+    ["keen", "on", ["for", "at", "in"], [
+      "He is keen ___ joining the debate team.",
+      "She is keen ___ learning to swim.",
+      "The students are keen ___ the trip.",
+      "Our club is keen ___ new members.",
+      "He is keen ___ playing cricket.",
+      "She is keen ___ the idea of a study group.",
+    ]],
+    ["suitable", "for", ["to", "with", "in"], [
+      "This book is suitable ___ young readers.",
+      "The room is suitable ___ a small class.",
+      "This film is suitable ___ children.",
+      "The job is suitable ___ a careful worker.",
+      "These shoes are suitable ___ long walks.",
+      "The plan is suitable ___ our small budget.",
+    ]],
+    ["familiar", "with", ["of", "to", "for"], [
+      "She is familiar ___ the software.",
+      "The staff are familiar ___ the new system.",
+      "He is familiar ___ the old rules.",
+      "Are you familiar ___ this map?",
+      "The students are familiar ___ the poem.",
+      "The engineer is familiar ___ this machine.",
+    ]],
+    ["serious", "about", ["of", "for", "on"], [
+      "He is serious ___ learning French.",
+      "She is serious ___ her studies.",
+      "They are serious ___ the new project.",
+      "The team is serious ___ winning the cup.",
+      "She is serious ___ changing her career.",
+      "He is serious ___ the offer.",
+    ]],
+    ["open", "to", ["for", "at", "with"], [
+      "The committee is open ___ new ideas.",
+      "She is open ___ a change of plan.",
+      "The manager is open ___ your suggestions.",
+      "The team is open ___ working with others.",
+      "He is open ___ a fair deal.",
+      "The school is open ___ new ways of teaching.",
+    ]],
+    ["useful", "for", ["to", "with", "at"], [
+      "This guide is useful ___ new members.",
+      "A timer is useful ___ daily revision.",
+      "This card is useful ___ opening doors.",
+      "The notes are useful ___ exam practice.",
+      "Maps are useful ___ long trips.",
+      "The new app is useful ___ tracking tasks.",
+    ]],
+    ["close", "to", ["with", "for", "from"], [
+      "The library is close ___ the station.",
+      "Our house is close ___ the park.",
+      "The shop is close ___ the school.",
+      "The new clinic stands close ___ the bus stop.",
+      "She sat close ___ the window.",
+      "The two sisters are close ___ each other.",
+    ]],
   ];
-  const subjects = ["the student", "the committee", "the researcher", "the team", "the manager", "the applicant"];
-  for (const [word, correctPrep, wrongPreps] of preps) {
-    for (const subject of subjects) {
+  for (const [word, correctPrep, wrongPreps, sentences] of prepSets) {
+    for (const sentence of sentences) {
       prepositions.push({
         topic: "Prepositions",
         difficulty: "EASY",
-        prompt: "Choose the correct preposition: “" + subject[0].toUpperCase() + subject.slice(1) + " is " + word + " ___ the new plan.”",
+        prompt: "Choose the correct preposition: “" + sentence + "”",
         correct: correctPrep,
         wrong: [wrongPreps[0], wrongPreps[1], wrongPreps[2]],
-        explanation: "The standard phrase is “" + word + " " + correctPrep + "”. Other prepositions do not fit this collocation.",
+        explanation: "The standard phrase is “" + word + " " + correctPrep + "”. Other prepositions do not fit this phrase.",
         takeaway: "Learn common adjective phrases with their fixed preposition.",
       });
     }
@@ -486,18 +692,15 @@ export function grammarPool(): RawItem[] {
   ];
   const links: RawItem[] = [];
   for (const [sentence, correct, wrong, reason] of connectors) {
-    for (let v = 0; v < 6; v += 1) {
-      const prefix = ["", "Read the sentence carefully: ", "Select the best connector: ", "Choose the correct link: ", "Pick the best word: ", "Complete the sentence: "][v];
-      links.push({
-        topic: "Logical connectors",
-        difficulty: "EASY",
-        prompt: prefix + "“" + sentence + "”",
-        correct,
-        wrong: [wrong[0], wrong[1], wrong[2]],
-        explanation: "The two clauses need the link “" + correct + "”. " + reason + " The other connectors do not fit this relationship.",
-        takeaway: "Check whether two clauses agree, contrast or show a cause-and-effect link.",
-      });
-    }
+    links.push({
+      topic: "Logical connectors",
+      difficulty: "EASY",
+      prompt: "“" + sentence + "”",
+      correct,
+      wrong: [wrong[0], wrong[1], wrong[2]],
+      explanation: "The two clauses need the link “" + correct + "”. " + reason + " The other connectors do not fit this relationship.",
+      takeaway: "Check whether two clauses agree, contrast or show a cause-and-effect link.",
+    });
   }
   buckets.push(links);
 
