@@ -27,6 +27,24 @@ function push(b: RawItem[], item: RawItem): void {
 
 const NAMES = ["Ali", "Bilal", "Sara", "Hina", "Omar", "Zara", "Ayesha", "Usman"];
 
+function ordinal(n: number): string {
+  const rem = n % 100;
+  if (rem >= 11 && rem <= 13) return n + "th";
+  if (n % 10 === 1) return n + "st";
+  if (n % 10 === 2) return n + "nd";
+  if (n % 10 === 3) return n + "rd";
+  return n + "th";
+}
+
+function fourNames(start: number): [string, string, string, string] {
+  return [
+    NAMES[start % NAMES.length],
+    NAMES[(start + 1) % NAMES.length],
+    NAMES[(start + 2) % NAMES.length],
+    NAMES[(start + 3) % NAMES.length],
+  ];
+}
+
 export function logicPool(): RawItem[] {
   const series = bucket();
   for (let start = 2; start <= 30; start += 1) {
@@ -85,22 +103,142 @@ export function logicPool(): RawItem[] {
   }
 
   const order = bucket();
+  // Race times: 30 unique data sets, asking for first, last or second place.
+  for (let i = 0; i < 30; i += 1) {
+    const names = fourNames(i * 3);
+    const t = 50 + i;
+    const times = [t + 2, t, t + 3, t + 1];
+    const ranked = [1, 3, 0, 2];
+    const target = i % 3;
+    const pick = target === 0 ? ranked[0] : target === 1 ? ranked[3] : ranked[1];
+    const ask = target === 0 ? "Who finished first?" : target === 1 ? "Who finished last?" : "Who finished second?";
+    const correct = names[pick];
+    const wrong = names.filter((name) => name !== correct) as [string, string, string];
+    push(order, {
+      topic: "Ordering", difficulty: "EASY",
+      prompt: "In a race, the times were: " + names[0] + " " + times[0] + " s, " + names[1] + " " + times[1] + " s, " + names[2] + " " + times[2] + " s and " + names[3] + " " + times[3] + " s. " + ask,
+      correct,
+      wrong,
+      explanation: "The order from first to last is " + ranked.map((k) => names[k] + " (" + times[k] + " s)").join(", ") + ". So " + correct + " has the requested place.",
+      takeaway: "A lower time means a higher place in a race.",
+    });
+  }
+  // Quiz scores: 30 unique data sets, asking for highest, lowest or second highest.
+  for (let i = 0; i < 30; i += 1) {
+    const names = fourNames(i * 3 + 1);
+    const base = 60 + i;
+    const scores = [base + 6, base + 2, base + 8, base + 4];
+    const ranked = [2, 0, 3, 1];
+    const target = i % 3;
+    const pick = target === 0 ? ranked[0] : target === 1 ? ranked[3] : ranked[1];
+    const ask = target === 0 ? "Who scored the highest?" : target === 1 ? "Who scored the lowest?" : "Who scored the second highest?";
+    const correct = names[pick];
+    const wrong = names.filter((name) => name !== correct) as [string, string, string];
+    push(order, {
+      topic: "Ordering", difficulty: "EASY",
+      prompt: "In a quiz, the scores were: " + names[0] + " " + scores[0] + ", " + names[1] + " " + scores[1] + ", " + names[2] + " " + scores[2] + " and " + names[3] + " " + scores[3] + ". " + ask,
+      correct,
+      wrong,
+      explanation: "The order from highest to lowest is " + ranked.map((k) => names[k] + " (" + scores[k] + ")").join(", ") + ". So " + correct + " has the requested place.",
+      takeaway: "Sort the scores from highest to lowest before you read the place.",
+    });
+  }
+  // Savings amounts: 30 unique data sets, asking for most, least or second most.
+  for (let i = 0; i < 30; i += 1) {
+    const names = fourNames(i * 3 + 2);
+    const base = 1000 + i * 100;
+    const amounts = [base + 600, base + 200, base + 900, base + 400];
+    const ranked = [2, 0, 3, 1];
+    const target = i % 3;
+    const pick = target === 0 ? ranked[0] : target === 1 ? ranked[3] : ranked[1];
+    const ask = target === 0 ? "Who saved the most?" : target === 1 ? "Who saved the least?" : "Who saved the second most?";
+    const correct = names[pick];
+    const wrong = names.filter((name) => name !== correct) as [string, string, string];
+    push(order, {
+      topic: "Ordering", difficulty: "EASY",
+      prompt: "In a savings challenge, the amounts were: " + names[0] + " Rs " + amounts[0] + ", " + names[1] + " Rs " + amounts[1] + ", " + names[2] + " Rs " + amounts[2] + " and " + names[3] + " Rs " + amounts[3] + ". " + ask,
+      correct,
+      wrong,
+      explanation: "The order from most to least saved is " + ranked.map((k) => names[k] + " (Rs " + amounts[k] + ")").join(", ") + ". So " + correct + " has the requested place.",
+      takeaway: "Compare each amount before you pick the place asked in the question.",
+    });
+  }
+  const triples: Array<[string, string, string]> = [];
   for (let a = 0; a < NAMES.length; a += 1) {
     for (let b = 0; b < NAMES.length; b += 1) {
-      if (a === b) continue;
+      if (b === a) continue;
       for (let c = 0; c < NAMES.length; c += 1) {
         if (c === a || c === b) continue;
-        if (order.length >= 180) break;
-        push(order, {
-          topic: "Ordering", difficulty: "EASY",
-          prompt: NAMES[a] + " is taller than " + NAMES[b] + ". " + NAMES[b] + " is taller than " + NAMES[c] + ". Who is the tallest among the three?",
-          correct: NAMES[a],
-          wrong: [NAMES[b], NAMES[c], "Cannot be decided"],
-          explanation: "Height order from tallest to shortest is " + NAMES[a] + ", " + NAMES[b] + ", " + NAMES[c] + ". So " + NAMES[a] + " is tallest.",
-          takeaway: "Write the comparison chain in one direction.",
-        });
+        triples.push([NAMES[a], NAMES[b], NAMES[c]]);
       }
     }
+  }
+  // Age comparison chains: oldest, youngest and middle person.
+  for (let i = 0; i < 30; i += 1) {
+    const [a, b, c] = triples[i];
+    const mode = i % 4;
+    const clues = mode === 2
+      ? a + " is younger than " + b + ". " + b + " is younger than " + c + "."
+      : a + " is older than " + b + ". " + b + " is older than " + c + ".";
+    const ask = mode === 0 ? "Who is the oldest?" : mode === 1 ? "Who is the youngest?" : mode === 2 ? "Who is the oldest?" : "Who is in the middle?";
+    const correct = mode === 0 ? a : mode === 1 ? c : mode === 2 ? c : b;
+    const chain = mode === 2 ? c + ", " + b + ", " + a : a + ", " + b + ", " + c;
+    const others = [a, b, c].filter((name) => name !== correct);
+    const wrong: [string, string, string] = [others[0], others[1], "Cannot be decided"];
+    push(order, {
+      topic: "Ordering", difficulty: "STANDARD",
+      prompt: clues + " " + ask,
+      correct,
+      wrong,
+      explanation: "The older-to-younger order is " + chain + ". So " + correct + " is " + (mode === 3 ? "in the middle" : "the " + (mode === 1 ? "youngest" : "oldest")) + ".",
+      takeaway: "Put the comparisons in one chain from oldest to youngest.",
+    });
+  }
+  // Row positions: 30 unique rows with a shift to the right.
+  for (let i = 0; i < 30; i += 1) {
+    const names = fourNames(i * 3 + 1);
+    const total = 24 + i;
+    const pos = 5 + (i % 9);
+    const shift = 2 + (i % 5);
+    const answer = pos + shift;
+    push(order, {
+      topic: "Ordering", difficulty: "EASY",
+      prompt: "In a row of " + total + " students, " + names[0] + " is " + ordinal(pos) + " from the left. " + names[1] + " stands " + shift + " places to the right of " + names[0] + ". What is " + names[1] + "'s position from the left?",
+      correct: ordinal(answer),
+      wrong: [ordinal(answer + 1), ordinal(answer - 1), ordinal(pos)],
+      explanation: "Move " + shift + " places to the right from position " + pos + ": " + pos + " + " + shift + " = " + answer + ". So " + names[1] + " is " + ordinal(answer) + " from the left.",
+      takeaway: "Moving right increases the left-to-right position.",
+    });
+  }
+  // Two-clue deductions: 30 unique combinations that share one person.
+  for (let i = 0; i < 30; i += 1) {
+    const [a, b, c] = triples[30 + i];
+    const mode = i % 3;
+    let prompt: string;
+    let correct: string;
+    let wrong: [string, string, string];
+    let explanation: string;
+    if (mode === 0) {
+      prompt = a + " is older than " + b + ". " + c + " is younger than " + b + ". Which statement must be true?";
+      correct = a + " is older than " + c + ".";
+      wrong = [c + " is older than " + a + ".", b + " is older than " + a + ".", c + " is older than " + b + "."];
+      explanation = a + " is older than " + b + ", and " + c + " is younger than " + b + ". So " + a + " must be older than " + c + ".";
+    } else if (mode === 1) {
+      prompt = a + " scored higher than " + b + ". " + c + " scored lower than " + b + ". Which statement must be true?";
+      correct = a + " scored higher than " + c + ".";
+      wrong = [c + " scored higher than " + a + ".", b + " scored higher than " + a + ".", c + " scored higher than " + b + "."];
+      explanation = a + " scored higher than " + b + ", and " + c + " scored lower than " + b + ". So " + a + " must have scored higher than " + c + ".";
+    } else {
+      prompt = a + " arrived before " + b + ". " + c + " arrived after " + b + ". Which statement must be true?";
+      correct = a + " arrived before " + c + ".";
+      wrong = [c + " arrived before " + a + ".", b + " arrived before " + a + ".", c + " arrived before " + b + "."];
+      explanation = a + " arrived before " + b + ", and " + c + " arrived after " + b + ". So " + a + " must have arrived before " + c + ".";
+    }
+    push(order, {
+      topic: "Ordering", difficulty: "STANDARD",
+      prompt, correct, wrong, explanation,
+      takeaway: "Link the two clues through the person they share.",
+    });
   }
 
   const syllogism = bucket();

@@ -13,7 +13,6 @@ import { initTelemetry } from "./telemetry";
 import { initPageTransitions } from "./page-transition";
 import { startProgressSync } from "./progress-sync";
 import { forwardSigninFromHome } from "./student-session";
-import { initAccountLink } from "./account-link";
 import { initKeyDates } from "./key-dates";
 import { initFooterMotion } from "./footer-motion";
 
@@ -33,7 +32,6 @@ export function initCommon(): void {
   initFaq();
   initExamFinder();
   initCustomSelects();
-  initAccountLink();
   initKeyDates();
   initFooterMotion();
 }

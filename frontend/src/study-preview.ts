@@ -357,8 +357,8 @@ if (root) {
       selections: Array<[string, string]>;
       deadline: number;
       startedAt: number;
-      savedAt: number;
     }
+    const isTimedType = (type: SessionType): boolean => type === "MOCK" || type === "FULL_MOCK";
 
     function readSavedSession(): SavedSession | null {
       try {
@@ -414,7 +414,6 @@ if (root) {
           selections: parsedSelections,
           deadline: typeof data.deadline === "number" && Number.isFinite(data.deadline) ? data.deadline : 0,
           startedAt: typeof data.startedAt === "number" && Number.isFinite(data.startedAt) ? data.startedAt : 0,
-          savedAt: typeof data.savedAt === "number" && Number.isFinite(data.savedAt) ? data.savedAt : 0,
         };
       } catch {
         return null;
@@ -423,7 +422,7 @@ if (root) {
 
     function saveActiveSession(): void {
       if (!quizStarted || quizFinished || mockSubmitted || !questions.length || !activeExam) return;
-      const timed = sessionType === "MOCK" || sessionType === "FULL_MOCK";
+      const timed = isTimedType(sessionType);
       if (timed && mockDeadline <= Date.now()) return;
       const state: SavedSession = {
         exam: activeExam,
@@ -437,7 +436,6 @@ if (root) {
         selections: Array.from(mockSelections.entries()),
         deadline: timed ? mockDeadline : 0,
         startedAt: sessionStartedAt,
-        savedAt: Date.now(),
       };
       try {
         window.localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(state));
@@ -457,22 +455,15 @@ if (root) {
     function refreshResumeButton(): void {
       if (!resumeButton) return;
       const saved = quizStarted ? null : readSavedSession();
-      if (!saved) {
-        resumeButton.hidden = true;
-        resumeButton.textContent = "";
-        return;
-      }
-      const timed = saved.type === "MOCK" || saved.type === "FULL_MOCK";
-      if (timed && saved.deadline <= Date.now()) {
-        clearSavedSession();
+      if (!saved || (isTimedType(saved.type) && saved.deadline <= Date.now())) {
+        if (saved) clearSavedSession();
         resumeButton.hidden = true;
         resumeButton.textContent = "";
         return;
       }
       const done = saved.type === "PRACTICE" || saved.type === "READINESS" ? saved.answers.length : saved.selections.length;
-      const examName = EXAM_LABELS[saved.exam] ?? saved.exam;
       const kind = saved.type === "FULL_MOCK" ? "full mock" : saved.type === "MOCK" ? "timed mock" : saved.type === "READINESS" ? "readiness check" : "quiz";
-      resumeButton.textContent = "Resume " + examName + " " + kind + " · " + done + " of " + saved.questionIds.length + " answered";
+      resumeButton.textContent = "Resume " + (EXAM_LABELS[saved.exam] ?? saved.exam) + " " + kind + " · " + done + " of " + saved.questionIds.length + " answered";
       resumeButton.hidden = false;
     }
 
@@ -721,13 +712,13 @@ if (root) {
       }
     }
 
-    function startMockTimer(remainingSeconds?: number): void {
+    function startMockTimer(resumeDeadline?: number): void {
       stopMockTimer();
       const pattern = sessionType === "FULL_MOCK" ? currentPattern() : null;
-      mockSecondsLeft = typeof remainingSeconds === "number" && remainingSeconds > 0
-        ? Math.round(remainingSeconds)
-        : pattern ? pattern.durationMinutes * 60 : Math.max(1, questions.length) * 60;
-      mockDeadline = Date.now() + mockSecondsLeft * 1000;
+      const now = Date.now();
+      const freshSeconds = pattern ? pattern.durationMinutes * 60 : Math.max(1, questions.length) * 60;
+      mockDeadline = resumeDeadline ?? now + freshSeconds * 1000;
+      mockSecondsLeft = Math.max(0, Math.ceil((mockDeadline - now) / 1000));
       renderMockTimer();
       mockTimerId = window.setInterval(() => {
         mockSecondsLeft = Math.max(0, Math.ceil((mockDeadline - Date.now()) / 1000));
@@ -897,14 +888,6 @@ if (root) {
       reportToggle?.focus();
     });
     reportSend?.addEventListener("click", () => { void sendReport(); });
-
-    function difficultyLabel(level: StudyQuestionPrompt["difficulty"]): string {
-  switch (level) {
-    case "EASY": return "Easy";
-    case "CHALLENGING": return "Challenging";
-    default: return "Standard";
-  }
-}
 
 interface WeakTopic {
   key: string;
@@ -1138,29 +1121,6 @@ function updateAvailableCount(): void {
       feedback!.hidden = false;
     }
 
-    // The mark colours are set here as well as in the stylesheet. Older sheets
-    // keep an answered option grey, and a tap must show the result at once.
-    const MARK_PAINT = {
-      correct: { edge: "#146b45", fill: "#eef5f1", ink: "#0f4029" },
-      incorrect: { edge: "#b3261e", fill: "#fdf0ef", ink: "#7a1a15" },
-    } as const;
-
-    function paintAnswer(button: HTMLButtonElement, state: "correct" | "incorrect"): void {
-      const paint = MARK_PAINT[state];
-      button.style.setProperty("transition", "none", "important");
-      button.style.setProperty("border-color", paint.edge, "important");
-      button.style.setProperty("background-color", paint.fill, "important");
-      button.style.setProperty("color", paint.ink, "important");
-      const key = button.querySelector<HTMLElement>(".study-option__key");
-      if (key) {
-        key.style.setProperty("background-color", paint.edge, "important");
-        key.style.setProperty("border-color", paint.edge, "important");
-        key.style.setProperty("color", "#ffffff", "important");
-      }
-      const mark = button.querySelector<HTMLElement>(".study-option__mark");
-      if (mark) mark.style.setProperty("color", paint.edge, "important");
-    }
-
     function renderOptions(question: StudyQuestionPrompt, savedAnswer?: StudyAnswer, mockActive = false, revealKey?: string): void {
       optionList!.replaceChildren();
       const picked = mockSelections.get(question.id);
@@ -1180,20 +1140,15 @@ function updateAvailableCount(): void {
         button.setAttribute("aria-pressed", String(isPicked));
         if (savedAnswer) {
           button.disabled = true;
-          const mark = document.createElement("span");
-          mark.className = "study-option__mark";
           if (option.key === savedAnswer.correct) {
             button.classList.add("is-correct");
-            mark.textContent = "Correct";
-            mark.setAttribute("aria-label", "Correct answer");
-            button.append(mark);
-            paintAnswer(button, "correct");
+            button.setAttribute("aria-label", "Correct answer: " + option.text);
           } else if (option.key === savedAnswer.selected && !savedAnswer.isCorrect) {
             button.classList.add("is-incorrect");
+            const mark = document.createElement("span");
+            mark.className = "study-option__mark";
             mark.textContent = "Your answer";
-            mark.setAttribute("aria-label", "Your incorrect answer");
             button.append(mark);
-            paintAnswer(button, "incorrect");
           }
         } else if (mockActive) {
           button.disabled = isSubmitting;
@@ -1209,12 +1164,7 @@ function updateAvailableCount(): void {
           button.disabled = true;
           if (option.key === revealKey) {
             button.classList.add("is-correct");
-            const mark = document.createElement("span");
-            mark.className = "study-option__mark";
-            mark.textContent = "Correct";
-            mark.setAttribute("aria-label", "Correct answer");
-            button.append(mark);
-            paintAnswer(button, "correct");
+            button.setAttribute("aria-label", "Correct answer: " + option.text);
           }
         } else {
           button.disabled = isSubmitting;
@@ -1261,32 +1211,6 @@ function updateAvailableCount(): void {
                 ? "Not answered in this mock. The correct choice is highlighted in green."
                 : "Not answered in this check. The correct choice is highlighted in green."
             : question.instruction;
-      const subject = root!.querySelector<HTMLElement>("[data-current-subject]");
-      if (subject) subject.textContent = subjectLabel(displaySubjectCode(question));
-      const exam = root!.querySelector<HTMLElement>("[data-current-exam]");
-      if (exam) exam.textContent = EXAM_LABELS[question.examCode] ?? question.examCode;
-      const meta = root!.querySelector<HTMLElement>("[data-question-meta]");
-      if (meta) {
-        meta.textContent = [
-          EXAM_LABELS[question.examCode] ?? question.examCode,
-          subjectLabel(displaySubjectCode(question)),
-          difficultyLabel(question.difficulty),
-        ].join(" · ");
-      }
-      const source = root!.querySelector<HTMLElement>("[data-question-source]");
-      if (source) {
-        const paperDate = question.sourceKind === "past-paper" &&
-          Number.isInteger(question.examYear) &&
-          Number.isInteger(question.examMonth) &&
-          (question.examMonth ?? 0) >= 1 &&
-          (question.examMonth ?? 0) <= 12;
-        const monthName = paperDate
-          ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][(question.examMonth ?? 1) - 1]
-          : "";
-        source.textContent = paperDate
-          ? [monthName, question.examYear, question.examSession, question.sourceNote].filter(Boolean).join(" · ")
-          : question.sourceNote ?? "Original Arthic practice · not an official past-paper question";
-      }
       feedback!.hidden = !savedAnswer && !revealKey;
       feedbackPoints!.replaceChildren();
       if (savedAnswer) renderExplanation(savedAnswer);
@@ -1508,7 +1432,7 @@ function updateAvailableCount(): void {
       completeScreen!.hidden = true;
       showQuestionChrome(true);
       renderQuestion(true);
-      if (!quizFinished) saveActiveSession();
+      saveActiveSession();
     }
 
     function sessionSubject(): string {
@@ -1810,17 +1734,6 @@ function updateAvailableCount(): void {
         prompt!.textContent = "Choose an exam to begin a practice session.";
         instruction!.textContent = "Select an exam, optionally narrow by subject and difficulty, then start your 10-question quiz.";
       }
-      const idleExam = root!.querySelector<HTMLElement>("[data-current-exam]");
-      if (idleExam) idleExam.textContent = "Exam";
-      const idleSubject = root!.querySelector<HTMLElement>("[data-current-subject]");
-      if (idleSubject) idleSubject.textContent = "Subject";
-      const idleSource = root!.querySelector<HTMLElement>("[data-question-source]");
-      if (idleSource) {
-        idleSource.textContent = questionFeedLoading ? "Loading the practice bank…" :
-          questionFeedUnavailable ? "Practice bank temporarily unavailable" :
-            !activeExam ? "Pick an exam to load its question bank" :
-              QUESTION_FEED.length + " original practice questions available";
-      }
       optionList!.replaceChildren();
       feedback!.hidden = true;
       previousButton!.disabled = true;
@@ -1839,6 +1752,19 @@ function updateAvailableCount(): void {
       return result;
     }
 
+    function showSessionUi(): void {
+      if (sessionLength) {
+        sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
+      }
+      setupPanel!.hidden = true;
+      studySession!.hidden = false;
+      workspace!.dataset.stage = "practice";
+      completeScreen!.hidden = true;
+      questionScreen!.hidden = false;
+      showQuestionChrome(true);
+      trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
+    }
+
     async function resumeSavedSession(): Promise<void> {
       if (isPreparingQuiz || isSubmitting || quizStarted) return;
       const saved = readSavedSession();
@@ -1846,7 +1772,7 @@ function updateAvailableCount(): void {
         refreshResumeButton();
         return;
       }
-      const timed = saved.type === "MOCK" || saved.type === "FULL_MOCK";
+      const timed = isTimedType(saved.type);
       if (timed && saved.deadline <= Date.now()) {
         clearSavedSession();
         refreshResumeButton();
@@ -1879,36 +1805,24 @@ function updateAvailableCount(): void {
           return;
         }
         questions = restored;
+        const restoredIds = new Set(questions.map((question) => question.id));
         answers.clear();
-        for (const [id, answer] of saved.answers) {
-          if (questions.some((question) => question.id === id)) answers.set(id, answer);
-        }
+        saved.answers.forEach(([id, answer]) => { if (restoredIds.has(id)) answers.set(id, answer); });
         mockSelections.clear();
-        for (const [id, key] of saved.selections) {
-          if (questions.some((question) => question.id === id)) mockSelections.set(id, key);
-        }
+        saved.selections.forEach(([id, key]) => { if (restoredIds.has(id)) mockSelections.set(id, key); });
         mockSubmitted = false;
         quizFinished = false;
-        questionIndex = Math.min(Math.max(0, saved.questionIndex), questions.length - 1);
+        questionIndex = saved.questionIndex;
         sessionStartedAt = saved.startedAt || Date.now();
         sessionRecorded = false;
         questionShownAt = null;
         quizStarted = true;
-        if (sessionLength) {
-          sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
-        }
-        setupPanel!.hidden = true;
-        studySession!.hidden = false;
-        workspace!.dataset.stage = "practice";
-        completeScreen!.hidden = true;
-        questionScreen!.hidden = false;
-        showQuestionChrome(true);
-        trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
+        showSessionUi();
         void prefetchKeys(questions);
         updateStartLabel();
         updateFinishLabel();
         renderQuestion();
-        if (timed) startMockTimer(Math.max(1, Math.ceil((saved.deadline - Date.now()) / 1000)));
+        if (timed) startMockTimer(saved.deadline);
         else renderMockTimer();
         saveActiveSession();
         refreshResumeButton();
@@ -1917,7 +1831,8 @@ function updateAvailableCount(): void {
         isPreparingQuiz = false;
         boardLoading!.hidden = true;
         studySession!.removeAttribute("aria-busy");
-        updateAvailableCount();
+        // Keep an error message from a failed resume visible on the setup panel.
+        if (quizStarted) updateAvailableCount();
       }
     }
 
@@ -2023,9 +1938,6 @@ function updateAvailableCount(): void {
         questions = selected;
         // Ask for the whole set's keys now, so the first tap is instant.
         void prefetchKeys(questions);
-        if (sessionLength) {
-          sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
-        }
         mockSelections.clear();
         mockSubmitted = false;
         stopMockTimer();
@@ -2036,16 +1948,10 @@ function updateAvailableCount(): void {
         questionShownAt = null;
         quizStarted = true;
         quizFinished = false;
-        setupPanel!.hidden = true;
-        studySession!.hidden = false;
-        workspace!.dataset.stage = "practice";
-        completeScreen!.hidden = true;
-        questionScreen!.hidden = false;
-        showQuestionChrome(true);
-        trackLabels.forEach((label) => { label.textContent = EXAM_LABELS[activeExam] ?? activeExam; });
+        showSessionUi();
         renderQuestion();
         updateFinishLabel();
-        if (sessionType === "MOCK" || sessionType === "FULL_MOCK") startMockTimer();
+        if (isTimedType(sessionType)) startMockTimer();
         else renderMockTimer();
         saveActiveSession();
         refreshResumeButton();
@@ -2063,15 +1969,6 @@ function updateAvailableCount(): void {
     function refreshBankCounts(): void {
       if (bankTotal) bankTotal.textContent = questionFeedUnavailable ? "—" : offlineMode ? bankTotalDefault : (BANK_TOTAL || Number(bankTotalDefault.replace(/[^0-9]/g, "")) || QUESTION_FEED.length).toLocaleString("en-US");
       updateAvailableCount();
-      if (!quizStarted) {
-        const bankLine = root!.querySelector<HTMLElement>("[data-question-source]");
-        if (bankLine) {
-          bankLine.textContent = questionFeedLoading ? "Loading the practice bank…" :
-            questionFeedUnavailable ? "Practice bank temporarily unavailable" :
-              !activeExam ? "Pick an exam to load its question bank" :
-                QUESTION_FEED.length + " original practice questions available";
-        }
-      }
     }
 
     examSelect!.addEventListener("change", () => {
@@ -2235,14 +2132,6 @@ function updateAvailableCount(): void {
         }
       }
     });
-
-    const sessionTools = root.querySelector<HTMLElement>(".study-session__tools");
-    if (sessionTools && !sessionTools.querySelector(".study-keyboard-hint")) {
-      const hint = document.createElement("span");
-      hint.className = "study-keyboard-hint";
-      hint.textContent = "Keys: A B C D to answer, Enter for next";
-      sessionTools.append(hint);
-    }
 
     root.querySelector<HTMLButtonElement>("[data-share-result]")?.addEventListener("click", () => {
       const counts = getCounts();

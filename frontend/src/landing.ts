@@ -3,7 +3,6 @@ import { initCustomSelects } from "./lib/custom-select";
 import { initTelemetry, track as trackEvent } from "./lib/telemetry";
 import { initPageTransitions } from "./lib/page-transition";
 import { forwardSigninFromHome } from "./lib/student-session";
-import { initAccountLink } from "./lib/account-link";
 import { initKeyDates } from "./lib/key-dates";
 import { initFooterMotion } from "./lib/footer-motion";
 import { loadProgress, recordAnswer } from "./lib/local-progress";
@@ -13,7 +12,6 @@ initNav();
 initPageTransitions();
 initCustomSelects();
 initTelemetry();
-initAccountLink();
 initKeyDates();
 initFooterMotion();
 

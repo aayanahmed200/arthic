@@ -722,69 +722,6 @@ html body :is(.site-footer, .footer, .footer-frame) {
 }
 
 
-html body .footer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  padding: 0;
-  margin: 0 0 28px;
-  width: min(1040px, calc(100% - 48px));
-  max-width: 1040px;
-  margin-inline: auto;
-}
-
-
-html body .footer-column {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-
-html body .footer-column > span {
-  color: var(--plain-ink);
-  font-size: 13px;
-  font-weight: 600;
-  margin: 0 0 2px;
-}
-
-
-html body .footer-column a,
-html body .footer-email {
-  color: var(--plain-ink-soft);
-  font-size: 14px;
-  text-decoration: none;
-  padding: 0;
-  border: 0;
-}
-
-
-html body .footer-column a:hover,
-html body .footer-email:hover {
-  color: var(--plain-ink);
-  text-decoration: underline;
-}
-
-
-html body .footer-email {
-  display: block;
-  width: min(1040px, calc(100% - 48px));
-  margin: 0 auto;
-  color: var(--plain-muted);
-}
-
-
-html body :is(.footer__tagline, .footer__col-label, .footer__bottom, .footer__bottom p) {
-  color: var(--plain-muted);
-  font-size: 13px;
-}
-
-
-html body :is(.footer__mark, .footer__brand) {
-  display: none;
-}
-
-
 /* ---------- forms ---------- */
 
 html body :is(input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], select, textarea) {
@@ -984,7 +921,7 @@ html body .study-option__key {
 
 html body .study-option__mark {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 
@@ -1079,10 +1016,6 @@ html body .study-question__text {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  html body .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   html body .study-workspace {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1164,9 +1097,6 @@ html body .study-question__text {
     width: min(100%, calc(100% - 32px));
   }
 
-  html body .footer-grid {
-    gap: 20px 16px;
-  }
 }
 
 
@@ -1222,24 +1152,11 @@ html body #main#main .op-cta h2 {
 }
 
 
-html body .op-header .op-header__inner,
-html body #site-footer .footer-inner {
+html body .op-header .op-header__inner {
   width: min(1040px, calc(100% - 48px));
   max-width: 1040px;
   margin-left: auto;
   margin-right: auto;
-}
-
-
-html body #site-footer .footer-grid {
-  width: 100%;
-  margin: 0 0 28px;
-}
-
-
-html body #site-footer .footer-email {
-  width: 100%;
-  margin: 0;
 }
 
 
@@ -1299,8 +1216,7 @@ html body #main#main .op-stat span {
     padding: 28px 0 24px;
   }
 
-  html body .op-header .op-header__inner,
-  html body #site-footer .footer-inner {
+  html body .op-header .op-header__inner {
     width: min(100%, calc(100% - 32px));
   }
 }
@@ -2049,7 +1965,7 @@ html body .study-options {
 html body .study-option {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
-  align-items: start;
+  align-items: center;
   gap: 12px;
   width: 100%;
   font-size: 15px;
@@ -3675,43 +3591,6 @@ body :is(.site-footer, .footer, .footer-frame) {
   border-top: 2px solid var(--b-ink);
   padding: 56px 0 40px;
   margin-top: 8px;
-}
-
-body :is(.footer-column > span, .footer__col-label) {
-  color: var(--b-muted);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-bottom: 6px;
-}
-
-body :is(.footer-column a, .footer__col a, .footer-email) {
-  color: var(--b-ink-soft);
-  font-size: 15px;
-  font-weight: 500;
-}
-
-body :is(.footer-column a:hover, .footer__col a:hover, .footer-email:hover) {
-  color: var(--b-accent);
-  text-decoration: none;
-}
-
-body .footer-email {
-  display: inline-block;
-  margin-top: 8px;
-  font-weight: 700;
-  color: var(--b-ink);
-}
-
-body :is(.footer__tagline, .footer__bottom, .footer__bottom p) {
-  color: var(--b-muted);
-  font-size: 14px;
-}
-
-body .footer__bottom {
-  margin-top: 32px;
-  padding-top: 20px;
-  border-top: 2px solid var(--b-ink);
 }
 
 /* ---------- forms ---------- */
@@ -5402,7 +5281,6 @@ body .study-option.is-selected .study-option__key {
 
 body .study-option.is-selected .study-option__mark {
   color: var(--b-ink);
-  font-weight: 600;
 }
 
 /* ---------- question report ---------- */
@@ -8014,59 +7892,6 @@ html body :is(.home-sample-card__instruction, .study-question__instruction) {
   display: none;
 }
 
-/* Footer: brand on the left, four short link columns. */
-html body .site-footer .footer-inner {
-  padding: 0;
-}
-html body .ar-footer__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
-  gap: 32px;
-}
-html body .ar-footer__name {
-  color: var(--b-ink);
-  font-size: 24px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-}
-html body .ar-footer__brand p {
-  margin: 12px 0 0;
-  max-width: 32ch;
-  color: var(--b-ink-soft);
-  font-size: 15px;
-  line-height: 1.55;
-}
-html body .ar-footer__col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-html body .ar-footer__col h2 {
-  margin: 0 0 6px;
-  color: #a84012;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-html body .ar-footer__col a {
-  color: var(--b-ink);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-html body .ar-footer__col a:hover {
-  color: #a84012;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-html body .ar-footer__note {
-  margin: 32px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid #d9d3c7;
-  color: #4b4f54;
-  font-size: 14px;
-}
-
 /* Phone menu closes with the same soft motion it opens with. */
 html body .mobile-menu {
   transition-duration: 260ms;
@@ -8096,16 +7921,6 @@ html body .mobile-menu__scrim {
     flex-direction: column;
     align-items: flex-start;
     padding: 36px 28px;
-  }
-}
-
-@media (max-width: 900px) {
-  html body .ar-footer__top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-  html body .ar-footer__brand {
-    grid-column: 1 / -1;
   }
 }
 
@@ -8456,13 +8271,6 @@ html body .ar-footer__mark {
   height: 34px;
   transform-origin: 50% 85%;
 }
-html body .ar-footer__name {
-  color: var(--b-ink);
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
 html body .ar-footer__links {
   display: flex;
   flex-wrap: nowrap;
@@ -8641,11 +8449,6 @@ html body.apply-page #main#main .apply-layout {
     margin-left: auto;
     margin-right: auto;
   }
-}
-
-html body.pricing-page #main#main .pricing-plan-grid.pricing-plan-grid--single {
-  grid-template-columns: minmax(0, 760px);
-  justify-content: center;
 }
 
 html body:is(.exam-landing-page, .sample-questions-page) #main#main .exam-sample-card {
@@ -8845,12 +8648,14 @@ html body .study-feedback:not([data-result="correct"]):not([data-result="incorre
 }
 
 /* ==========================================================================
-   Pricing page: one wide plan card, two-column FAQ, left-aligned section heads.
+   Pricing page: one column hero, three free cards, one plan card, one FAQ column.
    ========================================================================== */
 
-html body.pricing-page #main#main .pricing-plan-grid.pricing-plan-grid--single {
-  grid-template-columns: minmax(0, 1fr);
-  justify-content: stretch;
+html body.pricing-page #main#main .pricing-intro {
+  display: block;
+}
+html body.pricing-page #main#main .pricing-intro__copy {
+  margin: 0;
 }
 html body.pricing-page #main .pricing-plan-section > .content-hero__topline {
   display: flex;
@@ -8858,133 +8663,77 @@ html body.pricing-page #main .pricing-plan-section > .content-hero__topline {
   margin: 0 0 14px;
   text-align: left;
 }
-html body.pricing-page #main .pricing-plan {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  grid-template-areas:
-    "title features"
-    "intro features"
-    "price features"
-    "status pay"
-    "status note";
-  column-gap: 56px;
-  row-gap: 10px;
-  align-items: start;
-  padding: 34px 36px 30px;
-  text-align: left;
+html body.pricing-page #main#main #free .pricing-benchmark {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
 }
-html body.pricing-page #main .pricing-plan [hidden] {
+html body.pricing-page #main#main #free .pricing-benchmark p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+html body.pricing-page #main#main #free .pricing-benchmark a {
+  margin: 0;
+}
+html body.pricing-page #main#main .pricing-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 28px 30px;
+}
+html body.pricing-page #main#main .pricing-plan [hidden] {
   display: none !important;
 }
-html body.pricing-page #main .pricing-plan > h2 {
-  grid-area: title;
+html body.pricing-page #main#main .pricing-plan > * {
   margin: 0;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.1;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__intro {
-  grid-area: intro;
-  max-width: 46ch;
-  margin: 0;
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__intro {
+  max-width: 60ch;
+  color: var(--b-ink-soft);
   font-size: 15px;
   line-height: 1.55;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__price {
-  grid-area: price;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__price {
   gap: 2px 8px;
-  margin: 6px 0 2px;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__price > * {
-  display: inline;
-  margin: 0;
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__price strong {
+  font-size: 36px;
+  line-height: 1.05;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__price strong {
-  font-size: 40px;
-  line-height: 1;
-}
-html body.pricing-page #main .pricing-plan > .pricing-plan__price .pricing-plan__term {
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__price .pricing-plan__term {
   flex: 0 0 auto;
   font-size: 14px;
   white-space: normal;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__status:not([data-plan-pay-note]) {
-  grid-area: status;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__status {
+  color: var(--b-ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
 }
-html body.pricing-page #main .pricing-plan > ul {
-  grid-area: features;
-  display: grid;
-  gap: 8px;
-  margin: 4px 0 0;
-  padding-left: 20px;
-  font-size: 15px;
-  line-height: 1.5;
+html body.pricing-page #main#main .pricing-plan > .pricing-plan__status a {
+  color: var(--b-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
-html body.pricing-page #main .pricing-plan > .oneprep-button {
-  grid-area: pay;
+html body.pricing-page #main#main .pricing-plan > .oneprep-button {
   justify-self: start;
-  align-self: end;
-  margin-top: 10px;
+  margin-top: 6px;
 }
-html body.pricing-page #main .pricing-plan > .pricing-plan__status[data-plan-pay-note] {
-  grid-area: note;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-html body.pricing-page #main .pricing-footnote {
-  max-width: 82ch;
-  margin: 14px 0 0;
-  text-align: left;
-}
-html body.pricing-page #main .pricing-faq-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 10px;
-  max-width: none;
+html body.pricing-page #main#main .pricing-faq-list {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 820px;
   margin: 0;
 }
 
+@media (max-width: 1040px) {
+  html body.pricing-page #main#main .pricing-plan-grid.pricing-plan-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 900px) {
   html body.pricing-page #main#main .pricing-intro {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
     padding: 28px 0 20px;
-  }
-  html body.pricing-page #main#main .pricing-intro__copy {
-    margin-bottom: 0;
-  }
-  html body.pricing-page #main#main .pricing-intro__aside {
-    max-width: none;
-    margin: 0;
-  }
-  html body.pricing-page #main .pricing-plan {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 22px 20px 20px;
-  }
-  html body.pricing-page #main .pricing-plan > h2,
-  html body.pricing-page #main .pricing-plan > .pricing-plan__intro,
-  html body.pricing-page #main .pricing-plan > .pricing-plan__price,
-  html body.pricing-page #main .pricing-plan > .pricing-plan__status:not([data-plan-pay-note]),
-  html body.pricing-page #main .pricing-plan > ul,
-  html body.pricing-page #main .pricing-plan > .oneprep-button,
-  html body.pricing-page #main .pricing-plan > .pricing-plan__status[data-plan-pay-note] {
-    grid-area: auto;
-  }
-  html body.pricing-page #main .pricing-plan > .oneprep-button {
-    margin-top: 8px;
-  }
-  html body.pricing-page #main .pricing-faq-list {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -9207,4 +8956,59 @@ html body.legal-page .entry__body .legal-tools {
 
 html body.legal-page .entry__body .legal-fold summary h2 {
   flex: 1 1 auto;
+}
+/* ==========================================================================
+   Final polish: footer with legal note and practice answer states.
+   ========================================================================== */
+
+html body .ar-footer__note {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--plain-line);
+  color: var(--plain-muted);
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+}
+@media (max-width: 760px) {
+  html body .ar-footer__bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  html body .ar-footer__links {
+    flex: none;
+    justify-content: center;
+  }
+  html body .ar-footer__note {
+    text-align: center;
+  }
+}
+
+/* Practice: tighter intro and clear answer states that match the site palette. */
+html body .study-intro__lede {
+  max-width: 60ch;
+  margin-bottom: 14px;
+}
+html body .study-option.is-correct {
+  border-color: var(--plain-green);
+  background: var(--plain-green-soft);
+  color: #0f4029;
+}
+html body .study-option.is-correct .study-option__key {
+  background: var(--plain-green);
+  border-color: var(--plain-green);
+  color: #ffffff;
+}
+html body .study-option.is-incorrect {
+  border-color: var(--plain-red);
+  background: #fdf0ef;
+  color: #7a1a15;
+}
+html body .study-option.is-incorrect .study-option__key {
+  background: var(--plain-red);
+  border-color: var(--plain-red);
+  color: #ffffff;
+}
+html body .study-option.is-incorrect .study-option__mark {
+  color: var(--plain-red);
 }

@@ -3133,19 +3133,19 @@ export const EXPANDED_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "options": [
       {
         "key": "A",
-        "text": "The committee have submitted its report"
+        "text": "The committee have submitted its report."
       },
       {
         "key": "B",
-        "text": "The committee has submitted its report"
+        "text": "The committee has submitted its report."
       },
       {
         "key": "C",
-        "text": "The committee has submit their report"
+        "text": "The committee has submit their report."
       },
       {
         "key": "D",
-        "text": "The committee were submitting its report yesterday"
+        "text": "The committee were submitting its report yesterday."
       }
     ],
     "answer": "B",

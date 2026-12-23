@@ -29,7 +29,7 @@
       <a href="/study-preview.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
       <a href="/method.html" data-nav-link>How it works</a>
-      <a href="/pricing.html" data-nav-link>Pricing</a>
+      <a href="/pricing.html" data-nav-link aria-current="page">Pricing</a>
     </nav>
     <div class="op-actions">
       <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>
@@ -45,7 +45,7 @@
     <a href="/study-preview.html" data-nav-link>Practice</a>
     <a href="/subjects.html" data-nav-link>Exams</a>
     <a href="/method.html" data-nav-link>How it works</a>
-    <a href="/pricing.html" data-nav-link>Pricing</a>
+    <a href="/pricing.html" data-nav-link aria-current="page">Pricing</a>
   </nav>
   <div class="mobile-menu__actions">
     <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>
@@ -56,17 +56,11 @@
     <div class="pricing-intro__copy">
       <div class="content-hero__topline" data-reveal><span>Pricing</span><span>All free right now</span></div>
       <h1 data-reveal data-reveal-delay="80">Free right now.</h1>
-      <p class="content-hero__lede" data-reveal data-reveal-delay="140">All practice for LCAT, NUST NET, CSS and MDCAT is free. No account is needed. A paid plan at Rs. 999 a month is planned for later.</p>
+      <p class="content-hero__lede" data-reveal data-reveal-delay="140">All practice for LCAT, NUST NET, CSS and MDCAT is free. No account is needed. A paid plan is planned for later.</p>
     </div>
-    <aside class="pricing-intro__aside" data-reveal data-reveal-delay="180">
-      <span class="pricing-intro__aside-label">Planned plan</span>
-      <strong>Rs. 999 / month</strong>
-      <p>Not on sale yet. Payments are not open.</p>
-      <span class="pricing-intro__aside-foot">Pakistani rupee cards only</span>
-    </aside>
   </section>
 
-  <section class="content-container pricing-plan-section" aria-label="Free practice">
+  <section class="content-container pricing-plan-section" id="free" aria-label="Free practice">
     <div class="content-hero__topline"><span>Free now</span><span>No account needed</span></div>
     <h2>What you get today.</h2>
     <div class="pricing-benchmark-list">
@@ -89,15 +83,15 @@
   </section>
 
   <section class="content-container pricing-plan-section" aria-label="Planned paid plan">
+    <div class="content-hero__topline"><span>Planned</span><span>Not on sale yet</span></div>
+    <h2>Self-paced plan.</h2>
     <div class="pricing-plan-grid pricing-plan-grid--single">
       <article class="pricing-plan pricing-plan--individual" id="individual">
-        <p class="pricing-plan__eyebrow">Planned</p>
-        <h2>Self-paced plan</h2>
-        <p class="pricing-plan__intro">A paid plan at Rs. 999 a month is planned for later. It is not on sale yet.</p>
-        <p class="pricing-plan__price"><span class="pricing-plan__currency">Rs.</span><strong>999</strong><span class="pricing-plan__term">/ month planned</span></p>
-        <p class="pricing-plan__status">PKR cards only · not open yet</p>
+        <p class="pricing-plan__intro">A paid plan at Rs. 999 a month is planned for later.</p>
+        <p class="pricing-plan__price"><span class="pricing-plan__currency">Rs.</span><strong>999</strong><span class="pricing-plan__term">/ month</span></p>
+        <p class="pricing-plan__status">Pakistani cards only · payments are not open.</p>
         <a class="oneprep-button oneprep-button--primary" data-plan-pay href="/signin.html" hidden>Pay Rs. 999 by card</a>
-        <p class="pricing-plan__status" data-plan-pay-note role="status">Payments are not open. Join the updates list and we will email you when the plan opens.</p>
+        <p class="pricing-plan__status" data-plan-pay-note role="status">Join the <a href="/waitlist.html">updates list</a> and we will email you when the plan opens.</p>
       </article>
     </div>
   </section>
@@ -117,27 +111,7 @@
   </section>
 </main>
 
-  <footer class="site-footer">
-  <div class="footer-inner">
-    <div class="ar-footer__bar">
-      <a class="ar-footer__brand" href="/" aria-label="Arthic home">
-        <span class="ar-footer__logo"><img class="ar-footer__mark" src="/arthic-rock-a.svg" alt="" width="34" height="34" /></span>
-      </a>
-      <nav class="ar-footer__links" aria-label="Footer">
-        <a href="/sample-questions.html">Sample questions</a>
-        <a href="/plan.html">Study plan</a>
-        <a href="/progress.html">Progress</a>
-        <a href="/#dates">Key dates</a>
-        <a href="/careers.html">Careers</a>
-        <a href="/waitlist.html">Updates</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/cookies.html">Cookies</a>
-        <a href="mailto:hello@arthic.tech">Contact</a>
-      </nav>
-    </div>
-  </div>
-</footer>
+  <!-- site-footer -->
 
 <script type="module" src="/src/pricing.ts"></script>
 </body></html>
