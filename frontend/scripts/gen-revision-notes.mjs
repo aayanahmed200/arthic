@@ -68,7 +68,7 @@ const EXAMS = [
       "ENVIRONMENT", "GEOGRAPHY", "DEVELOPMENT", "SCIENCE", "MATH", "LOGIC",
       "URDU", "ISLAMIC",
     ],
-    blurb: "English, analytical reasoning, general studies and optional subjects.",
+    blurb: "CSS MPT (MCQ screening): English, analytical reasoning, general knowledge, Pakistan studies, current affairs and Urdu.",
   },
   {
     code: "MDCAT",
@@ -106,7 +106,7 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
       <a href="/study-preview.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
       <a href="/method.html" data-nav-link>How it works</a>
-      <a href="/pricing.html" data-nav-link>Pricing</a>
+      <a href="/#tools" data-nav-link>Free tools</a>
     </nav>
     <div class="op-actions">
       <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>
@@ -122,7 +122,7 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
     <a href="/study-preview.html" data-nav-link>Practice</a>
     <a href="/subjects.html" data-nav-link>Exams</a>
     <a href="/method.html" data-nav-link>How it works</a>
-    <a href="/pricing.html" data-nav-link>Pricing</a>
+    <a href="/#tools" data-nav-link>Free tools</a>
   </nav>
   <div class="mobile-menu__actions">
     <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>

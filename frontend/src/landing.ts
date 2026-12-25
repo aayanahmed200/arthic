@@ -69,7 +69,6 @@ if (homeCard) {
   const progressBar = homeCard.querySelector<HTMLElement>("[data-home-progress]");
   const difficultyTag = homeCard.querySelector<HTMLElement>("[data-home-difficulty]");
   const share = homeCard.querySelector<HTMLButtonElement>("[data-home-share]");
-  const ctaLink = document.querySelector<HTMLAnchorElement>(".home-page .op-cta .op-btn");
 
   // Keys arrive while the reader is still reading, so the tap is marked at once.
   const keyCache = new Map<string, { answer: string; explanation: string; takeaway: string }>();
@@ -262,11 +261,6 @@ if (homeCard) {
   const setTrack = (code: string): void => {
     active = bank.filter((question) => question.examCode === code).slice(0, 3);
     index = 0;
-    const examName = code === "NET" ? "NUST NET" : code;
-    if (ctaLink) {
-      ctaLink.href = "/study-preview.html?exam=" + encodeURIComponent(code);
-      ctaLink.textContent = "Start " + examName + " practice";
-    }
     if (next) next.textContent = "Next question";
     if (active.length) render();
     else say("No sample questions are available for this track yet.");

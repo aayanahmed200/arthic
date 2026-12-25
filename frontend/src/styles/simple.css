@@ -1873,8 +1873,12 @@ html body .custom-select__native {
   padding: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 
@@ -8289,17 +8293,6 @@ html body .ar-footer__links a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-html body .ar-footer__note {
-  flex: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: #4b4f54;
-  font-size: 12.5px;
-  line-height: 1.3;
-  text-align: right;
-  white-space: nowrap;
-}
 
 /* Footer motion plays once when the footer scrolls into view. */
 @keyframes ar-footer-rock {
@@ -8326,9 +8319,6 @@ html body .site-footer.is-inview .ar-footer__brand {
 }
 html body .site-footer.is-inview .ar-footer__links {
   animation: ar-footer-rise 460ms 80ms ease both;
-}
-html body .site-footer.is-inview .ar-footer__note {
-  animation: ar-footer-rise 460ms 150ms ease both;
 }
 html body .ar-footer__brand:hover .ar-footer__mark,
 html body .ar-footer__brand:focus-visible .ar-footer__mark {
@@ -8363,10 +8353,6 @@ html body .ar-footer__brand:focus-visible .ar-footer__mark {
     flex-wrap: wrap;
     gap: 4px 14px;
   }
-  html body .ar-footer__note {
-    text-align: left;
-    white-space: normal;
-  }
 }
 @media (max-width: 760px) {
   html body .site-footer {
@@ -8381,15 +8367,11 @@ html body .ar-footer__brand:focus-visible .ar-footer__mark {
     flex: none;
     gap: 6px 16px;
   }
-  html body .ar-footer__note {
-    text-align: center;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html body .site-footer.is-inview .ar-footer__mark,
   html body .site-footer.is-inview .ar-footer__brand,
   html body .site-footer.is-inview .ar-footer__links,
-  html body .site-footer.is-inview .ar-footer__note,
   html body .site-footer.is-inview .ar-footer__logo::after,
   html body .ar-footer__brand:hover .ar-footer__mark,
   html body .ar-footer__brand:focus-visible .ar-footer__mark {
@@ -8946,18 +8928,9 @@ html body.legal-page .entry__body .legal-fold summary h2 {
   flex: 1 1 auto;
 }
 /* ==========================================================================
-   Final polish: footer with legal note and practice answer states.
+   Final polish: practice answer states.
    ========================================================================== */
 
-html body .ar-footer__note {
-  margin: 14px 0 0;
-  padding: 12px 0 0;
-  border-top: 1px solid var(--plain-line);
-  color: var(--plain-muted);
-  line-height: 1.5;
-  text-align: left;
-  white-space: normal;
-}
 @media (max-width: 760px) {
   html body .ar-footer__bar {
     flex-direction: column;
@@ -8966,9 +8939,6 @@ html body .ar-footer__note {
   html body .ar-footer__links {
     flex: none;
     justify-content: center;
-  }
-  html body .ar-footer__note {
-    text-align: center;
   }
 }
 
@@ -9017,11 +8987,6 @@ html body .study-option.is-incorrect .study-option__mark {
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 4px 16px;
-  }
-  html body .ar-footer__note {
-    margin-top: 12px;
-    padding-top: 10px;
-    text-align: left;
   }
   html body #main#main .study-workspace {
     padding: 16px 0 32px;
@@ -9863,4 +9828,104 @@ html body .plan-email__status[data-state="error"] {
 
 html body .plan-email__status[data-state="ok"] {
   color: #146c43;
+}
+
+/* ---------- home exam cards, feature row, page length and hidden states ---------- */
+
+html body .home-exam-card__facts {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--plain-line);
+  border-radius: 8px;
+  background: #faf9f6;
+}
+
+html body .exam-track-card .home-exam-card__facts p {
+  margin: 0;
+  color: #3f3c38;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+html body .exam-track-card .home-exam-card__facts strong {
+  margin-right: 6px;
+  color: #111315;
+  font-weight: 600;
+}
+
+html body .exam-track-card .home-exam-card__facts .home-exam-card__countdown {
+  color: #a84012;
+  font-weight: 700;
+}
+
+html body .home-exam-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+html body .home-exam-card__actions .home-button {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+html body .op-soon p a {
+  color: #8a3410;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body .op-features--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  html body .exam-track-grid,
+  html body .op-features--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Every page is at least one screen tall, so the footer sits below the fold. */
+html body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+html body > main {
+  flex: 1 0 auto;
+  min-height: 100vh;
+}
+
+html body > .site-footer {
+  flex: none;
+}
+
+/* Hidden elements stay hidden even when another rule sets display. */
+html body [hidden] {
+  display: none !important;
+}
+
+/* Keep the native select out of sight; the custom trigger is the only control. */
+html body #main#main .custom-select .custom-select__native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
