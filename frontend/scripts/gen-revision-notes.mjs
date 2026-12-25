@@ -302,7 +302,6 @@ ${NAV}
 
 ${sections}
 
-    <p class="method-note">Open your <a href="/progress.html">progress report</a> to see weak topics, or the <a href="/plan.html">exam-date study plan</a> to turn these notes into daily tasks.</p>
   </section>
 
   <section class="content-cta">
@@ -310,7 +309,6 @@ ${sections}
       <div class="content-cta__copy">
         <div class="content-hero__topline"><span>Next step</span></div>
         <h2>Practise what you just read.</h2>
-        <p>Answer 10 ${escapeHtml(exam.name)} questions and read the reason for each answer.</p>
       </div>
       <a class="home-button" href="/practice.html?exam=${exam.code}">Start ${escapeHtml(exam.name)} practice</a>
     </div>
@@ -370,7 +368,6 @@ ${NAV}
 
   <section class="content-container exam-landing-section" id="tracks">
     <h2>School exams.</h2>
-    <p class="exam-landing-lede">LCAT, NUST NET and MDCAT. Each sheet groups takeaways by subject and topic. Print it or save it as a PDF.</p>
     <div class="revision-track-grid">
 ${schoolCards}
     </div>
@@ -387,7 +384,6 @@ ${cssCards}
       <div class="content-cta__copy">
         <div class="content-hero__topline"><span>Next step</span></div>
         <h2>Turn notes into practice.</h2>
-        <p>Answer 10 questions to find your weak topics. The study plan then gives them more time.</p>
       </div>
       <a class="home-button" href="/practice.html">Start practising</a>
     </div>
