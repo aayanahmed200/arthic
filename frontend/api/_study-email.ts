@@ -217,11 +217,13 @@ function emailShell(options: {
   listTitle?: string;
   list?: string[];
   paragraphs?: string[];
+  codeTitle?: string;
+  codeBlock?: string;
   ctaLabel: string;
   ctaUrl: string;
   secondaryLinks?: Array<{ label: string; url: string }>;
   optInNote: string;
-  unsubscribe: string;
+  unsubscribe?: string;
 }): { html: string; text: string } {
   const listHtml = options.list && options.list.length
     ? `<p style="margin:0 0 8px;font-size:16px;line-height:1.5;"><strong>${escapeHtml(options.listTitle || "Today")}</strong></p>
@@ -232,6 +234,10 @@ function emailShell(options: {
   const paragraphsHtml = (options.paragraphs || [])
     .map((item) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.55;">${escapeHtml(item)}</p>`)
     .join("\n      ");
+  const codeHtml = options.codeBlock
+    ? `<p style="margin:0 0 6px;font-size:16px;line-height:1.5;"><strong>${escapeHtml(options.codeTitle || "Backup code")}</strong></p>
+      <pre style="margin:0 0 20px;padding:12px;background:#f7f6f2;border:1px solid #d7d4cc;border-radius:8px;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;">${escapeHtml(options.codeBlock)}</pre>`
+    : "";
   const secondaryHtml = options.secondaryLinks && options.secondaryLinks.length
     ? `<p style="margin:16px 0 0;font-size:14px;line-height:1.6;">${options.secondaryLinks
         .map((link) => `<a href="${escapeHtml(link.url)}" style="color:#17191c;">${escapeHtml(link.label)}</a>`)
@@ -247,14 +253,15 @@ function emailShell(options: {
       ${options.intro.map((item) => `<p style="margin:0 0 14px;font-size:16px;line-height:1.55;">${escapeHtml(item)}</p>`).join("\n      ")}
       ${listHtml}
       ${paragraphsHtml}
+      ${codeHtml}
       <p style="margin:0 0 20px;">
         <a href="${escapeHtml(options.ctaUrl)}" style="display:inline-block;padding:12px 20px;background:#17191c;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:700;">${escapeHtml(options.ctaLabel)}</a>
       </p>
       ${secondaryHtml}
       <p style="margin:18px 0 12px;font-size:14px;line-height:1.55;color:#4b4f54;">${escapeHtml(options.optInNote)}</p>
-      <p style="margin:0;padding-top:14px;border-top:1px solid #d7d4cc;font-size:13px;line-height:1.55;color:#4b4f54;">
+      ${options.unsubscribe ? `<p style="margin:0;padding-top:14px;border-top:1px solid #d7d4cc;font-size:13px;line-height:1.55;color:#4b4f54;">
         <a href="${escapeHtml(options.unsubscribe)}" style="color:#17191c;">Unsubscribe from study emails</a>
-      </p>
+      </p>` : ""}
     </div>
   </body>
 </html>`;
@@ -273,9 +280,14 @@ function emailShell(options: {
   if (options.paragraphs && options.paragraphs.length) {
     lines.push(...options.paragraphs, "");
   }
+  if (options.codeBlock) {
+    lines.push(options.codeTitle || "Backup code", options.codeBlock, "");
+  }
   lines.push(options.ctaLabel + ": " + options.ctaUrl);
   (options.secondaryLinks || []).forEach((link) => lines.push(link.label + ": " + link.url));
-  lines.push("", options.optInNote, "", "Unsubscribe from study emails: " + options.unsubscribe, "");
+  lines.push("", options.optInNote);
+  if (options.unsubscribe) lines.push("", "Unsubscribe from study emails: " + options.unsubscribe);
+  lines.push("");
   return { html, text: lines.join("\n") };
 }
 
@@ -390,6 +402,36 @@ export function buildStudyProgressEmail(
   };
 }
 
+export function buildProgressBackupEmail(
+  code: string,
+  baseUrl: string,
+): StudyEmailMessage {
+  const progressUrl = baseUrl + "/progress.html";
+  const restoreUrl = progressUrl + "#restore=" + code;
+  const body = emailShell({
+    heading: "Your Arthic progress backup",
+    intro: [
+      "Here is your progress backup. Open the restore link on your new phone or laptop to bring back your saved progress and weak-topic history.",
+      "Cleared your browser data? Open this email again and use the same link, or paste the backup code on the progress page.",
+    ],
+    codeTitle: "Backup code",
+    codeBlock: code,
+    ctaLabel: "Restore my progress",
+    ctaUrl: restoreUrl,
+    secondaryLinks: [
+      { label: "Open the progress page", url: progressUrl },
+      { label: "Practice", url: baseUrl + "/practice.html" },
+    ],
+    optInNote: "This one-time backup email was requested by you. It does not add you to the updates list.",
+  });
+  return {
+    subject: "Your Arthic progress backup",
+    html: body.html,
+    text: body.text,
+    tag: "progress-backup",
+  };
+}
+
 export function buildDailyNudgeEmail(
   input: { exam: string; examDate: string; baseUrl: string; token: string },
   now = Date.now(),
@@ -459,7 +501,7 @@ export async function sendStudyEmailMessage(
   config: StudyEmailConfig,
   to: string,
   message: StudyEmailMessage,
-  unsubscribeLink: string,
+  unsubscribeLink?: string,
 ): Promise<{ ok: true } | { ok: false; status: number }> {
   try {
     const response = await fetch(RESEND_API_URL, {
@@ -476,10 +518,14 @@ export async function sendStudyEmailMessage(
         subject: message.subject,
         html: message.html,
         text: message.text,
-        headers: {
-          "List-Unsubscribe": "<" + unsubscribeLink + ">",
-          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-        },
+        ...(unsubscribeLink
+          ? {
+              headers: {
+                "List-Unsubscribe": "<" + unsubscribeLink + ">",
+                "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+              },
+            }
+          : {}),
         tags: [{ name: "type", value: message.tag }],
       }),
       cache: "no-store",

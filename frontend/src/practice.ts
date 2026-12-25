@@ -22,6 +22,7 @@ import {
   setExamDate,
   type LocalProgress,
 } from "./lib/local-progress";
+import { readStoredProgressBackupCode } from "./lib/progress-backup";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
 import { shareOrSaveResultCard, scoreBand, type ResultCardInput, type ResultWeakSubject } from "./lib/result-card";
@@ -225,6 +226,10 @@ if (root) {
   const resetButtons = root.querySelectorAll<HTMLButtonElement>("[data-reset-session]");
   const saveSessionButton = root.querySelector<HTMLButtonElement>("[data-save-session]");
   const saveSessionStatus = root.querySelector<HTMLElement>("[data-save-session-status]");
+  const backupBox = root.querySelector<HTMLElement>("[data-complete-backup]");
+  const copyBackupButton = root.querySelector<HTMLButtonElement>("[data-copy-backup-code]");
+  const backupForm = root.querySelector<HTMLFormElement>("[data-backup-email-form]");
+  const backupStatus = root.querySelector<HTMLElement>("[data-backup-status]");
   const modeSelect = root.querySelector<HTMLSelectElement>("[data-quiz-mode]");
   const typeSelect = root.querySelector<HTMLSelectElement>("[data-quiz-type]");
   const mockTimerChip = root.querySelector<HTMLElement>("[data-mock-timer]");
@@ -1590,6 +1595,84 @@ function updateAvailableCount(): void {
 
     saveSessionButton?.addEventListener("click", () => { void saveSession(); });
 
+    function setBackupNote(message: string, state = ""): void {
+      if (!backupStatus) return;
+      backupStatus.textContent = message;
+      backupStatus.dataset.state = state;
+    }
+
+    copyBackupButton?.addEventListener("click", () => {
+      void (async () => {
+        const code = readStoredProgressBackupCode();
+        if (!code) {
+          setBackupNote("No saved progress in this browser to copy yet.", "error");
+          return;
+        }
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(code);
+            setBackupNote("Backup code copied. Paste it under Use a saved code on the progress page.", "ok");
+            return;
+          }
+        } catch {
+          // Fall back to the prompt box below.
+        }
+        window.prompt("Copy this backup code:", code);
+        setBackupNote("Copy the code in the box, then keep it safe.", "ok");
+      })();
+    });
+
+    backupForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget as HTMLFormElement;
+      const emailInput = form.querySelector<HTMLInputElement>("input[name='email']");
+      const honeypotInput = form.querySelector<HTMLInputElement>("input[name='website']");
+      const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
+      if (!emailInput) return;
+      emailInput.value = emailInput.value.trim();
+      if (!emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        setBackupNote("Enter a valid email address.", "error");
+        return;
+      }
+      const code = readStoredProgressBackupCode();
+      if (!code) {
+        setBackupNote("No saved progress in this browser to back up yet. Answer a question first.", "error");
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+      setBackupNote("Sending your backup…");
+      fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          action: "backup",
+          email: emailInput.value,
+          code,
+          website: honeypotInput?.value ?? "",
+        }),
+      })
+        .then(async (response) => {
+          const data = await response.json().catch(() => ({})) as { error?: unknown };
+          if (!response.ok) {
+            setBackupNote(
+              typeof data.error === "string" && data.error ? data.error : "The backup email could not be sent. Try again shortly.",
+              "error",
+            );
+            return;
+          }
+          setBackupNote("Restore link and code sent to " + emailInput.value + ".", "ok");
+          form.reset();
+        })
+        .catch(() => {
+          setBackupNote("Could not reach the server. Check your connection and try again.", "error");
+        })
+        .finally(() => {
+          if (submitButton) submitButton.disabled = false;
+        });
+    });
+
     function showComplete(): void {
       if (isSubmitting || !questions.length) return;
       quizFinished = true;
@@ -1601,6 +1684,8 @@ function updateAvailableCount(): void {
       setSaveNote("");
       updateSaveAction();
       const counts = getCounts();
+      if (backupBox) backupBox.hidden = counts.answered === 0;
+      setBackupNote("");
       const isMock = sessionType === "MOCK";
       const isCheck = isReadiness();
       const isFull = sessionType === "FULL_MOCK";

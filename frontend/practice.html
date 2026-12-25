@@ -260,6 +260,25 @@
           <div class="study-readiness__grid" data-readiness-grid></div>
           <p class="study-readiness__note" data-readiness-note>This is a rough guide from one short check. It is not a predicted exam score.</p>
         </div>
+        <div class="study-backup" data-complete-backup hidden>
+          <div class="study-backup__head">
+            <p class="study-session__eyebrow">Back up your progress</p>
+            <p class="study-backup__copy">Switching phones or clearing browser data? Email yourself a restore link and backup code, or copy the code.</p>
+          </div>
+          <form class="plan-email study-backup__form" data-backup-email-form novalidate>
+            <label class="plan-email__label" for="backupEmail">Email restore link</label>
+            <div class="plan-email__row">
+              <input class="field plan-email__input" type="email" id="backupEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+              <button class="study-action study-action--secondary" type="submit" data-email-backup>Email my backup</button>
+            </div>
+            <div class="visually-hidden" aria-hidden="true"><label for="backupWebsite">Leave this field blank</label><input type="text" id="backupWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
+            <p class="plan-email__status" data-backup-status role="status" aria-live="polite"></p>
+          </form>
+          <div class="study-backup__actions">
+            <button class="home-button home-button--secondary" type="button" data-copy-backup-code>Copy backup code</button>
+            <a class="home-button home-button--secondary" href="/progress.html">Open progress page</a>
+          </div>
+        </div>
         <p class="study-session__eyebrow">Question-by-question review</p>
         <div class="study-review-list" data-review-list></div>
         <div class="study-complete__actions">

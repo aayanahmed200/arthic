@@ -21,6 +21,7 @@ const server = await createServer({
 try {
   const { scoreBand } = await server.ssrLoadModule("/src/lib/result-card.ts");
   const progressLib = await server.ssrLoadModule("/src/lib/local-progress.ts");
+  const backupLib = await server.ssrLoadModule("/src/lib/progress-backup.ts");
   const { buildSprintPlan, buildDailyPlan } = await server.ssrLoadModule("/src/lib/study-plan.ts");
   const { OFFLINE_SAMPLES } = await server.ssrLoadModule("/src/data/offline-samples.ts");
 
@@ -80,6 +81,23 @@ try {
   assert.equal(accepted.seen.a, "LCAT");
   assert.equal(accepted.examDates.LCAT, "2026-12-23");
 
+  // Progress backup: a code round-trips progress and weak-topic history.
+  const progressRaw = JSON.stringify({ ...accepted, updatedAt: now });
+  const historyRaw = JSON.stringify({
+    topics: { "LCAT::MATH::Percentages": { examCode: "LCAT", subjectCode: "MATH", topic: "Percentages", answered: 2, correct: 1, timeMs: 0, timedAnswers: 0 } },
+    mocks: [],
+    updatedAt: now,
+  });
+  const backupCode = backupLib.encodeProgressBackup(progressRaw, historyRaw);
+  assert.match(backupCode, /^ARTHIC1\.[A-Za-z0-9_-]+$/);
+  const decodedBackup = backupLib.decodeProgressBackup(backupCode);
+  assert.equal(decodedBackup.progress.seen.a, "LCAT");
+  assert.equal(decodedBackup.progress.examDates.LCAT, "2026-12-23");
+  assert.equal(decodedBackup.history.topics["LCAT::MATH::Percentages"].answered, 2);
+  assert.equal(backupLib.decodeProgressBackup("not-a-code"), null);
+  assert.equal(backupLib.decodeProgressBackup("ARTHIC1.bm90LWpzb24="), null);
+  assert.equal(backupLib.decodeProgressBackup("ARTHIC1." + btoa(JSON.stringify({ progress: "{}", history: null }))), null);
+
   // Sprint plan: day count follows the saved exam date and caps at 14 days.
   const questions = new Map([
     ["lcat-math-1", { id: "lcat-math-1", examCode: "LCAT", subjectCode: "MATH", topic: "Percentages" }],
@@ -127,7 +145,7 @@ try {
   }
   assert.deepEqual(trackCounts, { LCAT: 10, NET: 10, CSS: 10, MDCAT: 10 });
 
-  console.log("Unit tests passed (score bands, countdown, progress, sprint plan, offline pack).");
+  console.log("Unit tests passed (score bands, countdown, progress, backup, sprint plan, offline pack).");
 } finally {
   await server.close();
 }
