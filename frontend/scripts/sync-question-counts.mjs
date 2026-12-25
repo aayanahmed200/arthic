@@ -15,7 +15,7 @@ const CORE_PAGES = ["index.html", "method.html", "practice.html"];
 const EXAM_PAGES = {
   "lcat.html": "LCAT",
   "net.html": "NET",
-  "css.html": "CSS",
+  "css-mpt.html": "CSS",
   "mdcat.html": "MDCAT",
 };
 const GUIDE_PAGES = {

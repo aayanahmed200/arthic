@@ -60,8 +60,8 @@ const EXAMS = [
   {
     code: "CSS",
     slug: "css",
-    name: "CSS",
-    label: "CSS",
+    name: "CSS MPT",
+    label: "CSS MPT",
     subjects: [
       "ENGLISH", "ANALYTICAL", "GENERAL", "GENERAL_ABILITIES", "GENERAL_KNOWLEDGE",
       "PAKISTAN", "ECONOMICS", "INTERNATIONAL", "CIVICS", "GOVERNANCE",
@@ -284,6 +284,7 @@ ${NAV}
     <div class="content-hero__actions exam-landing-hero__actions">
       <button class="home-button" type="button" data-print-revision>Print this sheet</button>
       <a class="home-button home-button--secondary" href="/practice.html?exam=${exam.code}&amp;type=READINESS">Try a readiness check</a>
+      ${exam.code === "CSS" ? '<a class="home-button home-button--secondary" href="/css-mpt.html">CSS MPT home</a>' : ""}
       <a class="home-button home-button--secondary" href="/revision.html">All revision notes</a>
     </div>
   </section>
@@ -326,7 +327,7 @@ ${sections}
 
 function renderHubPage(examStats) {
   const title = "Revision notes from takeaways | Arthic";
-  const description = "Free revision notes for LCAT, NUST NET, CSS and MDCAT. One-line takeaways from every Arthic question, grouped by subject and topic to read or print.";
+  const description = "Free revision notes for LCAT, NUST NET and MDCAT, plus the separate CSS MPT track. One-line takeaways from every Arthic question, grouped by subject and topic to read or print.";
   const url = "https://www.arthic.tech/revision.html";
   const jsonLd = pageWebJsonLd({
     name: title,
@@ -340,13 +341,15 @@ function renderHubPage(examStats) {
 
   const totalQuestions = examStats.reduce((sum, entry) => sum + entry.stats.questionCount, 0);
   const totalTakeaways = examStats.reduce((sum, entry) => sum + entry.stats.takeawayCount, 0);
-  const cards = examStats.map(({ exam, stats }) => `        <article class="revision-track">
+  const cardFor = ({ exam, stats }) => `        <article class="revision-track">
           <span class="revision-track__tag">${escapeHtml(exam.label)}</span>
           <h3>${escapeHtml(exam.name)} revision notes</h3>
           <p>${escapeHtml(exam.blurb)}</p>
           <p class="revision-track__meta">${stats.takeawayCount} takeaways across ${stats.subjectCount} subjects and ${stats.topicCount} topics.</p>
           <a class="home-button home-button--secondary" href="/revision-${exam.slug}.html">Open notes</a>
-        </article>`).join("\n");
+        </article>`;
+  const schoolCards = examStats.filter(({ exam }) => exam.code !== "CSS").map(cardFor).join("\n");
+  const cssCards = examStats.filter(({ exam }) => exam.code === "CSS").map(cardFor).join("\n");
 
   return `<!doctype html>
 <html lang="en">
@@ -366,10 +369,15 @@ ${NAV}
   </section>
 
   <section class="content-container exam-landing-section" id="tracks">
-    <h2>Choose your exam.</h2>
-    <p class="exam-landing-lede">Each sheet groups takeaways by subject and topic. Print it or save it as a PDF.</p>
+    <h2>School exams.</h2>
+    <p class="exam-landing-lede">LCAT, NUST NET and MDCAT. Each sheet groups takeaways by subject and topic. Print it or save it as a PDF.</p>
     <div class="revision-track-grid">
-${cards}
+${schoolCards}
+    </div>
+    <h2>CSS MPT (separate track).</h2>
+    <p class="exam-landing-lede">CSS MPT notes for graduate applicants. <a href="/css-mpt.html">Open the CSS MPT home</a> for CSS practice, subjects and study tools.</p>
+    <div class="revision-track-grid">
+${cssCards}
     </div>
     <p class="method-note">Every takeaway comes from an original Arthic practice question. The notes do not include answer keys.</p>
   </section>
