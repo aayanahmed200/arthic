@@ -157,15 +157,14 @@ try {
       .replace(/(<span>[^<]*· )[\d,]+(?= questions<\/span>)/g, `$1${format(count)}`)
       .replace(/[\d,]+ topics at easy/g, `${format(topicCount)} topics at easy`)
       .replace(/[\d,]+ topics in the bank/g, `${format(topicCount)} topics in the bank`)
-      .replace(/These are the [^<]+ topics with the most questions in this bank\./,
-        (match) => match);
+      .replace(/<p>[\d,]+ topics across three difficulty levels\.<\/p>/g, `<p>${format(topicCount)} topics across three difficulty levels.</p>`);
     const shown = Math.min(12, topicCount);
     const more = Math.max(0, topicCount - shown);
     after = after.replace(
-      /This shows the \d+ most common topics\.[^<]*/,
+      /The \d+ largest topics are shown\.[^<]*/,
       more > 0
-        ? `This shows the ${shown} most common topics. ${more} more ${plural(more, "topic appears", "topics appear")} in practice sets too.`
-        : `This shows the ${shown} most common ${plural(shown, "topic", "topics")} in this bank.`,
+        ? `The ${shown} largest topics are shown. ${more} more ${plural(more, "topic is", "topics are")} in practice sets too.`
+        : `The ${shown} largest ${plural(shown, "topic is", "topics are")} shown.`,
     );
     after = after.replace(/<div class="exam-subject-grid">[\s\S]*?<\/div>/,
       `<div class="exam-subject-grid">\n${cardsFor(rows)}\n    </div>`);

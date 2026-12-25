@@ -297,7 +297,7 @@ ${NAV}
     <nav class="revision-jump" aria-label="Jump to a subject">
         ${jump}
     </nav>
-    <p class="method-note">These notes are study hints from the Arthic question bank. They are not a full syllabus or official past papers.</p>
+    <p class="method-note">These notes are short study hints from the Arthic question bank. They do not cover the full syllabus.</p>
 
 ${sections}
 
@@ -356,7 +356,7 @@ ${head({ title, description, canonicalUrl: url, jsonLd }).replace(/^<!doctype ht
 ${NAV}
 <main id="main" class="content-main">
   <section class="content-hero content-container exam-landing-hero" id="top">
-    <div class="content-hero__topline"><span>Revision notes</span><span>Free · no account</span></div>
+    <div class="content-hero__topline"><span>Revision notes</span><span>No account needed</span></div>
     <h1>Revision notes, by subject and topic.</h1>
     <p class="content-hero__lede">${totalTakeaways.toLocaleString("en-US")} one-line takeaways from ${totalQuestions.toLocaleString("en-US")} original Arthic questions, grouped by subject and topic. Print any sheet or read it on your phone.</p>
     <div class="content-hero__actions exam-landing-hero__actions">
@@ -371,7 +371,7 @@ ${NAV}
     <div class="revision-track-grid">
 ${cards}
     </div>
-    <p class="method-note">Every takeaway comes from an original Arthic practice question. The notes have no answer keys and are not a full syllabus or official past papers.</p>
+    <p class="method-note">Every takeaway comes from an original Arthic practice question. The notes do not include answer keys.</p>
   </section>
 
   <section class="content-cta">
