@@ -1,8 +1,10 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { sql, ensureTables, isUnavailableError } from "./_db.js";
 import { checkRateLimit } from "./_rate_limit.js";
+import { parseProgressBackupBody } from "./_progress-backup.js";
 import {
   buildDailyNudgeEmail,
+  buildProgressBackupEmail,
   buildStudyPlanEmail,
   buildStudyProgressEmail,
   buildUnsubscribePage,
@@ -215,6 +217,37 @@ async function handleStudyEmail(
   res.status(200).json({ ok: true, sent: true, onUpdatesList: true, dailyNudge: payload.dailyNudge });
 }
 
+async function handleProgressBackup(
+  req: VercelRequest,
+  res: VercelResponse,
+  body: Record<string, unknown>,
+): Promise<void> {
+  res.setHeader("Cache-Control", "no-store");
+  if (String(body.website ?? "").trim()) {
+    res.status(201).json({ ok: true });
+    return;
+  }
+  const parsed = parseProgressBackupBody(body);
+  if (!parsed.ok) {
+    res.status(400).json({ error: parsed.error });
+    return;
+  }
+  if (!(await checkRateLimit(req, res, "progress-backup", 5, 600))) return;
+  const config = studyEmailResendConfig();
+  if (!config) {
+    res.status(503).json({ error: "Backup emails are not set up yet. Copy the backup code instead." });
+    return;
+  }
+  const baseUrl = studyEmailRedirect(req.headers.host);
+  const message = buildProgressBackupEmail(parsed.value.code, baseUrl);
+  const result = await sendStudyEmailMessage(config, parsed.value.email, message);
+  if (!result.ok) {
+    res.status(502).json({ error: "The backup email could not be sent right now. Try again shortly." });
+    return;
+  }
+  res.status(200).json({ ok: true, sent: true });
+}
+
 // GET /api/subscribe?action=unsubscribe&token=… — one-click unsubscribe page
 // GET /api/subscribe?action=daily — Vercel cron daily study nudge
 // POST /api/subscribe — updates list signup, or a study-tool email request
@@ -232,6 +265,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "method not allowed" });
   }
 
+  const body = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
+
+  // Progress backup email is one-time and needs no list row or storage.
+  if (body.action === "backup") return handleProgressBackup(req, res, body);
+
   // Storage first: without a database the limiter would fail closed and the
   // visitor would get a protection error instead of the honest one.
   if (!process.env.POSTGRES_URL) {
@@ -243,8 +281,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // generous — this isn't a paid-API endpoint, mainly guarding against a
   // scripted spam loop filling the waitlist table with junk.
   if (!(await checkRateLimit(req, res, "subscribe", 10, 60))) return;
-
-  const body = (req.body && typeof req.body === "object" ? req.body : {}) as Record<string, unknown>;
 
   // honeypot — real visitors never fill this hidden field; bots posting
   // straight to the API often do. Pretend success, skip the insert.

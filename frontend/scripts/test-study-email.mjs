@@ -63,9 +63,11 @@ try {
     studyEmailRedirect,
     buildStudyPlanEmail,
     buildStudyProgressEmail,
+    buildProgressBackupEmail,
     buildDailyNudgeEmail,
     buildUnsubscribePage,
   } = await server.ssrLoadModule("/api/_study-email.ts");
+  const { parseProgressBackupBody } = await server.ssrLoadModule("/api/_progress-backup.ts");
   const subscribe = (await server.ssrLoadModule("/api/subscribe.ts")).default;
 
   // Countdown and date wording.
@@ -178,6 +180,33 @@ try {
   assert.equal(oddProgress.value.progress.latestMock.correct, 10);
   assert.equal(oddProgress.value.progress.latestMock.kind, "Mock");
 
+  // Progress backup email: restore link and code, with no list subscription.
+  const backupPayload = {
+    progress: JSON.stringify({ seen: { "lcat-math-1": "LCAT" }, wrong: {}, review: {}, examDates: {}, updatedAt: now }),
+    history: JSON.stringify({ topics: { "LCAT::MATH::Percentages": { examCode: "LCAT", subjectCode: "MATH", topic: "Percentages", answered: 1, correct: 0, timeMs: 0, timedAnswers: 0 } }, mocks: [], updatedAt: now }),
+  };
+  const backupRawCode = "ARTHIC1." + Buffer.from(JSON.stringify(backupPayload)).toString("base64url");
+  const parsedBackup = parseProgressBackupBody({ email: " Student@Example.com ", code: backupRawCode });
+  assert.equal(parsedBackup.ok, true);
+  assert.equal(parsedBackup.value.email, "student@example.com");
+  assert.equal(parsedBackup.value.code.startsWith("ARTHIC1."), true);
+  const backupEmail = buildProgressBackupEmail(parsedBackup.value.code, "https://www.arthic.tech");
+  assert.match(backupEmail.subject, /progress backup/);
+  assert.match(backupEmail.html, /progress\.html#restore=ARTHIC1\./);
+  assert.match(backupEmail.html, /Backup code/);
+  assert.match(backupEmail.text, /Restore my progress: https:\/\/www\.arthic\.tech\/progress\.html#restore=ARTHIC1\./);
+  assert.ok(!backupEmail.html.includes("Unsubscribe from study emails"), "backup email does not carry a list unsubscribe");
+  assert.equal(backupEmail.tag, "progress-backup");
+  for (const bad of [
+    { email: "not-an-email", code: backupRawCode },
+    { email: "student@example.com" },
+    { email: "student@example.com", code: "ARTHIC1.bm90LWpzb24=" },
+    { email: "student@example.com", code: "ARTHIC1." + Buffer.from(JSON.stringify({ progress: "{}", history: null })).toString("base64url") },
+    { email: "student@example.com", code: "ARTHIC1." + Buffer.from(JSON.stringify({ progress: backupPayload.progress, history: null })).toString("base64url") + "!" },
+  ]) {
+    assert.equal(parseProgressBackupBody(bad).ok, false, JSON.stringify(bad));
+  }
+
   // Daily nudge: a short countdown with plan link and unsubscribe link.
   const nudgeNow = Date.UTC(2027, 8, 15, 12);
   const nudge = buildDailyNudgeEmail({
@@ -211,6 +240,19 @@ try {
   await subscribe(planAttempt.req, planAttempt.res);
   assert.equal(planAttempt.res.code, 503);
   assert.match(String(planAttempt.res.body.error), /storage/i);
+
+  setEnv("RESEND_API_KEY", undefined);
+  setEnv("SIGNIN_EMAIL_FROM", undefined);
+  const backupAttempt = mockRequest({
+    body: { action: "backup", email: "student@example.com", code: backupRawCode },
+  });
+  await subscribe(backupAttempt.req, backupAttempt.res);
+  assert.equal(backupAttempt.res.code, 503);
+  assert.match(String(backupAttempt.res.body.error), /not set up/i);
+
+  const badBackup = mockRequest({ body: { action: "backup", email: "student@example.com", code: "bad" } });
+  await subscribe(badBackup.req, badBackup.res);
+  assert.equal(badBackup.res.code, 400);
 
   const badToken = mockRequest({ method: "GET", query: { action: "unsubscribe", token: "not-a-token" } });
   await subscribe(badToken.req, badToken.res);
@@ -247,6 +289,7 @@ try {
 
   console.log("Study email tests passed:");
   console.log("- plan, progress and daily emails include the countdown and an unsubscribe link");
+  console.log("- progress backup emails include a restore link and code without a list subscription");
   console.log("- user-supplied text is escaped and progress numbers are cleaned");
   console.log("- email requests report missing storage and the daily job requires the cron secret");
 } finally {

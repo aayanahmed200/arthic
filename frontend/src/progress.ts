@@ -1,6 +1,12 @@
 import { initCommon } from "./lib/common-init";
-import { HISTORY_STORAGE_KEY, loadHistory, normalizeHistory } from "./lib/local-history";
-import { PROGRESS_STORAGE_KEY, loadProgress, normalizeProgress } from "./lib/local-progress";
+import { HISTORY_STORAGE_KEY, loadHistory } from "./lib/local-history";
+import { loadProgress } from "./lib/local-progress";
+import {
+  decodeProgressBackup,
+  hasSavedProgressLocally,
+  readStoredProgressBackupCode,
+  saveProgressBackup,
+} from "./lib/progress-backup";
 import {
   buildProgressReport,
   formatDuration,
@@ -273,20 +279,19 @@ const backupStatus = document.querySelector<HTMLElement>("[data-progress-backup-
 const sayBackup = (message: string): void => {
   if (backupStatus) backupStatus.textContent = message;
 };
-const readStorage = (key: string): string | null => {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
+function selectTrackWithRestoredData(): void {
+  const history = loadHistory();
+  if (hasTrackData(history, selectedTrack)) return;
+  const withData = EXAM_CODES.find((code) => hasTrackData(history, code));
+  if (withData) selectedTrack = withData;
+}
 
 exportButton?.addEventListener("click", async () => {
-  const payload = JSON.stringify({
-    progress: readStorage(PROGRESS_STORAGE_KEY),
-    history: readStorage(HISTORY_STORAGE_KEY),
-  });
-  const code = "ARTHIC1." + btoa(unescape(encodeURIComponent(payload)));
+  const code = readStoredProgressBackupCode();
+  if (!code) {
+    sayBackup("No saved progress in this browser to copy yet.");
+    return;
+  }
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(code);
@@ -303,22 +308,19 @@ exportButton?.addEventListener("click", async () => {
 importButton?.addEventListener("click", () => {
   const code = window.prompt("Paste your progress code:");
   if (!code) return;
-  try {
-    const clean = code.trim().replace(/^ARTHIC1\./, "");
-    const parsed = JSON.parse(decodeURIComponent(escape(atob(clean)))) as { progress?: string | null; history?: string | null };
-    const nextProgress = parsed.progress ? normalizeProgress(JSON.parse(parsed.progress)) : null;
-    const nextHistory = parsed.history ? normalizeHistory(JSON.parse(parsed.history)) : null;
-    if (!nextProgress && !nextHistory) {
-      sayBackup("That code has no Arthic progress in it.");
-      return;
-    }
-    if (nextProgress) window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(nextProgress));
-    if (nextHistory) window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(nextHistory));
-    render();
-    sayBackup("Progress restored in this browser.");
-  } catch {
+  const backup = decodeProgressBackup(code);
+  if (!backup) {
     sayBackup("That code is not valid. Check that you copied all of it.");
+    return;
   }
+  if (hasSavedProgressLocally() && !window.confirm("This browser already has saved progress. Replace it with the backup?")) {
+    sayBackup("Backup not restored.");
+    return;
+  }
+  saveProgressBackup(backup);
+  selectTrackWithRestoredData();
+  render();
+  sayBackup("Progress restored in this browser.");
 });
 
 document.querySelector<HTMLFormElement>("[data-progress-email-form]")?.addEventListener("submit", (event) => {
@@ -400,6 +402,29 @@ document.querySelector<HTMLFormElement>("[data-progress-email-form]")?.addEventL
     });
 });
 
+function restoreFromEmailLink(): void {
+  const rawHash = window.location.hash.replace(/^#/, "");
+  if (!rawHash) return;
+  const raw = new URLSearchParams(rawHash).get("restore");
+  if (!raw) return;
+  const cleanUrl = window.location.pathname + window.location.search;
+  const backup = decodeProgressBackup(raw);
+  window.history.replaceState(null, "", cleanUrl);
+  if (!backup) {
+    sayBackup("That restore link is not valid or incomplete.");
+    return;
+  }
+  if (hasSavedProgressLocally() && !window.confirm("This browser already has saved progress. Replace it with the backup from your email?")) {
+    sayBackup("Backup not restored.");
+    return;
+  }
+  saveProgressBackup(backup);
+  selectTrackWithRestoredData();
+  render();
+  sayBackup("Progress and weak-topic history restored in this browser.");
+}
+
+restoreFromEmailLink();
 window.addEventListener("pageshow", render);
 window.addEventListener("storage", (event) => {
   if (event.key === HISTORY_STORAGE_KEY) render();

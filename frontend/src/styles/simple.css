@@ -9830,6 +9830,39 @@ html body .plan-email__status[data-state="ok"] {
   color: #146c43;
 }
 
+/* Quiz review backup box. */
+html body .study-backup {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px 18px;
+  border: 2px solid var(--b-ink);
+  border-radius: var(--b-radius);
+  background: #fff7f3;
+}
+html body .study-backup[hidden] {
+  display: none;
+}
+html body .study-backup__copy {
+  margin: 4px 0 0;
+  color: #4b4f54;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html body .study-backup .study-backup__form {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html body .study-backup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
 /* ---------- home exam cards, feature row, page length and hidden states ---------- */
 
 html body .home-exam-card__facts {
