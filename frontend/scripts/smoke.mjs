@@ -50,6 +50,7 @@ try {
     ["/progress.html", "data-progress-email-form"],
     ["/revision.html", "one-line takeaways"],
     ["/lcat.html", "LCAT"],
+    ["/css-mpt.html", "CSS MPT"],
     ["/pricing.html", "Pricing"],
     ["/404.html", "Page not found"],
     ["/500.html", "Something went wrong"],

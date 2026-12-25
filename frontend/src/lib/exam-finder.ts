@@ -27,7 +27,7 @@ export function initExamFinder(): void {
       if (matches) visible += 1;
     });
 
-    const label = visible === 1 ? "pathway" : "pathways";
+    const label = visible === 1 ? "exam" : "exams";
     status.textContent = query
       ? String(visible) + " " + label + " found for “" + input.value.trim() + "”."
       : "Showing all " + String(cards.length) + " exams.";

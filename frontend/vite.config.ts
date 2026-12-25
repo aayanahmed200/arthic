@@ -39,7 +39,7 @@ export default defineConfig({
         subjects: page("subjects"),
         lcat: page("lcat"),
         net: page("net"),
-        css: page("css"),
+        cssMpt: page("css-mpt"),
         mdcat: page("mdcat"),
         plan: page("plan"),
         progress: page("progress"),

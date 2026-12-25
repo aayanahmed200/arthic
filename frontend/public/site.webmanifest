@@ -1,7 +1,7 @@
 {
   "name": "Arthic",
   "short_name": "Arthic",
-  "description": "Exam preparation for LCAT, NUST NET, CSS and MDCAT, with offline practice.",
+  "description": "Exam preparation for LCAT, NUST NET and MDCAT, plus the separate CSS MPT track, with offline practice.",
   "id": "/",
   "start_url": "/practice.html",
   "scope": "/",

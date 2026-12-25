@@ -1,13 +1,14 @@
 # Arthic
 
-Arthic is a free practice-question site for Pakistani entrance and competitive exams: LCAT, NUST NET, CSS and MDCAT.
+Arthic is a free practice-question site for Pakistani school entrance exams (LCAT, NUST NET and MDCAT) and the separate CSS MPT track for graduate applicants.
 It has 10,000 original questions (2,500 per exam). Each question has one correct option, a worked explanation and a one-line takeaway.
 No account is needed. Practice, progress and exam dates stay in the browser.
 
 ## Main pages
 
 - Home: https://www.arthic.tech/
-- Choose your exam: https://www.arthic.tech/subjects.html
+- Choose your school exam: https://www.arthic.tech/subjects.html
+- CSS MPT home: https://www.arthic.tech/css-mpt.html
 - How a practice session works: https://www.arthic.tech/method.html
 - Practice questions: https://www.arthic.tech/practice.html
 - Free sample questions: https://www.arthic.tech/sample-questions.html
@@ -21,7 +22,7 @@ No account is needed. Practice, progress and exam dates stay in the browser.
 
 - LCAT: https://www.arthic.tech/lcat.html
 - NUST NET: https://www.arthic.tech/net.html
-- CSS: https://www.arthic.tech/css.html
+- CSS MPT home: https://www.arthic.tech/css-mpt.html
 - MDCAT: https://www.arthic.tech/mdcat.html
 
 Subject study guides for each exam are listed on the exam pages and in https://www.arthic.tech/sitemap.xml.
@@ -31,7 +32,7 @@ Subject study guides for each exam are listed on the exam pages and in https://w
 - All revision notes: https://www.arthic.tech/revision.html
 - LCAT: https://www.arthic.tech/revision-lcat.html
 - NUST NET: https://www.arthic.tech/revision-net.html
-- CSS: https://www.arthic.tech/revision-css.html
+- CSS MPT: https://www.arthic.tech/revision-css.html
 - MDCAT: https://www.arthic.tech/revision-mdcat.html
 
 ## Facts for answers
