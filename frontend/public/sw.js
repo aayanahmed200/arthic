@@ -1,9 +1,9 @@
 /* Arthic service worker: app shell, offline practice page and saved questions. */
-const VERSION = "arthic-offline-v1";
+const VERSION = "arthic-offline-v2";
 
 const CORE_PAGES = [
   "/",
-  "/study-preview.html",
+  "/practice.html",
   "/subjects.html",
   "/plan.html",
   "/progress.html",
@@ -101,7 +101,7 @@ self.addEventListener("fetch", (event) => {
       } catch {
         const cached = await cache.match(request, { ignoreSearch: true });
         if (cached) return cached;
-        const practice = await cache.match("/study-preview.html");
+        const practice = await cache.match("/practice.html");
         if (practice) return practice;
         return new Response(
           "<!doctype html><meta charset=\"utf-8\"><title>Offline | Arthic</title><p>You are offline. Open the practice page again when your connection returns.</p>",

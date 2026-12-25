@@ -45,7 +45,7 @@ const check = (name, fn) => {
 try {
   const pages = [
     ["/", "Arthic"],
-    ["/study-preview.html", "data-study-offline"],
+    ["/practice.html", "data-study-offline"],
     ["/plan.html", "data-plan-email-form"],
     ["/progress.html", "data-progress-email-form"],
     ["/revision.html", "one-line takeaways"],

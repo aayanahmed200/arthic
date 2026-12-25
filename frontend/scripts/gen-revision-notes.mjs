@@ -103,13 +103,13 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
   <div class="op-header__inner">
     <a class="op-brand" href="/" aria-label="Arthic home"><img src="/arthic-rock-a.svg" alt="" width="34" height="34" /></a>
     <nav class="op-nav" aria-label="Primary navigation">
-      <a href="/study-preview.html" data-nav-link>Practice</a>
+      <a href="/practice.html" data-nav-link>Practice</a>
       <a href="/subjects.html" data-nav-link>Exams</a>
       <a href="/method.html" data-nav-link>How it works</a>
       <a href="/#tools" data-nav-link>Free tools</a>
     </nav>
     <div class="op-actions">
-      <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>
+      <a class="op-btn op-btn--solid" href="/practice.html">Start practising</a>
     </div>
     <button class="op-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
       aria-label="Open menu" data-menu-toggle data-nav-toggle>
@@ -119,13 +119,13 @@ const NAV = `<a class="skip-link" href="#main">Skip to content</a>
 </header>
 <div class="mobile-menu" id="mobile-menu" data-mobile-menu data-mobile-nav hidden aria-hidden="true">
   <nav aria-label="Mobile navigation">
-    <a href="/study-preview.html" data-nav-link>Practice</a>
+    <a href="/practice.html" data-nav-link>Practice</a>
     <a href="/subjects.html" data-nav-link>Exams</a>
     <a href="/method.html" data-nav-link>How it works</a>
     <a href="/#tools" data-nav-link>Free tools</a>
   </nav>
   <div class="mobile-menu__actions">
-    <a class="op-btn op-btn--solid" href="/study-preview.html">Start practising</a>
+    <a class="op-btn op-btn--solid" href="/practice.html">Start practising</a>
   </div>
 </div>`;
 
@@ -214,7 +214,7 @@ function groupExamQuestions(questions) {
 function subjectPracticeHref(examCode, subjectCode) {
   // LCAT practice groups English, logic and analytical under the verbal filter.
   const practiceSubject = examCode === "LCAT" && subjectCode !== "MATH" ? "VERBAL" : subjectCode;
-  return "/study-preview.html?exam=" + encodeURIComponent(examCode) + "&subject=" + encodeURIComponent(practiceSubject);
+  return "/practice.html?exam=" + encodeURIComponent(examCode) + "&subject=" + encodeURIComponent(practiceSubject);
 }
 
 function renderTrackPage(exam, questions, stats) {
@@ -283,7 +283,7 @@ ${NAV}
     <p class="content-hero__lede">One-line takeaways from the ${stats.questionCount.toLocaleString("en-US")} original Arthic ${escapeHtml(exam.name)} questions. Read them on your phone or print the sheet.</p>
     <div class="content-hero__actions exam-landing-hero__actions">
       <button class="home-button" type="button" data-print-revision>Print this sheet</button>
-      <a class="home-button home-button--secondary" href="/study-preview.html?exam=${exam.code}&amp;type=READINESS">Try a readiness check</a>
+      <a class="home-button home-button--secondary" href="/practice.html?exam=${exam.code}&amp;type=READINESS">Try a readiness check</a>
       <a class="home-button home-button--secondary" href="/revision.html">All revision notes</a>
     </div>
   </section>
@@ -311,7 +311,7 @@ ${sections}
         <h2>Practise what you just read.</h2>
         <p>Answer 10 ${escapeHtml(exam.name)} questions and read the reason for each answer.</p>
       </div>
-      <a class="home-button" href="/study-preview.html?exam=${exam.code}">Start ${escapeHtml(exam.name)} practice</a>
+      <a class="home-button" href="/practice.html?exam=${exam.code}">Start ${escapeHtml(exam.name)} practice</a>
     </div>
   </section>
 </main>
@@ -360,7 +360,7 @@ ${NAV}
     <h1>Revision notes, by subject and topic.</h1>
     <p class="content-hero__lede">${totalTakeaways.toLocaleString("en-US")} one-line takeaways from ${totalQuestions.toLocaleString("en-US")} original Arthic questions, grouped by subject and topic. Print any sheet or read it on your phone.</p>
     <div class="content-hero__actions exam-landing-hero__actions">
-      <a class="home-button" href="/study-preview.html?type=READINESS">Try a readiness check</a>
+      <a class="home-button" href="/practice.html?type=READINESS">Try a readiness check</a>
       <a class="home-button home-button--secondary" href="/plan.html">Open the study plan</a>
     </div>
   </section>
@@ -381,7 +381,7 @@ ${cards}
         <h2>Turn notes into practice.</h2>
         <p>Answer 10 questions to find your weak topics. The study plan then gives them more time.</p>
       </div>
-      <a class="home-button" href="/study-preview.html">Start practising</a>
+      <a class="home-button" href="/practice.html">Start practising</a>
     </div>
   </section>
 </main>

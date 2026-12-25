@@ -72,6 +72,10 @@
     {
       "source": "/admin/",
       "destination": "/api/admin/page"
+    },
+    {
+      "source": "/practice",
+      "destination": "/practice.html"
     }
   ],
   "redirects": [
@@ -103,6 +107,16 @@
     {
       "source": "/css-practice",
       "destination": "/css.html",
+      "permanent": true
+    },
+    {
+      "source": "/study-preview.html",
+      "destination": "/practice.html",
+      "permanent": true
+    },
+    {
+      "source": "/study-preview",
+      "destination": "/practice.html",
       "permanent": true
     }
   ],

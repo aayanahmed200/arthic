@@ -9,7 +9,7 @@ No account is needed. Practice, progress and exam dates stay in the browser.
 - Home: https://www.arthic.tech/
 - Choose your exam: https://www.arthic.tech/subjects.html
 - How a practice session works: https://www.arthic.tech/method.html
-- Practice questions: https://www.arthic.tech/study-preview.html
+- Practice questions: https://www.arthic.tech/practice.html
 - Free sample questions: https://www.arthic.tech/sample-questions.html
 - Exam-date study plan: https://www.arthic.tech/plan.html
 - Progress and review: https://www.arthic.tech/progress.html

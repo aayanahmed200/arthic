@@ -28,7 +28,7 @@ try {
   const fresh = buildDailyPlan("LCAT", emptyProgress(), questions, now);
   assert.equal(fresh.tasks.length, 2);
   assert.equal(fresh.tasks[0].title, "Find your weak topics");
-  assert.equal(fresh.tasks[0].actions[0].href, "/study-preview.html?exam=LCAT");
+  assert.equal(fresh.tasks[0].actions[0].href, "/practice.html?exam=LCAT");
   assert.equal(fresh.tasks[1].title, "Set your exam date");
   assert.match(fresh.foot, /No answers saved for LCAT/);
   assert.equal(fresh.dueCount, 0);
@@ -60,21 +60,21 @@ try {
   assert.equal(full.dueCount, 1);
   assert.equal(full.tasks.length, 3);
   assert.equal(full.tasks[0].title, "Review 1 due question");
-  assert.equal(full.tasks[0].actions[0].href, "/study-preview.html?exam=LCAT&pool=REVIEW");
+  assert.equal(full.tasks[0].actions[0].href, "/practice.html?exam=LCAT&pool=REVIEW");
   assert.equal(full.tasks[1].title, "Practise weak topics");
   assert.match(full.tasks[1].detail, /Percentages, Vocabulary in context/);
-  assert.equal(full.tasks[1].actions[0].href, "/study-preview.html?exam=LCAT&pool=WEAK");
+  assert.equal(full.tasks[1].actions[0].href, "/practice.html?exam=LCAT&pool=WEAK");
   assert.equal(full.tasks[2].title, "Timed mock");
   assert.equal(full.tasks[2].actions.length, 2);
-  assert.equal(full.tasks[2].actions[0].href, "/study-preview.html?exam=LCAT&type=MOCK");
-  assert.equal(full.tasks[2].actions[1].href, "/study-preview.html?exam=LCAT&type=FULL_MOCK");
+  assert.equal(full.tasks[2].actions[0].href, "/practice.html?exam=LCAT&type=MOCK");
+  assert.equal(full.tasks[2].actions[1].href, "/practice.html?exam=LCAT&type=FULL_MOCK");
   assert.match(full.foot, /Top weak topic: Percentages \(2 wrong\)/);
 
   // Without question names, wrong answers still send the student to weak practice.
   const noNames = buildDailyPlan("LCAT", withDue, new Map(), now);
   assert.equal(noNames.tasks[1].title, "Practise weak topics");
   assert.match(noNames.tasks[1].detail, /3 wrong answers saved/);
-  assert.equal(noNames.tasks[1].actions[0].href, "/study-preview.html?exam=LCAT&pool=WEAK");
+  assert.equal(noNames.tasks[1].actions[0].href, "/practice.html?exam=LCAT&pool=WEAK");
 
   // Exam date near, today, past and far away change the final task.
   const setDate = (date) => buildDailyPlan("LCAT", { ...withDue, examDates: { LCAT: date } }, questions, now);
@@ -84,7 +84,7 @@ try {
   assert.equal(setDate("2026-12-30").tasks.at(-1).title, "Timed mock");
   assert.equal(setDate("2026-12-30").tasks.at(-1).actions.length, 1);
   assert.equal(setDate("2027-01-20").tasks.at(-1).title, "Readiness check");
-  assert.equal(setDate("2027-01-20").tasks.at(-1).actions[0].href, "/study-preview.html?exam=LCAT&type=READINESS");
+  assert.equal(setDate("2027-01-20").tasks.at(-1).actions[0].href, "/practice.html?exam=LCAT&type=READINESS");
   const past = setDate("2026-12-01");
   assert.equal(past.tasks.at(-1).title, "Update your exam date");
   assert.match(past.title, /Update your exam date/);
@@ -93,7 +93,7 @@ try {
   const net = buildDailyPlan("NET", progress, questions, now);
   assert.equal(net.examName, "NUST NET");
   assert.equal(net.tasks[0].title, "Review 1 wrong answer");
-  assert.equal(net.tasks[0].actions[0].href, "/study-preview.html?exam=NET&pool=MISTAKES");
+  assert.equal(net.tasks[0].actions[0].href, "/practice.html?exam=NET&pool=MISTAKES");
   assert.equal(net.tasks[1].title, "Practise weak topics");
   assert.match(net.tasks[1].detail, /Start with Motion/);
   assert.equal(net.tasks[2].title, "Set your exam date");
@@ -122,8 +122,8 @@ try {
   assert.equal(sprint.days[0].title, "Mock practice and weak topics");
   assert.match(sprint.days[0].detail, /3 questions from your review schedule are due on this day\./);
   assert.match(sprint.days[0].detail, /Weak topic: Percentages/);
-  assert.ok(sprint.days[0].actions.some((action) => action.href === "/study-preview.html?exam=LCAT&pool=REVIEW"));
-  assert.ok(sprint.days[0].actions.some((action) => action.href === "/study-preview.html?exam=LCAT&type=MOCK"));
+  assert.ok(sprint.days[0].actions.some((action) => action.href === "/practice.html?exam=LCAT&pool=REVIEW"));
+  assert.ok(sprint.days[0].actions.some((action) => action.href === "/practice.html?exam=LCAT&type=MOCK"));
   assert.equal(sprint.days[1].title, "Mock practice and weak topics");
   assert.match(sprint.days[1].detail, /Weak topic: Vocabulary in context/);
   assert.equal(sprint.days[5].isExamDay, true);

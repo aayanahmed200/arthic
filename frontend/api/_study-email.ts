@@ -342,7 +342,7 @@ export function buildStudyProgressEmail(
   const countdown = studyCountdownLine(payload.examDate, now);
   const accuracy = summary.answered > 0 ? Math.round((summary.correct / summary.answered) * 100) : null;
   const progressUrl = baseUrl + "/progress.html?exam=" + encodeURIComponent(payload.exam);
-  const readinessUrl = baseUrl + "/study-preview.html?exam=" + encodeURIComponent(payload.exam) + "&type=READINESS";
+  const readinessUrl = baseUrl + "/practice.html?exam=" + encodeURIComponent(payload.exam) + "&type=READINESS";
   const unsubscribe = unsubscribeUrl(baseUrl, token);
 
   const intro: string[] = [];
@@ -449,7 +449,7 @@ export function buildUnsubscribePage(baseUrl: string): string {
   <p style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:0.04em;">ARTHIC</p>
   <h1>You are unsubscribed.</h1>
   <p>You will not get any more study-tool emails or daily countdown nudges from Arthic.</p>
-  <p><a href="${escapeHtml(baseUrl)}/study-preview.html">Return to practice</a></p>
+  <p><a href="${escapeHtml(baseUrl)}/practice.html">Return to practice</a></p>
 </main>
 </body>
 </html>`;

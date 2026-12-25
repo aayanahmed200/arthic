@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CORE_PAGES = ["index.html", "method.html", "study-preview.html"];
+const CORE_PAGES = ["index.html", "method.html", "practice.html"];
 const EXAM_PAGES = {
   "lcat.html": "LCAT",
   "net.html": "NET",

@@ -34,7 +34,7 @@ export default defineConfig({
         privacy: page("privacy"),
         pricing: page("pricing"),
         signIn: page("signin"),
-        studyPreview: page("study-preview"),
+        practice: page("practice"),
         sampleQuestions: page("sample-questions"),
         subjects: page("subjects"),
         lcat: page("lcat"),

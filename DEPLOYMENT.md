@@ -123,7 +123,7 @@ Vercel Preview deployments are the staging environment: every branch or pull req
 1. Open Vercel → the project → Deployments. Find the last good Production deployment and choose **Promote to Production** (an instant rollback of code and static files).
 2. If the bad change is in Git, run `git revert <commit>` and push to `main` so the next deploy matches the rollback.
 3. Database changes are additive (`CREATE TABLE IF NOT EXISTS`, added columns). Do not run destructive migrations in the same deploy as a code change; take a backup first.
-4. After a rollback, check the home page, `/study-preview.html`, `/api/study/questions`, and `/admin` analytics for errors.
+4. After a rollback, check the home page, `/practice.html`, `/api/study/questions`, and `/admin` analytics for errors.
 
 ## Backups and restore drills
 

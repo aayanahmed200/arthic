@@ -12,7 +12,7 @@ jobs:
       - name: Home page answers 200
         run: curl --fail --silent --show-error --max-time 20 --retry 2 https://www.arthic.tech/ --output /dev/null
       - name: Practice page answers 200
-        run: curl --fail --silent --show-error --max-time 20 --retry 2 https://www.arthic.tech/study-preview.html --output /dev/null
+        run: curl --fail --silent --show-error --max-time 20 --retry 2 https://www.arthic.tech/practice.html --output /dev/null
       - name: Question feed answers 200
         run: curl --fail --silent --show-error --max-time 20 --retry 2 "https://www.arthic.tech/api/study/questions?exam=LCAT&limit=1" --output /dev/null
       - name: Sitemap answers 200

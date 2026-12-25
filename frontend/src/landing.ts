@@ -273,7 +273,7 @@ if (homeCard) {
       return;
     }
     const code = track?.value || "LCAT";
-    window.location.href = "/study-preview.html?exam=" + encodeURIComponent(code);
+    window.location.href = "/practice.html?exam=" + encodeURIComponent(code);
   });
 
   // Delegated so the statically rendered sample stays responsive even when the
@@ -299,7 +299,7 @@ if (homeCard) {
   share?.addEventListener("click", async () => {
     const question = active[index];
     if (!question) return;
-    const text = question.prompt + " — practise this " + question.examCode + " question on Arthic: https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(question.examCode);
+    const text = question.prompt + " — practise this " + question.examCode + " question on Arthic: https://www.arthic.tech/practice.html?exam=" + encodeURIComponent(question.examCode);
     try {
       if (navigator.share) {
         await navigator.share({ title: "Arthic " + question.examCode + " question", text });

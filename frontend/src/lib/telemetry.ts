@@ -65,7 +65,7 @@ function trackClientError(kind: string, message: string): void {
  * a click on the source page; the destination page's own view is separate, so
  * nothing needs to be remembered between pages.
  */
-const CTA_TARGETS = ["/apply.html", "/waitlist.html", "/study-preview.html", "/pricing.html"];
+const CTA_TARGETS = ["/apply.html", "/waitlist.html", "/practice.html", "/pricing.html"];
 
 function watchCallsToAction(): void {
   document.addEventListener(

@@ -186,7 +186,7 @@ function render(): void {
   renderTopics(report);
   renderMocks(report);
   if (practiceLink) {
-    practiceLink.href = "/study-preview.html?exam=" + selectedTrack;
+    practiceLink.href = "/practice.html?exam=" + selectedTrack;
     practiceLink.replaceChildren("Start " + report.examName + " practice ");
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
@@ -248,7 +248,7 @@ shareProgress?.addEventListener("click", () => {
     .filter((subject) => subject.accuracy < 100)
     .sort((a, b) => a.accuracy - b.accuracy || a.label.localeCompare(b.label))
     .slice(0, 3);
-  const linkUrl = "https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(selectedTrack) + "&type=READINESS";
+  const linkUrl = "https://www.arthic.tech/practice.html?exam=" + encodeURIComponent(selectedTrack) + "&type=READINESS";
   const shareText = "My Arthic " + report.examName + " progress: " + correct + "/" + total +
     " (" + percent + "%, " + band + ")" +
     (latestMock ? " on my latest mock" : " in practice") +

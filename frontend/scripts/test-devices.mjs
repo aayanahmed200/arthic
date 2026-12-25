@@ -144,7 +144,7 @@ try {
   await call("Runtime.enable");
   await call("Network.enable");
 
-  const pages = ["/", "/study-preview.html", "/plan.html", "/progress.html", "/revision.html", "/lcat.html", "/pricing.html", "/waitlist.html"];
+  const pages = ["/", "/practice.html", "/plan.html", "/progress.html", "/revision.html", "/lcat.html", "/pricing.html", "/waitlist.html"];
   const widths = [360, 390, 430, 768, 1024, 1440];
   widthCount = widths.length;
   pageCount = pages.length;
@@ -177,7 +177,7 @@ try {
     uploadThroughput: 25 * 1024,
     connectionType: "cellular3g",
   });
-  for (const [pathname, started] of [["/", Date.now()], ["/study-preview.html", Date.now()]]) {
+  for (const [pathname, started] of [["/", Date.now()], ["/practice.html", Date.now()]]) {
     const at = Date.now();
     await call("Page.navigate", { url: base + pathname });
     await waitComplete(call, 30000);
