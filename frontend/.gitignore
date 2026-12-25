@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+backups/
 
 # Generated from admin/ by scripts/build-admin-page.mjs on every build.
 # Never commit it: edit admin/index.html, admin/admin.css and admin/admin.js.

@@ -19,6 +19,27 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Updates list | Arthic",
+      "url": "https://www.arthic.tech/waitlist.html",
+      "description": "Join the Arthic email list for updates about student accounts, the planned paid plan and new questions. No account or payment is needed.",
+      "isPartOf": { "@type": "WebSite", "name": "Arthic", "url": "https://www.arthic.tech/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Arthic", "item": "https://www.arthic.tech/" },
+        { "@type": "ListItem", "position": 2, "name": "Updates list", "item": "https://www.arthic.tech/waitlist.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="content-page waitlist-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +74,7 @@
 </div>
 <main id="main" class="content-main">
   <section class="content-hero content-container" id="top">
-    <div class="content-hero__topline" data-reveal><span>Updates</span><span>Email list</span></div>
+    <div class="content-hero__topline" data-reveal><span>Updates</span></div>
     <h1 data-reveal data-reveal-delay="80">Get updates.</h1>
     <p class="content-hero__lede" data-reveal data-reveal-delay="140">Join the list for news about student accounts, the planned paid plan and new questions. No payment or account is needed.</p>
   </section>
@@ -76,7 +97,6 @@
       <div class="waitlist-form__row">
         <input class="field" type="email" id="waitlistEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
         <div class="visually-hidden" aria-hidden="true"><label for="waitlistWebsite">Leave this field blank</label><input type="text" id="waitlistWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
-        <button class="home-button" type="submit">Join the list <span aria-hidden="true">↗</span></button>
       </div>
       <div class="waitlist-form__extra">
         <div>
@@ -94,6 +114,7 @@
           <input class="field" type="date" id="waitlistExamDate" name="examDate" />
         </div>
       </div>
+      <button class="home-button waitlist-form__submit" type="submit">Join the list <span aria-hidden="true">↗</span></button>
       <p class="waitlist-form__status" data-subscribe-status role="status" aria-live="polite"></p>
       <p class="waitlist-form__fineprint">No payment details are requested. Your email is used for Arthic updates. See our <a href="/privacy.html">privacy policy</a>.</p>
     </form>

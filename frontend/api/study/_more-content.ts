@@ -937,7 +937,7 @@ export const MORE_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “The list of available courses ___ on the noticeboard.”",
+    "prompt": "“The list of available courses ___ on the noticeboard.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -2317,7 +2317,7 @@ export const MORE_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither the proposals nor the final recommendation ___ ready.”",
+    "prompt": "“Neither the proposals nor the final recommendation ___ ready.”",
     "instruction": "Choose one answer.",
     "options": [
       {

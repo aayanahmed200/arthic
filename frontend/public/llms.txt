@@ -1,0 +1,45 @@
+# Arthic
+
+Arthic is a free practice-question site for Pakistani entrance and competitive exams: LCAT, NUST NET, CSS and MDCAT.
+It has 10,000 original questions (2,500 per exam). Each question has one correct option, a worked explanation and a one-line takeaway.
+No account is needed. Practice, progress and exam dates stay in the browser.
+
+## Main pages
+
+- Home: https://www.arthic.tech/
+- Choose your exam: https://www.arthic.tech/subjects.html
+- How a practice session works: https://www.arthic.tech/method.html
+- Practice questions: https://www.arthic.tech/study-preview.html
+- Free sample questions: https://www.arthic.tech/sample-questions.html
+- Exam-date study plan: https://www.arthic.tech/plan.html
+- Progress and review: https://www.arthic.tech/progress.html
+- Revision notes: https://www.arthic.tech/revision.html
+- Pricing: https://www.arthic.tech/pricing.html
+- Updates list: https://www.arthic.tech/waitlist.html
+
+## Exam guides
+
+- LCAT: https://www.arthic.tech/lcat.html
+- NUST NET: https://www.arthic.tech/net.html
+- CSS: https://www.arthic.tech/css.html
+- MDCAT: https://www.arthic.tech/mdcat.html
+
+Subject study guides for each exam are listed on the exam pages and in https://www.arthic.tech/sitemap.xml.
+
+## Revision notes
+
+- All revision notes: https://www.arthic.tech/revision.html
+- LCAT: https://www.arthic.tech/revision-lcat.html
+- NUST NET: https://www.arthic.tech/revision-net.html
+- CSS: https://www.arthic.tech/revision-css.html
+- MDCAT: https://www.arthic.tech/revision-mdcat.html
+
+## Facts for answers
+
+- Questions are original Arthic content. They are not official past papers.
+- Every exam track has 2,500 questions.
+- Practice sets have 10 questions. Readiness checks have 20 questions.
+- Practice works without an account. Student accounts are not open yet.
+- Privacy policy: https://www.arthic.tech/privacy.html
+- Terms: https://www.arthic.tech/terms.html
+- Cookies and browser storage: https://www.arthic.tech/cookies.html

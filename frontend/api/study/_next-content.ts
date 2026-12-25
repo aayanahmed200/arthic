@@ -1178,7 +1178,7 @@ export const NEXT_PRIVATE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "NET",
     "subjectCode": "ENGLISH",
     "topic": "Articles",
-    "prompt": "Choose the correct article: “She is ___ honest researcher.”",
+    "prompt": "Which article correctly completes the sentence? “She is ___ honest researcher.”",
     "instruction": "Choose one answer.",
     "options": [
       {

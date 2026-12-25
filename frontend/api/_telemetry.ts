@@ -31,6 +31,7 @@ export const EVENT_NAMES = new Set([
   "practice_answer",
   "practice_finish",
   "client_error",
+  "web_vitals",
 ]);
 
 const MAX_PROPS = 6;
@@ -155,6 +156,28 @@ export async function recordEvent(event: TelemetryEvent): Promise<void> {
   }
 }
 
+async function sendAlert(error: {
+  route: string;
+  method?: string | null;
+  status: number;
+  message: string;
+}): Promise<void> {
+  const url = process.env.ALERT_WEBHOOK_URL;
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: `Arthic API error: ${error.status} on ${error.route} (${error.method ?? "?"}): ${error.message}`,
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+  } catch (err) {
+    console.error("alert webhook failed", err instanceof Error ? err.name : "unknown");
+  }
+}
+
 export async function recordApiError(error: {
   route: string;
   method?: string | null;
@@ -168,6 +191,7 @@ export async function recordApiError(error: {
     VALUES (${error.route}, ${error.method ?? null}, ${error.status},
             ${error.message.slice(0, 300)}, ${(error.detail ?? "").slice(0, 1000) || null}, now())
   `;
+  void sendAlert(error);
   if (Math.random() < 0.02) {
     await sql`DELETE FROM api_errors WHERE created_at < now() - interval '90 days'`;
   }

@@ -13,7 +13,7 @@ const server = await createServer({
 });
 
 try {
-  const { buildDailyPlan, weakTopicsForTrack } = await server.ssrLoadModule("/src/lib/study-plan.ts");
+  const { buildDailyPlan, buildSprintPlan, weakTopicsForTrack } = await server.ssrLoadModule("/src/lib/study-plan.ts");
   const { emptyProgress, recordAnswer } = await server.ssrLoadModule("/src/lib/local-progress.ts");
 
   const now = new Date(2026, 11, 18, 12, 0, 0).getTime();
@@ -111,11 +111,73 @@ try {
   assert.equal(onlyDue.tasks[1].title, "Find your weak topics");
   assert.equal(onlyDue.tasks[2].title, "Set your exam date");
 
+  // Exam-date sprint: one card per day, reviews scheduled by date, weak topics
+  // rotating, and an exam-day card that links to the revision sheet.
+  const sprint = buildSprintPlan("LCAT", withDue, questions, now);
+  assert.equal(sprint.days.length, 6);
+  assert.equal(sprint.headline, "5 days left until LCAT (23 Dec 2026).");
+  assert.match(sprint.note, /Every day of your sprint/);
+  assert.equal(sprint.days[0].isToday, true);
+  assert.equal(sprint.days[0].daysLeft, 5);
+  assert.equal(sprint.days[0].title, "Mock practice and weak topics");
+  assert.match(sprint.days[0].detail, /3 questions from your review schedule are due on this day\./);
+  assert.match(sprint.days[0].detail, /Weak topic: Percentages/);
+  assert.ok(sprint.days[0].actions.some((action) => action.href === "/study-preview.html?exam=LCAT&pool=REVIEW"));
+  assert.ok(sprint.days[0].actions.some((action) => action.href === "/study-preview.html?exam=LCAT&type=MOCK"));
+  assert.equal(sprint.days[1].title, "Mock practice and weak topics");
+  assert.match(sprint.days[1].detail, /Weak topic: Vocabulary in context/);
+  assert.equal(sprint.days[5].isExamDay, true);
+  assert.equal(sprint.days[5].daysLeft, 0);
+  assert.equal(sprint.days[5].title, "Exam day: keep it light");
+  assert.ok(sprint.days[5].actions.some((action) => action.href === "/revision-lcat.html"));
+
+  const futureDueProgress = {
+    ...withDue,
+    examDates: { LCAT: "2026-12-30" },
+    review: {
+      ...withDue.review,
+      "lcat-verb-1": { examCode: "LCAT", dueAt: now + 2 * 24 * 60 * 60 * 1000, step: 1, lastResult: "correct", answeredAt: now },
+    },
+  };
+  const futureDueSprint = buildSprintPlan("LCAT", futureDueProgress, questions, now);
+  assert.equal(futureDueSprint.days.length, 13);
+  assert.match(futureDueSprint.days[0].detail, /2 questions from your review schedule are due on this day\./);
+  assert.match(futureDueSprint.days[2].detail, /One question from your review schedule is due on this day\./);
+  assert.match(futureDueSprint.days[1].detail, /Weak topic: Vocabulary in context/);
+
+  const noDateProgress = { ...withDue, examDates: {} };
+  const noDateSprint = buildSprintPlan("LCAT", noDateProgress, questions, now);
+  const blankSprint = buildSprintPlan("LCAT", emptyProgress(), questions, now);
+  assert.equal(noDateSprint.days.length, 7);
+  assert.equal(noDateSprint.headline, "Set your LCAT exam date to start the sprint.");
+  assert.match(noDateSprint.note, /weak topics and due reviews/);
+  assert.equal(blankSprint.days.length, 7);
+  assert.equal(blankSprint.days[0].title, "Build your weak topics");
+
+  const farSprint = buildSprintPlan("LCAT", { ...withDue, examDates: { LCAT: "2027-01-20" } }, questions, now);
+  assert.equal(farSprint.days.length, 7);
+  assert.equal(farSprint.headline, "33 days left until LCAT (20 Jan 2027).");
+  assert.match(farSprint.note, /Showing the next 7 days/);
+  assert.equal(farSprint.days[0].title, "Practise Percentages");
+  assert.match(farSprint.days[0].detail, /readiness check/);
+
+  const todaySprint = buildSprintPlan("LCAT", { ...withDue, examDates: { LCAT: "2026-12-18" } }, questions, now);
+  assert.equal(todaySprint.days.length, 1);
+  assert.equal(todaySprint.days[0].isExamDay, true);
+  assert.match(todaySprint.headline, /LCAT is today/);
+
+  const pastSprint = buildSprintPlan("LCAT", { ...withDue, examDates: { LCAT: "2026-12-01" } }, questions, now);
+  assert.equal(pastSprint.days.length, 7);
+  assert.match(pastSprint.headline, /date has passed/);
+  assert.ok(pastSprint.days.every((day) => !day.isExamDay));
+  assert.equal(new Set(pastSprint.days.flatMap((day) => day.actions.map((action) => action.href))).size > 1, true);
+
   console.log("Daily study plan tests passed:");
   console.log("- each track builds today's tasks from its own saved progress");
   console.log("- due reviews, wrong answers and weak topic names pick the right practice links");
   console.log("- the saved exam date changes the final task across the countdown ranges");
   console.log("- empty progress and missing topic names still give a useful plan");
+  console.log("- the exam-date sprint rotates weak topics and schedules reviews by day");
 } finally {
   await server.close();
 }

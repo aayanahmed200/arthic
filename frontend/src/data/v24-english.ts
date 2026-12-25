@@ -1,5 +1,8 @@
 import type { V24Diff, V24Exam, V24Seed } from "./v24-core.js";
 import { seed } from "./v24-core.js";
+import { curatedAgreementPool } from "./v24-english-agreement.js";
+import { curatedExtraGrammarPool } from "./v24-english-extra.js";
+import { curatedReadingPool } from "./v24-english-reading.js";
 
 export interface RawItem {
   topic: string;
@@ -285,104 +288,11 @@ export function analogyPool(): RawItem[] {
 /* --------------------------------------------------------- Reading and inference */
 
 export function readingPool(): RawItem[] {
-  const places = ["A town library", "A university clinic", "A district school", "A transport office", "A community centre"];
-  const changes = [
-    "adds evening opening hours",
-    "introduces a free shuttle service",
-    "starts a weekly study workshop",
-    "opens an extra advice desk",
-  ];
-  const outcomes = [
-    ["visitor numbers rise", "The change may have made the service easier to use."],
-    ["reported waiting times fall", "The change may have reduced delays for some users."],
-    ["feedback scores improve", "The change may have improved the experience for some users."],
-    ["complaints about access drop", "The change may have made access easier for some people."],
-  ];
-  const items: RawItem[] = [];
-  for (let p = 0; p < places.length; p += 1) {
-    for (let c = 0; c < changes.length; c += 1) {
-      for (let o = 0; o < outcomes.length; o += 1) {
-        const outcome = outcomes[o][0];
-        const support = outcomes[o][1];
-        items.push({
-          topic: "Reading inference",
-          difficulty: "STANDARD",
-          prompt: places[p] + " " + changes[c] + ". Four weeks later, records show that " + outcome + ". Which conclusion is best supported?",
-          correct: support,
-          wrong: [
-            "The change definitely caused every other service to fail.",
-            "Every person who used the service was fully satisfied.",
-            "The change is the only possible explanation in the whole district.",
-          ],
-          explanation: "The record shows " + outcome + " after the change. That supports a limited, cautious conclusion, not a claim about every person or every cause.",
-          takeaway: "Choose the conclusion that stays within the evidence given.",
-        });
-      }
-    }
-  }
-  return items;
+  return curatedReadingPool();
 }
 
 /* -------------------------------------------------------------------- Grammar */
 
-const AGREEMENT_NOUNS = [
-  "reports", "letters", "applications", "proposals", "invoices", "forms", "records", "notices",
-  "requests", "messages", "essays", "summaries", "chapters", "plans", "projects", "surveys",
-  "claims", "answers", "schedules", "tickets", "books", "folders", "parcels", "samples",
-  "devices", "payments", "charts", "diagrams", "posters", "results", "booklets", "leaflets",
-  "receipts", "statements", "memos", "drafts", "notes", "handouts", "worksheets", "contracts",
-  "boxes", "bottles", "containers", "files",
-];
-
-type AgreementKind = "be" | "past" | "have" | "do";
-
-interface AgreementPredicate {
-  kind: AgreementKind;
-  complement: string;
-  nouns: number[];
-}
-
-const AGREEMENT_VERB: Record<AgreementKind, { sing: string; plur: string }> = {
-  be: { sing: "is", plur: "are" },
-  past: { sing: "was", plur: "were" },
-  have: { sing: "has", plur: "have" },
-  do: { sing: "does", plur: "do" },
-};
-
-const AGREEMENT_WRONG: Record<AgreementKind, { sing: [string, string, string]; plur: [string, string, string] }> = {
-  be: { sing: ["are", "were", "have been"], plur: ["is", "was", "has been"] },
-  past: { sing: ["were", "are", "have"], plur: ["was", "is", "has"] },
-  have: { sing: ["have", "are", "were"], plur: ["has", "is", "was"] },
-  do: { sing: ["do", "are", "were"], plur: ["does", "is", "was"] },
-};
-
-const AGREEMENT_PREDICATES: AgreementPredicate[] = [
-  { kind: "be", complement: "ready for review", nouns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 23, 24, 26, 27, 28, 29, 30, 31, 34, 35, 36, 37, 38, 39] },
-  { kind: "be", complement: "due on Friday", nouns: [0, 2, 3, 4, 5, 8, 10, 11, 13, 14, 15, 16, 17, 18, 25, 35, 38, 39] },
-  { kind: "be", complement: "useful for new students", nouns: [0, 5, 7, 10, 11, 12, 17, 18, 20, 26, 27, 28, 30, 31, 36, 37, 38] },
-  { kind: "be", complement: "easy to read", nouns: [0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 15, 17, 20, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39] },
-  { kind: "be", complement: "available online", nouns: [0, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 14, 15, 18, 19, 20, 30, 31, 32, 33, 36, 37, 38, 39] },
-  { kind: "be", complement: "important for the project", nouns: [0, 3, 5, 8, 10, 11, 13, 14, 15, 17, 18, 20, 26, 27, 29, 30, 35, 36, 39] },
-  { kind: "past", complement: "sent to the office", nouns: [0, 1, 2, 3, 4, 5, 7, 8, 16, 19, 22, 23, 24, 30, 31, 32, 33, 34, 35, 39] },
-  { kind: "past", complement: "checked by the teacher", nouns: [0, 1, 10, 11, 12, 14, 15, 17, 26, 27, 28, 30, 31, 35, 36, 37, 38] },
-  { kind: "past", complement: "discussed at the meeting", nouns: [0, 2, 3, 7, 8, 13, 14, 15, 16, 18, 26, 27, 29, 33, 34, 35, 39] },
-  { kind: "past", complement: "prepared by the team", nouns: [0, 2, 3, 8, 11, 13, 14, 15, 18, 26, 27, 28, 30, 31, 34, 35, 37, 38, 39] },
-  { kind: "past", complement: "printed this morning", nouns: [0, 1, 2, 4, 5, 7, 10, 11, 18, 19, 30, 31, 32, 33, 34, 37, 38, 39] },
-  { kind: "past", complement: "approved by the head", nouns: [2, 3, 5, 8, 13, 14, 16, 18, 30, 33, 34, 39] },
-  { kind: "have", complement: "a clear label", nouns: [0, 5, 19, 20, 21, 22, 23, 24, 30, 40, 41, 42, 43] },
-  { kind: "have", complement: "a short summary", nouns: [0, 3, 12, 13, 14, 15, 20, 30, 34, 35] },
-  { kind: "have", complement: "a unique number", nouns: [2, 4, 5, 6, 16, 19, 22, 23, 24, 25, 32, 33, 39, 40, 42, 43] },
-  { kind: "have", complement: "two separate parts", nouns: [2, 5, 10, 11, 12, 13, 14, 15, 20, 30, 38, 39] },
-  { kind: "have", complement: "a valid signature", nouns: [1, 2, 3, 4, 5, 8, 13, 16, 39] },
-  { kind: "do", complement: "not include a cover page", nouns: [0, 2, 3, 10, 11, 12, 13, 14, 15, 30, 31, 34, 35, 37, 38, 39] },
-  { kind: "do", complement: "not list a contact number", nouns: [7, 18, 19, 28, 30, 31, 34, 37, 39] },
-  { kind: "do", complement: "not need a second check", nouns: [0, 2, 5, 8, 16, 17, 19, 23, 25, 32, 38] },
-  { kind: "be", complement: "part of the final file", nouns: [0, 2, 3, 5, 6, 10, 11, 12, 13, 14, 15, 17, 26, 27, 29, 33, 34, 35, 36, 38, 39] },
-  { kind: "be", complement: "kept in the archive", nouns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 20, 30, 31, 33, 34, 35, 36, 37, 38, 39] },
-  { kind: "be", complement: "new this term", nouns: [7, 13, 14, 15, 18, 20, 30, 31, 37, 38] },
-  { kind: "past", complement: "added to the file", nouns: [0, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 30, 31, 33, 34, 35, 36, 37, 38, 39] },
-  { kind: "past", complement: "removed from the list", nouns: [2, 5, 7, 8, 13, 14, 15, 16, 17, 18, 19, 25, 30, 31, 32, 33, 43] },
-];
 const REGULAR_VERBS: Array<[base: string, past: string, objects: string[]]> = [
   ["complete", "completed", ["report", "project", "assignment"]],
   ["submit", "submitted", ["report", "assignment", "application"]],
@@ -408,92 +318,70 @@ export function grammarPool(): RawItem[] {
   const items: RawItem[] = [];
   const buckets: RawItem[][] = [];
 
-  // Subject-verb agreement: natural sentences with varied nouns and predicates.
-  const agreement: RawItem[] = [];
-  const singularFrames: Array<{ make: (n: string) => string; why: string }> = [
-    { make: (n) => "Each of the " + n, why: "The subject is “each”, so the verb must be singular." },
-    { make: (n) => "Every one of the " + n, why: "The subject is “every one”, so the verb must be singular." },
-    { make: (n) => "One of the " + n, why: "The subject is “one”, so the verb must be singular." },
-    { make: (n) => "Each one of the " + n, why: "The subject is “each one”, so the verb must be singular." },
-    { make: (n) => "Not one of the " + n, why: "The subject is “not one”, so the verb must be singular." },
-  ];
-  const pluralFrames: Array<(n: string) => string> = [
-    (n) => "All of the " + n,
-    (n) => "Most of the " + n,
-    (n) => "Many of the " + n,
-    (n) => "Several of the " + n,
-    (n) => "Both of the " + n,
-    (n) => "A few of the " + n,
-    (n) => "Some of the " + n,
-    (n) => "The rest of the " + n,
-    (n) => "These " + n,
-  ];
-  const pairs: Array<{ noun: string; pred: AgreementPredicate }> = [];
-  const maxCols = Math.max(...AGREEMENT_PREDICATES.map((pred) => pred.nouns.length));
-  for (let col = 0; col < maxCols; col += 1) {
-    for (const pred of AGREEMENT_PREDICATES) {
-      const nounIndex = pred.nouns[col];
-      if (nounIndex === undefined) continue;
-      pairs.push({ noun: AGREEMENT_NOUNS[nounIndex], pred });
-    }
-  }
-  const chosenPairs = pairs.slice(0, 360);
-  if (chosenPairs.length < 360) throw new Error("Agreement pool short: " + chosenPairs.length);
-  for (let k = 0; k < chosenPairs.length; k += 1) {
-    const { noun, pred } = chosenPairs[k];
-    const verb = AGREEMENT_VERB[pred.kind];
-    const wrong = AGREEMENT_WRONG[pred.kind];
-    const sFrame = singularFrames[k % singularFrames.length];
-    agreement.push({
-      topic: "Subject–verb agreement",
-      difficulty: "EASY",
-      prompt: "Choose the correct verb: “" + sFrame.make(noun) + " ___ " + pred.complement + ".”",
-      correct: verb.sing,
-      wrong: wrong.sing,
-      explanation: sFrame.why + " In this sentence, “" + verb.sing + " " + pred.complement + "” is correct.",
-      takeaway: "Find the true subject before you choose the verb.",
-    });
-    const pFrame = pluralFrames[k % pluralFrames.length];
-    agreement.push({
-      topic: "Subject–verb agreement",
-      difficulty: "EASY",
-      prompt: "Choose the correct verb: “" + pFrame(noun) + " ___ " + pred.complement + ".”",
-      correct: verb.plur,
-      wrong: wrong.plur,
-      explanation: "The subject is plural, so “" + verb.plur + " " + pred.complement + "” is correct.",
-      takeaway: "Find the true subject before you choose the verb.",
-    });
-  }
-  buckets.push(agreement);
+  // Hand-written subject-verb agreement and mixed grammar items.
+  buckets.push(curatedAgreementPool());
+  buckets.push(curatedExtraGrammarPool());
 
-  // Future perfect and third conditional
+  // Future perfect
   const tenses: RawItem[] = [];
+  const subjects = [
+    "Ayesha", "Bilal", "our team", "the research group", "the office staff", "the students",
+    "the newly hired staff", "the design team", "the field workers", "the volunteers",
+    "the lab assistant", "the project manager", "the writing team", "the student council",
+    "the IT department", "the review panel", "the workshop supervisor",
+  ];
+  const tenseFrames: Array<(month: string, noun: string, subject: string) => string> = [
+    (month, noun, subject) => "By next " + month + ", " + subject + " ___ the " + noun + ".",
+    (month, noun, subject) => "Before next " + month + " ends, " + subject + " ___ the " + noun + ".",
+    (month, noun, subject) => "By the end of next " + month + ", " + subject + " ___ the " + noun + ".",
+    (month, noun, subject) => "By the time next " + month + " arrives, " + subject + " ___ the " + noun + ".",
+  ];
+  let tenseIndex = 0;
+  let verbIndex = 0;
   for (const [base, past, objects] of REGULAR_VERBS) {
+    const subject = subjects[verbIndex % subjects.length];
+    verbIndex += 1;
     for (const month of MONTHS) {
       for (const noun of objects) {
+        const frame = tenseFrames[tenseIndex % tenseFrames.length];
+        tenseIndex += 1;
         tenses.push({
           topic: "Verb tense",
           difficulty: "STANDARD",
-          prompt: "Choose the correct form of “" + base + "”: “By next " + month + ", she ___ the " + noun + ".”",
+          prompt: "“" + frame(month, noun, subject) + "”",
           correct: "will have " + past,
           wrong: ["will " + base, "has " + past, "was " + past],
-          explanation: "“By next " + month + "” names a deadline in the future, so the future perfect “will have " + past + "” is correct.",
+          explanation: "The sentence sets a future deadline, so the future perfect “will have " + past + "” is correct.",
           takeaway: "Use future perfect for an action finished before a future deadline.",
         });
       }
     }
   }
   buckets.push(tenses);
+
+  // Third conditional
   const conditionals: RawItem[] = [];
+  const conditionalFrames: Array<(noun: string, subject: string) => string> = [
+    (noun, subject) => "If " + subject + " ___ the " + noun + " earlier, the delay would have been avoided.",
+    (noun, subject) => "If " + subject + " ___ the " + noun + " on time, the office would have been ready sooner.",
+    (noun, subject) => "The manager would have accepted the " + noun + " if " + subject + " ___ it before Friday.",
+    (noun, subject) => "If " + subject + " ___ the " + noun + " in time, the event would have gone ahead.",
+  ];
+  let conditionalIndex = 0;
+  verbIndex = 0;
   for (const [base, past, objects] of REGULAR_VERBS) {
+    const subject = subjects[verbIndex % subjects.length];
+    verbIndex += 1;
     for (const noun of objects) {
+      const frame = conditionalFrames[conditionalIndex % conditionalFrames.length];
+      conditionalIndex += 1;
       conditionals.push({
         topic: "Conditional structures",
         difficulty: "STANDARD",
-        prompt: "Use the past perfect of “" + base + "”: “If she ___ the " + noun + " earlier, she would have avoided the delay.”",
+        prompt: "“" + frame(noun, subject) + "”",
         correct: "had " + past,
         wrong: ["would " + base, "has " + past, "was " + past],
-        explanation: "The result clause uses “would have avoided”, so the if-clause needs the past perfect “had " + past + "”. This is a third conditional.",
+        explanation: "The sentence describes an unreal past condition. Since the result clause uses “would have”, the if-clause needs the past perfect “had " + past + "”.",
         takeaway: "Match a third-conditional result with past perfect in the if-clause.",
       });
     }
@@ -669,7 +557,7 @@ export function grammarPool(): RawItem[] {
       prepositions.push({
         topic: "Prepositions",
         difficulty: "EASY",
-        prompt: "Choose the correct preposition: “" + sentence + "”",
+        prompt: "“" + sentence + "”",
         correct: correctPrep,
         wrong: [wrongPreps[0], wrongPreps[1], wrongPreps[2]],
         explanation: "The standard phrase is “" + word + " " + correctPrep + "”. Other prepositions do not fit this phrase.",

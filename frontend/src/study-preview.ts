@@ -24,6 +24,7 @@ import {
 } from "./lib/local-progress";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
+import { shareOrSaveResultCard, scoreBand, type ResultCardInput, type ResultWeakSubject } from "./lib/result-card";
 
 initCommon();
 
@@ -141,33 +142,6 @@ function displaySubjectCode(question: StudyQuestionPrompt): string {
 
 function subjectLabel(code: string): string {
   return SUBJECT_LABELS[code] ?? code;
-}
-
-/** A 1200x630 card in the site's palette, so a result can be shared as one image. */
-function buildResultCard(input: { correct: number; total: number; exam: string }): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1200;
-  canvas.height = 630;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return canvas;
-  ctx.fillStyle = "#08080a";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#ff5f2e";
-  ctx.fillRect(96, 96, 56, 8);
-  ctx.fillStyle = "#f7f4ee";
-  ctx.font = '700 40px "DM Sans", system-ui, sans-serif';
-  ctx.fillText("Arthic.", 96, 186);
-  ctx.font = '700 168px "DM Sans", system-ui, sans-serif';
-  ctx.fillText(input.correct + " / " + input.total, 88, 384);
-  ctx.fillStyle = "#a9a49b";
-  ctx.font = '500 38px "DM Sans", system-ui, sans-serif';
-  ctx.fillText("correct on " + input.exam + " practice", 96, 452);
-  ctx.fillStyle = "#ff5f2e";
-  ctx.fillRect(96, 516, 120, 6);
-  ctx.fillStyle = "#a9a49b";
-  ctx.font = '500 28px "Inter", system-ui, sans-serif';
-  ctx.fillText("arthic.tech", 96, 574);
-  return canvas;
 }
 
 async function loadQuestionFeed(examCode: string): Promise<{ questions: StudyQuestionPrompt[]; totalQuestions: number }> {
@@ -749,7 +723,7 @@ if (root) {
           ? "Start timed mock"
           : sessionType === "READINESS"
             ? "Start readiness check"
-            : "Start 10-question quiz";
+            : "Start practice";
     }
 
     function updateFinishLabel(): void {
@@ -945,6 +919,23 @@ function questionsForSetup(): StudyQuestionPrompt[] {
   if (sessionType === "FULL_MOCK") {
     return QUESTION_FEED.filter((question) => question.examCode === activeExam);
   }
+  if (offlineMode) {
+    // Offline practice uses the saved 10-question set for the chosen track.
+    const examPool = QUESTION_FEED.filter((question) => question.examCode === activeExam);
+    if (quizMode === "MISTAKES") return examPool.filter((question) => progress.wrong[question.id] === activeExam);
+    if (quizMode === "REVIEW") {
+      const now = Date.now();
+      return examPool.filter((question) => {
+        const entry = progress.review[question.id];
+        return entry?.examCode === activeExam && entry.dueAt <= now;
+      });
+    }
+    if (quizMode === "WEAK") {
+      const weakKeys = new Set(weakTopicsForExam().map((topic) => topic.key));
+      return examPool.filter((question) => weakKeys.has(topicKey(question)));
+    }
+    return examPool;
+  }
   const weakKeys = quizMode === "WEAK" ? new Set(weakTopicsForExam().map((topic) => topic.key)) : null;
   const now = Date.now();
   const candidates = QUESTION_FEED.filter((question) => {
@@ -977,7 +968,7 @@ function updateAvailableCount(): void {
           : questionFeedUnavailable
             ? "Question bank unavailable"
             : !activeExam || !pattern
-              ? "Choose a board to begin"
+              ? "Choose an exam to begin"
               : offlineMode
                 ? "Full mock needs the full question bank"
                 : coverage?.ok
@@ -990,8 +981,8 @@ function updateAvailableCount(): void {
           : questionFeedUnavailable
             ? "Question bank unavailable"
             : offlineMode
-              ? activeExam ? "Offline sample: " + count + " questions available" : "Choose a board to begin"
-              : activeExam ? count + (count === 1 ? " matching question available" : " matching questions available") : "Choose a board to begin";
+              ? activeExam ? "Offline sample: " + count + " questions available" : "Choose an exam to begin"
+              : activeExam ? count + (count === 1 ? " matching question available" : " matching questions available") : "Choose an exam to begin";
         questionTotal!.textContent = (sessionType === "READINESS" ? READINESS_LENGTH : QUIZ_LENGTH) + " questions";
       }
       if (!quizStarted) {
@@ -1069,6 +1060,62 @@ function updateAvailableCount(): void {
         .filter((answer): answer is StudyAnswer => Boolean(answer));
       const correct = completed.filter((answer) => answer.isCorrect).length;
       return { answered: completed.length, correct, incorrect: completed.length - correct, total: questions.length };
+    }
+
+    function weakSubjectsForResult(): ResultWeakSubject[] {
+      const stats = new Map<string, { label: string; correct: number; total: number }>();
+      if (sessionType === "FULL_MOCK") {
+        const pattern = currentPattern();
+        pattern?.sections.forEach((section) => {
+          const sectionQuestions = questions.filter((question) => section.subjectCodes.includes(question.subjectCode));
+          if (!sectionQuestions.length) return;
+          const correct = sectionQuestions.filter((question) => answers.get(question.id)?.isCorrect).length;
+          stats.set(section.label, { label: section.label, correct, total: sectionQuestions.length });
+        });
+      } else {
+        questions.forEach((question) => {
+          const code = displaySubjectCode(question);
+          if (!stats.has(code)) stats.set(code, { label: subjectLabel(code), correct: 0, total: 0 });
+          const entry = stats.get(code)!;
+          entry.total += 1;
+          if (answers.get(question.id)?.isCorrect) entry.correct += 1;
+        });
+      }
+      return Array.from(stats.values())
+        .map((entry) => ({
+          label: entry.label,
+          accuracy: entry.total ? Math.round((entry.correct / entry.total) * 100) : 0,
+          detail: entry.correct + " of " + entry.total + " correct",
+        }))
+        .sort((a, b) => a.accuracy - b.accuracy || a.label.localeCompare(b.label));
+    }
+
+    function resultCardInputForCurrent(): ResultCardInput {
+      const counts = getCounts();
+      const isFull = sessionType === "FULL_MOCK";
+      const isMock = sessionType === "MOCK";
+      const isCheck = isReadiness();
+      const examName = EXAM_LABELS[activeExam] ?? activeExam;
+      const kindLabel = isFull ? "Full mock result" : isMock ? "Timed mock result" : isCheck ? "Readiness check" : "Practice quiz result";
+      const percent = counts.total > 0 ? Math.round((counts.correct / counts.total) * 100) : 0;
+      const weak = weakSubjectsForResult().filter((subject) => subject.accuracy < 100).slice(0, 3);
+      const linkUrl = "https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(activeExam) + "&type=READINESS";
+      const label = isFull ? "full mock" : isMock ? "timed mock" : isCheck ? "readiness check" : "practice quiz";
+      const band = scoreBand(percent);
+      const shareText = "I scored " + counts.correct + "/" + counts.total + " (" + percent + "%, " + band + ") on Arthic " + examName + " " + label +
+        (weak.length ? ". Weakest: " + weak.map((subject) => subject.label + " " + subject.accuracy + "%").join(", ") : "") +
+        ". Try the readiness check: " + linkUrl;
+      return {
+        examName,
+        kindLabel,
+        correct: counts.correct,
+        total: counts.total,
+        weakSubjects: weak,
+        linkUrl,
+        linkLabel: "Try the readiness check",
+        shareText,
+        title: "Arthic " + examName + " " + kindLabel,
+      };
     }
 
     function updateProgress(): void {
@@ -1679,13 +1726,7 @@ function updateAvailableCount(): void {
         }
       }
       if (shareWhatsApp) {
-        const examName = EXAM_LABELS[activeExam] ?? activeExam;
-        const page = activeExam.toLowerCase();
-        const label = isFull ? "a full-length mock" : isMock ? "a timed mock" : isCheck ? "a readiness check" : "practice";
-        shareWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(
-          "I scored " + counts.correct + "/" + counts.total + " on Arthic " + examName + " " + label +
-          ". Try it: https://www.arthic.tech/" + page + ".html",
-        );
+        shareWhatsApp.href = "https://wa.me/?text=" + encodeURIComponent(resultCardInputForCurrent().shareText);
         shareWhatsApp.hidden = false;
       }
       reviewList!.replaceChildren();
@@ -2134,25 +2175,11 @@ function updateAvailableCount(): void {
     });
 
     root.querySelector<HTMLButtonElement>("[data-share-result]")?.addEventListener("click", () => {
-      const counts = getCounts();
       const status = root.querySelector<HTMLElement>("[data-share-status]");
-      const card = buildResultCard({
-        correct: counts.correct,
-        total: counts.total,
-        exam: EXAM_LABELS[activeExam] ?? activeExam,
+      const input = resultCardInputForCurrent();
+      void shareOrSaveResultCard(input, (message) => {
+        if (status) status.textContent = message;
       });
-      card.toBlob((blob) => {
-        if (!blob) {
-          if (status) status.textContent = "The result card could not be built. Try again.";
-          return;
-        }
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "arthic-" + activeExam.toLowerCase() + "-" + counts.correct + "-of-" + counts.total + ".png";
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(link.href), 4000);
-        if (status) status.textContent = "Result card saved to your downloads.";
-      }, "image/png");
     });
 
     setupPanel!.hidden = false;

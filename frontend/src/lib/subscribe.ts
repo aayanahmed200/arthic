@@ -37,7 +37,7 @@ export function initSubscribeForm(): void {
     if (honeypot?.value) {
       // Hidden field — real visitors never fill this in. Pretend success
       // and skip the network call entirely rather than tipping off a bot.
-      setStatus("you're in — welcome. Try the free one-week plan below while you wait.", "success");
+      setStatus("you're in — welcome. Try the free study plan below while you wait.", "success");
       form.reset();
       return;
     }
@@ -82,7 +82,7 @@ export function initSubscribeForm(): void {
       }
 
       track("form_success", { form: "waitlist" });
-      setStatus("you're in — welcome. Try the free one-week plan below while you wait.", "success");
+      setStatus("you're in — welcome. Try the free study plan below while you wait.", "success");
       form.reset();
     } catch {
       track("form_error", { form: "waitlist", status: 0 });

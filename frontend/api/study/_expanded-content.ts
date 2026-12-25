@@ -367,7 +367,7 @@ export const EXPANDED_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Verb forms",
-    "prompt": "Choose the correct completion: “If I ___ more time, I would review the final chapter.”",
+    "prompt": "“If I ___ more time, I would review the final chapter.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -967,7 +967,7 @@ export const EXPANDED_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Each of the proposals ___ a separate review.”",
+    "prompt": "“Each of the proposals ___ a separate review.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -997,7 +997,7 @@ export const EXPANDED_SAMPLE_QUESTIONS: PrivateStudyQuestion[] = [
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
     "topic": "Active and passive voice",
-    "prompt": "Choose the correct passive form of: “The committee approved the proposal.”",
+    "prompt": "Which sentence correctly rewrites “The committee approved the proposal.” in the passive voice?",
     "instruction": "Choose one answer.",
     "options": [
       {

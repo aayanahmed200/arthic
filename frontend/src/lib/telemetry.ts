@@ -90,12 +90,66 @@ function watchCallsToAction(): void {
   );
 }
 
+/**
+ * Core Web Vitals as one event per page view. The values are rounded and sent
+ * once, when the page is hidden or unloaded, so they never delay a visit.
+ */
+function watchPerformance(): void {
+  if (typeof PerformanceObserver !== "function") return;
+  let lcp = 0;
+  let cls = 0;
+  let inp = 0;
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    track("web_vitals", {
+      lcp_ms: Math.round(lcp),
+      cls: Math.round(cls * 1000) / 1000,
+      inp_ms: Math.round(inp),
+    });
+  };
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (entry.startTime > lcp) lcp = entry.startTime;
+      }
+    }).observe({ type: "largest-contentful-paint", buffered: true } as PerformanceObserverInit);
+  } catch {
+    // Not supported in this browser.
+  }
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const shift = entry as PerformanceEntry & { value?: number; hadRecentInput?: boolean };
+        if (!shift.hadRecentInput) cls += shift.value ?? 0;
+      }
+    }).observe({ type: "layout-shift", buffered: true } as PerformanceObserverInit);
+  } catch {
+    // Not supported in this browser.
+  }
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (entry.duration > inp) inp = entry.duration;
+      }
+    }).observe({ type: "event", buffered: true, durationThreshold: 40 } as PerformanceObserverInit);
+  } catch {
+    // Not supported in this browser.
+  }
+  window.addEventListener("pagehide", send);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") send();
+  });
+}
+
 export function initTelemetry(): void {
   if (started) return;
   started = true;
 
   track("pageview");
   watchCallsToAction();
+  watchPerformance();
 
   window.addEventListener("error", (event) => {
     if (!(event instanceof ErrorEvent)) return;

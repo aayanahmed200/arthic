@@ -1,8 +1,10 @@
 {
   "name": "Arthic",
   "short_name": "Arthic",
-  "description": "Exam preparation for LCAT, NUST NET, CSS and MDCAT.",
-  "start_url": "/",
+  "description": "Exam preparation for LCAT, NUST NET, CSS and MDCAT, with offline practice.",
+  "id": "/",
+  "start_url": "/study-preview.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F7F6F2",
   "theme_color": "#F7F6F2",
@@ -36,6 +38,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Practice",
+      "short_name": "Practice",
+      "url": "/study-preview.html"
+    },
+    {
+      "name": "Study plan",
+      "short_name": "Plan",
+      "url": "/plan.html"
     }
   ]
 }

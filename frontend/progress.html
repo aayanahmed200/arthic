@@ -97,14 +97,13 @@
 </div>
 <main id="main" class="content-main">
   <section class="content-hero content-container exam-landing-hero" id="top">
-    <div class="content-hero__topline"><span>Progress</span><span>Local to this browser</span></div>
     <h1>Your progress report.</h1>
-    <p class="content-hero__lede">See accuracy by subject and topic, past mock scores and time per question. This page uses only data saved in this browser.</p>
+    <p class="content-hero__lede">See accuracy by subject and topic, past mock scores and time per question. Saved in this browser only.</p>
   </section>
 
   <section class="content-container exam-landing-section" id="report">
     <h2>Choose your track.</h2>
-    <p class="exam-landing-lede">Answer questions in practice or finish a mock. The report updates the next time you open this page.</p>
+    <p class="exam-landing-lede">Answer questions in practice or finish a mock. Reopen this page to see your report.</p>
     <div class="plan-tabs progress-tabs" role="group" aria-label="Choose exam track">
       <button class="plan-tab is-active" type="button" data-progress-tab="LCAT" aria-pressed="true">LCAT</button>
       <button class="plan-tab" type="button" data-progress-tab="NET" aria-pressed="false">NUST NET</button>
@@ -142,9 +141,19 @@
       </section>
       <div class="progress-panel__foot">
         <a class="home-button home-button--secondary" href="/study-preview.html?exam=LCAT" data-progress-practice>Open LCAT practice</a>
-        <button class="home-button home-button--secondary" type="button" data-share-progress>Share summary</button>
+        <button class="home-button home-button--secondary" type="button" data-share-progress>Share result card</button>
         <span class="plan-share__status" data-share-progress-status role="status" aria-live="polite"></span>
       </div>
+      <form class="plan-email" data-progress-email-form novalidate>
+        <label class="plan-email__label" for="progressEmail">Email me this summary</label>
+        <div class="plan-email__row">
+          <input class="field plan-email__input" type="email" id="progressEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+          <button class="home-button home-button--secondary" type="submit" data-email-progress>Send summary</button>
+        </div>
+        <label class="plan-email__opt"><input type="checkbox" name="dailyNudge" checked /> Send a daily countdown until my exam</label>
+        <div class="visually-hidden" aria-hidden="true"><label for="progressWebsite">Leave this field blank</label><input type="text" id="progressWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
+        <p class="plan-email__status" data-progress-email-status role="status" aria-live="polite"></p>
+      </form>
     </div>
     <p class="method-note">Saved in this browser only. To clear it, use Clear saved progress on the practice page, or clear site data in your browser.</p>
   </section>
@@ -154,7 +163,7 @@
       <div class="content-cta__copy">
         <div class="content-hero__topline"><span>Next step</span></div>
         <h2>Plan your next session.</h2>
-        <p>Use today's tasks on the study plan page, or go back to practice to improve a weak topic.</p>
+        <p>Open the study plan for today's tasks, or practise a weak topic.</p>
       </div>
       <a class="home-button" href="/plan.html">Open the study plan</a>
     </div>

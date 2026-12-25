@@ -331,7 +331,7 @@ export const V12_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Verb tenses",
-    "prompt": "Choose the correct completion: “By the time the lecture began, the students ___ for twenty minutes.”",
+    "prompt": "“By the time the lecture began, the students ___ for twenty minutes.”",
     "instruction": "Choose one answer.",
     "options": [
       {

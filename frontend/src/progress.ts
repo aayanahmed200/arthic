@@ -1,12 +1,13 @@
 import { initCommon } from "./lib/common-init";
 import { HISTORY_STORAGE_KEY, loadHistory, normalizeHistory } from "./lib/local-history";
-import { PROGRESS_STORAGE_KEY, normalizeProgress } from "./lib/local-progress";
+import { PROGRESS_STORAGE_KEY, loadProgress, normalizeProgress } from "./lib/local-progress";
 import {
   buildProgressReport,
   formatDuration,
   formatPace,
   type ProgressReport,
 } from "./lib/progress-report";
+import { shareOrSaveResultCard, scoreBand } from "./lib/result-card";
 
 initCommon();
 
@@ -220,33 +221,50 @@ render();
 
 const shareProgress = document.querySelector<HTMLButtonElement>("[data-share-progress]");
 const shareProgressStatus = document.querySelector<HTMLElement>("[data-share-progress-status]");
-shareProgress?.addEventListener("click", async () => {
+shareProgress?.addEventListener("click", () => {
   const report = buildProgressReport(loadHistory(), selectedTrack);
-  const accuracy = report.accuracy === null ? "no accuracy yet" : report.accuracy + "% accuracy";
-  const text = "My Arthic " + report.examName + " progress: " + report.answered + " questions answered, " +
-    accuracy + ", " + report.mocks.length + " mocks finished. Practise free at https://www.arthic.tech/study-preview.html?exam=" + selectedTrack;
   const say = (message: string): void => {
     if (shareProgressStatus) shareProgressStatus.textContent = message;
   };
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: "Arthic progress summary", text });
-      say("Summary shared.");
-      return;
-    } catch {
-      // The reader closed the share sheet; try the clipboard instead.
-    }
+  if (report.answered === 0 && report.mocks.length === 0) {
+    say("No saved results for " + report.examName + " yet. Answer a question first.");
+    return;
   }
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      say("Summary copied.");
-      return;
-    }
-  } catch {
-    // Fall through to the visible text.
-  }
-  say(text);
+
+  const latestMock = report.mocks[0];
+  const correct = latestMock ? latestMock.correct : report.correct;
+  const total = latestMock ? latestMock.total : report.answered;
+  const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const band = scoreBand(percent);
+  const kindLabel = latestMock
+    ? latestMock.type === "FULL_MOCK" ? "Latest full mock" : "Latest timed mock"
+    : "Practice progress";
+  const weak = report.subjects
+    .map((subject) => ({
+      label: subject.subjectLabel,
+      accuracy: subject.accuracy,
+      detail: subject.correct + " of " + subject.answered + " correct",
+    }))
+    .filter((subject) => subject.accuracy < 100)
+    .sort((a, b) => a.accuracy - b.accuracy || a.label.localeCompare(b.label))
+    .slice(0, 3);
+  const linkUrl = "https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(selectedTrack) + "&type=READINESS";
+  const shareText = "My Arthic " + report.examName + " progress: " + correct + "/" + total +
+    " (" + percent + "%, " + band + ")" +
+    (latestMock ? " on my latest mock" : " in practice") +
+    (weak.length ? ". Weakest: " + weak.map((subject) => subject.label + " " + subject.accuracy + "%").join(", ") : "") +
+    ". Try the readiness check: " + linkUrl;
+  void shareOrSaveResultCard({
+    examName: report.examName,
+    kindLabel,
+    correct,
+    total,
+    weakSubjects: weak,
+    linkUrl,
+    linkLabel: "Try the readiness check",
+    shareText,
+    title: "Arthic " + report.examName + " progress card",
+  }, say);
 });
 
 const exportButton = document.querySelector<HTMLButtonElement>("[data-export-progress]");
@@ -301,6 +319,85 @@ importButton?.addEventListener("click", () => {
   } catch {
     sayBackup("That code is not valid. Check that you copied all of it.");
   }
+});
+
+document.querySelector<HTMLFormElement>("[data-progress-email-form]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget as HTMLFormElement;
+  const emailInput = form.querySelector<HTMLInputElement>("input[name='email']");
+  const nudgeInput = form.querySelector<HTMLInputElement>("input[name='dailyNudge']");
+  const honeypotInput = form.querySelector<HTMLInputElement>("input[name='website']");
+  const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
+  const status = form.querySelector<HTMLElement>("[data-progress-email-status]");
+  const say = (message: string, state = ""): void => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.state = state;
+  };
+  if (!emailInput) return;
+  emailInput.value = emailInput.value.trim();
+  if (!emailInput.checkValidity()) {
+    emailInput.reportValidity();
+    say("Enter a valid email address.", "error");
+    return;
+  }
+
+  const report = buildProgressReport(loadHistory(), selectedTrack);
+  if (report.answered === 0 && report.mocks.length === 0) {
+    say("No saved results for " + report.examName + " yet. Answer a question first.", "error");
+    return;
+  }
+  const latestMock = report.mocks[0];
+  const weakSubjects = report.subjects
+    .map((subject) => ({ label: subject.subjectLabel, accuracy: subject.accuracy }))
+    .filter((subject) => subject.accuracy < 100)
+    .sort((a, b) => a.accuracy - b.accuracy || a.label.localeCompare(b.label))
+    .slice(0, 4);
+  const localProgress = loadProgress();
+  const payload = {
+    action: "progress",
+    email: emailInput.value,
+    exam: selectedTrack,
+    examDate: localProgress.examDates[selectedTrack] || undefined,
+    progress: {
+      answered: report.answered,
+      correct: report.correct,
+      mocksFinished: report.mocks.length,
+      weakSubjects,
+      latestMock: latestMock
+        ? {
+            correct: latestMock.correct,
+            total: latestMock.total,
+            kind: latestMock.type === "FULL_MOCK" ? "Full mock" : "Timed mock",
+          }
+        : null,
+    },
+    dailyNudge: Boolean(nudgeInput?.checked),
+    website: honeypotInput?.value ?? "",
+  };
+
+  if (submitButton) submitButton.disabled = true;
+  say("Sending your summary…");
+  fetch("/api/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then(async (response) => {
+      const data = await response.json().catch(() => ({})) as { error?: unknown };
+      if (!response.ok) {
+        say(typeof data.error === "string" && data.error ? data.error : "The summary could not be sent. Try again shortly.", "error");
+        return;
+      }
+      say("Summary sent to your email. You are on the updates list.", "ok");
+      form.reset();
+    })
+    .catch(() => {
+      say("Could not reach the server. Check your connection and try again.", "error");
+    })
+    .finally(() => {
+      if (submitButton) submitButton.disabled = false;
+    });
 });
 
 window.addEventListener("pageshow", render);

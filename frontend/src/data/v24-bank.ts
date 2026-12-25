@@ -64,7 +64,7 @@ function lcatSeeds(): V24Seed[] {
     ...verbal,
     ...buildMath("LCAT", 521),
     ...seedsFromPool("LCAT", "LOGIC", LOGIC, 0, 361),
-    ...buildEnglishSubject("LCAT", "ENGLISH", 0, 0, 0, 466),
+    ...buildEnglishSubject("LCAT", "ENGLISH", 280, 246, 0, 220),
     ...seedsFromPool("LCAT", "ANALYTICAL", ANALYTICAL, 0, 287),
   ];
 }
@@ -74,7 +74,7 @@ function netSeeds(): V24Seed[] {
     ...buildMath("NET", 583),
     ...buildPhysics("NET", 403),
     ...buildChemistry("NET", 436),
-    ...buildEnglishSubject("NET", "ENGLISH", 480, 130, 466, 180),
+    ...buildEnglishSubject("NET", "ENGLISH", 526, 180, 220, 130),
     ...seedsFromPool("NET", "CS", CS, 0, 356),
     ...buildBiology("NET", 47),
   ];
@@ -90,7 +90,7 @@ function cssFacts(subjectCode: string, count: number): V24Seed[] {
 function cssSeeds(): V24Seed[] {
   return [
     ...buildMath("CSS", 117),
-    ...buildEnglishSubject("CSS", "ENGLISH", 280, 200, 646, 350),
+    ...buildEnglishSubject("CSS", "ENGLISH", 706, 230, 350, 320),
     ...seedsFromPool("CSS", "ANALYTICAL", ANALYTICAL, 287, 373),
     ...seedsFromPool("CSS", "LOGIC", LOGIC, 361, 299),
     ...seedsFromPool("CSS", "GENERAL_ABILITIES", LOGIC, 660, 221),
@@ -113,7 +113,7 @@ function mdcatSeeds(): V24Seed[] {
     ...buildBiology("MDCAT", 355),
     ...buildChemistry("MDCAT", 712),
     ...buildPhysics("MDCAT", 610),
-    ...buildEnglishSubject("MDCAT", "ENGLISH", 610, 100, 996, 132),
+    ...buildEnglishSubject("MDCAT", "ENGLISH", 936, 100, 670, 132),
     ...seedsFromPool("MDCAT", "LOGIC", LOGIC, 881, 226),
   ];
 }

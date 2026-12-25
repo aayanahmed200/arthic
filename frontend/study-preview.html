@@ -27,6 +27,27 @@
 <meta name="twitter:title" content="Study session preview | Arthic" />
 <meta name="twitter:description" content="Try a sample study session with Arthic." />
 <meta name="twitter:image" content="https://www.arthic.tech/og-image.png" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Practice questions | Arthic",
+      "url": "https://www.arthic.tech/study-preview.html",
+      "description": "Practise original Arthic questions for LCAT, NUST NET, CSS and MDCAT. Check answers and read clear explanations.",
+      "isPartOf": { "@type": "WebSite", "name": "Arthic", "url": "https://www.arthic.tech/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Arthic", "item": "https://www.arthic.tech/" },
+        { "@type": "ListItem", "position": 2, "name": "Practice questions", "item": "https://www.arthic.tech/study-preview.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="content-page study-preview-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -64,9 +85,8 @@
   <section class="study-intro" id="top">
     <div class="study-intro__layout">
       <div class="study-intro__copy">
-        <div class="content-hero__topline"><span>Arthic practice</span><span>LCAT · NET · CSS · MDCAT</span></div>
         <h1>Practice.</h1>
-        <p class="study-intro__lede">Pick an exam to begin. Try practice sets, timed mocks or a full-length mock.</p>
+        <p class="study-intro__lede">Pick an exam, then choose a practice set, timed mock or full-length mock.</p>
         <p class="study-intro__count"><strong data-bank-total>10,000</strong> original questions · 2,500 questions in each exam track.</p>
       </div>
     </div>
@@ -75,9 +95,8 @@
   <section class="study-workspace content-container" aria-label="Practice setup" data-quiz-workspace data-stage="setup">
     <aside class="study-rail" aria-label="Choose practice filters" data-quiz-setup-panel>
       <div class="study-rail__heading">
-        <span class="study-rail__eyebrow">Practice setup</span>
-        <strong class="study-rail__name">Choose your focus.</strong>
-        <p class="study-rail__intro">Choose an exam to start. Open More options to narrow the set.</p>
+        <strong class="study-rail__name">Set up your practice</strong>
+        <p class="study-rail__intro">Pick an exam, then choose a subject or session type.</p>
       </div>
       <form class="study-quiz-form" data-quiz-setup>
         <div class="study-filter-field">
@@ -128,12 +147,20 @@
         </div>
           </div>
         </details>
-        <button class="study-quiz-start" type="submit" data-start-quiz>Start 10-question quiz</button>
+        <button class="study-quiz-start" type="submit" data-start-quiz>Start practice</button>
         <button class="study-quiz-resume" type="button" data-resume-session hidden>Resume saved session</button>
         <p class="study-quiz-form__status" data-quiz-status aria-live="polite">Choose an exam to see matching questions.</p>
       </form>
+      <div class="study-offline" data-study-offline>
+        <p class="study-offline__status" data-offline-status role="status">Offline practice is ready: 10 questions for each exam are saved in this browser.</p>
+        <div class="study-offline__actions">
+          <button class="study-offline__install" type="button" data-install-app hidden>Install app</button>
+          <span class="study-offline__hint">On a phone, use your browser menu to add Arthic to your home screen.</span>
+        </div>
+        <p class="study-offline__note" data-install-status role="status" aria-live="polite"></p>
+      </div>
       <section class="study-loop" data-study-loop aria-labelledby="study-loop-title" hidden>
-        <p class="study-loop__label" id="study-loop-title">Your study loop</p>
+        <p class="study-loop__label" id="study-loop-title">Study settings</p>
         <div class="study-loop__block">
           <label class="study-loop__subhead" for="examDateInput">Exam date <span class="study-loop__optional">Local only</span></label>
           <div class="study-loop__date-row">
@@ -148,7 +175,7 @@
           <button class="study-loop__action" type="button" data-loop-weak disabled>Practice weak topics</button>
         </div>
         <div class="study-loop__block">
-          <p class="study-loop__subhead">Spaced review</p>
+          <p class="study-loop__subhead">Review schedule</p>
           <p class="study-loop__note" data-review-note></p>
           <button class="study-loop__action" type="button" data-loop-review disabled>Review due questions</button>
         </div>
@@ -160,7 +187,7 @@
         <div>
           <p class="study-session__eyebrow"><span data-practice-track-label>Practice</span></p>
           <h2 class="study-session__heading" id="study-session-heading">Questions</h2>
-          <p class="study-session__subhead"><span data-question-bank-count>Choose a board to begin</span></p>
+          <p class="study-session__subhead"><span data-question-bank-count>Choose an exam to begin</span></p>
         </div>
         <div class="study-session__tools"><span class="study-mock-timer" data-mock-timer hidden>10:00 left</span><span class="study-session__type" data-session-length>10 QUESTIONS</span><button class="study-setup-change" type="button" data-change-quiz>Change setup</button></div>
       </div>
@@ -183,7 +210,7 @@
           <span data-question-topic>10 questions · one at a time</span>
           <button class="study-report-toggle" type="button" data-report-toggle aria-expanded="false" hidden>Report a problem</button>
         </div>
-        <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Choose an exam to begin a practice session.</h3>
+        <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Pick an exam to start a practice session.</h3>
         <p class="study-question__instruction" data-question-instruction>Tap an answer. It is marked at once, with the reason.</p>
         <div class="study-options" role="group" aria-label="Answer choices" data-question-options></div>
         <div class="study-feedback" data-question-feedback role="status" aria-live="polite" hidden>
@@ -236,7 +263,7 @@
         <div class="study-review-list" data-review-list></div>
         <div class="study-complete__actions">
           <button class="study-action" type="button" data-reset-session>Try another 10 questions</button>
-          <button class="study-action study-action--secondary" type="button" data-share-result>Save result card</button>
+          <button class="study-action study-action--secondary" type="button" data-share-result>Share result card</button>
           <a class="study-action study-action--secondary" href="#" target="_blank" rel="noopener" data-share-whatsapp hidden>Share on WhatsApp <span aria-hidden="true">↗</span></a>
           <button class="study-action study-action--secondary" type="button" data-save-session hidden>Save this session</button>
           <a class="study-action study-action--secondary" href="/subjects.html">Explore another exam</a>

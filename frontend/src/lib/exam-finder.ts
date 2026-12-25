@@ -30,7 +30,7 @@ export function initExamFinder(): void {
     const label = visible === 1 ? "pathway" : "pathways";
     status.textContent = query
       ? String(visible) + " " + label + " found for “" + input.value.trim() + "”."
-      : "Showing all " + String(cards.length) + " exam pathways.";
+      : "Showing all " + String(cards.length) + " exams.";
     empty.hidden = visible > 0;
     if (clear) clear.hidden = query.length === 0;
   };
