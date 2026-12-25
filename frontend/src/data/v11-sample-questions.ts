@@ -331,7 +331,7 @@ export const V11_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither of the two proposals ___ suitable for the pilot.”",
+    "prompt": "“Neither of the two proposals ___ suitable for the pilot.”",
     "instruction": "Choose one answer.",
     "options": [
       {

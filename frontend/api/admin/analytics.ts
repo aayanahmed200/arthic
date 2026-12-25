@@ -71,7 +71,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       WHERE created_at >= now() - (${days}::int * interval '1 day')
         AND name IN ('form_start','form_submit','form_success','form_error',
                      'practice_start','practice_answer','practice_finish',
-                     'cta_click','client_error')
+                     'cta_click','client_error','web_vitals')
       GROUP BY name, props->>'form'
     `;
 

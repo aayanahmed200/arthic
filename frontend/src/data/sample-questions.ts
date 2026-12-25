@@ -383,7 +383,7 @@ export const SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither the teachers nor the principal ___ available today.”",
+    "prompt": "“Neither the teachers nor the principal ___ available today.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -680,7 +680,7 @@ export const SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither the proposals nor the budget ___ acceptable.”",
+    "prompt": "“Neither the proposals nor the budget ___ acceptable.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -1060,7 +1060,7 @@ export const SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Each of the candidates ___ a separate time slot.”",
+    "prompt": "“Each of the candidates ___ a separate time slot.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -1818,7 +1818,7 @@ export const SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither the applicants nor the supervisor ___ available for the meeting.”",
+    "prompt": "“Neither the applicants nor the supervisor ___ available for the meeting.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -2358,7 +2358,7 @@ export const SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
     "topic": "Active and passive voice",
-    "prompt": "Choose the correct passive form of: “The committee approved the proposal.”",
+    "prompt": "Which sentence correctly rewrites “The committee approved the proposal.” in the passive voice?",
     "instruction": "Choose one answer.",
     "options": [
       {

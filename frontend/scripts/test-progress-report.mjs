@@ -31,6 +31,11 @@ try {
     loadHistory,
   } = await server.ssrLoadModule("/src/lib/local-history.ts");
   const { buildProgressReport, formatDuration, formatPace, formatReportDate } = await server.ssrLoadModule("/src/lib/progress-report.ts");
+  const { scoreBand } = await server.ssrLoadModule("/src/lib/result-card.ts");
+  assert.equal(scoreBand(80), "Strong");
+  assert.equal(scoreBand(50), "Getting there");
+  assert.equal(scoreBand(49), "Needs work");
+  assert.equal(scoreBand(NaN), "Getting started");
 
   assert.equal(HISTORY_STORAGE_KEY, "arthic:practice-history:v1");
   assert.equal(normalizeHistory("bad"), null);

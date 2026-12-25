@@ -9,7 +9,7 @@ function question(
   choices: [string, string, string, string],
 ): StudyQuestionPrompt {
   return {
-    id, examCode: "CSS", subjectCode, topic: "MPT · " + topic, difficulty, prompt,
+    id, examCode: "CSS", subjectCode, topic, difficulty, prompt,
     instruction: "Choose one answer.",
     options: choices.map((text, index) => ({ key: "ABCD"[index], text })),
     sourceKind: "original-sample",

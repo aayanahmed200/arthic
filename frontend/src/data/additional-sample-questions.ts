@@ -88,7 +88,7 @@ export const ADDITIONAL_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct verb: “Neither the students nor the instructor ___ responsible for collecting the forms.”",
+    "prompt": "“Neither the students nor the instructor ___ responsible for collecting the forms.”",
     "instruction": "Choose one answer.",
     "options": [
       {

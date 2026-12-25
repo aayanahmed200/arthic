@@ -1060,7 +1060,7 @@ export const FRESH_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "NET",
     "subjectCode": "ENGLISH",
     "topic": "Passive voice",
-    "prompt": "Choose the correct passive form of “The researchers analysed the samples.”",
+    "prompt": "Which sentence correctly rewrites “The researchers analysed the samples.” in the passive voice?",
     "instruction": "Choose one answer.",
     "options": [
       {

@@ -412,7 +412,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "LCAT",
     "subjectCode": "VERBAL",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct completion: “Each of the applicants ___ required to submit a separate form.”",
+    "prompt": "“Each of the applicants ___ required to submit a separate form.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -546,7 +546,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-001",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Engineering stream · Differentiation",
+    "topic": "Differentiation",
     "prompt": "For f(x) = x³ − 2x, what is f′(2)?",
     "instruction": "Choose one answer.",
     "options": [
@@ -573,7 +573,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-002",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Engineering stream · Trigonometry",
+    "topic": "Trigonometry",
     "prompt": "An acute angle θ satisfies sin θ = 3/5. What is cos θ?",
     "instruction": "Choose one answer.",
     "options": [
@@ -600,7 +600,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-003",
     "examCode": "NET",
     "subjectCode": "PHY",
-    "topic": "Engineering stream · Resistance",
+    "topic": "Resistance",
     "prompt": "Two resistors of 2 Ω and 4 Ω are connected in series. What is their equivalent resistance?",
     "instruction": "Choose one answer.",
     "options": [
@@ -627,7 +627,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-004",
     "examCode": "NET",
     "subjectCode": "PHY",
-    "topic": "Engineering stream · Motion",
+    "topic": "Motion",
     "prompt": "A vehicle starts from rest and accelerates uniformly at 3 m/s² for 4 seconds. How far does it travel in that time?",
     "instruction": "Choose one answer.",
     "options": [
@@ -654,8 +654,8 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-005",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Engineering stream · Grammar",
-    "prompt": "Choose the correct completion: “Each of the applicants ___ required to bring an identification document.”",
+    "topic": "Grammar",
+    "prompt": "“Each of the applicants ___ required to bring an identification document.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -681,7 +681,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-006",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Engineering stream · Arithmetic progressions",
+    "topic": "Arithmetic progressions",
     "prompt": "What is the sum of the first 10 terms of the arithmetic sequence 5, 8, 11, 14, …?",
     "instruction": "Choose one answer.",
     "options": [
@@ -708,7 +708,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-007",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Engineering stream · Logarithms",
+    "topic": "Logarithms",
     "prompt": "What is log₂(1/8)?",
     "instruction": "Choose one answer.",
     "options": [
@@ -735,8 +735,8 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-008",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Engineering stream · Sentence structure",
-    "prompt": "Choose the correct completion: “Neither the test scores nor the final report ___ available when the committee met.”",
+    "topic": "Sentence structure",
+    "prompt": "“Neither the test scores nor the final report ___ available when the committee met.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -762,7 +762,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-009",
     "examCode": "NET",
     "subjectCode": "BIO",
-    "topic": "Applied Sciences stream · Osmosis",
+    "topic": "Osmosis",
     "prompt": "A plant cell is placed in a hypotonic solution. What is the most likely immediate effect?",
     "instruction": "Choose one answer.",
     "options": [
@@ -789,7 +789,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-010",
     "examCode": "NET",
     "subjectCode": "BIO",
-    "topic": "Applied Sciences stream · Transcription",
+    "topic": "Transcription",
     "prompt": "A DNA template strand has the sequence 3′-TAC-5′. What is the complementary mRNA codon?",
     "instruction": "Choose one answer.",
     "options": [
@@ -816,7 +816,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-011",
     "examCode": "NET",
     "subjectCode": "BIO",
-    "topic": "Applied Sciences stream · Immunity",
+    "topic": "Immunity",
     "prompt": "Which cells differentiate to become the main antibody-secreting cells?",
     "instruction": "Choose one answer.",
     "options": [
@@ -843,7 +843,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-012",
     "examCode": "NET",
     "subjectCode": "CHEM",
-    "topic": "Applied Sciences stream · Molarity",
+    "topic": "Molarity",
     "prompt": "What is the molarity of a solution containing 0.20 mol of solute in 0.50 dm³ of solution?",
     "instruction": "Choose one answer.",
     "options": [
@@ -870,7 +870,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-013",
     "examCode": "NET",
     "subjectCode": "CHEM",
-    "topic": "Applied Sciences stream · Chemical equilibrium",
+    "topic": "Chemical equilibrium",
     "prompt": "What is the effect of adding a catalyst to a reversible reaction at equilibrium?",
     "instruction": "Choose one answer.",
     "options": [
@@ -897,7 +897,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-014",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Applied Sciences stream · Editing",
+    "topic": "Editing",
     "prompt": "Which sentence expresses the most cautious scientific conclusion?",
     "instruction": "Choose one answer.",
     "options": [
@@ -924,7 +924,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-015",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Business & Social Sciences stream · Averages",
+    "topic": "Averages",
     "prompt": "Four monthly sales figures are 30, 35, 40 and 45 thousand rupees. What is their mean?",
     "instruction": "Choose one answer.",
     "options": [
@@ -951,7 +951,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-016",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Business & Social Sciences stream · Ratios",
+    "topic": "Ratios",
     "prompt": "A Rs. 25,000 budget is divided between marketing and research in the ratio 2:3. How much is allocated to marketing?",
     "instruction": "Choose one answer.",
     "options": [
@@ -978,7 +978,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-017",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Business & Social Sciences stream · Parallel structure",
+    "topic": "Parallel structure",
     "prompt": "Which sentence uses parallel structure correctly?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1005,7 +1005,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-018",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Business & Social Sciences stream · Sampling",
+    "topic": "Sampling",
     "prompt": "A poll about a new banking app is conducted only among people who already use that app. What is the main limitation?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1032,7 +1032,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-019",
     "examCode": "NET",
     "subjectCode": "MATH",
-    "topic": "Natural Sciences stream · Differentiation",
+    "topic": "Differentiation",
     "prompt": "If g(x) = x² + 3x, what is g′(2)?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1059,7 +1059,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-net-020",
     "examCode": "NET",
     "subjectCode": "ENGLISH",
-    "topic": "Natural Sciences stream · Complex sentences",
+    "topic": "Complex sentences",
     "prompt": "Which sentence is punctuated correctly?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1086,7 +1086,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-001",
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
-    "topic": "MPT · Vocabulary",
+    "topic": "Vocabulary",
     "prompt": "In the sentence “The auditor summarised the findings concisely,” what does “concisely” mean?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1113,8 +1113,8 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-002",
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
-    "topic": "MPT · Subject–verb agreement",
-    "prompt": "Choose the correct completion: “Neither the principal nor the teachers ___ available for the meeting.”",
+    "topic": "Subject–verb agreement",
+    "prompt": "“Neither the principal nor the teachers ___ available for the meeting.”",
     "instruction": "Choose one answer.",
     "options": [
       {
@@ -1140,7 +1140,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-003",
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
-    "topic": "MPT · Reading comprehension",
+    "topic": "Reading comprehension",
     "prompt": "A town introduced separate bins for paper, glass and metal. After six months, the amount of material sent for recycling increased, but the report did not measure household participation. Which conclusion is supported?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1167,7 +1167,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-004",
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
-    "topic": "MPT · Transitions",
+    "topic": "Transitions",
     "prompt": "“The proposal may reduce travel time. ___, it requires an initial investment in new equipment.” Which transition best fits?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1194,7 +1194,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-005",
     "examCode": "CSS",
     "subjectCode": "ENGLISH",
-    "topic": "MPT · Punctuation",
+    "topic": "Punctuation",
     "prompt": "Which sentence uses a colon correctly?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1221,7 +1221,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-006",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Percentages",
+    "topic": "Percentages",
     "prompt": "What is 15% of 240?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1248,7 +1248,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-007",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Algebra",
+    "topic": "Algebra",
     "prompt": "Solve 3x − 5 = 16.",
     "instruction": "Choose one answer.",
     "options": [
@@ -1275,7 +1275,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-008",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Ratios",
+    "topic": "Ratios",
     "prompt": "The ratio of two quantities is 2:3 and their total is 45. What is the smaller quantity?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1302,7 +1302,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-009",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Probability",
+    "topic": "Probability",
     "prompt": "A fair six-sided die is rolled once. What is the probability of obtaining a prime number?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1329,7 +1329,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-010",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Logical deduction",
+    "topic": "Logical deduction",
     "prompt": "All editors in a department are careful readers. Some careful readers are researchers. Which conclusion must be true?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1356,7 +1356,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-011",
     "examCode": "CSS",
     "subjectCode": "GENERAL_ABILITIES",
-    "topic": "MPT · Number patterns",
+    "topic": "Number patterns",
     "prompt": "What is the next term in the sequence 3, 7, 15, 31, …?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1383,7 +1383,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-012",
     "examCode": "CSS",
     "subjectCode": "GENERAL_KNOWLEDGE",
-    "topic": "MPT · Everyday science",
+    "topic": "Everyday science",
     "prompt": "A lack of vitamin C is associated with which deficiency disease?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1410,7 +1410,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-013",
     "examCode": "CSS",
     "subjectCode": "GENERAL_KNOWLEDGE",
-    "topic": "MPT · World geography",
+    "topic": "World geography",
     "prompt": "The Equator divides Earth into which two broad hemispheres?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1437,7 +1437,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-014",
     "examCode": "CSS",
     "subjectCode": "GENERAL_KNOWLEDGE",
-    "topic": "MPT · Pakistan affairs",
+    "topic": "Pakistan affairs",
     "prompt": "On what date did the Constitution of Pakistan 1973 come into force?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1464,7 +1464,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-015",
     "examCode": "CSS",
     "subjectCode": "GENERAL_KNOWLEDGE",
-    "topic": "MPT · International organisations",
+    "topic": "International organisations",
     "prompt": "Where is the headquarters of the United Nations located?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1491,7 +1491,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-016",
     "examCode": "CSS",
     "subjectCode": "GENERAL_KNOWLEDGE",
-    "topic": "MPT · Physics",
+    "topic": "Physics",
     "prompt": "What is the SI unit of force?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1518,7 +1518,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-017",
     "examCode": "CSS",
     "subjectCode": "URDU",
-    "topic": "MPT · Urdu grammar",
+    "topic": "Urdu grammar",
     "prompt": "لفظ “کتاب” کی جمع کون سی ہے؟",
     "instruction": "Choose one answer.",
     "options": [
@@ -1545,7 +1545,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-018",
     "examCode": "CSS",
     "subjectCode": "URDU",
-    "topic": "MPT · Urdu vocabulary",
+    "topic": "Urdu vocabulary",
     "prompt": "لفظ “خوشی” کا متضاد کیا ہے؟",
     "instruction": "Choose one answer.",
     "options": [
@@ -1572,7 +1572,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-019",
     "examCode": "CSS",
     "subjectCode": "ISLAMIC",
-    "topic": "MPT · Islamic studies",
+    "topic": "Islamic studies",
     "prompt": "In Islamic studies, zakat is best described as:",
     "instruction": "Choose one answer.",
     "options": [
@@ -1599,7 +1599,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "id": "v10-css-020",
     "examCode": "CSS",
     "subjectCode": "CIVICS",
-    "topic": "MPT · Civics and ethics",
+    "topic": "Civics and ethics",
     "prompt": "Which statement best describes the rule of law?",
     "instruction": "Choose one answer.",
     "options": [
@@ -1654,7 +1654,7 @@ export const V10_SAMPLE_QUESTIONS: StudyQuestionPrompt[] = [
     "examCode": "MDCAT",
     "subjectCode": "ENGLISH",
     "topic": "Subject–verb agreement",
-    "prompt": "Choose the correct completion: “The list of topics ___ available on the examination website.”",
+    "prompt": "“The list of topics ___ available on the examination website.”",
     "instruction": "Choose one answer.",
     "options": [
       {

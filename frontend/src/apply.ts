@@ -28,7 +28,7 @@ const ROLES: Record<string, RoleConfig> = {
     tag: "Subject guidance",
     blurb: "Help learners understand a difficult topic or practice question in LCAT, NET, CSS or MDCAT. Share your strongest subject areas, relevant exam experience and how you would explain a concept clearly. Mentor matching is planned and is not live yet.",
     linkLabel: "Sample explanation or portfolio link",
-    linkPlaceholder: "An optional sample you created yourself",
+    linkPlaceholder: "Sample link (optional)",
     messageLabel: "Which track and subjects could you support?",
     messagePlaceholder: "Tell us about your subject strengths, relevant exam experience and how you approach explaining a difficult concept.",
   },
@@ -38,7 +38,7 @@ const ROLES: Record<string, RoleConfig> = {
     tag: "Learning content",
     blurb: "Create original study notes, practice questions and worked explanations for LCAT, NET, CSS or MDCAT. Your sample should show accurate knowledge and clear reasoning. Do not submit copied paid questions, book extracts or past-paper material without permission.",
     linkLabel: "Writing sample or portfolio link",
-    linkPlaceholder: "An optional document or sample you created yourself",
+    linkPlaceholder: "Writing sample link (optional)",
     messageLabel: "Which exam track and subject would you contribute to?",
     messagePlaceholder: "Share your strongest topics and the original material you could help create.",
   },
@@ -48,7 +48,7 @@ const ROLES: Record<string, RoleConfig> = {
     tag: "Campus community",
     blurb: "Help introduce Arthic to students in your school, college, university or study community. The planned programme may include sharing approved updates, supporting a small introduction session and passing back honest feedback from learners.",
     linkLabel: "Campus society or public profile link",
-    linkPlaceholder: "An optional public society page or profile",
+    linkPlaceholder: "Society or profile link (optional)",
     messageLabel: "Your student community and how you could contribute",
     messagePlaceholder: "Tell us about your campus or student community and how you would introduce Arthic responsibly.",
   },
@@ -58,7 +58,7 @@ const ROLES: Record<string, RoleConfig> = {
     tag: "Open",
     blurb: "Tell us which Arthic exam track you know best and how you would like to contribute. This is an expression of interest while the student programmes are being organised.",
     linkLabel: "Portfolio or public profile link",
-    linkPlaceholder: "An optional link to work you have created",
+    linkPlaceholder: "Portfolio link (optional)",
     messageLabel: "What would you like to contribute?",
     messagePlaceholder: "Tell us about your interests and the exam track you know.",
   },
@@ -95,7 +95,7 @@ if (messageLabel) messageLabel.textContent = role.messageLabel;
 const messageInput = document.querySelector<HTMLTextAreaElement>("[data-message-input]");
 if (messageInput) messageInput.placeholder = role.messagePlaceholder;
 
-document.title = `apply — ${role.title} — arthic`;
+document.title = `Apply — ${role.title} — Arthic`;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const form = document.querySelector<HTMLFormElement>("[data-apply-form]");

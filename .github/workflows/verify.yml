@@ -25,7 +25,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      # The audit imports TypeScript modules directly, so it runs on Bun.
+      # The browser tests import TypeScript modules directly, so they run on Bun.
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
@@ -33,9 +33,31 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Production dependencies must have no known high or critical advisories.
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Secret check
+        run: bun scripts/test-secrets.mjs
+
       # tsc, the API typecheck, the API/bank tests and the Vite build.
       - name: Build
         run: npm run build
+
+      - name: Unit tests
+        run: bun scripts/test-unit.mjs
+
+      - name: SEO, AEO and accessibility checks
+        run: bun scripts/test-seo.mjs
+
+      - name: Regression checks
+        run: bun scripts/test-regressions.mjs
+
+      - name: Endpoint auth checks
+        run: bun scripts/test-endpoint-auth.mjs
+
+      - name: Smoke test
+        run: bun scripts/smoke.mjs
 
       - name: Install Chrome
         id: chrome
@@ -46,3 +68,9 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: bun scripts/audit.mjs
+
+      # Six viewport widths plus a throttled slow-3G pass.
+      - name: Devices and slow network
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: bun scripts/test-devices.mjs

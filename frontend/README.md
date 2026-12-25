@@ -17,7 +17,8 @@ It runs against the same-origin Vercel API in `api/`, and can alternatively be p
 - Waitlist and job-application forms backed by server-side endpoints.
 - Responsive pages with progressive enhancement and reduced-motion support.
 - Interactive study practice with answer checks, explanations and a question report button.
-- Free study tools: a one-week plan for each exam track, a quick timed mock, a full-length mock that matches each exam's published subject pattern, a readiness check that shows a rough level per subject, and a local study loop with an exam countdown, weak-topic set, spaced review and mistakes-only pool saved in this browser.
+- Free study tools: an exam-date sprint plan that counts down to your saved exam date and builds each day from weak topics and due reviews, a quick timed mock, a full-length mock that matches each exam's published subject pattern, a readiness check that shows a rough level per subject, a local study loop with an exam countdown, weak-topic set, spaced review and mistakes-only pool saved in this browser, shareable result cards for mocks and progress, printable revision notes built from question takeaways, and an installable offline practice mode with 10 saved questions per track.
+- Study-tool emails through Resend: email me this plan, email my progress summary, and an optional daily countdown nudge with an unsubscribe link in every message. Every address is saved on the updates list.
 - Exam landing pages with subject study guides, topic lists and sample questions for LCAT, NUST NET, CSS and MDCAT.
 - Admin-protected question bank supporting creating, editing, previewing, publishing, unpublishing and archiving; editing a published item returns it to draft for review.
 

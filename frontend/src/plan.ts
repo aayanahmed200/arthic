@@ -1,13 +1,16 @@
 import { initCommon } from "./lib/common-init";
 import {
+  clearExamDate,
   dueReviewIds,
   examCountdown,
   loadProgress,
   PROGRESS_STORAGE_KEY,
+  setExamDate,
   type LocalProgress,
 } from "./lib/local-progress";
 import {
   buildDailyPlan,
+  buildSprintPlan,
   type PlanQuestionMeta,
   type PlanTask,
 } from "./lib/study-plan";
@@ -93,14 +96,64 @@ document.querySelector<HTMLButtonElement>("[data-share-plan]")?.addEventListener
   }
 });
 
-document.querySelector<HTMLButtonElement>("[data-email-plan]")?.addEventListener("click", () => {
-  const url = window.location.origin + "/plan.html?exam=" + encodeURIComponent(selectedPlanCode);
-  const examName = selectedPlanCode === "NET" ? "NUST NET" : selectedPlanCode;
-  const subject = "My " + examName + " study plan on Arthic";
-  const body = "My " + examName + " one-week study plan:\n\n" + url +
-    "\n\nEach day shows a topic and a 10-question set. Mark the day done when you finish.";
-  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-  showShareStatus("Your email app opens with the plan. Enter your own address to send it.");
+document.querySelector<HTMLFormElement>("[data-plan-email-form]")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget as HTMLFormElement;
+  const emailInput = form.querySelector<HTMLInputElement>("input[name='email']");
+  const nudgeInput = form.querySelector<HTMLInputElement>("input[name='dailyNudge']");
+  const honeypotInput = form.querySelector<HTMLInputElement>("input[name='website']");
+  const submitButton = form.querySelector<HTMLButtonElement>("button[type='submit']");
+  const status = form.querySelector<HTMLElement>("[data-email-plan-status]");
+  const say = (message: string, state = ""): void => {
+    if (!status) return;
+    status.textContent = message;
+    status.dataset.state = state;
+  };
+  if (!emailInput) return;
+  emailInput.value = emailInput.value.trim();
+  if (!emailInput.checkValidity()) {
+    emailInput.reportValidity();
+    say("Enter a valid email address.", "error");
+    return;
+  }
+
+  const progress = loadProgress();
+  const plan = buildDailyPlan(selectedPlanCode, progress, planQuestions);
+  const payload = {
+    action: "plan",
+    email: emailInput.value,
+    exam: selectedPlanCode,
+    examDate: progress.examDates[selectedPlanCode] || undefined,
+    weakTopics: plan.weakTopics.slice(0, 3).map((topic) => topic.topic),
+    dueCount: plan.dueCount,
+    seenCount: plan.seenCount,
+    wrongCount: plan.wrongCount,
+    dailyNudge: Boolean(nudgeInput?.checked),
+    website: honeypotInput?.value ?? "",
+  };
+
+  if (submitButton) submitButton.disabled = true;
+  say("Sending your plan…");
+  fetch("/api/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then(async (response) => {
+      const data = await response.json().catch(() => ({})) as { error?: unknown };
+      if (!response.ok) {
+        say(typeof data.error === "string" && data.error ? data.error : "The plan could not be sent. Try again shortly.", "error");
+        return;
+      }
+      say("Plan sent to your email. You are on the updates list.", "ok");
+      form.reset();
+    })
+    .catch(() => {
+      say("Could not reach the server. Check your connection and try again.", "error");
+    })
+    .finally(() => {
+      if (submitButton) submitButton.disabled = false;
+    });
 });
 
 function selectPlan(code: string, focus = false): void {
@@ -211,6 +264,53 @@ function renderTrackStatus(progress: LocalProgress): void {
         ? "No reviews due now."
         : dueCount + (dueCount === 1 ? " review due now." : " reviews due now.");
     }
+    const dateInput = panel.querySelector<HTMLInputElement>("[data-plan-date]");
+    if (dateInput && dateInput.value !== (progress.examDates[code] ?? "")) {
+      dateInput.value = progress.examDates[code] ?? "";
+    }
+    const clearDate = panel.querySelector<HTMLButtonElement>("[data-plan-date-clear]");
+    if (clearDate) clearDate.hidden = !progress.examDates[code];
+  });
+}
+
+/** Add one exam-date field to each track's status bar. */
+function ensureDateControls(): void {
+  panels.forEach((panel) => {
+    const code = panel.dataset.planPanel ?? "";
+    const status = panel.querySelector<HTMLElement>(".plan-panel__status");
+    if (!code || !status || status.querySelector("[data-plan-date]")) return;
+    const item = document.createElement("div");
+    item.className = "plan-panel__status-item plan-date-control";
+    const label = document.createElement("label");
+    label.className = "plan-panel__status-label";
+    label.htmlFor = "plan-date-" + code;
+    label.textContent = "Exam date";
+    const value = document.createElement("span");
+    value.className = "plan-panel__status-value plan-date-control__value";
+    const input = document.createElement("input");
+    input.type = "date";
+    input.id = "plan-date-" + code;
+    input.className = "plan-date-input";
+    input.dataset.planDate = code;
+    input.setAttribute("aria-label", "Exam date for " + (code === "NET" ? "NUST NET" : code));
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "plan-date-clear";
+    clear.dataset.planDateClear = code;
+    clear.textContent = "Clear";
+    clear.addEventListener("click", () => {
+      clearExamDate(loadProgress(), code);
+      renderPlan();
+    });
+    input.addEventListener("change", () => {
+      const current = loadProgress();
+      if (input.value) setExamDate(current, code, input.value);
+      else clearExamDate(current, code);
+      renderPlan();
+    });
+    value.append(input, clear);
+    item.append(label, value);
+    status.append(item);
   });
 }
 
@@ -297,13 +397,55 @@ function renderTodayTasks(progress: LocalProgress): void {
   });
 }
 
+function renderSprint(progress: LocalProgress): void {
+  const now = Date.now();
+  panels.forEach((panel) => {
+    const code = panel.dataset.planPanel ?? "";
+    const grid = panel.querySelector<HTMLElement>(".plan-day-grid");
+    if (!code || !grid) return;
+    const sprint = buildSprintPlan(code, progress, planQuestions, now);
+    const head = element("div", "plan-sprint__head");
+    const headline = element("h3", "plan-sprint__headline");
+    headline.textContent = sprint.headline;
+    const note = element("p", "plan-sprint__note");
+    note.textContent = sprint.note;
+    head.append(headline, note);
+
+    const cards = sprint.days.map((day) => {
+      const article = element("article", "plan-day");
+      if (day.isToday) article.classList.add("plan-day--today");
+      if (day.isExamDay) article.classList.add("plan-day--exam");
+      const label = element("span", "plan-day__label");
+      label.textContent = (day.isToday ? "Today" : "Day " + day.dayNumber) + " · " + day.dateLabel +
+        (day.isExamDay ? " · Exam day" : "");
+      const heading = element("h3");
+      heading.textContent = day.title;
+      const detail = element("p");
+      detail.textContent = day.detail;
+      const actions = element("div", "plan-day__actions");
+      day.actions.forEach((action) => {
+        const link = document.createElement("a");
+        link.className = "home-button home-button--secondary";
+        link.href = action.href;
+        link.textContent = action.label;
+        actions.append(link);
+      });
+      article.append(label, heading, detail, actions);
+      return article;
+    });
+    grid.replaceChildren(head, ...cards);
+  });
+}
+
 function renderPlan(): void {
   const progress = loadProgress();
   renderTrackStatus(progress);
   renderTodayTasks(progress);
+  renderSprint(progress);
   ensurePlanQuestions(progress);
 }
 
+ensureDateControls();
 renderPlan();
 window.addEventListener("pageshow", renderPlan);
 window.addEventListener("storage", (event) => {
