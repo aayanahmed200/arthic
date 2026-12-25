@@ -94,3 +94,109 @@ The Vercel project redeploys automatically on every push to `main`. Nothing abou
 The student workspace tables are preparatory only. Student accounts are not open, and there is currently no sign-up, login, email-verification or account-recovery flow. Before collecting student information, choose and configure a managed identity provider, implement verified email and recovery, review the privacy notice and terms for the intended student age range, and define consent, support, export and deletion procedures. Do not turn on account creation before those pieces are in place.
 
 The schema stores an external identity-provider subject instead of a locally managed password. Server-side session records are designed to keep only a hash of the session token, not the raw token. The design keeps password management with a future identity provider and stores only session-token hashes, not raw session tokens. See the [OWASP Password Storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) and [Session Management guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+## Tests, CI and CD
+
+`.github/workflows/verify.yml` runs on every push to `main` and every pull request:
+
+1. `npm ci`, then `npm audit --omit=dev --audit-level=high` (production dependencies only).
+2. `bun scripts/test-secrets.mjs` (no tracked `.env`, no live-looking keys).
+3. `npm run build` (TypeScript, API typecheck, every API/bank test, Vite build).
+4. `bun scripts/test-unit.mjs` (score bands, countdown, progress, sprint plan, offline pack).
+5. `bun scripts/test-seo.mjs` (sitemap, robots, llms.txt, titles, canonicals, social cards, JSON-LD, internal links, image budgets, basic accessibility).
+6. `bun scripts/test-regressions.mjs` (fixed bugs stay fixed).
+7. `bun scripts/test-endpoint-auth.mjs` (admin routes reject unauthenticated calls, private student routes need a token, public writes are rate limited).
+8. `bun scripts/smoke.mjs` (built pages, assets, 404, public files, `vercel.json` rules).
+9. `bun scripts/audit.mjs` (contrast, headings, phone layout, interactive states).
+10. `bun scripts/test-devices.mjs` (six viewport widths and a throttled slow-3G pass).
+
+The same scripts run locally with `bun scripts/<name>.mjs` after `bun run build`. `npm run test:api` runs the API and data tests alone.
+
+CD is Vercel's Git integration: a pull request gets a Preview deployment, and a push to `main` builds and promotes Production. The GitHub workflow does not deploy and holds no Vercel token.
+
+## Staging
+
+Vercel Preview deployments are the staging environment: every branch or pull request gets its own HTTPS URL. To keep preview traffic away from real data, set Preview-only `POSTGRES_URL` to a separate staging database (or a Supabase branch) and use a different `ADMIN_PASSWORD` and `CRON_SECRET` in Preview. Never point Preview at the production database for form or write tests. Preview URLs are public by default; enable Vercel Authentication (Deployment Protection) if the staging site should be private.
+
+## Rollback plan
+
+1. Open Vercel → the project → Deployments. Find the last good Production deployment and choose **Promote to Production** (an instant rollback of code and static files).
+2. If the bad change is in Git, run `git revert <commit>` and push to `main` so the next deploy matches the rollback.
+3. Database changes are additive (`CREATE TABLE IF NOT EXISTS`, added columns). Do not run destructive migrations in the same deploy as a code change; take a backup first.
+4. After a rollback, check the home page, `/study-preview.html`, `/api/study/questions`, and `/admin` analytics for errors.
+
+## Backups and restore drills
+
+`frontend/scripts/backup-db.mjs` runs `pg_dump` against `POSTGRES_URL` and writes a timestamped SQL file to `backups/` (gitignored):
+
+```bash
+cd frontend
+POSTGRES_URL="postgres://..." bun scripts/backup-db.mjs
+```
+
+Restore only into a separate scratch database, never production:
+
+```bash
+RESTORE_DATABASE_URL="postgres://..." bun scripts/restore-db.mjs ../backups/arthic-YYYY-MM-DD.sql
+```
+
+The restore script refuses to run if `RESTORE_DATABASE_URL` is missing or equals `POSTGRES_URL`, then verifies that public tables exist. Both scripts need the Postgres client tools (`pg_dump`, `psql`).
+
+Choose a schedule: Supabase's managed daily backups (or point-in-time recovery on a paid plan) cover the database automatically, or run `backup:db` from a scheduled machine and store the file outside the repository. Run a restore drill after any schema change and at least once a quarter, then record which tables and row counts were checked. These scripts were not run here because this workspace has no database connection.
+
+## Secrets and key rotation
+
+Secrets live only in Vercel Project Settings → Environment Variables (and in a local `.env`, which is gitignored). `.env.example` holds names only. `scripts/test-secrets.mjs` fails CI if a tracked `.env` or a live-looking key appears.
+
+Rotate a credential immediately if it was ever shared in chat, a screenshot, a commit or a log. Rotate these from their dashboards, update Vercel, then redeploy: Postgres password (`POSTGRES_URL`), `ADMIN_PASSWORD`, `RESEND_API_KEY`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`, `TELEMETRY_SALT`, any `ALERT_WEBHOOK_URL` token. This review found no key committed in the repository; it cannot tell whether a key was shared outside it.
+
+## Monitoring, analytics and alerting
+
+- Analytics is first-party and cookie-less (`/api/track` → `analytics_events`), with page views, calls to action, form and practice events, client errors and `web_vitals` (LCP, CLS, INP) sent once per page view. Read it at `/admin/analytics` (Basic auth). Data is deleted after 90 days.
+- API 5xx errors are stored in `api_errors` and shown in the same admin report.
+- Set `ALERT_WEBHOOK_URL` to a Slack-compatible or JSON webhook to get a message for each recorded API error. Leave it unset to disable pushes.
+- Uptime monitoring is `.github/workflows/uptime.yml`: every 15 minutes it checks the home page, practice page, question feed and sitemap on `https://www.arthic.tech`. A failed run sends the usual GitHub Actions failure email to the repository owner. Enable GitHub notifications to receive it.
+
+## Spend caps and billing alerts
+
+These are account settings and cannot be stored in this repository:
+
+1. Vercel → team/project → Settings → Billing / Spend Management: set a spend cap or pause-on-limit so a traffic spike or bug cannot run up an unlimited bill. Hobby projects cannot exceed the included allowance, but add a budget alert email anyway.
+2. Supabase (or the database provider) → Organisation → Billing: set a monthly spend cap and a low-usage email alert.
+3. Resend → Settings → Usage: the free plan is limited to 100 emails/day and 3,000/month; check the usage warnings are sent to an address you read.
+
+## Email authentication (SPF, DKIM, DMARC)
+
+Resend gives the exact SPF and DKIM records when you add the sending domain (for example `auth.arthic.tech`). Add those at your DNS provider and wait for Resend to show **Verified**.
+
+For DMARC, add a TXT record at the sending domain:
+
+```
+_dmarc.arthic.tech  TXT  "v=DMARC1; p=none; rua=mailto:hello@arthic.tech"
+```
+
+Start with `p=none` to collect reports, then move to `p=quarantine` and `p=reject` once the reports look clean. Check the records with `dig TXT _dmarc.arthic.tech` and send a test sign-in and study email. This needs access to the DNS provider, so it cannot be done from the repository.
+
+Domain and SSL are already handled by Vercel: add `arthic.tech` under Project Settings → Domains, set the shown A/CNAME records at the registrar, and Vercel issues and renews the TLS certificate automatically. HTTPS is enforced by HSTS in `frontend/vercel.json`.
+
+## Accounts, password reset, email verification and deletion
+
+Student accounts remain closed, so there is no password to reset and no account deletion UI to test. Sign-in is email magic link through Supabase Auth; Supabase verifies the email address before the API accepts the token (`email_unverified` is rejected), and sign-in links expire. Account deletion and data requests are handled by email at `hello@arthic.tech` as stated in the privacy policy; local-only progress can be cleared from the practice page. Do not open accounts until a self-service delete flow and recovery process exist.
+
+## Cookie consent
+
+Arthic sets no cookies. Analytics is cookie-less and does not store a visitor ID, and browser storage is local practice data only. Because no cookies or third-party trackers are used, a consent banner is not required. The `cookies.html` page explains what is stored and how to clear it.
+
+## AI features
+
+There is no model API call, prompt or model fallback in this repository. The planned AI mentor is not implemented, so prompt-injection tests, token-limit handling, model fallbacks and model evals do not apply yet. Add them with the feature before enabling it.
+
+## SEO, AEO and accessibility
+
+- `public/sitemap.xml` lists every indexable page (including revision notes and sign-in). `public/robots.txt` blocks `/admin` and points at the sitemap. `public/llms.txt` gives answer engines a plain summary and key links.
+- Every indexable page has a unique title and description, canonical URL, Open Graph and Twitter card (`og-image.png`), favicon, and valid `WebPage`/`BreadcrumbList` JSON-LD. Error pages (`404.html`, `500.html`) are `noindex`.
+- Accessibility: the audit checks contrast and control states; `test-seo.mjs` checks language, one `h1`, skip link, image alt text, form labels and heading basics. Practice flow still needs a screen-reader pass before launch.
+
+## Caching
+
+`frontend/vercel.json` sets one-year immutable caching for hashed `/assets/*` and `/fonts/*`, `no-cache` for `/sw.js`, one-week caching for images/icons, and security headers (HSTS, `nosniff`, frame deny, referrer policy, permissions policy) on every route.
