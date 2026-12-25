@@ -1099,7 +1099,7 @@ function updateAvailableCount(): void {
       const kindLabel = isFull ? "Full mock result" : isMock ? "Timed mock result" : isCheck ? "Readiness check" : "Practice quiz result";
       const percent = counts.total > 0 ? Math.round((counts.correct / counts.total) * 100) : 0;
       const weak = weakSubjectsForResult().filter((subject) => subject.accuracy < 100).slice(0, 3);
-      const linkUrl = "https://www.arthic.tech/study-preview.html?exam=" + encodeURIComponent(activeExam) + "&type=READINESS";
+      const linkUrl = "https://www.arthic.tech/practice.html?exam=" + encodeURIComponent(activeExam) + "&type=READINESS";
       const label = isFull ? "full mock" : isMock ? "timed mock" : isCheck ? "readiness check" : "practice quiz";
       const band = scoreBand(percent);
       const shareText = "I scored " + counts.correct + "/" + counts.total + " (" + percent + "%, " + band + ") on Arthic " + examName + " " + label +
@@ -2026,6 +2026,11 @@ function updateAvailableCount(): void {
         refreshBankCounts();
         renderStudyLoop();
       });
+      // Start a default mixed 10-question set as soon as an exam is picked.
+      const moreDetails = root.querySelector<HTMLDetailsElement>("details.study-more");
+      if (activeExam && !moreDetails?.open && workspace!.dataset.stage === "setup" && !quizStarted) {
+        void startQuiz();
+      }
     });
     modeSelect!.addEventListener("change", () => {
       quizMode = toQuizMode(modeSelect!.value);
@@ -2202,6 +2207,8 @@ function updateAvailableCount(): void {
       refreshBankCounts();
       fillSubjectFilter();
       renderStudyLoop();
+      // A shared practice link starts the set right away unless a session waits.
+      if (activeExam && !readSavedSession()) void startQuiz();
     });
   }
 }

@@ -161,8 +161,8 @@ try {
   assert.match(progressEmail.html, /70% accuracy/);
   assert.match(progressEmail.html, /Latest timed mock: 7 \/ 10/);
   assert.match(progressEmail.html, /Weakest subjects: Mathematics 50%, Physics 70%/);
-  assert.match(progressEmail.html, /study-preview\.html\?exam=LCAT&amp;type=READINESS/);
-  assert.match(progressEmail.text, /study-preview\.html\?exam=LCAT&type=READINESS/);
+  assert.match(progressEmail.html, /practice\.html\?exam=LCAT&amp;type=READINESS/);
+  assert.match(progressEmail.text, /practice\.html\?exam=LCAT&type=READINESS/);
   assert.match(progressEmail.subject, /LCAT progress summary · 30 days left/);
 
   // Progress numbers cannot exceed what was answered.

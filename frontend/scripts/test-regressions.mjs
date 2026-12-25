@@ -85,8 +85,8 @@ check("error pages", () => {
 
 // 5. Practice page keeps explicit loading and empty states for weak topics.
 {
-  const ts = await read("src/study-preview.ts");
-  const html = await read("study-preview.html");
+  const ts = await read("src/practice.ts");
+  const html = await read("practice.html");
   check("loading and empty states", () => {
     assert.match(ts, /Loading your weak topics/, "weak-topic loading state is missing");
     assert.match(ts, /No weak topics yet/, "weak-topic empty state is missing");

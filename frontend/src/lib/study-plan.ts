@@ -83,7 +83,7 @@ export function buildDailyPlan(
   const dueCount = dueReviewIds(progress, examCode, now).length;
   const counts = progressCounts(progress, examCode);
   const weakTopics = weakTopicsForTrack(progress, examCode, questions);
-  const base = "/study-preview.html?exam=" + encodeURIComponent(examCode);
+  const base = "/practice.html?exam=" + encodeURIComponent(examCode);
   const href = (query: string) => base + (query ? "&" + query : "");
   const tasks: PlanTask[] = [];
 
@@ -253,7 +253,7 @@ export function buildSprintPlan(
   const countdown = examCountdown(progress.examDates[examCode], now);
   const weakTopics = weakTopicsForTrack(progress, examCode, questions);
   const counts = progressCounts(progress, examCode);
-  const base = "/study-preview.html?exam=" + encodeURIComponent(examCode);
+  const base = "/practice.html?exam=" + encodeURIComponent(examCode);
   const href = (query: string) => base + (query ? "&" + query : "");
   const revisionUrl = "/revision-" + examCode.toLowerCase() + ".html";
   const current = new Date(now);

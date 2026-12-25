@@ -36,7 +36,7 @@ The build is what keeps the two halves honest: it type-checks the frontend and t
 - `lcat.html`, `net.html`, `css.html`, `mdcat.html` and the 24 `{exam}-{subject}.html` guides — exam landing pages and subject study guides.
 - `plan.html` — the free one-week study plan with four exam track tabs.
 - `privacy.html`, `terms.html`, `cookies.html`, `404.html` — policy and fallback pages.
-- `study-preview.html` — the interactive practice page with practice, timed mock, full-length mock and readiness check modes.
+- `practice.html` — the interactive practice page with practice, timed mock, full-length mock and readiness check modes.
 - `src/` — shared styles and page scripts.
 - `api/study/` — the versioned sample question sets, the question feed and the answer check.
 - `api/student/` — Supabase token verification, the current-student route and workspace status.

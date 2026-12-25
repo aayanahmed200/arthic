@@ -39,7 +39,7 @@ function checkAdminIsNotPublished(dist) {
 }
 
 const pages = [
-  "index.html", "study-preview.html", "signin.html", "subjects.html", "pricing.html", "sample-questions.html",
+  "index.html", "practice.html", "signin.html", "subjects.html", "pricing.html", "sample-questions.html",
   "lcat.html", "net.html", "css.html", "mdcat.html", "plan.html", "progress.html",
   "revision.html", "revision-lcat.html", "revision-net.html", "revision-css.html", "revision-mdcat.html",
   "lcat-mathematics.html", "lcat-verbal-reasoning.html", "lcat-logical-reasoning.html",
@@ -143,7 +143,7 @@ async function checkBank() {
   const copy = [
     ["index.html", ["<h1>" + pretty + " questions"], ["<strong>" + pretty + "</strong>"], ["<strong>" + perExamPretty + "</strong>"]],
     ["method.html", ["<h2>" + pretty + " questions.</h2>"], [perExamPretty + " for each exam"]],
-    ["study-preview.html", ["data-bank-total>" + pretty + "<"], [perExamPretty + " questions in each exam track"]],
+    ["practice.html", ["data-bank-total>" + pretty + "<"], [perExamPretty + " questions in each exam track"]],
   ];
   for (const [file, ...groups] of copy) {
     const html = await readFile(join(root, file), "utf8");
