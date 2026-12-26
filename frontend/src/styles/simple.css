@@ -1051,7 +1051,7 @@ html body .study-question__text {
     inset: 64px 0 auto;
     z-index: 99;
     background: var(--b-paper);
-    border-bottom: 2px solid var(--b-ink);
+    border-bottom: 1px solid var(--b-line);
     padding: 12px 24px 20px;
   }
 
@@ -1230,7 +1230,7 @@ html body .op-header .op-nav a.op-btn {
   height: 42px;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   color: #ffffff;
@@ -1325,7 +1325,7 @@ html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn,
   height: 42px;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   background-image: none;
@@ -1386,7 +1386,7 @@ html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn,
   height: 42px;
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   background-image: none;
@@ -2203,7 +2203,7 @@ html body .study-board-loading[hidden] {
 html body .study-board-loading__spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid #e4e4e4;
+  border: 1px solid var(--b-line);
   border-top-color: #111315;
   border-radius: 50%;
 }
@@ -2494,7 +2494,7 @@ html body .apply-form__submit a {
 html body .apply-form__submit button {
   height: 42px;
   padding: 0 18px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   color: #ffffff;
@@ -2538,7 +2538,7 @@ html body:is(body, #main#main) .apply-form__submit[class] a {
 html body:is(body, #main#main) .apply-form__submit[class] button {
   height: 42px;
   padding: 0 18px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   background-image: none;
@@ -2695,7 +2695,7 @@ html body .home-sample-card__bottom {
 html body .home-sample-next {
   height: 38px;
   padding: 0 14px;
-  border: 1px solid #111315;
+  border: 1px solid #d6d1c7;
   border-radius: 6px;
   background: #111315;
   color: #ffffff;
@@ -2734,6 +2734,7 @@ html body .home-sample-next {
   --b-ink: #141414;
   --b-ink-soft: #3f3c38;
   --b-muted: #57534c;
+  --b-line: #e4e0d8;
   --b-accent: #ee4e29;
   /* Darker orange for filled buttons, so white text keeps WCAG AA. */
   --b-accent-fill: #cf411f;
@@ -2743,10 +2744,10 @@ html body .home-sample-next {
   --b-good-soft: #e8f4ec;
   --b-bad: #bb2d15;
   --b-bad-soft: #fbeae5;
-  --b-radius: 18px;
-  --b-radius-sm: 12px;
-  --b-shadow: 3px 3px 0 var(--b-ink);
-  --b-shadow-lg: 5px 5px 0 var(--b-ink);
+  --b-radius: 12px;
+  --b-radius-sm: 10px;
+  --b-shadow: 0 1px 2px rgba(20, 20, 20, 0.05);
+  --b-shadow-lg: 0 2px 6px rgba(20, 20, 20, 0.06);
   --b-font: "DM Sans", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --op-accent: #cf411f;
@@ -2773,22 +2774,22 @@ body ::selection {
 body :is(h1, h2, h3, h4, h5) {
   font-family: var(--b-font);
   color: var(--b-ink);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
 }
 
 body h1 {
-  font-size: clamp(36px, 5.2vw, 66px);
+  font-size: clamp(32px, 4.2vw, 54px);
 }
 
 body h2 {
-  font-size: clamp(26px, 3.4vw, 38px);
+  font-size: clamp(24px, 2.8vw, 34px);
 }
 
 body h3 {
   font-size: clamp(19px, 2vw, 23px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
@@ -2824,7 +2825,7 @@ body :is(.op-section__head, .oneprep-section-head, .method-section-head) {
 }
 
 body :is(.op-section__head h2, .oneprep-section-head h2, .method-section-head h2) {
-  font-size: clamp(26px, 3.4vw, 38px);
+  font-size: clamp(24px, 2.8vw, 34px);
   margin: 0 0 10px;
 }
 
@@ -2846,19 +2847,14 @@ body .op-section__head {
 
 body .op-section__head h2 {
   margin: 0;
-  font-size: clamp(28px, 3.8vw, 46px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 body .op-section__head h2::before {
-  content: "";
-  display: block;
-  width: 38px;
-  height: 5px;
-  margin: 0 0 16px;
-  border-radius: 99px;
-  background: var(--b-accent);
+  content: none;
+  display: none;
 }
 
 body .op-section__head p {
@@ -2872,7 +2868,7 @@ body .op-section__head p {
 body :is(.op-header, .nav, .site-header) {
   background: var(--b-paper);
   border: 0;
-  border-bottom: 2px solid var(--b-ink);
+  border-bottom: 1px solid var(--b-line);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
@@ -2901,7 +2897,7 @@ body :is(.op-brand, .nav__mark, .brand-wordmark) {
   color: var(--b-ink);
   font-family: var(--b-font);
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
@@ -2963,7 +2959,7 @@ body :is(.op-nav a, .nav__links a)::after {
 body :is(.op-nav a:hover, .nav__links a:hover, .op-nav a:focus-visible, .nav__links a:focus-visible) {
   color: #b53714;
   text-decoration: none;
-  transform: translateY(-2px);
+  transform: none;
 }
 
 body :is(.op-nav a.is-active, .nav__links a.is-active) {
@@ -3010,7 +3006,7 @@ body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action,
   line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: var(--b-shadow-lg);
+  box-shadow: 5px 5px 0 var(--b-ink);
   transform: none;
   transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   width: auto;
@@ -3018,7 +3014,7 @@ body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action,
 
 body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:is(:hover, :active) {
   transform: translate(2px, 2px);
-  box-shadow: var(--b-shadow);
+  box-shadow: 3px 3px 0 var(--b-ink);
 }
 
 /* A press pushes the button down and removes its shadow. */
@@ -3066,15 +3062,15 @@ body .home-page .op-hero {
 body :is(.op-hero h1, .content-hero h1, .oneprep-subhero h1, .method-hero h1, .study-intro h1, .career-intro h1, .pricing-intro h1) {
   max-width: 18ch;
   margin: 0 auto 22px;
-  font-size: clamp(36px, 5.4vw, 68px);
+  font-size: clamp(32px, 4.2vw, 54px);
   text-align: center;
 }
 
 /* Home headline: bigger, tighter, and the last line in orange. */
 body .op-hero h1 {
-  max-width: 22ch;
+  max-width: 20ch;
   margin-bottom: 24px;
-  font-size: clamp(38px, 6vw, 76px);
+  font-size: clamp(34px, 4.2vw, 56px);
   line-height: 0.98;
   letter-spacing: -0.045em;
 }
@@ -3111,7 +3107,7 @@ body :is(.op-eyebrow, .oneprep-eyebrow, .content-hero__topline, .page-eyebrow, .
   gap: 8px;
   margin: 0 auto 22px;
   padding: 8px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   box-shadow: 2px 2px 0 var(--b-ink);
@@ -3151,7 +3147,7 @@ body .op-hero__panel {
 
 body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .method-step, .waitlist-form, .apply-role, .apply-form, .content-cta__inner, .oneprep-final-cta__inner, .exam-finder, .waitlist-copy, .method-note, .pricing-benchmark, .pricing-intro__aside, .career-intro__aside, .study-rail, .study-session, .study-feedback) {
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
   padding: 26px;
@@ -3162,7 +3158,7 @@ body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-pl
 
 body .oneprep-route-strip a {
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
   padding: 26px;
@@ -3182,7 +3178,7 @@ body :is(.method-step-list li, .method-planned__list li) {
   max-height: none;
   overflow: visible;
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
 }
@@ -3198,16 +3194,16 @@ body .method-step-list__number {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-accent);
   font-size: 18px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 body :is(.op-feature, .op-exam, .pricing-plan, .careers-role, .exam-track-card, .oneprep-route-strip a):hover {
-  transform: translate(-1px, -1px);
+  transform: none;
   box-shadow: var(--b-shadow-lg);
   border-color: var(--b-ink);
   text-decoration: none;
@@ -3242,7 +3238,7 @@ body .op-soon > div {
   display: flex;
   flex-direction: column;
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
   padding: 24px;
@@ -3256,12 +3252,12 @@ body .op-feature__num {
   width: 46px;
   height: 46px;
   margin: 0 0 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-accent-fill);
   color: #ffffff;
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
 }
 
@@ -3294,7 +3290,7 @@ body .op-exam {
 body .op-exam strong {
   display: block;
   font-size: 26px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
   margin: 0 0 2px;
 }
@@ -3317,7 +3313,7 @@ body .op-exam__arrow {
   width: 46px;
   height: 46px;
   flex: 0 0 46px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-ink);
@@ -3328,7 +3324,7 @@ body .op-exam__arrow {
 body .op-exam:hover .op-exam__arrow {
   background: var(--b-accent-fill);
   color: #ffffff;
-  transform: translate(2px, -2px);
+  transform: none;
 }
 
 /* ---------- figures: one strip with dividers ---------- */
@@ -3337,7 +3333,7 @@ body .op-stats {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
   overflow: hidden;
@@ -3346,7 +3342,7 @@ body .op-stats {
 body .op-stat {
   padding: 26px 22px;
   border: 0;
-  border-left: 2px solid var(--b-ink);
+  border-left: 1px solid var(--b-line);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -3361,7 +3357,7 @@ body .op-stat strong {
   display: block;
   font-family: var(--b-font);
   font-size: clamp(38px, 4vw, 54px);
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
   margin: 0 0 6px;
@@ -3391,7 +3387,7 @@ body :is(.home-sample-card__top, .home-sample-card__meta) {
 
 body .home-sample-card h2 {
   font-size: clamp(20px, 2.2vw, 25px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.25;
   margin: 14px 0 10px;
@@ -3407,7 +3403,7 @@ body .home-sample-option {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-paper);
   box-shadow: var(--b-shadow);
@@ -3419,7 +3415,7 @@ body .home-sample-option {
 }
 
 body .home-sample-option:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
+  transform: none;
   box-shadow: var(--b-shadow-lg);
   background: var(--b-card);
 }
@@ -3435,11 +3431,11 @@ body .home-sample-option > span:first-child {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   color: var(--b-ink);
-  font-weight: 900;
+  font-weight: 700;
   width: 30px;
   height: 30px;
   min-width: 30px;
@@ -3456,7 +3452,7 @@ body .home-sample-option.is-incorrect {
 }
 
 body .home-sample-feedback {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -3485,7 +3481,7 @@ body .op-faq {
 }
 
 body :is(.op-faq details, .oneprep-faq-list details, .pricing-faq-item) {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -3510,7 +3506,7 @@ body .op-faq summary {
   gap: 18px;
   padding: 18px 24px;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   transition: color 150ms ease;
 }
@@ -3524,7 +3520,7 @@ body .op-faq summary::after {
   flex: none;
   color: var(--b-accent-fill);
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -3541,7 +3537,7 @@ body .oneprep-faq-list summary {
 body .oneprep-faq-list summary::after {
   color: var(--b-ink);
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 body :is(.op-faq details p, .oneprep-faq-list details p) {
@@ -3570,30 +3566,30 @@ body :is(.op-cta .op-wrap, .content-cta .content-container, .oneprep-final-cta .
   width: min(1160px, calc(100% - 48px));
   max-width: 1160px;
   margin: 0 auto;
-  padding: 56px 24px;
-  border: 2px solid var(--b-ink);
-  border-radius: 26px;
-  background: var(--b-accent-fill);
+  padding: 40px 32px;
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
   box-shadow: var(--b-shadow-lg);
   text-align: center;
 }
 
 body :is(.op-cta h2, .content-cta h2, .oneprep-final-cta h2) {
-  color: #ffffff;
+  color: var(--b-ink);
   font-size: clamp(28px, 3.6vw, 42px);
   margin: 0;
   max-width: none;
 }
 
 body :is(.op-cta p, .content-cta p, .oneprep-final-cta p) {
-  color: #ffffff;
+  color: var(--b-ink-soft);
   margin: 0;
   max-width: 52ch;
 }
 
 body :is(.op-cta .op-btn, .content-cta .home-button, .oneprep-final-cta .oneprep-button)[class] {
-  background: var(--b-paper);
-  color: var(--b-ink);
+  background: var(--b-accent-fill);
+  color: #ffffff;
   border-color: var(--b-ink);
 }
 
@@ -3609,7 +3605,7 @@ body :is(.content-cta__copy, .content-cta .content-hero__topline) {
 body :is(.site-footer, .footer, .footer-frame) {
   background: var(--b-paper);
   border: 0;
-  border-top: 2px solid var(--b-ink);
+  border-top: 1px solid var(--b-line);
   padding: 56px 0 40px;
   margin-top: 8px;
 }
@@ -3618,7 +3614,7 @@ body :is(.site-footer, .footer, .footer-frame) {
 
 body :is(input[type="text"], input[type="email"], input[type="url"], input[type="search"], input[type="tel"], select, textarea) {
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   color: var(--b-ink);
   font-family: var(--b-font);
@@ -3656,7 +3652,7 @@ body :is(label, .field label, .waitlist-form__label, .apply-form__field label) {
 body .custom-select__trigger {
   height: 52px;
   min-height: 52px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-card);
   font-size: 16px;
@@ -3665,7 +3661,7 @@ body .custom-select__trigger {
 }
 
 body .custom-select__listbox {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   box-shadow: var(--b-shadow-lg);
   background: var(--b-card);
@@ -3710,7 +3706,7 @@ body .study-workspace {
 }
 
 body .study-option {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -3721,21 +3717,21 @@ body .study-option {
 
 body .study-option:hover {
   background: var(--b-card);
-  transform: translate(-1px, -1px);
+  transform: none;
   box-shadow: var(--b-shadow-lg);
 }
 
 body .study-option__key {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
-  font-weight: 900;
+  font-weight: 700;
   width: 30px;
   height: 30px;
 }
 
 body .study-feedback {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   box-shadow: var(--b-shadow);
   border-radius: var(--b-radius);
 }
@@ -3770,7 +3766,7 @@ body :is(.study-progress__fill, .progress-bar-fill) {
 }
 
 body :is(.study-review-row, .study-complete__stat) {
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -3793,7 +3789,7 @@ body .entry__body {
 body .entry__body :is(h2, h3) {
   color: var(--b-ink);
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.03em;
   margin: 40px 0 12px;
 }
@@ -3842,7 +3838,7 @@ body :is(.pricing-faq-answer, .pricing-faq-item p) {
 
 body .pricing-plan__price {
   font-size: 40px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
@@ -3867,7 +3863,7 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
   }
 
   body .op-stat:nth-child(n + 3) {
-    border-top: 2px solid var(--b-ink);
+    border-top: 1px solid var(--b-line);
   }
 }
 
@@ -4023,7 +4019,7 @@ body .study-figure {
 
 body .study-figure__card {
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow-lg);
   padding: 22px;
@@ -4052,7 +4048,7 @@ body .study-figure__row {
   gap: 10px;
   margin: 0 0 8px;
   padding: 10px 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-paper);
   color: var(--b-ink);
@@ -4075,11 +4071,11 @@ body .study-figure__key {
   width: 22px;
   height: 22px;
   flex: 0 0 22px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 body .study-figure__row.is-correct {
@@ -4115,7 +4111,7 @@ body .study-figure__why strong {
   display: block;
   margin: 0 0 2px;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 
@@ -4153,7 +4149,7 @@ body :is(.method-step-list, .method-planned__list) li {
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   background: var(--b-card);
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   box-shadow: var(--b-shadow);
 }
@@ -4344,7 +4340,7 @@ body :is(.pricing-intro__aside, .career-intro__aside) strong {
   display: block;
   margin: 6px 0;
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--b-ink);
 }
@@ -4453,12 +4449,12 @@ body .method-planned__list li > span:first-child {
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-ink);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 /* The count and its note read as one column, not two halves of a page. */
@@ -4505,7 +4501,7 @@ body .exam-track-card__tags {
 
 body .exam-track-card__tags span {
   padding: 5px 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-ink);
@@ -4570,7 +4566,7 @@ body .waitlist-points li {
 body .waitlist-points__number {
   color: var(--b-ink);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: 0;
   padding-top: 3px;
 }
@@ -4816,7 +4812,7 @@ body .careers-note {
   gap: 12px 24px;
   margin-top: 24px;
   padding: 20px 24px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -4876,7 +4872,7 @@ body .not-found-card {
   gap: 6px;
   margin: 0;
   padding: 28px 24px 26px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -4893,7 +4889,7 @@ body .not-found-card__code {
   margin: 0;
   color: var(--b-ink);
   font-size: 56px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
 }
@@ -4946,7 +4942,7 @@ body .entry__body .legal-tools {
 body .entry__body .legal-fold {
   margin: 12px 0 0;
   padding: 0;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5081,7 +5077,7 @@ body .exam-subject-card {
   gap: 6px;
   min-width: 0;
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5092,7 +5088,7 @@ body .exam-subject-card__count {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-paper);
   color: var(--b-ink);
@@ -5104,7 +5100,7 @@ body .exam-subject-card__count {
 body .exam-subject-card h3 {
   margin: 8px 0 0;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--b-ink);
@@ -5134,7 +5130,7 @@ body .exam-sample-card__prompt {
   margin: 14px 0 10px;
   color: var(--b-ink);
   font-size: clamp(20px, 2.2vw, 25px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.3;
 }
@@ -5152,7 +5148,7 @@ body .exam-sample-option {
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-paper);
   box-shadow: var(--b-shadow);
@@ -5170,11 +5166,11 @@ body .exam-sample-option > span:first-child {
   width: 30px;
   height: 30px;
   min-width: 30px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   color: var(--b-ink);
-  font-weight: 900;
+  font-weight: 700;
 }
 
 body .exam-sample-actions {
@@ -5269,7 +5265,7 @@ body .study-mock-timer {
   align-items: center;
   height: 32px;
   padding: 0 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   color: var(--b-ink);
@@ -5463,7 +5459,7 @@ body .study-readiness__card {
   flex-direction: column;
   gap: 3px;
   padding: 12px 14px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius-sm);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5524,7 +5520,7 @@ body .exam-subject-card__link {
   margin-top: 10px;
   height: 34px;
   padding: 0 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   color: var(--b-ink);
@@ -5555,7 +5551,7 @@ body .plan-tab {
   align-items: center;
   height: 40px;
   padding: 0 16px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   color: var(--b-ink);
@@ -5576,7 +5572,7 @@ body .plan-panel[hidden] {
 body .plan-today {
   margin: 0 0 18px;
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-paper);
 }
@@ -5620,7 +5616,7 @@ body .plan-task {
   flex-direction: column;
   gap: 8px;
   padding: 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5675,7 +5671,7 @@ body .plan-panel__status {
   gap: 10px 28px;
   margin: 0 0 16px;
   padding: 14px 16px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
 }
@@ -5711,7 +5707,7 @@ body .plan-day {
   flex-direction: column;
   gap: 8px;
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5782,7 +5778,7 @@ body .progress-stat {
   flex-direction: column;
   gap: 4px;
   padding: 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5809,7 +5805,7 @@ body .progress-stat__note {
 
 body .progress-block {
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -5851,7 +5847,7 @@ body .progress-row {
   flex-direction: column;
   gap: 6px;
   padding: 14px 16px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-paper);
 }
@@ -5902,7 +5898,7 @@ body .progress-row__bar span {
 body .progress-empty {
   margin: 0;
   padding: 14px 16px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-paper);
   font-size: 14px;
@@ -5997,7 +5993,7 @@ body .pricing-faq-item summary::after {
   flex: none;
   color: var(--b-ink);
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 body .pricing-faq-item[open] summary::after {
@@ -6396,7 +6392,7 @@ html body .waitlist-form__extra input[type="date"].field {
   height: 52px;
   min-height: 52px;
   padding: 12px 16px;
-  border: 2px solid #141414;
+  border: 1px solid var(--b-line);
   border-radius: 12px;
   background: #ffffff;
   color: #141414;
@@ -7057,8 +7053,8 @@ html body:is(.plan-page, .progress-page) .method-note {
 html body.plan-page .plan-today {
   margin: 0 0 24px;
   padding: 26px 24px 24px;
-  border-color: #cf411f;
-  background: #fff7f3;
+  border-color: var(--b-line);
+  background: var(--b-card);
   box-shadow: var(--b-shadow);
 }
 
@@ -7089,7 +7085,7 @@ html body.plan-page .plan-task,
 html body.plan-page .plan-day {
   gap: 6px;
   padding: 20px 22px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: none;
@@ -7236,7 +7232,7 @@ html body.progress-page .progress-panel {
 
 html body.progress-page .progress-summary {
   gap: 0;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -7268,7 +7264,7 @@ html body.progress-page .progress-stat__label {
 html body.progress-page .progress-stat__value {
   color: #cf411f;
   font-size: 36px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
 }
 
@@ -7311,7 +7307,7 @@ html body.progress-page .progress-list {
 html body.progress-page .progress-row {
   gap: 6px;
   padding: 16px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: none;
@@ -7393,7 +7389,7 @@ html body .op-menu-toggle {
   width: 42px;
   height: 42px;
   padding: 0;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 12px;
   background: var(--b-card);
   box-shadow: 2px 2px 0 var(--b-ink);
@@ -7407,7 +7403,7 @@ html body .op-menu-toggle.is-open {
 }
 
 html body .op-menu-toggle:active {
-  transform: translate(2px, 2px);
+  transform: none;
   box-shadow: 0 0 0 var(--b-ink);
 }
 
@@ -7466,7 +7462,7 @@ html body .mobile-menu__scrim.is-open {
   html body .mobile-menu {
     inset: 56px 0 auto;
     padding: 14px 24px 22px;
-    border: 2px solid var(--b-ink);
+    border: 1px solid var(--b-line);
     border-top: 0;
     border-radius: 0 0 20px 20px;
     box-shadow: 0 14px 24px rgba(20, 20, 20, 0.12);
@@ -7602,7 +7598,7 @@ html body .op-brand {
 html body .op-brand span {
   color: var(--b-ink);
   font-size: 24px;
-  font-weight: 900;
+  font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -7626,9 +7622,9 @@ html body .home-page .op-hero__panel {
   margin: 0;
 }
 html body .home-page .op-hero h1 {
-  max-width: 16ch;
+  max-width: 20ch;
   margin: 0 0 20px;
-  font-size: clamp(38px, 4.6vw, 66px);
+  font-size: clamp(34px, 4vw, 56px);
   text-align: left;
 }
 html body .home-page .op-eyebrow {
@@ -7989,38 +7985,38 @@ html body .mobile-menu__scrim {
    ========================================================================== */
 
 /* One colour per exam: LCAT crimson, NET navy, CSS teal, MDCAT green. */
-html body.pathways-page .exam-track-card--lcat { border-top: 8px solid #a61b3d; }
-html body.pathways-page .exam-track-card--net { border-top: 8px solid #1d3f8f; }
-html body.pathways-page .exam-track-card--css { border-top: 8px solid #0f5f56; }
-html body.pathways-page .exam-track-card--mdcat { border-top: 8px solid #15734a; }
+html body.pathways-page .exam-track-card--lcat { border-top: 1px solid var(--b-line); }
+html body.pathways-page .exam-track-card--net { border-top: 1px solid var(--b-line); }
+html body.pathways-page .exam-track-card--css { border-top: 1px solid var(--b-line); }
+html body.pathways-page .exam-track-card--mdcat { border-top: 1px solid var(--b-line); }
 
-html body.pathways-page .exam-track-card--lcat .exam-track-card__tags span { background: #fbe9ee; border-color: #e7b9c5; color: #8a1230; }
-html body.pathways-page .exam-track-card--net .exam-track-card__tags span { background: #e8eefa; border-color: #b9c8e7; color: #16306e; }
-html body.pathways-page .exam-track-card--css .exam-track-card__tags span { background: #e4f2ef; border-color: #b6d8d2; color: #0d4a43; }
-html body.pathways-page .exam-track-card--mdcat .exam-track-card__tags span { background: #e6f3ec; border-color: #b7d9c5; color: #105a3a; }
+html body.pathways-page .exam-track-card .exam-track-card__tags span { background: #f3f1ec; border-color: transparent; color: #57534c; }
+html body.pathways-page .exam-track-card .exam-track-card__tags span { background: #f3f1ec; border-color: transparent; color: #57534c; }
+html body.pathways-page .exam-track-card .exam-track-card__tags span { background: #f3f1ec; border-color: transparent; color: #57534c; }
+html body.pathways-page .exam-track-card .exam-track-card__tags span { background: #f3f1ec; border-color: transparent; color: #57534c; }
 
-html body .op-exam--lcat { border-left: 8px solid #a61b3d; }
-html body .op-exam--net { border-left: 8px solid #1d3f8f; }
-html body .op-exam--css { border-left: 8px solid #0f5f56; }
-html body .op-exam--mdcat { border-left: 8px solid #15734a; }
+html body .op-exam--lcat { border-left: 1px solid var(--b-line); }
+html body .op-exam--net { border-left: 1px solid var(--b-line); }
+html body .op-exam--css { border-left: 1px solid var(--b-line); }
+html body .op-exam--mdcat { border-left: 1px solid var(--b-line); }
 html body .op-exam--lcat .op-exam__arrow { color: #8a1230; background: #fbe9ee; }
 html body .op-exam--net .op-exam__arrow { color: #16306e; background: #e8eefa; }
 html body .op-exam--css .op-exam__arrow { color: #0d4a43; background: #e4f2ef; }
 html body .op-exam--mdcat .op-exam__arrow { color: #105a3a; background: #e6f3ec; }
 
-html body.exam-landing-page--lcat .content-hero__topline { border-color: #a61b3d; color: #8a1230; -webkit-text-fill-color: #8a1230; }
-html body.exam-landing-page--net .content-hero__topline { border-color: #1d3f8f; color: #16306e; -webkit-text-fill-color: #16306e; }
-html body.exam-landing-page--css .content-hero__topline { border-color: #0f5f56; color: #0d4a43; -webkit-text-fill-color: #0d4a43; }
-html body.exam-landing-page--mdcat .content-hero__topline { border-color: #15734a; color: #105a3a; -webkit-text-fill-color: #105a3a; }
-html body.exam-landing-page--lcat .career-intro__aside strong { color: #a61b3d; }
-html body.exam-landing-page--net .career-intro__aside strong { color: #1d3f8f; }
-html body.exam-landing-page--css .career-intro__aside strong { color: #0f5f56; }
-html body.exam-landing-page--mdcat .career-intro__aside strong { color: #15734a; }
+html body.exam-landing-page .content-hero__topline { border-color: transparent; color: #57534c; -webkit-text-fill-color: currentColor; }
+html body.exam-landing-page .content-hero__topline { border-color: transparent; color: #57534c; -webkit-text-fill-color: currentColor; }
+html body.exam-landing-page .content-hero__topline { border-color: transparent; color: #57534c; -webkit-text-fill-color: currentColor; }
+html body.exam-landing-page .content-hero__topline { border-color: transparent; color: #57534c; -webkit-text-fill-color: currentColor; }
+html body.exam-landing-page .career-intro__aside strong { color: var(--b-ink); }
+html body.exam-landing-page .career-intro__aside strong { color: var(--b-ink); }
+html body.exam-landing-page .career-intro__aside strong { color: var(--b-ink); }
+html body.exam-landing-page .career-intro__aside strong { color: var(--b-ink); }
 
 /* Readiness check: the featured free tool. */
 html body .home-page .op-soon__featured {
-  border-color: #cf411f;
-  background: #fff7f3;
+  border-color: var(--b-line);
+  background: var(--b-card);
   box-shadow: var(--b-shadow);
 }
 html body .op-soon__badge {
@@ -8032,7 +8028,7 @@ html body .op-soon__badge {
   background: #cf411f;
   color: #ffffff;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 
@@ -8133,7 +8129,7 @@ html body .progress-backup {
   gap: 10px 14px;
   margin: 0 0 20px;
   padding: 16px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: #fff7f3;
 }
@@ -8159,15 +8155,15 @@ html body .op-date-card {
   flex-direction: column;
   gap: 8px;
   padding: 22px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
 }
-html body .op-date-card--lcat { border-top: 8px solid #a61b3d; }
-html body .op-date-card--net { border-top: 8px solid #1d3f8f; }
-html body .op-date-card--css { border-top: 8px solid #0f5f56; }
-html body .op-date-card--mdcat { border-top: 8px solid #15734a; }
+html body .op-date-card--lcat { border-top: 1px solid var(--b-line); }
+html body .op-date-card--net { border-top: 1px solid var(--b-line); }
+html body .op-date-card--css { border-top: 1px solid var(--b-line); }
+html body .op-date-card--mdcat { border-top: 1px solid var(--b-line); }
 html body .op-date-card__tag {
   align-self: flex-start;
   padding: 3px 10px;
@@ -8176,7 +8172,7 @@ html body .op-date-card__tag {
   background: #fcebe4;
   color: #8a3410;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
 }
 html body .op-date-card h3 {
@@ -8198,7 +8194,7 @@ html body .op-date-card__count {
   margin: 0;
   color: #a84012;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
 }
 html body .op-date-card__link {
   margin-top: auto;
@@ -8274,7 +8270,7 @@ html body .study-feedback__urdu-text {
 
 html body .site-footer {
   background: var(--b-paper);
-  border-top: 2px solid var(--b-ink);
+  border-top: 1px solid var(--b-line);
   margin-top: 0;
   padding: 18px 0 20px;
   color: #3f3c38;
@@ -9469,7 +9465,7 @@ html body .plan-date-control__value {
 html body .plan-date-input {
   height: 36px;
   padding: 0 8px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 8px;
   background: #ffffff;
   color: var(--b-ink);
@@ -9500,7 +9496,7 @@ html body .plan-date-clear[hidden] {
 html body .plan-sprint__head {
   grid-column: 1 / -1;
   padding: 16px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
 }
@@ -9607,7 +9603,7 @@ html body .revision-track {
   flex-direction: column;
   gap: 10px;
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -9652,7 +9648,7 @@ html body .revision-summary {
 
 html body .revision-summary span {
   padding: 6px 12px;
-  border: 1px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: var(--b-card);
   font-size: 14px;
@@ -9676,7 +9672,7 @@ html body .revision-jump a {
   align-items: center;
   min-height: 36px;
   padding: 6px 12px;
-  border: 1px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 999px;
   background: #ffffff;
   color: var(--b-ink);
@@ -9693,7 +9689,7 @@ html body .revision-jump a:hover {
 html body .revision-subject {
   margin-top: 24px;
   padding: 20px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
   box-shadow: var(--b-shadow);
@@ -9815,7 +9811,7 @@ html body .plan-email {
   max-width: 640px;
   margin: 18px 0 0;
   padding: 16px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: var(--b-card);
 }
@@ -9839,7 +9835,7 @@ html body .plan-email__input {
   flex: 1 1 220px;
   min-width: 0;
   padding: 0 12px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: 10px;
   background: #ffffff;
   color: var(--b-ink);
@@ -9893,7 +9889,7 @@ html body .study-backup {
   gap: 12px;
   margin: 20px 0;
   padding: 16px 18px;
-  border: 2px solid var(--b-ink);
+  border: 1px solid var(--b-line);
   border-radius: var(--b-radius);
   background: #fff7f3;
 }
@@ -10018,4 +10014,68 @@ html body #main#main .custom-select .custom-select__native {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
+}
+
+
+/* ==========================================================================
+   Calm pass: flat buttons, neutral chips and a left-aligned practice page.
+   ========================================================================== */
+html body .op-nav a::before,
+html body .nav__links a::before {
+  content: none;
+  display: none;
+}
+html body :is(.home-button--secondary, .op-btn--ghost, .op-btn--outline, .oneprep-button--light, .btn--ghost, .btn--outline, .btn--secondary, .study-action--secondary, .study-setup-change, .study-quiz-resume, .study-offline__install)[class] {
+  background: #ffffff;
+  color: var(--b-ink);
+  border: 2px solid var(--b-ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--b-ink);
+}
+html body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .apply-form__submit, .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
+  border: 2px solid var(--b-ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--b-ink);
+}
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:is(:hover, :active) {
+  box-shadow: 3px 3px 0 var(--b-ink);
+  transform: translate(2px, 2px);
+}
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:active {
+  box-shadow: 0 0 0 transparent;
+  transform: translate(3px, 3px);
+}
+html body :is(.exam-track-card__tags span, .deck-card-tags span) {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: #f3f1ec;
+  color: #57534c;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+html body .home-sample-option {
+  border: 1px solid #ddd8ce;
+  background: #ffffff;
+  box-shadow: none;
+}
+html body .home-sample-option:hover:not(:disabled) {
+  border-color: #b9b2a5;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+html body :is(.home-sample-card, .exam-track-card, .op-feature, .op-exam, .pricing-plan, .careers-role, .waitlist-form, .apply-form, .exam-finder, .content-cta__inner, .oneprep-final-cta__inner, .career-intro__aside, .pricing-intro__aside, .exam-subject-card, .study-rail, .study-session, .study-feedback, .plan-today, .plan-day, .progress-row, .progress-summary, .method-step-list li, .method-planned__list li) {
+  box-shadow: none;
+}
+
+html body .site-footer.is-inview .ar-footer__mark,
+html body .site-footer.is-inview .ar-footer__logo::after {
+  animation: none;
+}
+html body .exam-track-card {
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+html body .exam-track-card:hover {
+  border-color: #b9b2a5;
+  background: #fdfcf9;
 }

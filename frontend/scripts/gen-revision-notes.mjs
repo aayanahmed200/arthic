@@ -280,7 +280,7 @@ ${NAV}
   <section class="content-hero content-container exam-landing-hero" id="top">
     <div class="content-hero__topline"><span>Revision notes</span><span>${escapeHtml(exam.name)}</span></div>
     <h1>${escapeHtml(exam.name)} revision notes, by subject and topic.</h1>
-    <p class="content-hero__lede">One-line takeaways from the ${stats.questionCount.toLocaleString("en-US")} original Arthic ${escapeHtml(exam.name)} questions. Read them on your phone or print the sheet.</p>
+    <p class="content-hero__lede">One-line takeaways from the ${stats.questionCount.toLocaleString("en-US")} original ${escapeHtml(exam.name)} practice questions. Read them on your phone or print the sheet.</p>
     <div class="content-hero__actions exam-landing-hero__actions">
       <button class="home-button" type="button" data-print-revision>Print this sheet</button>
       <a class="home-button home-button--secondary" href="/practice.html?exam=${exam.code}&amp;type=READINESS">Try a readiness check</a>
@@ -298,7 +298,7 @@ ${NAV}
     <nav class="revision-jump" aria-label="Jump to a subject">
         ${jump}
     </nav>
-    <p class="method-note">These notes are short study hints from the Arthic question bank. They do not cover the full syllabus.</p>
+    <p class="method-note">These notes are short study hints from the question bank. They do not cover the full syllabus.</p>
 
 ${sections}
 
@@ -359,7 +359,7 @@ ${NAV}
   <section class="content-hero content-container exam-landing-hero" id="top">
     <div class="content-hero__topline"><span>Revision notes</span><span>No account needed</span></div>
     <h1>Revision notes, by subject and topic.</h1>
-    <p class="content-hero__lede">${totalTakeaways.toLocaleString("en-US")} one-line takeaways from ${totalQuestions.toLocaleString("en-US")} original Arthic questions, grouped by subject and topic. Print any sheet or read it on your phone.</p>
+    <p class="content-hero__lede">${totalTakeaways.toLocaleString("en-US")} one-line takeaways from ${totalQuestions.toLocaleString("en-US")} original practice questions, grouped by subject and topic. Print any sheet or read it on your phone.</p>
     <div class="content-hero__actions exam-landing-hero__actions">
       <a class="home-button" href="/practice.html?type=READINESS">Try a readiness check</a>
       <a class="home-button home-button--secondary" href="/plan.html">Open the study plan</a>
@@ -376,7 +376,7 @@ ${schoolCards}
     <div class="revision-track-grid">
 ${cssCards}
     </div>
-    <p class="method-note">Every takeaway comes from an original Arthic practice question. The notes do not include answer keys.</p>
+    <p class="method-note">Every takeaway comes from an original practice question. The notes do not include answer keys.</p>
   </section>
 
   <section class="content-cta">

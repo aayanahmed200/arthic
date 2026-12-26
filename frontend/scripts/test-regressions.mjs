@@ -24,7 +24,7 @@ const check = (name, fn) => {
 // the real counts and never "NaN" or "undefined".
 {
   const hub = await read("revision.html");
-  const totals = hub.match(/([\d,]+) one-line takeaways from ([\d,]+) original Arthic questions/);
+  const totals = hub.match(/([\d,]+) one-line takeaways from ([\d,]+) original (?:Arthic )?(?:practice )?questions/);
   check("revision totals", () => {
     assert.ok(totals, "revision hub is missing the totals sentence");
     assert.equal(totals[2], "10,000");
@@ -35,7 +35,7 @@ const check = (name, fn) => {
     check(`revision-${slug}`, () => {
       assert.equal(page.includes("NaN"), false, "revision page shows NaN");
       assert.equal(page.includes("undefined takeaways"), false, "revision page shows undefined");
-      assert.match(page, /one-line takeaways from (?:the )?2,500 original Arthic [A-Za-z ]+ questions/i);
+      assert.match(page, /one-line takeaways from (?:the )?2,500 original (?:Arthic )?[A-Za-z ]+ practice questions/i);
     });
   }
 }
