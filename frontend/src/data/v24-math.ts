@@ -259,6 +259,52 @@ function sequenceGroup(exam: V24Exam): Group {
   return group;
 }
 
+function challengingGroup(exam: V24Exam): Group {
+  const group: Group = { topic: "Multi-step problems", difficulty: "CHALLENGING", items: [] };
+  const changeWraps: Record<V24Exam, string> = {
+    LCAT: "A fee of Rs {s} rises by {up}% and then falls by {down}%. What is the final amount?",
+    NET: "A price starts at Rs {s}, increases by {up}% and then decreases by {down}%. Find the final price.",
+    CSS: "A budget of Rs {s} is raised by {up}% and later cut by {down}%. What is the final budget?",
+    MDCAT: "A kit costs Rs {s}. Its price rises by {up}% and then drops by {down}%. What is the final price?",
+  };
+  const reverseWraps: Record<V24Exam, string> = {
+    LCAT: "After a {r}% increase, a fee is Rs {final}. What was the fee before the increase?",
+    NET: "A price rises by {r}% and becomes Rs {final}. What was the price before the rise?",
+    CSS: "After a {r}% rise, a budget is Rs {final}. What was the budget before the rise?",
+    MDCAT: "A kit costs Rs {final} after a {r}% price increase. What was the price before the increase?",
+  };
+  for (const start of [400, 500, 800, 1000, 1200, 1500, 2000]) {
+    for (const up of [10, 20, 25]) {
+      for (const down of [10, 20, 25]) {
+        if (up === down) continue;
+        const afterUp = (start * (100 + up)) / 100;
+        const final = (afterUp * (100 - down)) / 100;
+        if (!Number.isInteger(afterUp) || !Number.isInteger(final)) continue;
+        const prompt = changeWraps[exam].replace("{s}", fmt(start)).replace("{up}", String(up)).replace("{down}", String(down));
+        const wrong = numeric(final, Math.max(1, Math.round(start / 20)), "", 0).wrong.map((v) => "Rs " + v) as [string, string, string];
+        add(group, [prompt, "Rs " + fmt(final), wrong,
+          "After the rise: " + fmt(start) + " x " + (100 + up) + "/100 = " + fmt(afterUp) + ". After the fall: " + fmt(afterUp) +
+            " x " + (100 - down) + "/100 = " + fmt(final) + ". The two changes do not cancel out because the second applies to the new amount.",
+          "Apply each percentage change to the amount at that stage, not to the original."]);
+        if (group.items.length >= 80) return group;
+      }
+    }
+  }
+  for (const original of [400, 500, 800, 1000, 1200, 1500, 2000]) {
+    for (const r of [10, 20, 25, 50]) {
+      const final = (original * (100 + r)) / 100;
+      if (!Number.isInteger(final)) continue;
+      const prompt = reverseWraps[exam].replace("{r}", String(r)).replace("{final}", fmt(final));
+      const wrong = numeric(original, Math.max(1, Math.round(original / 10)), "", 0).wrong.map((v) => "Rs " + v) as [string, string, string];
+      add(group, [prompt, "Rs " + fmt(original), wrong,
+        "The final amount is " + fmt(final) + ", which is " + (100 + r) + "% of the original. Original = " + fmt(final) +
+          " x 100/" + (100 + r) + " = Rs " + fmt(original) + ". Divide by the multiplier to undo a percentage increase.",
+        "Undo a percentage increase by dividing by (1 + rate/100), not by subtracting the rate."]);
+    }
+  }
+  return group;
+}
+
 export function buildMath(exam: V24Exam, need: number): V24Seed[] {
   return buildGroups(exam, "MATH", [
     percentGroup(exam),
@@ -270,5 +316,6 @@ export function buildMath(exam: V24Exam, need: number): V24Seed[] {
     geometryGroup(exam),
     probabilityGroup(exam),
     sequenceGroup(exam),
+    challengingGroup(exam),
   ], need);
 }

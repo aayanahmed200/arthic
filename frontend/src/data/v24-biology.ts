@@ -302,11 +302,37 @@ function numericBioGroups(exam: V24Exam): Group[] {
   return [magnification, division, energy, cardiac, density];
 }
 
+function challengeBioGroup(exam: V24Exam): Group {
+  const group: Group = { topic: "Multi-step physiology", difficulty: "CHALLENGING", items: [] };
+  for (const restRate of [60, 70, 80]) {
+    for (const restStroke of [60, 70, 80]) {
+      for (const exRate of [110, 120, 130, 140]) {
+        for (const exStroke of [90, 100, 110]) {
+          const rest = (restRate * restStroke) / 1000;
+          const ex = (exRate * exStroke) / 1000;
+          const rise = Number((ex - rest).toFixed(2));
+          const prompt = exam === "NET"
+            ? "Before exercise a student has a stroke volume of " + restStroke + " ml and a heart rate of " + restRate + " beats per minute. During exercise these rise to " + exStroke + " ml and " + exRate + " beats per minute. What is the increase in cardiac output in litres per minute?"
+            : "A patient's stroke volume rises from " + restStroke + " ml to " + exStroke + " ml while heart rate rises from " + restRate + " to " + exRate + " beats per minute. What is the increase in cardiac output in litres per minute?";
+          group.items.push([prompt, fmt(rise, 2) + " L/min", numeric(rise, Math.max(0.1, rise / 5), " L/min", 2).wrong,
+            "Resting output = " + restStroke + " x " + restRate + " = " + fmt(restStroke * restRate) + " ml/min = " + fmt(rest, 2) +
+              " L/min. Exercise output = " + exStroke + " x " + exRate + " = " + fmt(exStroke * exRate) + " ml/min = " + fmt(ex, 2) +
+              " L/min. The increase is " + fmt(ex, 2) + " - " + fmt(rest, 2) + " = " + fmt(rise, 2) + " L/min.",
+            "Find cardiac output at both states, then subtract and convert millilitres to litres."]);
+          if (group.items.length >= 60) return group;
+        }
+      }
+    }
+  }
+  return group;
+}
+
 export function buildBiology(exam: V24Exam, need: number): V24Seed[] {
   const groups: Group[] = [];
   for (const [category, rows] of Object.entries(TABLES)) {
     groups.push(factGroup(exam, category, rows));
   }
   groups.push(...numericBioGroups(exam));
+  groups.push(challengeBioGroup(exam));
   return buildGroups(exam, "BIO", groups, need);
 }

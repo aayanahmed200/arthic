@@ -177,7 +177,42 @@ export function csPool(): RawItem[] {
     }
   }
 
-  return merge([binaryToDecimal, decimalToBinary, hex, booleanValid, units, loops, logic]);
+  // Multi-step items: convert two values, then combine them.
+  const sums = items("Number systems", "CHALLENGING", []);
+  for (let x = 5; x <= 20; x += 2) {
+    for (let y = 3; y <= 14; y += 3) {
+      const sum = x + y;
+      const bx = x.toString(2);
+      const by = y.toString(2);
+      const wrong: [string, string, string] = [String(sum + 1), String(sum - 1), String(x * y)] as [string, string, string];
+      if (new Set([String(sum), ...wrong]).size < 4) continue;
+      sums.push({
+        topic: "Number systems", difficulty: "CHALLENGING",
+        prompt: "What is the decimal value of " + bx + "₂ + " + by + "₂?",
+        correct: String(sum), wrong,
+        explanation: bx + "₂ = " + x + " and " + by + "₂ = " + y + ". Add the decimal values: " + x + " + " + y + " = " + sum + ".",
+        takeaway: "Convert each binary number to decimal before adding them.",
+      });
+      if (sums.length >= 40) break;
+    }
+    if (sums.length >= 40) break;
+  }
+  const doubling = items("Algorithms", "CHALLENGING", []);
+  for (const start of [1, 2, 3, 5]) {
+    for (const rounds of [3, 4, 5, 6]) {
+      const result = start * Math.pow(2, rounds);
+      const wrong: [string, string, string] = [String(start * rounds), String(result / 2), String(result + start)] as [string, string, string];
+      doubling.push({
+        topic: "Algorithms", difficulty: "CHALLENGING",
+        prompt: "A loop starts with value = " + start + " and doubles the value on each of its " + rounds + " runs. What is the final value?",
+        correct: String(result), wrong,
+        explanation: "Doubling " + rounds + " times multiplies " + start + " by 2^" + rounds + " = " + Math.pow(2, rounds) + ". Final value = " + start + " x " + Math.pow(2, rounds) + " = " + result + ".",
+        takeaway: "Repeated doubling is multiplication by a power of 2.",
+      });
+    }
+  }
+
+  return merge([binaryToDecimal, decimalToBinary, hex, booleanValid, units, loops, logic, sums, doubling]);
 }
 
 function merge(buckets: RawItem[][]): RawItem[] {
