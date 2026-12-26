@@ -9593,7 +9593,7 @@ html body .study-offline__note:empty {
 
 html body .revision-track-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 20px;
 }
@@ -10078,4 +10078,77 @@ html body .exam-track-card {
 html body .exam-track-card:hover {
   border-color: #b9b2a5;
   background: #fdfcf9;
+}
+
+/* ==========================================================================
+   Page polish: quiet labels, tidy backup box and consistent practice intro.
+   ========================================================================== */
+html body #main#main :is(.content-hero__topline, .op-eyebrow, .oneprep-eyebrow, .page-eyebrow, .study-intro__eyebrow, .study-rail__eyebrow) {
+  color: #676b70;
+  -webkit-text-fill-color: currentColor;
+  border-color: transparent;
+}
+html body #main#main :is(.content-hero__topline, .op-eyebrow, .oneprep-eyebrow, .page-eyebrow, .study-intro__eyebrow, .study-rail__eyebrow) span {
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+html body .revision-track-grid + h2 {
+  margin-top: 40px;
+}
+html body #tracks .method-note {
+  margin-top: 24px;
+}
+html body .progress-backup {
+  display: block;
+  background: var(--b-card);
+}
+html body .progress-backup p {
+  margin: 0 0 12px;
+}
+html body .progress-backup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+html body .progress-backup .plan-share__status {
+  display: block;
+  margin-top: 8px;
+}
+html body .study-backup {
+  background: var(--b-card);
+}
+html body .study-intro {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+html body .study-intro__copy,
+html body .study-intro h1,
+html body .study-intro__count {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+html body .study-intro h1 {
+  max-width: 30ch;
+}
+@media (max-width: 760px) {
+  html body .study-intro {
+    width: calc(100% - 32px);
+  }
+}
+html body .exam-track-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html body .revision-track__tag {
+  color: #676b70;
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  html body .revision-track-grid,
+  html body .exam-track-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
