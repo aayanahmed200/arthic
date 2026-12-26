@@ -285,6 +285,47 @@ function waveGroup(exam: V24Exam): Group {
   return group;
 }
 
+function challengingGroup(exam: V24Exam): Group {
+  const group = g("Multi-step mechanics", "CHALLENGING");
+  for (const u of [2, 4, 6, 8, 10]) {
+    for (const a of [2, 3, 4, 5, 6]) {
+      for (const t of [2, 3, 4, 5]) {
+        const s = u * t + 0.5 * a * t * t;
+        if (!Number.isInteger(s)) continue;
+        const prompt = exam === "MDCAT"
+          ? "A trolley moving at " + u + " m/s speeds up at " + a + " m/s² for " + t + " s. What distance does it cover in that time?"
+          : exam === "NET"
+            ? "A cart starts at " + u + " m/s and accelerates at " + a + " m/s² for " + t + " s. Find the distance covered."
+            : "An object with initial speed " + u + " m/s accelerates at " + a + " m/s² for " + t + " s. What distance does it travel?";
+        group.items.push([prompt, fmt(s) + " m", numeric(s, Math.max(1, Math.round(s / 6)), " m").wrong,
+          "Distance = ut + ½at² = (" + u + " x " + t + ") + (0.5 x " + a + " x " + t + "²) = " + u * t + " + " + 0.5 * a * t * t +
+            " = " + fmt(s) + " m.", "Combine the initial-speed term and the acceleration term to find distance."]);
+        if (group.items.length >= 60) break;
+      }
+    }
+    if (group.items.length >= 60) break;
+  }
+  for (const m of [2, 4, 5, 10]) {
+    for (const f of [4, 8, 10, 16, 20, 25, 40]) {
+      for (const d of [2, 4, 5, 8, 10]) {
+        const v2 = (2 * f * d) / m;
+        const v = Math.sqrt(v2);
+        if (!Number.isInteger(v)) continue;
+        const prompt = exam === "MDCAT"
+          ? "A " + m + " kg block starts from rest and a constant force of " + f + " N acts on it over " + d + " m with no friction. What final speed does it reach?"
+          : exam === "NET"
+            ? "A " + m + " kg block at rest is pushed by a " + f + " N force over " + d + " m on a frictionless surface. Calculate its final speed."
+            : "A force of " + f + " N acts on a " + m + " kg object at rest over " + d + " m. What speed does the object gain? (No friction.)";
+        group.items.push([prompt, v + " m/s", numeric(v, Math.max(1, Math.round(v / 5)), " m/s").wrong,
+          "Work done = F x d = " + f + " x " + d + " = " + f * d + " J. This work becomes kinetic energy: ½mv² = " + f * d +
+            ", so v = √(2 x " + f + " x " + d + " / " + m + ") = " + v + " m/s.", "Link work done to the change in kinetic energy to find speed."]);
+        if (group.items.length >= 100) return group;
+      }
+    }
+  }
+  return group;
+}
+
 export function buildPhysics(exam: V24Exam, need: number): V24Seed[] {
   return buildGroups(exam, "PHY", [
     forceGroup(exam),
@@ -296,5 +337,6 @@ export function buildPhysics(exam: V24Exam, need: number): V24Seed[] {
     fluidsGroup(exam),
     circuitGroup(exam),
     waveGroup(exam),
+    challengingGroup(exam),
   ], need);
 }

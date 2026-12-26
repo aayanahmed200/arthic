@@ -10152,3 +10152,211 @@ html body .revision-track__tag {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Symmetry pass: sign-in, 404, legal, forms and practice share one shell.
+   Every inner page starts text on the left edge of the 1400px shell.
+   ========================================================================== */
+
+/* Sign-in: left hero and one left-aligned card under it. */
+html body.signin-page #main .content-hero {
+  text-align: left;
+}
+html body.signin-page #main .content-hero__topline {
+  display: flex;
+  justify-content: flex-start;
+  margin-left: 0;
+  margin-right: 0;
+}
+html body.signin-page #main .content-hero :is(h1, .content-hero__lede) {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html body.signin-page #main#main .signin-layout {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-items: start;
+}
+html body.signin-page #main#main .signin-card {
+  width: min(620px, 100%);
+  max-width: 620px;
+  justify-items: stretch;
+  text-align: left;
+}
+html body.signin-page #main .signin-card :is(.apply-form__section-label, .apply-form__field label, .signin-card__lead, .apply-form__note, .apply-form__status, .signin-plan) {
+  text-align: left;
+}
+html body.signin-page #main .signin-card__actions,
+html body.signin-page #main .signin-card .apply-form__submit {
+  justify-content: flex-start;
+}
+
+/* 404 and 500: the same hero alignment as every other page. */
+html body.not-found-page .not-found-hero {
+  display: block;
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 64px 0 72px;
+  text-align: left;
+}
+html body.not-found-page .not-found-hero__copy {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html body.not-found-page .not-found-hero .content-hero__topline {
+  display: flex;
+  justify-content: flex-start;
+  width: auto;
+  margin-left: 0;
+  margin-right: 0;
+}
+html body.not-found-page .not-found-hero :is(h1, .content-hero__lede) {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html body.not-found-page .not-found-hero h1 {
+  font-size: clamp(32px, 4.2vw, 54px);
+}
+html body.not-found-page .not-found-hero .content-hero__actions {
+  justify-content: flex-start;
+}
+
+/* Legal pages: head, tools, folds and foot line up on the left shell. */
+html body.legal-page #main {
+  padding: 0;
+}
+html body.legal-page .entry {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 56px 0 64px;
+}
+html body.legal-page .entry__head,
+html body.legal-page .entry__title,
+html body.legal-page .entry__lede,
+html body.legal-page .entry__foot,
+html body.legal-page .entry__body .legal-tools {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+html body.legal-page .entry__head .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  margin-left: 0;
+  margin-right: 0;
+  vertical-align: middle;
+}
+html body.legal-page .entry__head .entry__date {
+  vertical-align: middle;
+}
+html body.legal-page .entry__lede {
+  max-width: 58ch;
+}
+html body.legal-page .entry__body {
+  max-width: 860px;
+}
+
+/* Forms: waitlist and application start on the same left edge. */
+html body.waitlist-page #main#main .waitlist-layout {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  justify-content: start;
+  align-items: stretch;
+}
+html body.apply-page #main#main .apply-layout {
+  width: min(900px, calc(100% - 72px));
+  max-width: 900px;
+  margin-left: max(36px, calc((100% - 1400px) / 2));
+  margin-right: auto;
+  align-items: stretch;
+}
+html body.apply-page #main#main .apply-back {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* The submit row stays a plain row; only the button inside is a button. */
+html body #main#main .apply-form__submit[class] {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+  height: auto;
+  min-height: 0;
+}
+html body #main#main .apply-form__submit[class]:is(:hover, :active, :focus-visible) {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Practice: the setup card and question panel sit inside the same shell. */
+html body #main#main .study-workspace {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+@media (min-width: 901px) {
+  html body .study-workspace[data-stage="setup"] {
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    justify-content: start;
+  }
+  html body .study-workspace[data-stage="setup"] .study-rail {
+    grid-column: 1;
+  }
+}
+
+/* Subjects: the exam finder starts on the left edge like the cards below it. */
+html body.pathways-page #main .exam-finder {
+  width: min(560px, 100%);
+  max-width: 560px;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+
+/* One CSS MPT revision card spans the row like the CSS MPT card on subjects. */
+html body .revision-track-grid:has(> .revision-track:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  html body.waitlist-page #main#main .waitlist-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  html body.signin-page #main#main .signin-layout,
+  html body.apply-page #main#main .apply-layout,
+  html body.apply-page #main#main .apply-back,
+  html body.waitlist-page #main#main .waitlist-layout,
+  html body.legal-page .entry,
+  html body.not-found-page .not-found-hero,
+  html body #main#main .study-workspace {
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+  html body.apply-page #main#main .apply-layout {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

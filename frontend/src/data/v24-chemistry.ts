@@ -217,19 +217,14 @@ function gasGroup(exam: V24Exam): Group {
 function phGroup(exam: V24Exam): Group {
   const group: Group = { topic: "Acids, bases and pH", difficulty: "STANDARD", items: [] };
   for (const exp of [1, 2, 3, 4, 5, 6]) {
-    const ph = 6 - Math.log10(1); // placeholder to keep type narrow
-    void ph;
-    const value = Math.pow(10, -exp);
     const prompt = exam === "MDCAT"
       ? "What is the pH of a strong monoprotic acid solution with [H⁺] = 10⁻" + exp + " mol/dm³?"
       : "Find the pH of a solution with hydrogen ion concentration 1 x 10⁻" + exp + " mol/dm³.";
     group.items.push([prompt, String(exp), numeric(exp, 1, "", 0).wrong,
       "pH = -log10[H⁺] = -log10(10⁻" + exp + ") = " + exp + ". This assumes complete dissociation of a strong acid.",
       "For [H⁺] = 10⁻ⁿ, the pH equals n."]);
-    void value;
   }
   for (const exp of [1, 2, 3]) {
-    const oh = 4 + exp;
     const inversePrompt = exam === "MDCAT"
       ? "A strong acid solution has pH " + (exp + 1) + ". What is the hydrogen ion concentration [H⁺] in mol/dm³?"
       : "Find [H⁺] in mol/dm³ for a strong acid solution whose pH is " + (exp + 1) + ".";
@@ -237,7 +232,6 @@ function phGroup(exam: V24Exam): Group {
       "10⁻" + (exp + 1), ["10⁻" + exp, "10⁻" + (exp + 2), "10^" + (exp + 1)] as [string, string, string],
       "pH = -log10[H⁺], so [H⁺] = 10^(-pH) = 10⁻" + (exp + 1) + " mol/dm³.",
       "Convert pH back to [H⁺] with the power 10^(-pH)."]);
-    void oh;
   }
   return group;
 }
@@ -326,6 +320,44 @@ function yieldGroup(exam: V24Exam): Group {
   return group;
 }
 
+function challengingGroup(exam: V24Exam): Group {
+  const group: Group = { topic: "Multi-step stoichiometry", difficulty: "CHALLENGING", items: [] };
+  for (const h2 of [2, 4, 6, 8, 10, 12]) {
+    const moles = h2 / 2;
+    const mass = moles * 18;
+    const prompt = exam === "MDCAT"
+      ? "In 2H₂ + O₂ → 2H₂O, what mass of water forms from " + h2 + " g of hydrogen when oxygen is in excess?"
+      : "Using 2H₂ + O₂ → 2H₂O, calculate the mass of water produced from " + h2 + " g of hydrogen with excess oxygen.";
+    group.items.push([prompt, fmt(mass) + " g", numeric(mass, Math.max(1, mass / 5), " g").wrong,
+      "Moles of H₂ = " + h2 + " / 2 = " + fmt(moles) + " mol. The equation gives the same moles of water. Mass = " + fmt(moles) +
+        " x 18 = " + fmt(mass) + " g.", "Convert the given mass to moles first, use the equation ratio, then convert back to mass."]);
+  }
+  for (const co2 of [44, 88, 132, 176, 220]) {
+    const moles = co2 / 44;
+    const mass = moles * 100;
+    const prompt = exam === "MDCAT"
+      ? "In CaCO₃ → CaO + CO₂, what mass of calcium carbonate is needed to produce " + co2 + " g of carbon dioxide?"
+      : "How much calcium carbonate must decompose in CaCO₃ → CaO + CO₂ to give " + co2 + " g of carbon dioxide?";
+    group.items.push([prompt, fmt(mass) + " g", numeric(mass, Math.max(1, mass / 5), " g").wrong,
+      "Moles of CO₂ = " + co2 + " / 44 = " + fmt(moles) + " mol. The equation needs the same moles of CaCO₃. Mass = " + fmt(moles) +
+        " x 100 = " + fmt(mass) + " g.", "Find the moles of product, use the 1:1 ratio, then multiply by the molar mass."]);
+  }
+  for (const c of [0.1, 0.2, 0.25, 0.5, 1]) {
+    for (const v of [100, 200, 250, 500]) {
+      const dm3 = v / 1000;
+      const moles = c * dm3;
+      const mass = moles * 40;
+      const prompt = exam === "MDCAT"
+        ? "What mass of sodium hydroxide (M = 40 g/mol) is needed to prepare " + v + " cm³ of " + fmt(c, 2) + " mol/dm³ solution?"
+        : "Calculate the mass of NaOH (M = 40 g/mol) required to make " + v + " cm³ of a " + fmt(c, 2) + " M solution.";
+      group.items.push([prompt, fmt(mass, 2) + " g", numeric(mass, Math.max(0.1, mass / 5), " g", 2).wrong,
+        "Volume = " + v + " cm³ = " + fmt(dm3, 3) + " dm³. Moles = concentration x volume = " + fmt(c, 2) + " x " + fmt(dm3, 3) + " = " + fmt(moles, 4) +
+          " mol. Mass = moles x 40 = " + fmt(mass, 2) + " g.", "Convert cm³ to dm³, find moles from concentration, then multiply by molar mass."]);
+    }
+  }
+  return group;
+}
+
 export function buildChemistry(exam: V24Exam, need: number): V24Seed[] {
   return buildGroups(exam, "CHEM", [
     molesGroup(exam),
@@ -340,5 +372,6 @@ export function buildChemistry(exam: V24Exam, need: number): V24Seed[] {
     outerElectronGroup(exam),
     stoichGroup(exam),
     yieldGroup(exam),
+    challengingGroup(exam),
   ], need);
 }

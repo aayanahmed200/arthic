@@ -166,7 +166,7 @@ const FACT_TABLES: Record<string, FactRow[]> = {
     { topic: "Economy", term: "CPEC", fact: "it is a joint infrastructure and energy corridor between Pakistan and China" },
     { topic: "Economy", term: "remittances", fact: "these are money transfers sent home by Pakistanis working abroad" },
     { topic: "Society", term: "National language", fact: "Urdu is the national language under Article 251 of the Constitution" },
-    { topic: "Society", term: "Hingol National Park", fact: "it is the largest national park in Pakistan, located in Balochistan" },
+    { topic: "Society", term: "Hingol National Park", fact: "it is one of the largest national parks in Pakistan, located in Balochistan" },
     { topic: "Society", term: "Shalimar Gardens", fact: "it is a Mughal garden in Lahore built during the reign of Shah Jahan" },
     { topic: "Geography", term: "Manchar Lake", fact: "it is the largest freshwater lake in Pakistan, located in Sindh" },
     { topic: "Constitution", term: "Article 38", fact: "it directs the state to promote the social and economic welfare of the people" },

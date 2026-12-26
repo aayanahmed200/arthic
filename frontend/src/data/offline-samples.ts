@@ -495,36 +495,36 @@ export const OFFLINE_SAMPLES: OfflineQuestion[] = [
     "takeaway": "Form the passive with the appropriate form of “be” and the past participle."
   },
   {
-    "id": "v10-net-009",
+    "id": "v24-net-2108",
     "examCode": "NET",
     "subjectCode": "BIO",
-    "topic": "Osmosis",
-    "prompt": "A plant cell is placed in a hypotonic solution. What is the most likely immediate effect?",
+    "topic": "Multi-step physiology",
+    "prompt": "Before exercise a student has a stroke volume of 60 ml and a heart rate of 60 beats per minute. During exercise these rise to 90 ml and 110 beats per minute. What is the increase in cardiac output in litres per minute?",
     "instruction": "Choose one answer.",
     "options": [
       {
         "key": "A",
-        "text": "Water leaves the cell and it becomes flaccid."
+        "text": "6.3 L/min"
       },
       {
         "key": "B",
-        "text": "Water enters the cell and it becomes turgid."
+        "text": "5.04 L/min"
       },
       {
         "key": "C",
-        "text": "Solutes leave until the cell wall dissolves."
+        "text": "7.56 L/min"
       },
       {
         "key": "D",
-        "text": "The cell immediately loses its membrane."
+        "text": "8.82 L/min"
       }
     ],
-    "difficulty": "EASY",
+    "difficulty": "CHALLENGING",
     "sourceKind": "original-sample",
     "sourceNote": "Original Arthic practice question; not taken from an official past paper.",
-    "answer": "B",
-    "explanation": "The solution has a higher water potential than the cell contents, so water enters by osmosis. The cell wall resists excessive expansion and the cell becomes turgid.",
-    "takeaway": "A plant cell in a hypotonic solution gains water by osmosis."
+    "answer": "A",
+    "explanation": "Resting output = 60 x 60 = 3600 ml/min = 3.6 L/min. Exercise output = 90 x 110 = 9900 ml/min = 9.9 L/min. The increase is 9.9 - 3.6 = 6.3 L/min.",
+    "takeaway": "Find cardiac output at both states, then subtract and convert millilitres to litres."
   },
   {
     "id": "net-extra-003",
