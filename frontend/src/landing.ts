@@ -333,7 +333,7 @@ if (homeCard) {
     })
     .catch(() => {
       trackEvent("client_error", { kind: "feed" });
-      say("More sample questions load on the published site.");
+      say("Sample questions are not available right now. Try again shortly.");
     });
 }
 }
