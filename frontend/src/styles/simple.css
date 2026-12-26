@@ -312,7 +312,7 @@ html body :is(.op-menu-toggle, .nav__toggle) {
 
 /* ---------- buttons ---------- */
 
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .apply-form__submit, .waitlist-form button, .op-actions a) {
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .waitlist-form button, .op-actions a) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -334,7 +334,7 @@ html body :is(.op-btn, .oneprep-button, .btn, .home-button, .apply-form__submit,
 }
 
 
-html body :is(.op-btn:hover, .oneprep-button:hover, .btn:hover, .home-button:hover, .apply-form__submit:hover, .waitlist-form button:hover) {
+html body :is(.op-btn:hover, .oneprep-button:hover, .btn:hover, .home-button:hover, .waitlist-form button:hover) {
   background: #000000;
   color: #ffffff;
   border-color: #000000;
@@ -1221,7 +1221,7 @@ html body #main#main .op-stat span {
 
 
 /* Buttons: one solid ink style and one outline style, header and page alike. */
-html body #main#main :is(.op-btn, .oneprep-button, .btn, .home-button, .apply-form__submit),
+html body #main#main :is(.op-btn, .oneprep-button, .btn, .home-button),
 html body .op-header .op-actions a,
 html body .op-header .op-nav a.op-btn {
   display: inline-flex;
@@ -1260,7 +1260,7 @@ html body .op-header .op-nav a.op-btn--ghost:hover {
 }
 
 
-html body #main#main :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button, .apply-form__submit):hover,
+html body #main#main :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button):hover,
 html body .op-header .op-actions a:hover {
   background: #000000;
   border-color: #000000;
@@ -1297,7 +1297,7 @@ html body #main#main .op-faq details[open] summary::after {
 
 
 /* No painted fills or decorative layers behind a control. */
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .apply-form__submit, .op-actions a) {
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .op-actions a) {
   background-image: none;
   filter: none;
 }
@@ -1321,7 +1321,7 @@ html body #main#main :is(.home-sample-track select, .study-rail select, .study-f
    every control ends up as plain ink on paper.
    ========================================================================== */
 
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .apply-form__submit, .waitlist-form button) {
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .waitlist-form button) {
   height: 42px;
   min-height: 42px;
   padding: 0 18px;
@@ -1347,13 +1347,13 @@ html body:is(body, #main#main) :is(.op-btn--ghost, .oneprep-button--light, .btn-
 }
 
 
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .apply-form__submit):is(:hover, :active, :focus-visible) {
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start):is(:hover, :active, :focus-visible) {
   box-shadow: none;
   transform: none;
 }
 
 
-html body:is(body, #main#main) :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .study-quiz-start, .apply-form__submit):is(:hover, :active) {
+html body:is(body, #main#main) :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .study-quiz-start):is(:hover, :active) {
   background: #000000;
   border-color: #000000;
   color: #ffffff;
@@ -1367,8 +1367,8 @@ html body:is(body, #main#main) :is(.op-btn--ghost, .oneprep-button--light, .btn-
 }
 
 
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .apply-form__submit)::before,
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .apply-form__submit)::after {
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start)::before,
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start)::after {
   content: none;
   display: none;
 }
@@ -1382,7 +1382,7 @@ html body:is(body, #main#main) #main :is(h1, h2, h3, h4) {
 
 /* The sticker skin ships from main.css, which loads after this file. One extra
    class on each selector keeps these plain rules on top whatever the order. */
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start, .apply-form__submit)[class] {
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .nav__cta, .study-quiz-start)[class] {
   height: 42px;
   min-height: 42px;
   padding: 0 18px;
@@ -1406,13 +1406,13 @@ html body:is(body, #main#main) :is(.op-btn--ghost, .oneprep-button--light, .btn-
 }
 
 
-html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .study-quiz-start, .apply-form__submit)[class]:is(:hover, :active, :focus-visible) {
+html body:is(body, #main#main) :is(.op-btn, .home-button, .oneprep-button, .btn, .study-quiz-start)[class]:is(:hover, :active, :focus-visible) {
   box-shadow: none;
   transform: none;
 }
 
 
-html body:is(body, #main#main) :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .study-quiz-start, .apply-form__submit)[class]:is(:hover, :active) {
+html body:is(body, #main#main) :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .study-quiz-start)[class]:is(:hover, :active) {
   background: #000000;
   border-color: #000000;
   color: #ffffff;
@@ -2986,7 +2986,7 @@ body :is(.op-actions, .nav__utility, .nav__cta) {
 
 /* ---------- buttons: pill, ink outline, solid shadow ---------- */
 
-body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class] {
+body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .waitlist-form button, .home-sample-next)[class] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3012,23 +3012,23 @@ body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action,
   width: auto;
 }
 
-body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:is(:hover, :active) {
+body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .waitlist-form button, .home-sample-next)[class]:is(:hover, :active) {
   transform: translate(2px, 2px);
   box-shadow: 3px 3px 0 var(--b-ink);
 }
 
 /* A press pushes the button down and removes its shadow. */
-body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next)[class]:active {
+body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .waitlist-form button, .home-sample-next)[class]:active {
   transform: translate(3px, 3px);
   box-shadow: 0 0 0 var(--b-ink);
 }
 
-body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .apply-form__submit, .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
+body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
   background: var(--b-accent-fill);
   color: #ffffff;
 }
 
-body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .apply-form__submit, .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class]:is(:hover, :active) {
+body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class]:is(:hover, :active) {
   background: var(--b-accent-fill-hover);
   color: #ffffff;
 }
@@ -3938,7 +3938,7 @@ body :is(.pricing-plan__intro, .pricing-plan__term, .pricing-plan__status) {
     padding-right: 18px;
   }
 
-  body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .apply-form__submit, .waitlist-form button) {
+  body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .waitlist-form button) {
     height: 48px;
     min-height: 48px;
     padding: 0 22px;
@@ -10032,16 +10032,16 @@ html body :is(.home-button--secondary, .op-btn--ghost, .op-btn--outline, .onepre
   border-radius: 999px;
   box-shadow: 4px 4px 0 var(--b-ink);
 }
-html body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .apply-form__submit, .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
+html body :is(.op-btn:not(.op-btn--ghost), .oneprep-button:not(.oneprep-button--light), .btn:not(.btn--ghost), .home-button:not(.home-button--secondary), .waitlist-form button, .home-sample-next, .study-quiz-start, .study-action:not(.study-action--secondary))[class] {
   border: 2px solid var(--b-ink);
   border-radius: 999px;
   box-shadow: 4px 4px 0 var(--b-ink);
 }
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:is(:hover, :active) {
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:is(:hover, :active) {
   box-shadow: 3px 3px 0 var(--b-ink);
   transform: translate(2px, 2px);
 }
-html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .apply-form__submit, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:active {
+html body :is(.op-btn, .oneprep-button, .btn, .home-button, .nav__cta, .study-action, .study-quiz-start, .study-setup-change, .waitlist-form button, .home-sample-next, .study-offline__install)[class]:active {
   box-shadow: 0 0 0 transparent;
   transform: translate(3px, 3px);
 }
@@ -10289,21 +10289,6 @@ html body.apply-page #main#main .apply-back {
   margin-left: auto;
   margin-right: auto;
   text-align: left;
-}
-
-/* The submit row stays a plain row; only the button inside is a button. */
-html body #main#main .apply-form__submit[class] {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0;
-  background: transparent;
-  height: auto;
-  min-height: 0;
-}
-html body #main#main .apply-form__submit[class]:is(:hover, :active, :focus-visible) {
-  box-shadow: none;
-  transform: none;
 }
 
 /* Practice: the setup card and question panel sit inside the same shell. */
