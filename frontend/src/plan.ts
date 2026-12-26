@@ -380,8 +380,6 @@ function renderTodayTasks(progress: LocalProgress): void {
       doneStatus.textContent = "Done today. Streak: " + (doneEntry?.streak || 1) + " day" + ((doneEntry?.streak || 1) === 1 ? "" : "s") + ".";
     } else if (doneEntry?.streak) {
       doneStatus.textContent = "Current streak: " + doneEntry.streak + " day" + (doneEntry.streak === 1 ? "" : "s") + ".";
-    } else {
-      doneStatus.textContent = "Mark today done when you finish your tasks.";
     }
     const doneButton = document.createElement("button");
     doneButton.type = "button";
