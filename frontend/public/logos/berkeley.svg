@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UC monogram">
+<rect width="64" height="64" rx="16" fill="#e9f1f8"/>
+<circle cx="32" cy="32" r="23" fill="#1f4e79"/><path d="M15 25c8-9 25-12 35-4" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+<text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" fill="#ffffff" letter-spacing="0">UC</text>
+</svg>

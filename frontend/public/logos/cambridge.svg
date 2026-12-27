@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CAM monogram">
+<rect width="64" height="64" rx="16" fill="#eaf2f4"/>
+<path d="M32 7 53 14v20c0 11-9 19-21 23C20 53 11 45 11 34V14L32 7Z" fill="#3f6b7a"/><path d="M32 7 53 14v7L32 14 11 21v-7L32 7Z" fill="#ffffff" fill-opacity=".15"/>
+<text x="32" y="31" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="17" fill="#ffffff" letter-spacing="0">CAM</text>
+</svg>

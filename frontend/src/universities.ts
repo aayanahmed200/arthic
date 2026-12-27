@@ -27,6 +27,10 @@ export interface FitInfo {
   text: string;
 }
 
+export function logoFor(id: string): string {
+  return `/logos/${id}.svg`;
+}
+
 export const REGIONS: Array<"All" | Region> = ["All", "Pakistan", "US", "UK", "Canada", "Europe"];
 export const COST_BANDS: Array<"All" | CostBand> = ["All", "low", "mid", "high"];
 

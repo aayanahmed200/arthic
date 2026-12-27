@@ -258,6 +258,48 @@ export function scoreProfile(input: ProfileInput): ProfileResult {
   return { total, band, bandKey, summary, breakdown, strengths, nextSteps };
 }
 
+export interface ProfileDimension {
+  key: string;
+  label: string;
+  value: number;
+}
+
+export interface ProfileArchetype {
+  name: string;
+  line: string;
+}
+
+export function getProfileDimensions(result: ProfileResult): ProfileDimension[] {
+  const byKey = Object.fromEntries(result.breakdown.map((area) => [area.key, area]));
+  const pct = (key: AreaKey) => Math.round((byKey[key].value / byKey[key].max) * 100);
+  return [
+    { key: "academic", label: "Academic", value: pct("academics") },
+    { key: "rigor", label: "Rigor", value: pct("tests") },
+    { key: "activities", label: "Activities", value: pct("activities") },
+    { key: "leadership", label: "Leadership", value: pct("leadership") },
+    { key: "awards", label: "Awards", value: pct("awards") },
+    { key: "fit", label: "Major fit", value: pct("subject") },
+  ];
+}
+
+export function getProfileArchetype(result: ProfileResult): ProfileArchetype {
+  const top = [...getProfileDimensions(result)].sort((a, b) => b.value - a.value)[0];
+  if (result.total >= 85) return { name: "The Scholar", line: "Precise, prepared, and academically ambitious." };
+  if (result.total >= 70) {
+    if (top.key === "activities" || top.key === "leadership") {
+      return { name: "The Leader", line: "Driven, collaborative, and already making things happen." };
+    }
+    return { name: "The Achiever", line: "Focused, consistent, and ready for selective schools." };
+  }
+  if (result.total >= 55) {
+    if (top.key === "fit" || top.key === "activities") {
+      return { name: "The Builder", line: "Curious, hands-on, and growing a clear direction." };
+    }
+    return { name: "The Climber", line: "A solid base with clear room to move up." };
+  }
+  return { name: "The Explorer", line: "Early in the journey, with time to build your story." };
+}
+
 export function applyWhatIf(input: ProfileInput, key: WhatIfKey): ProfileInput {
   const next: ProfileInput = { ...input };
   if (key === "grades") next.grades = clamp(Math.round((input.grades + 5) * 10) / 10, 0, 100);

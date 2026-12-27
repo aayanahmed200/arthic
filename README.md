@@ -1,52 +1,85 @@
 # Arthic
 
-> Your university journey, figured out. A free, browser-first university admissions companion for Pakistan and international applicants.
+> Find colleges that fit you, see your chances, and keep every application in one place.
 
 **Live application:** [www.arthic.tech](https://www.arthic.tech/)
 **Community:** [Discord](https://discord.gg/Ercenz4v8u)
 
-[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/) [![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/) [![Supabase](https://img.shields.io/badge/supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/) [![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
 ## Overview
 
-Arthic helps students go from checking their profile to choosing universities, finding scholarships and organising their applications. It follows five pillars: assess, discover, compare, prepare and apply.
+Arthic is a free, account-based admissions workspace. The landing page stays short and product-focused: a direct hero, university logo wall, three clear steps, and concise product previews. Creating an account opens the workspace: Overview, Profile, Chance Me, Universities, Planner, Essay, and Scholarships.
 
-The site is free and needs no account. Everything stays in the browser with `localStorage`. There is no backend, no tracking and no essay-writing AI.
+Accounts and saved work use Supabase. The browser talks to Supabase Auth and the `arthic_user_data` table with row-level security, so each user can only read and write their own row. Account creation goes through a small Vercel function (`frontend/api/signup.ts`) that uses the server-only Supabase secret to create an email-confirmed user. The secret is never sent to the browser.
 
-## Highlights
+## What is inside
 
-- **Profile check and Guide Score:** grades, curriculum, class rank, SAT/ACT, English test, field, extracurriculars, leadership, awards, projects and major story become a 0-100 score across seven areas. Includes a breakdown, strengths, next steps, a what-if simulator and a downloadable text report.
-- **Chance Me:** each university gets a Reach, Target or Likely label with reasons, gaps and next steps. Labels are guides, not acceptance probabilities.
-- **University Matcher and shortlist:** 36 starter universities across Pakistan, the US, the UK, Canada and Europe. Filter by region, field and cost band. Save a shortlist, check its balance, get suggested picks and compare up to three schools.
-- **Application Planner:** seven dated tasks from your earliest deadline, a countdown and a per-school application status tracker.
-- **Scholarship Finder:** 11 scholarships and aid programmes for Pakistani and international students, with region and level filters and local saves.
-- **Essay Studio:** local checks for generic phrases, repeated words, long sentences, paragraph shape and concrete detail. It points out problems and never rewrites the essay.
-- **Pakistan-first data:** 12 Pakistani universities, entry test notes for NET, FAST and ECAT, and support for FSc, O Levels, A Levels, IB, AP and US high school profiles.
-- **Brand assets:** owl logo, mascot, illustration set, footer campus art and owl avatars are stored in `frontend/public`.
-
-## Roadmap
-
-The next modules are listed in the site's Community section: an AI admissions mentor that understands your profile, verified admitted student profiles, a mentor network, a document vault and CV builder, a parent view with student-controlled sharing, and interview practice.
+- **Landing page:** direct hero, 18 custom university logo tiles, 01/02/03 steps, three concise feature panels (Chance Me, Applications, Final Read), a closing CTA, and a minimal footer.
+- **Auth:** email and password sign-up and login, session persistence, token refresh, sign out, and clear error messages. Tools are gated behind an account; there is no sample-profile option.
+- **Overview:** Guide Score, shortlist count, next deadline, next steps, suggested universities, and the profile archetype card.
+- **Profile:** one compact form and a Guide Score across seven areas, with a profile archetype, six dimension bars, a radar chart, and the biggest improvement.
+- **Chance Me:** pick any of the 36 universities to see what stands out, what to improve, and how you stack up for your intended major, academics, and activities.
+- **Universities:** 36 schools across Pakistan, the US, the UK, Canada, and Europe. Search, filter, add to shortlist, check balance, compare up to three schools, and get suggested picks.
+- **Planner:** a seven-step deadline plan from your earliest deadline, plus a status tracker for every shortlisted school.
+- **Scholarships:** 11 aid programmes with region and level filters and saved items.
+- **Essay Final Read:** rule-based checks for clichés, repeated words, long sentences, paragraph shape, concrete detail, and common spelling slips. It never rewrites your essay.
+- **Custom university logos:** 36 original monogram SVG tiles in `frontend/public/logos`, generated by `frontend/scripts/generate-logos.mjs`. They are not official university marks.
 
 ## Tech stack
 
-- TypeScript + Vite for the static web app
-- Plain CSS with a small set of design tokens
-- Poppins via `@fontsource/poppins`
-- Browser `localStorage` for profile, shortlist, plan, statuses, preferences, essay draft and saved scholarships
-- Vercel for static hosting
+- TypeScript + Vite, plain CSS design tokens, Poppins via `@fontsource/poppins`
+- Supabase Auth and Postgres with RLS (`public.arthic_user_data`)
+- Vercel static hosting plus a serverless sign-up function at `/api/signup`
+- Direct `fetch` clients for Supabase Auth and REST (no client SDK dependency)
 
-TypeScript and Vite are used instead of Rust because the app is fully static and browser-only. A Rust/WASM layer would add build and tooling cost without a runtime benefit here.
+### Environment variables
+
+Client (Vercel, all targets):
+
+```text
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<publishable-key>
+```
+
+Serverless function only (Vercel, production + preview, sensitive):
+
+```text
+ARTHIC_SUPABASE_SECRET=<server-only-secret-key>
+```
+
+`SUPABASE_URL` and `SUPABASE_SECRET_KEY` are also accepted as fallbacks by the function. Never expose the secret key in the browser.
+
+### Database
+
+```sql
+create table public.arthic_user_data (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  profile jsonb not null default '{}'::jsonb,
+  shortlist jsonb not null default '[]'::jsonb,
+  plan jsonb not null default '{}'::jsonb,
+  statuses jsonb not null default '{}'::jsonb,
+  prefs jsonb not null default '{}'::jsonb,
+  essay jsonb not null default '{}'::jsonb,
+  saved_scholarships jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now()
+);
+```
+
+RLS is enabled with select, insert, update, and delete policies that require `auth.uid() = user_id`. Access is granted only to `authenticated`.
 
 ## Repository structure
 
 ```text
 arthic/
 ├── frontend/
-│   ├── index.html
-│   ├── vercel.json
+│   ├── api/
+│   │   └── signup.ts
+│   ├── scripts/
+│   │   └── generate-logos.mjs
 │   ├── public/
-│   │   ├── images/
+│   │   ├── logos/            # 36 custom monogram SVGs
+│   │   ├── images/           # owl logo, mascot, campus art
 │   │   ├── favicon.ico
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
@@ -56,12 +89,16 @@ arthic/
 │   │   ├── sitemap.xml
 │   │   ├── llms.txt
 │   │   └── site.webmanifest
-│   └── src/
-│       ├── main.ts
-│       ├── profile.ts
-│       ├── universities.ts
-│       ├── scholarships.ts
-│       └── styles.css
+│   ├── src/
+│   │   ├── main.ts
+│   │   ├── auth.ts
+│   │   ├── profile.ts
+│   │   ├── universities.ts
+│   │   ├── scholarships.ts
+│   │   └── styles.css
+│   ├── index.html
+│   ├── vercel.json
+│   └── package.json
 └── README.md
 ```
 
@@ -79,13 +116,14 @@ Build for production:
 npm run build
 ```
 
+For local sign-up testing, run through `vercel dev` or set the server environment variables above. Sign-in and cloud sync work directly against Supabase.
+
 ## Status and limits
 
-- Guide lines, cost bands and entry test notes are broad starter guides. They are not official admissions data.
-- The university and scholarship lists are small starter sets. Always confirm requirements, deadlines, fees and scholarship rules on official pages.
-- Essay Studio is a local rule-based check. It is not an AI writer or an official grammar score.
-- Profile, shortlist, plan, tracker, essay draft and scholarship saves live only in the current browser. Use "Clear my data" in the footer to remove them.
-- The roadmap modules are not built yet and are marked as upcoming on the site.
+- Guide Score, guide lines, cost bands, and entry test notes are broad planning guides, not official admissions data.
+- University and scholarship lists are starter sets. Confirm requirements, deadlines, fees, and scholarship rules on official pages.
+- Essay Final Read is rule-based. It is not an AI writer or a grammar score.
+- The sign-up function creates email-confirmed accounts so users can start right away without a confirmation email.
 
 ## License
 

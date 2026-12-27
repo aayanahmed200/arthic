@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LUMS monogram">
+<rect width="64" height="64" rx="16" fill="#e8eff6"/>
+<path d="M11 27c0-10 9-17 21-17s21 7 21 17v17c0 5-4 9-9 9H20c-5 0-9-4-9-9V27Z" fill="#1e3a5f"/><path d="M22 15c6-4 14-4 20 0" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+<text x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="14" fill="#ffffff" letter-spacing="0">LUMS</text>
+</svg>

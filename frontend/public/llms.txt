@@ -1,28 +1,32 @@
 # Arthic
 
-> Your university journey, figured out. A free, browser-first university admissions companion for Pakistan and international applicants.
+> Find colleges that fit you, see your chances, and keep every application in one place.
 
-Arthic is a single-page web app. It needs no account, sends no personal data to a server and saves your work in your browser with local storage.
+Arthic is a free account-based admissions workspace for Pakistan and international applicants. Create an account to save your profile, shortlist, planner, essay draft, and saved scholarships to your workspace.
 
 ## Tools
 
-- Profile check and Guide Score: enter grades, curriculum, class rank, SAT/ACT, English test, intended field, extracurriculars, leadership, awards, projects and major story. Get a 0-100 Guide Score across seven areas with a breakdown, strengths, next steps, a what-if simulator and a downloadable report.
-- Chance Me: assess a university with Reach, Target or Likely labels, reasons, missing items and next steps. Labels are a guide, not acceptance probabilities.
-- University Matcher and shortlist: explore 36 starter universities in Pakistan, the US, the UK, Canada and Europe. Filter by region, field and cost band. Save a shortlist, see its balance, get suggested picks and compare up to three schools.
-- Application Planner: add your earliest deadline to get seven dated tasks, a countdown and a per-school application status tracker.
-- Scholarship Finder: check 11 scholarships and aid programmes for Pakistani and international students, filter by region and level, and save the ones to revisit.
-- Essay Studio: paste a draft for local checks on clichés, repeated words, long sentences, structure and concrete detail. Arthic does not write or rewrite essays.
+- Guide Score: enter grades, curriculum, class rank, SAT/ACT, English test, intended field, extracurriculars, leadership, awards, projects, and major story. Get a 0-100 Guide Score across seven areas, a profile archetype, six dimension bars and a radar chart, plus your biggest improvement.
+- Chance Me: choose any of the 36 universities for a Reach, Target, or Likely review with what stands out, what to improve, and how you stack up. Labels are planning guides, not acceptance probabilities.
+- Universities and shortlist: 36 universities across Pakistan, the US, the UK, Canada, and Europe. Search, filter by region and field, add schools, check list balance, compare up to three schools, and see suggested picks.
+- Planner: set your earliest deadline for a seven-step back-planned checklist, and track the application status of each shortlisted school.
+- Scholarships: 11 scholarships and aid programmes for Pakistani and international students. Filter by region and level, open the official page, and save items.
+- Essay Final Read: paste a draft for checks on clichés, repeated words, long sentences, paragraph shape, concrete detail, and common spelling slips. Arthic does not write or rewrite essays.
 
-## Pakistan focus
+## Branding
 
-The starter list includes 12 Pakistani universities: LUMS, NUST, FAST-NUCES, GIKI, IBA Karachi, Habib University, Aga Khan University, COMSATS University, UET Lahore, Punjab University, Air University and NED University. Profiles can use FSc, O Levels, A Levels, IB, AP or US high school records.
+University tiles are original Arthic monogram marks. They are not official university logos, and Arthic is not linked to any university.
 
 ## Honest limits
 
-- The Guide Score and Reach, Target and Likely labels are simple guides. They are not official admissions data, acceptance rates or promises of admission.
-- The university and scholarship lists are starter sets. Requirements, deadlines, fees and scholarship rules change. Always confirm on the official page.
-- Essay Studio uses fixed local rules. It is not an AI writer or a grammar grader.
-- Arthic is independent and is not linked to any university.
+- The Guide Score and Reach, Target, and Likely labels are simple planning guides. They are not official admissions data, acceptance rates, or promises of admission.
+- University and scholarship lists are starter sets. Requirements, deadlines, fees, and scholarship rules change. Always confirm on the official page.
+- Essay Final Read uses fixed rules. It is not an AI writer or a grammar grader.
+
+## Account and data
+
+- An account is required to use the tools. Your work is saved to your own workspace in Arthic's Supabase-backed database with row-level security.
+- Email and password are used for sign-in. Arthic does not sell personal data.
 
 ## Community
 

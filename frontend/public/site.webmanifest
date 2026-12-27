@@ -1,11 +1,11 @@
 {
-  "name": "Arthic — Your university journey, figured out.",
+  "name": "Arthic — Find colleges that fit you.",
   "short_name": "Arthic",
-  "description": "Free profile check, university matcher, Chance Me assessment, scholarship finder, essay checks and application planner for Pakistan and international students.",
+  "description": "Find colleges that fit you, see your chances, and keep every application in one place. Free account for Guide Score, Chance Me, shortlist, deadlines, scholarships, and essay Final Read.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f6f2",
-  "theme_color": "#f7f6f2",
+  "background_color": "#fbfaf8",
+  "theme_color": "#fbfaf8",
   "icons": [
     {
       "src": "/icon-192.png",

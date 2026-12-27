@@ -4,18 +4,20 @@ import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "./styles.css";
 import {
-  applyWhatIf,
+  FIELD_LABELS,
   FIELD_SHORT,
-  getCompleteness,
+  getProfileArchetype,
+  getProfileDimensions,
   isValidProfile,
   scoreProfile,
   type CurriculumKey,
   type EnglishKey,
   type FieldKey,
+  type ProfileDimension,
   type ProfileField,
   type ProfileInput,
+  type ProfileResult,
   type RankKey,
-  type WhatIfKey,
 } from "./profile";
 import {
   AID_LABELS,
@@ -24,28 +26,30 @@ import {
   getFit,
   getListBalance,
   getSuggestions,
+  logoFor,
   REGIONS,
   TEST_POLICY_LABELS,
   UNIVERSITIES,
   type CostBand,
+  type FitInfo,
   type Region,
   type University,
 } from "./universities";
+import { LEVEL_LABELS, SCHOLARSHIPS, type ScholarshipLevel, type ScholarshipRegion } from "./scholarships";
 import {
-  LEVEL_LABELS,
-  SCHOLARSHIPS,
-  type ScholarshipLevel,
-  type ScholarshipRegion,
-} from "./scholarships";
+  AuthError,
+  clearSession,
+  getSession,
+  loadCloudData,
+  saveCloudData,
+  signIn,
+  signOut,
+  signUp,
+  type Session,
+} from "./auth";
 
-const PROFILE_KEY = "arthic.profile.v2";
-const LIST_KEY = "arthic.list.v2";
-const PLAN_KEY = "arthic.plan.v2";
-const STATUS_KEY = "arthic.status.v2";
-const PREFS_KEY = "arthic.prefs.v2";
-const ESSAY_KEY = "arthic.essay.v2";
-const SCHOLARSHIP_KEY = "arthic.scholarships.v2";
-const LEGACY_KEYS = ["arthic.profile.v1", "arthic.list.v1", "arthic.plan.v1", "arthic.essay.v1"];
+type AppTab = "overview" | "profile" | "chance" | "universities" | "planner" | "essay" | "scholarships";
+type AuthMode = "login" | "signup";
 
 interface PlanState {
   deadline: string;
@@ -57,11 +61,6 @@ interface PlanTask {
   weeks: number;
   title: string;
   detail: string;
-}
-
-interface PrefsState {
-  region: "All" | Region;
-  budget: "any" | CostBand;
 }
 
 interface EssayState {
@@ -76,82 +75,34 @@ interface EssayCheck {
   detail: string;
 }
 
-const SAMPLE_PROFILE: ProfileInput = {
-  grades: 90,
-  curriculum: "alevels",
-  rank: "top5",
-  sat: 1420,
-  english: "ielts7",
-  field: "cs-eng",
-  activities: 2,
-  leadership: 2,
-  awards: 2,
-  experience: 2,
-  subjectFit: 2,
-};
+interface PrefsState {
+  region: "All" | Region;
+  budget: "any" | CostBand;
+}
 
-const PLAN_TASKS: PlanTask[] = [
-  {
-    id: "list",
-    weeks: 12,
-    title: "Build a balanced shortlist",
-    detail: "Pick reach, target and likely schools. Check each school's field, cost band and entry test.",
-  },
-  {
-    id: "recs",
-    weeks: 10,
-    title: "Ask for recommendation letters",
-    detail: "Share your activity list and a short note about what you want each teacher to mention.",
-  },
-  {
-    id: "draft",
-    weeks: 8,
-    title: "Write your personal statement draft",
-    detail: "Tell one specific story about you. Use Essay Studio to spot clichés and repeated words.",
-  },
-  {
-    id: "activities",
-    weeks: 6,
-    title: "Tighten your activities list",
-    detail: "For each activity, write what you did, how much time you gave and what changed.",
-  },
-  {
-    id: "tests",
-    weeks: 4,
-    title: "Finalise tests and documents",
-    detail: "Check English scores, SAT or ACT, entry tests such as NET, FAST or ECAT, transcripts and official pages.",
-  },
-  {
-    id: "forms",
-    weeks: 2,
-    title: "Fill forms and supplements",
-    detail: "Write your supplements, check names and dates, and ask a teacher or friend to proofread.",
-  },
-  {
-    id: "submit",
-    weeks: 1,
-    title: "Final check and submit",
-    detail: "Check fees, documents and every answer. Submit at least 3 days early if you can.",
-  },
-];
-
+const APP_TABS: AppTab[] = ["overview", "profile", "chance", "universities", "planner", "essay", "scholarships"];
+const TAB_PAGES = new Set<string>(APP_TABS);
+const ESSAY_TYPE_VALUES = ["common", "personal", "supplemental", "sop", "scholarship"];
 const APPLY_STATUSES = [
   { value: "not-started", label: "Not started" },
   { value: "in-progress", label: "In progress" },
-  { value: "documents", label: "Gathering documents" },
+  { value: "documents", label: "Documents" },
   { value: "ready", label: "Ready to submit" },
   { value: "submitted", label: "Submitted" },
   { value: "decision", label: "Decision received" },
 ];
 const APPLY_STATUS_VALUES = APPLY_STATUSES.map((item) => item.value);
-const ESSAY_TYPES = ["personal", "common", "supplemental", "sop", "scholarship"];
-const ESSAY_LIMITS: Record<string, number> = {
-  personal: 650,
-  common: 650,
-  supplemental: 250,
-  sop: 800,
-  scholarship: 500,
-};
+const ESSAY_LIMITS: Record<string, number> = { common: 650, personal: 650, supplemental: 250, sop: 800, scholarship: 500 };
+
+const PLAN_TASKS: PlanTask[] = [
+  { id: "list", weeks: 12, title: "Build a balanced shortlist", detail: "Pick reach, target and likely schools." },
+  { id: "recs", weeks: 10, title: "Ask for recommendation letters", detail: "Share your activity list with each teacher." },
+  { id: "draft", weeks: 8, title: "Draft your personal statement", detail: "Tell one specific story. Then run a Final Read." },
+  { id: "activities", weeks: 6, title: "Tighten your activities list", detail: "Say what you did, how long, and what changed." },
+  { id: "tests", weeks: 4, title: "Finalise tests and documents", detail: "Check test scores, transcripts and official pages." },
+  { id: "forms", weeks: 2, title: "Fill forms and supplements", detail: "Check names, dates, and every short answer." },
+  { id: "submit", weeks: 1, title: "Final check and submit", detail: "Confirm fees, documents and answers. Submit early." },
+];
 
 const GENERIC_PHRASES = [
   "ever since i was a child",
@@ -168,58 +119,52 @@ const GENERIC_PHRASES = [
   "in today's world",
   "at the end of the day",
   "i believe that",
-  "my whole life",
+];
+
+const COMMON_TYPOS: Array<[RegExp, string]> = [
+  [/\balot\b/i, "alot → a lot"],
+  [/\bdefinately\b/i, "definately → definitely"],
+  [/\brecieve\b/i, "recieve → receive"],
+  [/\bseperate\b/i, "seperate → separate"],
+  [/\boccured\b/i, "occured → occurred"],
+  [/\buntill\b/i, "untill → until"],
 ];
 
 const STOP_WORDS = new Set([
   "this", "that", "with", "have", "from", "they", "them", "their", "there", "were", "been", "being", "about", "would",
   "could", "should", "which", "when", "where", "what", "your", "yours", "into", "through", "because", "also", "more",
   "most", "some", "such", "than", "then", "very", "just", "like", "made", "make", "will", "want", "much", "many",
-  "each", "even", "only", "over", "after", "before", "while", "other", "these", "those", "because", "really", "well",
+  "each", "even", "only", "over", "after", "before", "while", "other", "these", "those", "really", "well",
 ]);
 
-const EMPTY_ESSAY_RESULTS = `
-  <p class="kicker">Local essay checks</p>
-  <div class="result-empty">
-    <div class="result-empty__mark" aria-hidden="true">
-      <img src="/images/owls/owl-14.webp" width="56" height="56" alt="" />
-    </div>
-    <div>
-      <h3>Your checks will show here.</h3>
-      <p>Write or paste a draft, then press “Check my draft”.</p>
-    </div>
-  </div>`;
+// ---------- State ----------
 
-function loadStored<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
+let session: Session | null = null;
+let profileInput: ProfileInput | null = null;
+let shortlist: string[] = [];
+let planState: PlanState = { deadline: "", done: [] };
+let statuses: Record<string, string> = {};
+let prefs: PrefsState = { region: "All", budget: "any" };
+let essayState: EssayState = { type: "common", prompt: "", draft: "" };
+let savedScholarships: string[] = [];
+let assessedId: string | null = null;
+let authMode: AuthMode = "login";
+let activeRegion: "All" | Region = "All";
+let activeField: "All" | FieldKey = "All";
+let searchQuery = "";
+let scholarshipRegion: "All" | ScholarshipRegion = "All";
+let scholarshipLevel: "All" | ScholarshipLevel = "All";
+let saveTimer: number | undefined;
+let saving = false;
+let pendingSave = false;
+let sessionRefreshTimer: number | undefined;
 
-function store(key: string, value: unknown): void {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // The site still works if storage is blocked.
-  }
-}
+// ---------- Helpers ----------
 
-function removeStored(key: string): void {
-  try {
-    localStorage.removeItem(key);
-  } catch {
-    // Ignore blocked storage.
-  }
-}
-
-function qs<T extends Element>(selector: string): T {
-  const element = document.querySelector<T>(selector);
-  if (!element) throw new Error(`Missing element: ${selector}`);
-  return element;
+function byId<T extends HTMLElement>(id: string): T {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Missing element: #${id}`);
+  return node as T;
 }
 
 function escapeHtml(value: string): string {
@@ -231,917 +176,660 @@ function escapeHtml(value: string): string {
     .replaceAll("'", "&#39;");
 }
 
-// Profile elements
-const profileForm = qs<HTMLFormElement>("#profile-form");
-const profileError = qs<HTMLParagraphElement>("#profile-error");
-const profileReset = qs<HTMLButtonElement>("#profile-reset");
-const profileSample = qs<HTMLButtonElement>("#profile-sample");
-const resultEmpty = qs<HTMLDivElement>("#result-empty");
-const resultBody = qs<HTMLDivElement>("#result-body");
-const resultScoreNumber = qs<HTMLSpanElement>("#result-score-number");
-const resultBand = qs<HTMLSpanElement>("#result-band");
-const resultSummary = qs<HTMLParagraphElement>("#result-summary");
-const resultBreakdown = qs<HTMLUListElement>("#result-breakdown");
-const resultStrengths = qs<HTMLUListElement>("#result-strengths");
-const resultNext = qs<HTMLOListElement>("#result-next");
-const completenessPct = qs<HTMLElement>("#completeness-pct");
-const completenessBar = qs<HTMLSpanElement>("#completeness-bar");
-const completenessTrack = qs<HTMLDivElement>("#completeness-track");
-const completenessNote = qs<HTMLParagraphElement>("#completeness-note");
-const whatifBox = qs<HTMLDivElement>("#whatif-box");
-const whatifSelect = qs<HTMLSelectElement>("#whatif-select");
-const whatifResult = qs<HTMLParagraphElement>("#whatif-result");
-const downloadReportButton = qs<HTMLButtonElement>("#download-report");
-
-// University elements
-const regionFilters = qs<HTMLDivElement>("#region-filters");
-const uniSearch = qs<HTMLInputElement>("#uni-search");
-const uniCount = qs<HTMLParagraphElement>("#uni-count");
-const uniField = qs<HTMLSelectElement>("#uni-field");
-const uniBudget = qs<HTMLSelectElement>("#uni-budget");
-const uniBrowse = qs<HTMLDivElement>(".uni-browser");
-const uniGrid = qs<HTMLDivElement>("#uni-grid");
-const assessmentCard = qs<HTMLDivElement>("#assessment-card");
-const listCount = qs<HTMLSpanElement>("#list-count");
-const listMessage = qs<HTMLParagraphElement>("#list-message");
-const listBalance = qs<HTMLUListElement>("#list-balance");
-const myListItems = qs<HTMLUListElement>("#my-list-items");
-const prefRegion = qs<HTMLSelectElement>("#pref-region");
-const prefBudget = qs<HTMLSelectElement>("#pref-budget");
-const matcherSuggestions = qs<HTMLDivElement>("#matcher-suggestions");
-const compareWrap = qs<HTMLDivElement>("#compare-wrap");
-
-// Planner elements
-const planForm = qs<HTMLFormElement>("#plan-form");
-const planDeadline = qs<HTMLInputElement>("#plan-deadline");
-const planEmpty = qs<HTMLDivElement>("#plan-empty");
-const planBody = qs<HTMLDivElement>("#plan-body");
-const planTitle = qs<HTMLHeadingElement>("#plan-title");
-const planCountdown = qs<HTMLParagraphElement>("#plan-countdown");
-const planProgress = qs<HTMLParagraphElement>("#plan-progress");
-const planTasks = qs<HTMLUListElement>("#plan-tasks");
-const appTracker = qs<HTMLDivElement>("#app-tracker");
-
-// Scholarship elements
-const scholarshipRegion = qs<HTMLSelectElement>("#scholarship-region");
-const scholarshipLevel = qs<HTMLSelectElement>("#scholarship-level");
-const scholarshipCount = qs<HTMLParagraphElement>("#scholarship-count");
-const scholarshipGrid = qs<HTMLDivElement>("#scholarship-grid");
-
-// Essay elements
-const essayForm = qs<HTMLFormElement>("#essay-form");
-const essayType = qs<HTMLSelectElement>("#essay-type");
-const essayPrompt = qs<HTMLInputElement>("#essay-prompt");
-const essayDraft = qs<HTMLTextAreaElement>("#essay-draft");
-const essayCount = qs<HTMLSpanElement>("#essay-count");
-const essayResults = qs<HTMLDivElement>("#essay-results");
-const essayClear = qs<HTMLButtonElement>("#essay-clear");
-
-// Footer/stats
-const clearDataButton = qs<HTMLButtonElement>("#clear-data");
-const footerYear = qs<HTMLSpanElement>("#footer-year");
-const statUnis = qs<HTMLParagraphElement>("#stat-unis");
-const statScholarships = qs<HTMLParagraphElement>("#stat-scholarships");
-
-let profileInput: ProfileInput | null = null;
-let profileScore: number | null = null;
-let activeRegion: "All" | Region = "All";
-let activeField: "All" | FieldKey = "All";
-let activeBudget: "All" | CostBand = "All";
-let searchQuery = "";
-let assessedId: string | null = null;
-let compareIds: string[] = [];
-
-const storedProfile = loadStored<unknown>(PROFILE_KEY, null);
-
-function readList(): string[] {
-  const value = loadStored<unknown>(LIST_KEY, []);
-  if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((id): id is string => typeof id === "string" && UNIVERSITIES.some((school) => school.id === id)))];
+function firstSentence(text: string): string {
+  const index = text.indexOf(". ");
+  return index === -1 ? text : text.slice(0, index + 1);
 }
-let selectedIds = readList();
 
-function readPlan(): PlanState {
-  const value = loadStored<Partial<PlanState> | null>(PLAN_KEY, null);
-  if (!value || typeof value.deadline !== "string" || !Array.isArray(value.done)) {
-    return { deadline: "", done: [] };
-  }
-  return {
-    deadline: value.deadline,
-    done: value.done.filter((id): id is string => typeof id === "string" && PLAN_TASKS.some((task) => task.id === id)),
+function greetingWord(): string {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning";
+  if (hour < 17) return "Good afternoon";
+  return "Good evening";
+}
+
+function daysUntil(dateStr: string): number | null {
+  if (!dateStr) return null;
+  const target = new Date(`${dateStr}T23:59:59`);
+  if (Number.isNaN(target.getTime())) return null;
+  return Math.ceil((target.getTime() - Date.now()) / 86_400_000);
+}
+
+function currentResult(): ProfileResult | null {
+  return profileInput ? scoreProfile(profileInput) : null;
+}
+
+function fitLabel(fit: FitInfo): string {
+  return fit.key === "unknown" ? "Profile first" : fit.label;
+}
+
+function shortName(school: University): string {
+  return school.name
+    .replace(/^University of /, "")
+    .replace(/ University$/, "")
+    .replace("University College London", "UCL")
+    .replace("Imperial College London", "Imperial")
+    .replace("Queen Mary University of London", "Queen Mary")
+    .replace("Technical University of Munich", "TUM")
+    .replace("Arizona State University", "Arizona State");
+}
+
+// ---------- Profile UI ----------
+
+function radarSvg(dims: ProfileDimension[]): string {
+  const cx = 110;
+  const cy = 104;
+  const r = 64;
+  const n = dims.length;
+  const pointAt = (index: number, radius: number): [number, number] => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / n;
+    return [cx + radius * Math.cos(angle), cy + radius * Math.sin(angle)];
   };
-}
-let planState = readPlan();
-
-function readStatuses(): Record<string, string> {
-  const value = loadStored<unknown>(STATUS_KEY, null);
-  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  const result: Record<string, string> = {};
-  for (const [id, status] of Object.entries(value as Record<string, unknown>)) {
-    if (UNIVERSITIES.some((school) => school.id === id) && typeof status === "string" && APPLY_STATUS_VALUES.includes(status)) {
-      result[id] = status;
-    }
-  }
-  return result;
-}
-let statuses = readStatuses();
-
-function readPrefs(): PrefsState {
-  const value = loadStored<Partial<PrefsState> | null>(PREFS_KEY, null);
-  const region = value && typeof value.region === "string" && [...REGIONS].includes(value.region as "All" | Region)
-    ? (value.region as "All" | Region)
-    : "All";
-  const budget = value && typeof value.budget === "string" && ["any", "low", "mid", "high"].includes(value.budget)
-    ? (value.budget as "any" | CostBand)
-    : "any";
-  return { region, budget };
-}
-let prefs = readPrefs();
-
-function readScholarships(): string[] {
-  const value = loadStored<unknown>(SCHOLARSHIP_KEY, []);
-  if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((id): id is string => typeof id === "string" && SCHOLARSHIPS.some((item) => item.id === id)))];
-}
-let savedScholarships = readScholarships();
-
-function readEssay(): EssayState {
-  const value = loadStored<Partial<EssayState> | null>(ESSAY_KEY, null);
-  if (!value || typeof value !== "object") return { type: "personal", prompt: "", draft: "" };
-  return {
-    type: typeof value.type === "string" && ESSAY_TYPES.includes(value.type) ? value.type : "personal",
-    prompt: typeof value.prompt === "string" ? value.prompt : "",
-    draft: typeof value.draft === "string" ? value.draft : "",
-  };
-}
-let essayState = readEssay();
-
-// ---------- Profile ----------
-function showProfileError(message: string): void {
-  profileError.textContent = message;
-  profileError.hidden = false;
+  const ring = (factor: number) =>
+    dims
+      .map((_, index) => {
+        const [x, y] = pointAt(index, r * factor);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+  const axes = dims
+    .map((_, index) => {
+      const [x, y] = pointAt(index, r);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.14)" stroke-width=".7"/>`;
+    })
+    .join("");
+  const grids = [1, 0.75, 0.5, 0.25]
+    .map(
+      (level) =>
+        `<polygon points="${ring(level)}" fill="${level === 1 ? "rgba(255,255,255,.04)" : "none"}" stroke="rgba(255,255,255,.16)" stroke-width=".7"/>`,
+    )
+    .join("");
+  const shape = dims
+    .map((dim, index) => {
+      const [x, y] = pointAt(index, Math.max(r * (dim.value / 100), 3));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(" ");
+  const dots = dims
+    .map((dim, index) => {
+      const [x, y] = pointAt(index, Math.max(r * (dim.value / 100), 3));
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.7" fill="#fff"/>`;
+    })
+    .join("");
+  const labels = dims
+    .map((dim, index) => {
+      const [x, y] = pointAt(index, r + 18);
+      return `<text x="${x.toFixed(1)}" y="${(y + 2.5).toFixed(1)}" text-anchor="middle">${escapeHtml(dim.label)}</text>`;
+    })
+    .join("");
+  return `<svg class="radar" viewBox="0 0 220 200" role="img" aria-label="Profile dimensions radar">${axes}${grids}<polygon points="${shape}" fill="rgba(240,178,62,.26)" stroke="#f4c46f" stroke-width="1.6" stroke-linejoin="round"/>${dots}${labels}</svg>`;
 }
 
-function hideProfileError(): void {
-  profileError.hidden = true;
-  profileError.textContent = "";
+function profileCardHTML(result: ProfileResult): string {
+  const dims = getProfileDimensions(result);
+  const archetype = getProfileArchetype(result);
+  return `<div class="profile-card">
+    <div class="profile-card__top">
+      <span class="profile-card__kicker">My profile</span>
+      <span class="profile-card__badge">Guide score ${result.total}/100</span>
+    </div>
+    <h3 class="profile-card__title">${escapeHtml(archetype.name)}</h3>
+    <p class="profile-card__line">${escapeHtml(archetype.line)}</p>
+    ${radarSvg(dims)}
+    <div class="profile-card__bars">
+      ${dims
+        .map(
+          (dim) => `<div class="pbar"><div class="pbar__row"><span>${escapeHtml(dim.label)}</span><strong>${dim.value}</strong></div><div class="pbar__track"><span style="width:${dim.value}%"></span></div></div>`,
+        )
+        .join("")}
+    </div>
+    <p class="profile-card__foot"><span>${escapeHtml(result.band)}</span><span>Guide only</span></p>
+  </div>`;
 }
 
-function fieldValue(name: string): string {
-  const control = profileForm.elements.namedItem(name);
-  return control instanceof HTMLInputElement || control instanceof HTMLSelectElement ? control.value : "";
+function emptyProfileCardHTML(): string {
+  return `<div class="profile-card profile-card--empty">
+    <div class="profile-card__top"><span class="profile-card__kicker">My profile</span></div>
+    <h3 class="profile-card__title">No profile yet</h3>
+    <p class="profile-card__line">Add your grades, tests, and activities to see your archetype, radar, and score.</p>
+    <button class="btn btn--light btn--sm" type="button" data-goto-page="profile">Complete profile</button>
+  </div>`;
+}
+
+function improvementHTML(result: ProfileResult): string {
+  const weakest = [...result.breakdown].sort((a, b) => a.value / a.max - b.value / b.max)[0];
+  return `<h2>Biggest improvement</h2>
+    <p class="improvement-card__label">${escapeHtml(weakest.label)} <span>· ${Math.round(weakest.value)}/${weakest.max}</span></p>
+    <p class="muted small">${escapeHtml(result.nextSteps[0])}</p>`;
+}
+
+function setFieldValue(id: string, value: string): void {
+  byId<HTMLInputElement | HTMLSelectElement>(id).value = value;
+}
+
+function resetProfileForm(): void {
+  setFieldValue("p-grades", "");
+  setFieldValue("p-curriculum", "");
+  setFieldValue("p-rank", "unknown");
+  setFieldValue("p-sat", "");
+  setFieldValue("p-english", "none");
+  setFieldValue("p-field", "undecided");
+  setFieldValue("p-activities", "0");
+  setFieldValue("p-leadership", "0");
+  setFieldValue("p-awards", "0");
+  setFieldValue("p-experience", "0");
+  setFieldValue("p-subject", "0");
+  byId("profile-error").hidden = true;
+  byId("profile-saved").textContent = "";
 }
 
 function fillProfileForm(input: ProfileInput): void {
-  const values: Record<string, string> = {
-    grades: String(input.grades),
-    curriculum: input.curriculum,
-    rank: input.rank,
-    sat: input.sat === null ? "" : String(input.sat),
-    english: input.english,
-    field: input.field,
-    activities: String(input.activities),
-    leadership: String(input.leadership),
-    awards: String(input.awards),
-    experience: String(input.experience),
-    subjectFit: String(input.subjectFit),
-  };
-  for (const [name, value] of Object.entries(values)) {
-    const control = profileForm.elements.namedItem(name);
-    if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
-      control.value = value;
-    }
-  }
+  setFieldValue("p-grades", String(input.grades));
+  setFieldValue("p-curriculum", input.curriculum);
+  setFieldValue("p-rank", input.rank);
+  setFieldValue("p-sat", input.sat === null ? "" : String(input.sat));
+  setFieldValue("p-english", input.english);
+  setFieldValue("p-field", input.field);
+  setFieldValue("p-activities", String(input.activities));
+  setFieldValue("p-leadership", String(input.leadership));
+  setFieldValue("p-awards", String(input.awards));
+  setFieldValue("p-experience", String(input.experience));
+  setFieldValue("p-subject", String(input.subjectFit));
+  byId("profile-error").hidden = true;
 }
 
 function readProfileForm(): ProfileInput | null {
-  hideProfileError();
-  const gradesRaw = fieldValue("grades").trim();
-  const grades = Number(gradesRaw);
-  if (gradesRaw === "" || !Number.isFinite(grades) || grades < 0 || grades > 100) {
-    showProfileError("Enter a grade average from 0 to 100.");
-    const gradesField = profileForm.elements.namedItem("grades");
-    if (gradesField instanceof HTMLInputElement) gradesField.focus();
-    return null;
-  }
-
-  const satRaw = fieldValue("sat").trim();
-  let sat: number | null = null;
-  if (satRaw !== "") {
-    const parsedSat = Number(satRaw);
-    if (!Number.isFinite(parsedSat) || parsedSat < 400 || parsedSat > 1600) {
-      showProfileError("SAT score must be between 400 and 1600. Leave it empty if you have not taken it.");
-      const satField = profileForm.elements.namedItem("sat");
-      if (satField instanceof HTMLInputElement) satField.focus();
-      return null;
-    }
-    sat = parsedSat;
-  }
-
-  return {
-    grades,
-    curriculum: fieldValue("curriculum") as CurriculumKey,
-    rank: fieldValue("rank") as RankKey,
-    sat,
-    english: fieldValue("english") as EnglishKey,
-    field: fieldValue("field") as ProfileField,
-    activities: Number(fieldValue("activities")) || 0,
-    leadership: Number(fieldValue("leadership")) || 0,
-    awards: Number(fieldValue("awards")) || 0,
-    experience: Number(fieldValue("experience")) || 0,
-    subjectFit: Number(fieldValue("subjectFit")) || 0,
+  const gradesRaw = byId<HTMLInputElement>("p-grades").value.trim();
+  const satRaw = byId<HTMLInputElement>("p-sat").value.trim();
+  const candidate: ProfileInput = {
+    grades: gradesRaw === "" ? Number.NaN : Number(gradesRaw),
+    curriculum: byId<HTMLSelectElement>("p-curriculum").value as CurriculumKey,
+    rank: byId<HTMLSelectElement>("p-rank").value as RankKey,
+    sat: satRaw === "" ? null : Number(satRaw),
+    english: byId<HTMLSelectElement>("p-english").value as EnglishKey,
+    field: byId<HTMLSelectElement>("p-field").value as ProfileField,
+    activities: Number(byId<HTMLSelectElement>("p-activities").value),
+    leadership: Number(byId<HTMLSelectElement>("p-leadership").value),
+    awards: Number(byId<HTMLSelectElement>("p-awards").value),
+    experience: Number(byId<HTMLSelectElement>("p-experience").value),
+    subjectFit: Number(byId<HTMLSelectElement>("p-subject").value),
   };
+  return isValidProfile(candidate) ? candidate : null;
 }
 
-function updateCompleteness(input: ProfileInput | null): void {
-  if (!input) {
-    completenessPct.textContent = "0%";
-    completenessBar.style.width = "0%";
-    completenessTrack.setAttribute("aria-valuenow", "0");
-    completenessNote.textContent = "Fill the form to check your score.";
+function renderProfileSide(): void {
+  const card = byId("profile-card");
+  const next = byId("profile-next-card");
+  const result = currentResult();
+  if (!result) {
+    card.innerHTML = emptyProfileCardHTML();
+    next.innerHTML = `<h2>Biggest improvement</h2><p class="muted small">Save your profile to see your next best step.</p>`;
     return;
   }
-  const completion = getCompleteness(input);
-  completenessPct.textContent = `${completion.pct}%`;
-  completenessBar.style.width = `${completion.pct}%`;
-  completenessTrack.setAttribute("aria-valuenow", String(completion.pct));
-  completenessNote.textContent = completion.missing.length
-    ? `Still missing: ${completion.missing.join(", ")}.`
-    : "All set. Your profile is complete.";
+  card.innerHTML = profileCardHTML(result);
+  next.innerHTML = improvementHTML(result);
 }
 
-function renderResult(result: ReturnType<typeof scoreProfile>): void {
-  resultEmpty.hidden = true;
-  resultBody.hidden = false;
-  resultScoreNumber.textContent = String(result.total);
-  resultBand.textContent = result.band;
-  resultBand.className = `fit fit--${result.bandKey}`;
-  resultSummary.textContent = result.summary;
+// ---------- Overview ----------
 
-  resultBreakdown.innerHTML = result.breakdown
+function suggestionCardHTML(school: University): string {
+  const added = shortlist.includes(school.id);
+  return `<article class="suggest-card">
+    <div class="suggest-card__top">
+      <img src="${logoFor(school.id)}" width="34" height="34" alt="" loading="lazy" />
+      <div><strong>${escapeHtml(school.name)}</strong><span>${escapeHtml(school.place)}</span></div>
+    </div>
+    <div class="suggest-card__actions">
+      <button class="btn btn--sm ${added ? "btn--added" : "btn--ghost"}" type="button" data-toggle-shortlist="${school.id}">${added ? "Added ✓" : "Add to shortlist"}</button>
+      <button class="link-btn" type="button" data-chance="${school.id}">Chance Me</button>
+    </div>
+  </article>`;
+}
+
+function renderOverviewSuggestions(result: ProfileResult | null): void {
+  const grid = byId("overview-suggestions");
+  const note = byId("overview-suggest-note");
+  if (!result || !profileInput) {
+    note.textContent = "Complete your profile to see schools that fit.";
+    grid.innerHTML = `<div class="empty-mini">Add your stats and we will suggest three schools to start with.</div>`;
+    return;
+  }
+  const suggestions = getSuggestions(profileInput, result.total, shortlist, "All", "any");
+  note.textContent = "Three picks based on your profile and shortlist.";
+  grid.innerHTML = suggestions.length
+    ? suggestions.map((school) => suggestionCardHTML(school)).join("")
+    : `<div class="empty-mini">No more suggestions for now. Explore all schools in Universities.</div>`;
+}
+
+function renderOverview(): void {
+  const result = currentResult();
+  const firstName = session?.user.name.trim().split(/\s+/)[0] || "there";
+  byId("overview-eyebrow").textContent = `${greetingWord()}, ${firstName}`;
+  byId("overview-score").textContent = result ? String(result.total) : "—";
+  byId("overview-score-note").textContent = result ? `${result.band} · Guide only` : "Complete your profile";
+  byId("overview-shortlist").textContent = String(shortlist.length);
+  byId("overview-shortlist-note").textContent = shortlist.length
+    ? shortlist.length === 1
+      ? "school on your list"
+      : "schools on your list"
+    : "No schools yet";
+
+  const days = daysUntil(planState.deadline);
+  byId("overview-deadline").textContent = days === null ? "—" : days < 0 ? "Passed" : `${days}d`;
+  byId("overview-deadline-note").textContent =
+    days === null ? "Set a deadline" : days < 0 ? "Update your deadline" : "Until your earliest deadline";
+
+  const primary = byId<HTMLButtonElement>("overview-primary");
+  primary.textContent = result ? "Update profile" : "Complete profile";
+  primary.dataset.gotoPage = "profile";
+
+  const steps: Array<{ title: string; detail: string; page: AppTab; action: string }> = [];
+  if (!result) {
+    steps.push({ title: "Complete your profile", detail: "Add grades, tests, and activities to unlock your Guide Score.", page: "profile", action: "Start" });
+    steps.push({ title: "Explore universities", detail: "See all 36 schools and add a few to your shortlist.", page: "universities", action: "Explore" });
+    steps.push({ title: "Set your earliest deadline", detail: "Turn it into a seven-step application plan.", page: "planner", action: "Plan" });
+  } else {
+    const weakest = [...result.breakdown].sort((a, b) => a.value / a.max - b.value / b.max);
+    for (let index = 0; index < 2; index += 1) {
+      steps.push({
+        title: `Improve ${weakest[index].label.toLowerCase()}`,
+        detail: result.nextSteps[index],
+        page: "profile",
+        action: "Update",
+      });
+    }
+    if (shortlist.length < 3) {
+      steps.push({ title: "Build a balanced shortlist", detail: "Add reach, target, and likely schools.", page: "universities", action: "Browse" });
+    } else {
+      steps.push({ title: "Review your chances", detail: "Open Chance Me for a school on your list.", page: "chance", action: "Review" });
+    }
+    steps.push(
+      planState.deadline
+        ? { title: "Check your applications", detail: "Update the status of each school.", page: "planner", action: "Open" }
+        : { title: "Set your earliest deadline", detail: "Turn it into a seven-step application plan.", page: "planner", action: "Plan" },
+    );
+  }
+
+  const visibleSteps = steps.slice(0, 4);
+  byId("overview-steps-count").textContent = `${visibleSteps.length} to do`;
+  byId("overview-next").innerHTML = visibleSteps
     .map(
-      (area) => `
-        <li class="breakdown__row">
-          <div class="breakdown__head">
-            <span>${area.label}</span>
-            <strong>${area.value}/${area.max}</strong>
-          </div>
-          <progress max="${area.max}" value="${area.value}" aria-label="${area.label}"></progress>
-          <p>${area.note}</p>
-        </li>`,
+      (step, index) =>
+        `<li><span class="next-num">${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.detail)}</p></div><button class="link-btn" type="button" data-goto-page="${step.page}">${escapeHtml(step.action)}</button></li>`,
+    )
+    .join("");
+  byId("overview-profile-card").innerHTML = result ? profileCardHTML(result) : emptyProfileCardHTML();
+  renderOverviewSuggestions(result);
+}
+
+// ---------- Universities ----------
+
+function uniCardHTML(school: University, score: number | null): string {
+  const fit = getFit(score, school.baseline);
+  const added = shortlist.includes(school.id);
+  const tags = [...school.fields.slice(0, 2).map((field) => FIELD_SHORT[field]), `${COST_LABELS[school.cost]} cost`, AID_LABELS[school.aid]];
+  return `<article class="uni-card">
+    <div class="uni-card__top">
+      <img class="school-logo" src="${logoFor(school.id)}" width="40" height="40" alt="" loading="lazy" />
+      <div class="uni-card__meta"><h3>${escapeHtml(school.name)}</h3><p>${escapeHtml(school.place)}</p></div>
+      <span class="fit-pill fit-pill--${fit.key}">${fitLabel(fit)}</span>
+    </div>
+    <div class="uni-card__tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
+    <div class="uni-card__actions">
+      <button class="btn ${added ? "btn--added" : "btn--primary"}" type="button" data-toggle-shortlist="${school.id}">${added ? "Added ✓" : "Add"}</button>
+      <button class="btn btn--ghost" type="button" data-chance="${school.id}">Chance Me</button>
+    </div>
+  </article>`;
+}
+
+function updateRegionFilterState(): void {
+  for (const button of document.querySelectorAll<HTMLElement>("[data-region-filter]")) {
+    button.classList.toggle("is-active", button.dataset.regionFilter === activeRegion);
+  }
+}
+
+function prepareAppLists(): void {
+  byId("region-filters").innerHTML = REGIONS.map(
+    (region) => `<button type="button" class="pill ${region === activeRegion ? "is-active" : ""}" data-region-filter="${region}">${region}</button>`,
+  ).join("");
+
+  const fieldSelect = byId<HTMLSelectElement>("uni-field");
+  fieldSelect.innerHTML =
+    `<option value="All">All fields</option>` +
+    (Object.keys(FIELD_SHORT) as FieldKey[]).map((key) => `<option value="${key}">${escapeHtml(FIELD_SHORT[key])}</option>`).join("");
+  fieldSelect.value = activeField;
+  byId<HTMLInputElement>("uni-search").value = searchQuery;
+
+  const chanceSelect = byId<HTMLSelectElement>("chance-uni");
+  chanceSelect.innerHTML =
+    `<option value="">Choose a university</option>` +
+    [...UNIVERSITIES]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((school) => `<option value="${school.id}">${escapeHtml(school.name)}</option>`)
+      .join("");
+
+  const regionSelect = byId<HTMLSelectElement>("scholarship-region");
+  regionSelect.innerHTML =
+    `<option value="All">All regions</option>` +
+    (["Pakistan", "UK", "US", "Europe"] as ScholarshipRegion[]).map((region) => `<option value="${region}">${region}</option>`).join("");
+  regionSelect.value = scholarshipRegion;
+
+  const levelSelect = byId<HTMLSelectElement>("scholarship-level");
+  levelSelect.innerHTML =
+    `<option value="All">All levels</option>` +
+    (["undergrad", "postgrad", "both"] as ScholarshipLevel[])
+      .map((level) => `<option value="${level}">${escapeHtml(LEVEL_LABELS[level])}</option>`)
+      .join("");
+  levelSelect.value = scholarshipLevel;
+}
+
+function renderShortlistSide(result: ProfileResult | null): void {
+  const score = result?.total ?? null;
+  byId("list-count").textContent = String(shortlist.length);
+  const selected = shortlist
+    .map((id) => UNIVERSITIES.find((school) => school.id === id))
+    .filter((school): school is University => Boolean(school));
+  const balance = getListBalance(selected, score);
+
+  const balanceRows: Array<[string, string, number]> = [
+    ["reach", "Reach", balance.reach],
+    ["target", "Target", balance.target],
+    ["likely", "Likely", balance.likely],
+  ];
+  byId("list-balance").innerHTML =
+    balanceRows
+      .map(
+        ([key, label, count]) =>
+          `<li><span><i class="balance-dot balance-dot--${key}"></i>${label}</span><strong>${count}</strong></li>`,
+      )
+      .join("") + (balance.unknown ? `<li><span><i class="balance-dot balance-dot--target"></i>Profile first</span><strong>${balance.unknown}</strong></li>` : "");
+  byId("list-message").textContent = balance.message;
+  byId("my-list-items").innerHTML = selected
+    .map(
+      (school) =>
+        `<li><img src="${logoFor(school.id)}" width="28" height="28" alt="" loading="lazy" /><strong>${escapeHtml(school.name)}</strong><button class="remove-btn" type="button" data-toggle-shortlist="${school.id}" aria-label="Remove ${escapeHtml(school.name)} from shortlist">×</button></li>`,
     )
     .join("");
 
-  resultStrengths.innerHTML = result.strengths.map((item) => `<li>${item}</li>`).join("");
-  resultNext.innerHTML = result.nextSteps.map((item) => `<li>${item}</li>`).join("");
-  whatifBox.hidden = false;
-  whatifSelect.value = "none";
-  whatifResult.textContent = "Pick one change to test a different path.";
-}
-
-function renderEmptyResult(): void {
-  resultEmpty.hidden = false;
-  resultBody.hidden = true;
-  whatifBox.hidden = true;
-  whatifResult.textContent = "";
-}
-
-function applyProfile(input: ProfileInput, persist: boolean): void {
-  profileInput = input;
-  const result = scoreProfile(input);
-  profileScore = result.total;
-  renderResult(result);
-  updateCompleteness(input);
-  if (persist) store(PROFILE_KEY, profileInput);
-  renderUniversities();
-  renderMyList();
-  renderTracker();
-}
-
-function resetProfile(): void {
-  profileInput = null;
-  profileScore = null;
-  profileForm.reset();
-  hideProfileError();
-  removeStored(PROFILE_KEY);
-  renderEmptyResult();
-  updateCompleteness(null);
-  renderUniversities();
-  renderMyList();
-  renderTracker();
-}
-
-profileForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const input = readProfileForm();
-  if (!input) return;
-  applyProfile(input, true);
-});
-
-profileReset.addEventListener("click", resetProfile);
-
-profileSample.addEventListener("click", () => {
-  hideProfileError();
-  fillProfileForm(SAMPLE_PROFILE);
-  applyProfile(SAMPLE_PROFILE, true);
-  if (window.matchMedia("(max-width: 980px)").matches) {
-    qs<HTMLElement>("#profile-result").scrollIntoView({ behavior: "smooth", block: "start" });
+  const compare = byId("compare-wrap");
+  if (selected.length >= 2) {
+    const columns = selected.slice(0, 3);
+    compare.innerHTML = `<h3>Compare</h3>
+      <table class="compare-table">
+        <thead><tr><th></th>${columns
+          .map(
+            (school) =>
+              `<td><span class="compare-name"><img src="${logoFor(school.id)}" width="18" height="18" alt="" />${escapeHtml(shortName(school))}</span></td>`,
+          )
+          .join("")}</tr></thead>
+        <tbody>
+          <tr><th>Fit</th>${columns.map((school) => `<td>${fitLabel(getFit(score, school.baseline))}</td>`).join("")}</tr>
+          <tr><th>Cost</th>${columns.map((school) => `<td>${COST_LABELS[school.cost]}</td>`).join("")}</tr>
+          <tr><th>Aid</th>${columns.map((school) => `<td>${AID_LABELS[school.aid]}</td>`).join("")}</tr>
+          <tr><th>Tests</th>${columns.map((school) => `<td>${escapeHtml(TEST_POLICY_LABELS[school.testPolicy])}</td>`).join("")}</tr>
+        </tbody>
+      </table>`;
+  } else {
+    compare.innerHTML = "";
   }
-});
 
-whatifSelect.addEventListener("change", () => {
-  if (!profileInput || profileScore === null) return;
-  const key = whatifSelect.value as WhatIfKey;
-  if (key === "none") {
-    whatifResult.textContent = "Pick one change to test a different path.";
-    return;
+  const suggestNote = byId("suggest-note");
+  const suggestEl = byId("matcher-suggestions");
+  if (!profileInput || score === null) {
+    suggestNote.textContent = "Complete your profile to unlock suggestions.";
+    suggestEl.innerHTML = `<button class="btn btn--sm btn--ghost" type="button" data-goto-page="profile">Complete profile</button>`;
+  } else {
+    const suggestions = getSuggestions(profileInput, score, shortlist, activeRegion, "any");
+    suggestNote.textContent = "Picks that fit your profile and filters.";
+    suggestEl.innerHTML = suggestions.length
+      ? suggestions.map((school) => suggestionCardHTML(school)).join("")
+      : `<p class="muted small">No more picks for these filters.</p>`;
   }
-  const next = applyWhatIf(profileInput, key);
-  const nextResult = scoreProfile(next);
-  const diff = nextResult.total - profileScore;
-  whatifResult.innerHTML = `New Guide Score: <strong>${nextResult.total}/100</strong> (${diff >= 0 ? "+" : ""}${diff} points).`;
-});
-
-downloadReportButton.addEventListener("click", () => {
-  if (!profileInput || profileScore === null) return;
-  const result = scoreProfile(profileInput);
-  const lines = [
-    "ARTHIC — PROFILE REPORT",
-    `Date: ${new Date().toLocaleDateString("en-GB")}`,
-    "",
-    `Guide Score: ${result.total}/100 (${result.band})`,
-    `Field: ${profileInput.field}`,
-    `Curriculum: ${profileInput.curriculum}`,
-    "",
-    "BREAKDOWN",
-    ...result.breakdown.map((area) => `${area.label}: ${area.value}/${area.max} — ${area.note}`),
-    "",
-    "ALREADY STRONG",
-    ...result.strengths.map((item) => `- ${item}`),
-    "",
-    "DO NEXT",
-    ...result.nextSteps.map((item, index) => `${index + 1}. ${item}`),
-    "",
-    "This is a guide from your answers, not an official admissions score or a promise of admission.",
-    "Always check official university requirements, deadlines and fees.",
-  ];
-  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "arthic-profile-report.txt";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-});
-
-// ---------- Universities ----------
-function renderFilters(): void {
-  regionFilters.innerHTML = REGIONS.map(
-    (region) => `
-      <button
-        class="filter-pill${region === activeRegion ? " is-active" : ""}"
-        type="button"
-        data-region="${region}"
-        aria-pressed="${region === activeRegion}"
-      >${region === "All" ? "All regions" : region}</button>`,
-  ).join("");
-}
-
-function universityCard(school: University): string {
-  const fit = getFit(profileScore, school.baseline);
-  const added = selectedIds.includes(school.id);
-  const assessed = assessedId === school.id;
-  const fields = school.fields.map((field) => FIELD_SHORT[field]);
-  const fieldText = fields.slice(0, 3).join(", ") + (fields.length > 3 ? " +" : "");
-  return `
-    <article class="uni-card">
-      <div class="uni-card__top">
-        <span class="chip">${school.region}</span>
-        <span class="fit fit--${fit.key}" title="${escapeHtml(fit.text)}">${fit.label}</span>
-      </div>
-      <div>
-        <h3>${escapeHtml(school.name)}</h3>
-        <p class="uni-card__place">${escapeHtml(school.place)} · Guide line ${school.baseline}+</p>
-      </div>
-      <p class="uni-card__note">${escapeHtml(school.note)}</p>
-      <p class="uni-card__meta">${escapeHtml(fieldText)}</p>
-      <p class="uni-card__meta">Cost: ${COST_LABELS[school.cost]} · ${AID_LABELS[school.aid]} · ${TEST_POLICY_LABELS[school.testPolicy]}</p>
-      <div class="uni-card__actions">
-        <button class="btn btn--sm ${added ? "btn--added" : "btn--ghost"}" type="button" data-add="${school.id}" aria-pressed="${added}">
-          ${added ? "Added ✓" : "Add to shortlist"}
-        </button>
-        <button class="btn btn--sm ${assessed ? "btn--dark" : "btn--soft"}" type="button" data-assess="${school.id}" aria-pressed="${assessed}">
-          ${assessed ? "Hide assessment" : "Chance Me"}
-        </button>
-      </div>
-    </article>`;
 }
 
 function renderUniversities(): void {
+  const result = currentResult();
+  const score = result?.total ?? null;
+  const fieldSelect = byId<HTMLSelectElement>("uni-field");
+  if (!fieldSelect.options.length) prepareAppLists();
+  fieldSelect.value = activeField;
   const query = searchQuery.trim().toLowerCase();
-  const schools = UNIVERSITIES.filter((school) => {
-    const inRegion = activeRegion === "All" || school.region === activeRegion;
-    const inField = activeField === "All" || school.fields.includes(activeField);
-    const inBudget = activeBudget === "All" || school.cost === activeBudget;
-    const fieldNames = school.fields.map((field) => FIELD_SHORT[field]).join(" ");
-    const haystack = `${school.name} ${school.place} ${school.region} ${school.note} ${school.entryTest} ${fieldNames}`.toLowerCase();
-    return inRegion && inField && inBudget && (query === "" || haystack.includes(query));
-  });
-
-  uniCount.textContent = `${schools.length} school${schools.length === 1 ? "" : "s"}`;
-  uniGrid.innerHTML = schools.length
-    ? schools.map(universityCard).join("")
-    : `<p class="uni-empty">No schools match those filters. Try another region, field or search.</p>`;
-  renderAssessment();
+  const filtered = UNIVERSITIES.filter(
+    (school) =>
+      (activeRegion === "All" || school.region === activeRegion) &&
+      (activeField === "All" || school.fields.includes(activeField)) &&
+      (!query || `${school.name} ${school.place} ${school.region}`.toLowerCase().includes(query)),
+  );
+  byId("uni-count").textContent = `${filtered.length} of ${UNIVERSITIES.length}`;
+  byId("uni-grid").innerHTML = filtered.length
+    ? filtered.map((school) => uniCardHTML(school, score)).join("")
+    : `<div class="empty-mini">No universities match these filters.</div>`;
+  renderShortlistSide(result);
 }
 
-function renderAssessment(): void {
-  const school = assessedId ? UNIVERSITIES.find((item) => item.id === assessedId) : undefined;
+function setRegion(value: string): void {
+  if (!REGIONS.includes(value as "All" | Region)) return;
+  activeRegion = value as "All" | Region;
+  prefs.region = activeRegion;
+  updateRegionFilterState();
+  scheduleSave();
+  renderUniversities();
+}
+
+// ---------- Chance Me ----------
+
+function stackItemHTML(name: string, label: string, value: number): string {
+  const radius = 18;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, value));
+  const dash = (clamped / 100) * circumference;
+  return `<div class="stack-item">
+    <div><strong>${escapeHtml(name)}</strong><span>${escapeHtml(label)}</span></div>
+    <span class="ring">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="ring__track" cx="22" cy="22" r="${radius}" />
+        <circle class="ring__value" cx="22" cy="22" r="${radius}" stroke-dasharray="${dash.toFixed(1)} ${circumference.toFixed(1)}" />
+      </svg>
+      <span class="ring__text">${clamped}</span>
+    </span>
+  </div>`;
+}
+
+function renderChance(): void {
+  const select = byId<HTMLSelectElement>("chance-uni");
+  if (!select.options.length) prepareAppLists();
+  select.value = assessedId && UNIVERSITIES.some((school) => school.id === assessedId) ? assessedId : "";
+
+  const content = byId("chance-content");
+  const side = byId("chance-profile-card");
+  const result = currentResult();
+
+  if (!result || !profileInput) {
+    side.innerHTML = emptyProfileCardHTML();
+    content.innerHTML = `<div class="card chance-empty"><h2>Complete your profile first.</h2><p>Chance Me uses your grades, tests, activities, and goals to review each university.</p><button class="btn btn--primary" type="button" data-goto-page="profile">Complete profile</button></div>`;
+    return;
+  }
+  side.innerHTML = profileCardHTML(result);
+
+  const school = assessedId ? UNIVERSITIES.find((item) => item.id === assessedId) ?? null : null;
   if (!school) {
-    assessmentCard.hidden = true;
-    assessmentCard.innerHTML = "";
+    content.innerHTML = `<div class="card chance-empty"><h2>Pick a university to review.</h2><p>Choose a school above, or open one from Universities and press Chance Me.</p><button class="btn btn--primary" type="button" data-goto-page="universities">Browse universities</button></div>`;
     return;
   }
-  assessmentCard.hidden = false;
-  if (!profileInput || profileScore === null) {
-    assessmentCard.innerHTML = `
-      <div class="assessment__head">
+
+  const assessment = assessUniversity(school, profileInput, result.total);
+  const added = shortlist.includes(school.id);
+  const dims = getProfileDimensions(result);
+  const majorScore = dims.find((dim) => dim.key === "fit")?.value ?? 0;
+  const academicScore = dims.find((dim) => dim.key === "academic")?.value ?? 0;
+  const activitiesScore = Math.round(
+    ((dims.find((dim) => dim.key === "activities")?.value ?? 0) + (dims.find((dim) => dim.key === "leadership")?.value ?? 0)) / 2,
+  );
+  const reasons = assessment.reasons.slice(0, 3);
+  const gaps = [...assessment.missing];
+  if (assessment.fit.key === "reach" && typeof assessment.gap === "number" && assessment.gap < -2) {
+    gaps.unshift(`Guide score is ${Math.abs(assessment.gap)} points below this school's guide line.`);
+  } else if (!gaps.length && assessment.fit.key === "target") {
+    gaps.push("You are close to this guide line. Strengthen your weakest area to move further ahead.");
+  }
+  const missing = gaps.slice(0, 3);
+
+  content.innerHTML = `
+    <div class="card chance-card">
+      <div class="school-head">
+        <img class="school-logo school-logo--lg" src="${logoFor(school.id)}" width="54" height="54" alt="" />
+        <div><h2>${escapeHtml(school.name)}</h2><p>${escapeHtml(school.place)} · Guide line ${school.baseline}+</p></div>
+        <span class="fit-pill fit-pill--${assessment.fit.key}">${fitLabel(assessment.fit)}</span>
+      </div>
+      <p class="chance-read">${escapeHtml(assessment.fit.text)}</p>
+      <div class="chance-check-grid">
         <div>
-          <p class="kicker">Chance Me</p>
-          <h3 class="assessment__title">${escapeHtml(school.name)}</h3>
-          <p class="assessment__sub">Complete your profile to see a full Chance Me assessment for this school.</p>
+          <p class="check-heading">What stands out</p>
+          <ul class="check-list">${reasons
+            .map((reason) => `<li><span class="check-icon check-icon--ok">✓</span><span>${escapeHtml(reason)}</span></li>`)
+            .join("")}</ul>
         </div>
-        <button class="icon-btn" type="button" data-assess-close aria-label="Close assessment">×</button>
-      </div>
-      <a class="assessment__link" href="#check">Go to profile check →</a>`;
-    return;
-  }
-
-  const assessment = assessUniversity(school, profileInput, profileScore);
-  const gapText = assessment.gap === null ? "" : `<span>Gap ${assessment.gap >= 0 ? "+" : ""}${assessment.gap}</span>`;
-  const reasons = assessment.reasons.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
-  const missing = assessment.missing.length
-    ? assessment.missing.map((item) => `<li>${escapeHtml(item)}</li>`).join("")
-    : "<li>No gaps flagged by these simple checks. Confirm every requirement on the official page.</li>";
-  const advice = assessment.advice.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
-
-  assessmentCard.innerHTML = `
-    <div class="assessment__head">
-      <div>
-        <p class="kicker">Chance Me</p>
-        <h3 class="assessment__title">${escapeHtml(school.name)}</h3>
-        <p class="assessment__sub">
-          <span class="fit fit--${assessment.fit.key}">${assessment.fit.label}</span>
-          <span>${escapeHtml(school.place)} · Guide line ${school.baseline}+</span>
-          ${gapText}
-        </p>
-      </div>
-      <button class="icon-btn" type="button" data-assess-close aria-label="Close assessment">×</button>
-    </div>
-    <div class="assessment__grid">
-      <div class="assessment__col">
-        <h4>Why it fits</h4>
-        <ul>${reasons}</ul>
-      </div>
-      <div class="assessment__col assessment__col--missing">
-        <h4>Missing or unclear</h4>
-        <ul>${missing}</ul>
-      </div>
-      <div class="assessment__col assessment__col--advice">
-        <h4>What to do next</h4>
-        <ul>${advice}</ul>
+        <div>
+          <p class="check-heading">What to improve</p>
+          <ul class="check-list">${
+            missing.length
+              ? missing
+                  .map((gap) => `<li><span class="check-icon check-icon--miss">×</span><span>${escapeHtml(gap)}</span></li>`)
+                  .join("")
+              : `<li><span class="check-icon check-icon--ok">✓</span><span>No major gaps found for this school.</span></li>`
+          }</ul>
+        </div>
       </div>
     </div>
-    <p class="assessment__note">
-      Labels are a guide from your score, not an admission chance. Fees, tests and deadlines change.
-      <a class="assessment__link" href="${school.website}" target="_blank" rel="noopener noreferrer">Official site ↗</a>
-    </p>`;
-}
-
-function toggleAdd(id: string | undefined): void {
-  if (!id) return;
-  if (selectedIds.includes(id)) {
-    selectedIds = selectedIds.filter((value) => value !== id);
-    compareIds = compareIds.filter((value) => value !== id);
-  } else {
-    selectedIds = [...selectedIds, id];
-  }
-  store(LIST_KEY, selectedIds);
-  renderUniversities();
-  renderMyList();
-  renderTracker();
-}
-
-function renderCompare(): void {
-  const schools = UNIVERSITIES.filter((school) => compareIds.includes(school.id));
-  if (schools.length === 0) {
-    compareWrap.hidden = true;
-    compareWrap.innerHTML = "";
-    return;
-  }
-  compareWrap.hidden = false;
-  const head = `
-    <div class="compare-head">
-      <div>
-        <h3>Compare shortlisted schools</h3>
-        <p>Side by side for quick checks. Always confirm details on official pages.</p>
+    <div class="card improvement-card">${improvementHTML(result)}</div>
+    <div class="card stack-card">
+      <h2>How you stack up</h2>
+      <div class="stack-grid">
+        ${stackItemHTML(FIELD_LABELS[profileInput.field], "Intended major", majorScore)}
+        ${stackItemHTML("Academics", "Grades, rank, curriculum", academicScore)}
+        ${stackItemHTML("Activities", "Leadership and impact", activitiesScore)}
       </div>
-      <button class="btn btn--soft btn--sm" type="button" data-compare-clear>Clear comparison</button>
+    </div>
+    <div class="chance-actions">
+      <button class="btn ${added ? "btn--added" : "btn--primary"}" type="button" data-toggle-shortlist="${school.id}">${added ? "On your shortlist ✓" : "Add to shortlist"}</button>
+      <a class="btn btn--soft" href="${escapeHtml(school.website)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>
+      <button class="btn btn--ghost" type="button" data-goto-page="profile">Update profile</button>
+      <span class="muted">A guide for planning, not an admission probability.</span>
     </div>`;
-  if (schools.length === 1) {
-    compareWrap.innerHTML = `<div class="compare-card">${head}<p class="privacy-note">Pick “Compare” on one more shortlisted school to see a side-by-side table.</p></div>`;
-    return;
-  }
-  const rows: Array<[string, (school: University) => string]> = [
-    ["Guide line", (school) => `${school.baseline}+`],
-    ["Your fit", (school) => {
-      const fit = getFit(profileScore, school.baseline);
-      return `<span class="fit fit--${fit.key}">${fit.label}</span>`;
-    }],
-    ["Fields", (school) => school.fields.map((field) => FIELD_SHORT[field]).join(", ")],
-    ["Cost band", (school) => COST_LABELS[school.cost]],
-    ["Aid", (school) => AID_LABELS[school.aid]],
-    ["Entry requirements", (school) => escapeHtml(school.entryTest)],
-    ["Official site", (school) => `<a class="assessment__link" href="${school.website}" target="_blank" rel="noopener noreferrer">Visit site ↗</a>`],
-  ];
-  const table = `
-    <div class="compare-scroll">
-      <table class="compare-table">
-        <thead>
-          <tr><th scope="col">Factor</th>${schools.map((school) => `<th scope="col">${escapeHtml(school.name)}</th>`).join("")}</tr>
-        </thead>
-        <tbody>
-          ${rows.map(([label, value]) => `<tr><th scope="row">${label}</th>${schools.map((school) => `<td>${value(school)}</td>`).join("")}</tr>`).join("")}
-        </tbody>
-      </table>
-    </div>`;
-  compareWrap.innerHTML = `<div class="compare-card">${head}${table}</div>`;
 }
-
-function renderMyList(): void {
-  const selected = UNIVERSITIES.filter((school) => selectedIds.includes(school.id));
-  const balance = getListBalance(selected, profileScore);
-  listCount.textContent = String(selected.length);
-  listMessage.textContent = balance.message;
-
-  const chips = [
-    { label: "Reach", count: balance.reach, key: "reach" },
-    { label: "Target", count: balance.target, key: "target" },
-    { label: "Likely", count: balance.likely, key: "likely" },
-  ];
-  listBalance.innerHTML =
-    selected.length === 0 || profileScore === null
-      ? ""
-      : chips
-          .map(
-            (chip) => `
-          <li class="balance__item">
-            <span class="fit fit--${chip.key}">${chip.label}</span>
-            <strong>${chip.count}</strong>
-          </li>`,
-          )
-          .join("");
-
-  if (selected.length === 0) {
-    myListItems.innerHTML = "";
-  } else {
-    myListItems.innerHTML = selected
-      .map((school) => {
-        const fit = getFit(profileScore, school.baseline);
-        const compareOn = compareIds.includes(school.id);
-        return `
-          <li class="my-list__item">
-            <div class="my-list__item-main">
-              <strong>${escapeHtml(school.name)}</strong>
-              <span>${school.region} · <span class="fit-text fit-text--${fit.key}">${fit.label}</span></span>
-            </div>
-            <div class="my-list__item-actions">
-              <button class="btn--compare${compareOn ? " is-active" : ""}" type="button" data-compare="${school.id}" aria-pressed="${compareOn}">
-                ${compareOn ? "Comparing" : "Compare"}
-              </button>
-              <button class="icon-btn" type="button" data-remove="${school.id}" aria-label="Remove ${escapeHtml(school.name)} from shortlist">×</button>
-            </div>
-          </li>`;
-      })
-      .join("");
-  }
-
-  const suggestions = getSuggestions(profileInput, profileScore, selectedIds, prefs.region, prefs.budget);
-  if (!profileInput || profileScore === null) {
-    matcherSuggestions.innerHTML =
-      '<p class="suggest-empty">Check your profile to get balanced suggestions for your field, region and budget.</p>';
-  } else if (suggestions.length === 0) {
-    matcherSuggestions.innerHTML =
-      '<p class="suggest-empty">No new suggestions right now. Try another region or budget in the preferences.</p>';
-  } else {
-    matcherSuggestions.innerHTML = suggestions
-      .map((school) => {
-        const fit = getFit(profileScore, school.baseline);
-        return `
-          <div class="suggest-item">
-            <div class="suggest-item__info">
-              <strong>${escapeHtml(school.name)}</strong>
-              <span>${school.region} · ${fit.label} · ${COST_LABELS[school.cost]} cost</span>
-            </div>
-            <button class="btn btn--sm btn--ghost" type="button" data-add="${school.id}">Add</button>
-          </div>`;
-      })
-      .join("");
-  }
-
-  renderCompare();
-  renderTracker();
-}
-
-regionFilters.addEventListener("click", (event) => {
-  const button = (event.target as Element).closest<HTMLButtonElement>("[data-region]");
-  if (!button) return;
-  activeRegion = button.dataset.region as "All" | Region;
-  renderFilters();
-  renderUniversities();
-});
-
-uniSearch.addEventListener("input", () => {
-  searchQuery = uniSearch.value;
-  renderUniversities();
-});
-
-uniField.addEventListener("change", () => {
-  activeField = uniField.value as "All" | FieldKey;
-  renderUniversities();
-});
-
-uniBudget.addEventListener("change", () => {
-  activeBudget = uniBudget.value as "All" | CostBand;
-  renderUniversities();
-});
-
-uniBrowse.addEventListener("click", (event) => {
-  const target = event.target as Element;
-  const addButton = target.closest<HTMLButtonElement>("[data-add]");
-  if (addButton) {
-    toggleAdd(addButton.dataset.add);
-    return;
-  }
-  const assessButton = target.closest<HTMLButtonElement>("[data-assess]");
-  if (assessButton) {
-    const id = assessButton.dataset.assess ?? null;
-    assessedId = assessedId === id ? null : id;
-    renderUniversities();
-    if (assessedId && window.matchMedia("(max-width: 760px)").matches) {
-      assessmentCard.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    return;
-  }
-  if (target.closest("[data-assess-close]")) {
-    assessedId = null;
-    renderUniversities();
-  }
-});
-
-myListItems.addEventListener("click", (event) => {
-  const target = event.target as Element;
-  const removeButton = target.closest<HTMLButtonElement>("[data-remove]");
-  if (removeButton) {
-    const id = removeButton.dataset.remove;
-    if (!id) return;
-    selectedIds = selectedIds.filter((value) => value !== id);
-    compareIds = compareIds.filter((value) => value !== id);
-    store(LIST_KEY, selectedIds);
-    renderUniversities();
-    renderMyList();
-    return;
-  }
-  const compareButton = target.closest<HTMLButtonElement>("[data-compare]");
-  if (compareButton) {
-    const id = compareButton.dataset.compare;
-    if (!id) return;
-    if (compareIds.includes(id)) {
-      compareIds = compareIds.filter((value) => value !== id);
-    } else {
-      compareIds = [...compareIds, id].slice(-3);
-    }
-    renderMyList();
-  }
-});
-
-matcherSuggestions.addEventListener("click", (event) => {
-  const button = (event.target as Element).closest<HTMLButtonElement>("[data-add]");
-  if (button) toggleAdd(button.dataset.add);
-});
-
-compareWrap.addEventListener("click", (event) => {
-  if ((event.target as Element).closest("[data-compare-clear]")) {
-    compareIds = [];
-    renderMyList();
-  }
-});
-
-prefRegion.addEventListener("change", () => {
-  prefs = { ...prefs, region: prefRegion.value as "All" | Region };
-  store(PREFS_KEY, prefs);
-  renderMyList();
-});
-
-prefBudget.addEventListener("change", () => {
-  prefs = { ...prefs, budget: prefBudget.value as "any" | CostBand };
-  store(PREFS_KEY, prefs);
-  renderMyList();
-});
 
 // ---------- Planner ----------
-function dateFromInput(value: string): Date | null {
-  if (!value) return null;
-  const date = new Date(`${value}T00:00:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
-}
-
-function formatDate(date: Date): string {
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-}
-
-function formatPlanDate(deadline: Date, weeksBefore: number): string {
-  const date = new Date(deadline);
-  date.setDate(date.getDate() - weeksBefore * 7);
-  return formatDate(date);
-}
-
-function renderPlan(): void {
-  const deadline = dateFromInput(planState.deadline);
-  if (!deadline) {
-    planEmpty.hidden = false;
-    planBody.hidden = true;
-    return;
-  }
-
-  planEmpty.hidden = true;
-  planBody.hidden = false;
-  planTitle.textContent = `Deadline: ${formatDate(deadline)}`;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const daysLeft = Math.round((deadline.getTime() - today.getTime()) / 86400000);
-  if (daysLeft < 0) {
-    planCountdown.textContent = "That deadline has passed. Add a new date to update the plan.";
-  } else if (daysLeft === 0) {
-    planCountdown.textContent = "Deadline is today.";
-  } else if (daysLeft < 14) {
-    planCountdown.textContent = `${daysLeft} day${daysLeft === 1 ? "" : "s"} left.`;
-  } else {
-    planCountdown.textContent = `${Math.floor(daysLeft / 7)} weeks left (${daysLeft} days).`;
-  }
-  planTasks.innerHTML = PLAN_TASKS.map((task) => {
-    const done = planState.done.includes(task.id);
-    return `
-      <li class="plan-task${done ? " is-done" : ""}">
-        <label class="plan-task__label">
-          <input type="checkbox" data-task="${task.id}" ${done ? "checked" : ""} />
-          <span class="plan-task__content">
-            <span class="plan-task__when">${task.weeks} weeks before · ${formatPlanDate(deadline, task.weeks)}</span>
-            <strong>${task.title}</strong>
-            <span class="plan-task__detail">${task.detail}</span>
-          </span>
-        </label>
-      </li>`;
-  }).join("");
-  updatePlanProgress();
-}
-
-function updatePlanProgress(): void {
-  const completed = PLAN_TASKS.filter((task) => planState.done.includes(task.id)).length;
-  planProgress.textContent = `${completed} of ${PLAN_TASKS.length} done`;
-}
 
 function renderTracker(): void {
-  const selected = UNIVERSITIES.filter((school) => selectedIds.includes(school.id));
-  if (selected.length === 0) {
-    appTracker.innerHTML = '<p class="tracker-empty">Add schools to your shortlist, then track each application here.</p>';
+  const tracker = byId("app-tracker");
+  const selected = shortlist
+    .map((id) => UNIVERSITIES.find((school) => school.id === id))
+    .filter((school): school is University => Boolean(school));
+  if (!selected.length) {
+    tracker.innerHTML = `<div class="tracker-empty"><p class="muted small">No schools yet. Add a few from Universities to track each application.</p><button class="btn btn--sm btn--ghost" type="button" data-goto-page="universities">Add universities</button></div>`;
     return;
   }
-  appTracker.innerHTML = `<ul class="tracker-list">${selected
+  tracker.innerHTML = selected
     .map((school) => {
-      const status = statuses[school.id] ?? "not-started";
-      const fit = getFit(profileScore, school.baseline);
-      return `
-        <li class="tracker-item">
-          <div class="tracker-item__info">
-            <strong>${escapeHtml(school.name)}</strong>
-            <span>${school.region} · <span class="fit-text fit-text--${fit.key}">${fit.label}</span></span>
-          </div>
-          <select data-status="${school.id}" aria-label="Application status for ${escapeHtml(school.name)}">
-            ${APPLY_STATUSES.map((option) => `<option value="${option.value}"${option.value === status ? " selected" : ""}>${option.label}</option>`).join("")}
-          </select>
-        </li>`;
-    })
-    .join("")}</ul>`;
-}
-
-planForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const deadline = planDeadline.value;
-  if (!dateFromInput(deadline)) {
-    planDeadline.focus();
-    return;
-  }
-  const keepDone = planState.deadline === deadline ? planState.done : [];
-  planState = { deadline, done: keepDone.filter((id) => PLAN_TASKS.some((task) => task.id === id)) };
-  store(PLAN_KEY, planState);
-  renderPlan();
-});
-
-planTasks.addEventListener("change", (event) => {
-  const input = event.target;
-  if (!(input instanceof HTMLInputElement) || !input.dataset.task) return;
-  const id = input.dataset.task;
-  if (input.checked) {
-    if (!planState.done.includes(id)) planState.done = [...planState.done, id];
-  } else {
-    planState.done = planState.done.filter((value) => value !== id);
-  }
-  store(PLAN_KEY, planState);
-  input.closest(".plan-task")?.classList.toggle("is-done", input.checked);
-  updatePlanProgress();
-});
-
-appTracker.addEventListener("change", (event) => {
-  const select = event.target;
-  if (!(select instanceof HTMLSelectElement) || !select.dataset.status) return;
-  const id = select.dataset.status;
-  statuses = { ...statuses, [id]: select.value };
-  store(STATUS_KEY, statuses);
-});
-
-// ---------- Scholarships ----------
-function renderScholarships(): void {
-  const region = scholarshipRegion.value as "All" | ScholarshipRegion;
-  const level = scholarshipLevel.value as "All" | ScholarshipLevel;
-  const list = SCHOLARSHIPS.filter((item) => {
-    const regionOk = region === "All" || item.region === region;
-    const levelOk = level === "All" || (level === "both" ? item.level === "both" : item.level === level || item.level === "both");
-    return regionOk && levelOk;
-  });
-  scholarshipCount.textContent = `${list.length} scholarship${list.length === 1 ? "" : "s"} · ${savedScholarships.length} saved`;
-  if (list.length === 0) {
-    scholarshipGrid.innerHTML = '<p class="scholarship-empty">No scholarships match those filters. Try another region or level.</p>';
-    return;
-  }
-  scholarshipGrid.innerHTML = list
-    .map((item) => {
-      const saved = savedScholarships.includes(item.id);
-      return `
-        <article class="scholarship-card">
-          <div class="scholarship-card__head">
-            <span class="scholarship-card__provider">${escapeHtml(item.provider)}</span>
-            <span class="fit">${item.region}</span>
-          </div>
-          <h3>${escapeHtml(item.name)}</h3>
-          <span class="scholarship-card__level">${LEVEL_LABELS[item.level]}</span>
-          <p class="scholarship-card__funding">${escapeHtml(item.funding)}</p>
-          <p class="scholarship-card__eligible">${escapeHtml(item.eligible)}</p>
-          <p class="scholarship-card__deadline">${escapeHtml(item.deadlineNote)}</p>
-          <div class="scholarship-card__actions">
-            <a class="scholarship-card__link" href="${item.link}" target="_blank" rel="noopener noreferrer">Official page ↗</a>
-            <button class="btn btn--sm ${saved ? "btn--added" : "btn--ghost"}" type="button" data-save-scholarship="${item.id}" aria-pressed="${saved}">
-              ${saved ? "Saved ✓" : "Save"}
-            </button>
-          </div>
-        </article>`;
+      const current = statuses[school.id] && APPLY_STATUS_VALUES.includes(statuses[school.id]) ? statuses[school.id] : "not-started";
+      return `<div class="tracker-row">
+        <img src="${logoFor(school.id)}" width="32" height="32" alt="" loading="lazy" />
+        <strong>${escapeHtml(school.name)}</strong>
+        <select class="status-select" data-status-school="${school.id}" aria-label="Application status for ${escapeHtml(school.name)}">
+          ${APPLY_STATUSES.map((status) => `<option value="${status.value}" ${status.value === current ? "selected" : ""}>${status.label}</option>`).join("")}
+        </select>
+      </div>`;
     })
     .join("");
 }
 
-scholarshipRegion.addEventListener("change", renderScholarships);
-scholarshipLevel.addEventListener("change", renderScholarships);
+function renderPlanner(): void {
+  const deadlineInput = byId<HTMLInputElement>("plan-deadline");
+  deadlineInput.value = planState.deadline;
+  const hasDeadline = Boolean(planState.deadline);
+  byId("plan-empty").hidden = hasDeadline;
+  byId("plan-body").hidden = !hasDeadline;
 
-scholarshipGrid.addEventListener("click", (event) => {
-  const button = (event.target as Element).closest<HTMLButtonElement>("[data-save-scholarship]");
-  if (!button) return;
-  const id = button.dataset.saveScholarship;
-  if (!id) return;
-  if (savedScholarships.includes(id)) {
-    savedScholarships = savedScholarships.filter((value) => value !== id);
-  } else {
-    savedScholarships = [...savedScholarships, id];
+  if (hasDeadline) {
+    const deadlineDate = new Date(`${planState.deadline}T12:00:00`);
+    if (!Number.isNaN(deadlineDate.getTime())) {
+      byId("plan-title").textContent = `Earliest deadline · ${deadlineDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+    }
+    const days = daysUntil(planState.deadline);
+    byId("plan-countdown").textContent =
+      days === null ? "" : days < 0 ? "Deadline passed. Update it to plan the next round." : `${days} day${days === 1 ? "" : "s"} left · ${PLAN_TASKS.length} steps`;
+    byId("plan-progress").textContent = `${planState.done.length}/${PLAN_TASKS.length} done`;
+    byId("plan-tasks").innerHTML = PLAN_TASKS.map((task) => {
+      const date = new Date(`${planState.deadline}T12:00:00`);
+      if (!Number.isNaN(date.getTime())) date.setDate(date.getDate() - task.weeks * 7);
+      const dateLabel = Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      const done = planState.done.includes(task.id);
+      return `<li class="${done ? "is-done" : ""}">
+        <input type="checkbox" data-plan-task="${task.id}" ${done ? "checked" : ""} aria-label="Mark ${escapeHtml(task.title)} as done" />
+        <div><strong>${escapeHtml(task.title)}</strong><p>${escapeHtml(task.detail)}</p></div>
+        <span class="task-date">${dateLabel}</span>
+      </li>`;
+    }).join("");
   }
-  store(SCHOLARSHIP_KEY, savedScholarships);
-  renderScholarships();
-});
-
-// ---------- Essay Studio ----------
-function updateEssayCount(): void {
-  const draft = essayDraft.value;
-  const words = draft.trim() ? draft.trim().split(/\s+/).filter(Boolean).length : 0;
-  essayCount.textContent = `${words} word${words === 1 ? "" : "s"} · ${draft.length} character${draft.length === 1 ? "" : "s"}`;
+  renderTracker();
 }
 
-function saveEssay(): void {
-  essayState = { type: essayType.value, prompt: essayPrompt.value, draft: essayDraft.value };
-  store(ESSAY_KEY, essayState);
+// ---------- Scholarships ----------
+
+function renderScholarships(): void {
+  const regionSelect = byId<HTMLSelectElement>("scholarship-region");
+  const levelSelect = byId<HTMLSelectElement>("scholarship-level");
+  if (!regionSelect.options.length) prepareAppLists();
+  regionSelect.value = scholarshipRegion;
+  levelSelect.value = scholarshipLevel;
+  const list = SCHOLARSHIPS.filter(
+    (item) =>
+      (scholarshipRegion === "All" || item.region === scholarshipRegion) &&
+      (scholarshipLevel === "All" || item.level === scholarshipLevel),
+  );
+  byId("scholarship-count").textContent = `${list.length} of ${SCHOLARSHIPS.length}`;
+  byId("scholarship-grid").innerHTML = list.length
+    ? list
+        .map((item) => {
+          const saved = savedScholarships.includes(item.id);
+          return `<article class="scholar-card">
+            <div class="scholar-card__tags"><span class="tag tag--region">${escapeHtml(item.region)}</span><span class="tag">${escapeHtml(LEVEL_LABELS[item.level])}</span></div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p class="scholar-card__provider">${escapeHtml(item.provider)}</p>
+            <p class="scholar-card__funding">${escapeHtml(firstSentence(item.funding))}</p>
+            <p class="scholar-card__deadline">${escapeHtml(firstSentence(item.deadlineNote))}</p>
+            <div class="scholar-card__actions">
+              <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">Official page ↗</a>
+              <button type="button" class="btn ${saved ? "btn--added" : "btn--ghost"}" data-save-scholarship="${item.id}" aria-pressed="${saved}">${saved ? "Saved ✓" : "Save"}</button>
+            </div>
+          </article>`;
+        })
+        .join("")
+    : `<div class="empty-mini">No scholarships match these filters.</div>`;
+}
+
+// ---------- Essay Final Read ----------
+
+function updateEssayCount(): void {
+  const draft = byId<HTMLTextAreaElement>("essay-draft").value;
+  const words = draft.trim() ? draft.trim().split(/\s+/).filter(Boolean).length : 0;
+  byId("essay-count").textContent = `${words} word${words === 1 ? "" : "s"} · ${draft.length} character${draft.length === 1 ? "" : "s"}`;
+}
+
+function syncEssayFromForm(): void {
+  essayState = {
+    type: byId<HTMLSelectElement>("essay-type").value,
+    prompt: byId<HTMLInputElement>("essay-prompt").value,
+    draft: byId<HTMLTextAreaElement>("essay-draft").value,
+  };
 }
 
 function renderEssayEmpty(): void {
-  essayResults.innerHTML = EMPTY_ESSAY_RESULTS;
+  byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
+    <div class="essay-empty">
+      <h3>Your final read will show here.</h3>
+      <p class="muted small">Paste a draft and press “Get a final read”. We check clichés, repeated words, long sentences, and missing detail.</p>
+    </div>`;
 }
 
 function renderEssayResults(draft: string): void {
@@ -1164,14 +852,10 @@ function renderEssayResults(draft: string): void {
     checks.push({
       kind: "warn",
       title: `${foundPhrases.length} generic phrase${foundPhrases.length === 1 ? "" : "s"} found`,
-      detail: `Try: ${foundPhrases.slice(0, 4).map((phrase) => `“${phrase}”`).join(", ")}${foundPhrases.length > 4 ? "…" : ""}. Replace each one with a specific moment, action or result.`,
+      detail: `Replace ${foundPhrases.slice(0, 3).map((phrase) => `“${phrase}”`).join(", ")}${foundPhrases.length > 3 ? "…" : ""} with a specific moment or result.`,
     });
   } else {
-    checks.push({
-      kind: "ok",
-      title: "No common clichés found",
-      detail: "Your draft avoids our starter list of overused phrases. Still check for claims that any applicant could write.",
-    });
+    checks.push({ kind: "ok", title: "No common clichés found", detail: "Your draft avoids our starter list of overused phrases." });
   }
 
   const firstSentenceWords = (sentenceParts[0] ?? trimmed).split(/\s+/).filter(Boolean).length;
@@ -1182,39 +866,27 @@ function renderEssayResults(draft: string): void {
       detail: `It has about ${firstSentenceWords} words. Shorten it and start with one clear image or moment.`,
     });
   } else if (firstSentenceWords > 0) {
-    checks.push({
-      kind: "ok",
-      title: "Opening length is easy to follow",
-      detail: `The first sentence has about ${firstSentenceWords} words. Check that it makes the reader want the next line.`,
-    });
+    checks.push({ kind: "ok", title: "Opening length is easy to follow", detail: `The first sentence has about ${firstSentenceWords} words.` });
   }
 
   if (wordCount > 180 && paragraphs < 3) {
     checks.push({
       kind: "warn",
       title: "The draft is one long block",
-      detail: `It has ${paragraphs} paragraph${paragraphs === 1 ? "" : "s"}. Break it into at least three paragraphs so each idea has room.`,
+      detail: `It has ${paragraphs} paragraph${paragraphs === 1 ? "" : "s"}. Break it into at least three so each idea has room.`,
     });
   } else if (paragraphs >= 3) {
-    checks.push({
-      kind: "ok",
-      title: "Paragraph shape looks clear",
-      detail: `${paragraphs} paragraphs found. Read each one aloud and check it has one main job.`,
-    });
+    checks.push({ kind: "ok", title: "Paragraph shape looks clear", detail: `${paragraphs} paragraphs found.` });
   }
 
   if (avgSentence > 26) {
     checks.push({
       kind: "warn",
       title: "Sentences are quite long",
-      detail: `Your average sentence is about ${avgSentence} words. Split the longest ones into two short sentences.`,
+      detail: `Your average sentence is about ${avgSentence} words. Split the longest ones in two.`,
     });
   } else {
-    checks.push({
-      kind: "ok",
-      title: "Sentence length is comfortable",
-      detail: `Your average sentence is about ${avgSentence} words. Mix short and medium sentences for rhythm.`,
-    });
+    checks.push({ kind: "ok", title: "Sentence length is comfortable", detail: `Your average sentence is about ${avgSentence} words.` });
   }
 
   const tokens = lower.match(/[a-z][a-z'-]{3,}/g) ?? [];
@@ -1228,7 +900,7 @@ function renderEssayResults(draft: string): void {
     checks.push({
       kind: "warn",
       title: "Some words repeat often",
-      detail: repeated.map(([word, count]) => `“${word}” appears ${count} times`).join("; ") + ". Use a synonym or cut the extra use.",
+      detail: repeated.map(([word, count]) => `“${word}” appears ${count} times`).join("; ") + ".",
     });
   }
 
@@ -1237,14 +909,19 @@ function renderEssayResults(draft: string): void {
     checks.push({
       kind: "warn",
       title: "Add concrete detail",
-      detail: "No numbers or amounts found. Add a real result, size, date or count so the reader can picture your work.",
+      detail: "No numbers or amounts found. Add a real result, size, date, or count.",
     });
   } else {
     checks.push({
       kind: "ok",
       title: "Concrete details present",
-      detail: `${detailMatches.length} number${detailMatches.length === 1 ? "" : "s"} or amount${detailMatches.length === 1 ? "" : "s"} found. Keep the ones that show real impact.`,
+      detail: `${detailMatches.length} number${detailMatches.length === 1 ? "" : "s"} or amount${detailMatches.length === 1 ? "" : "s"} found.`,
     });
+  }
+
+  const typoMatches = COMMON_TYPOS.filter(([pattern]) => pattern.test(lower)).map(([, label]) => label);
+  if (typoMatches.length) {
+    checks.push({ kind: "warn", title: "Spelling to check", detail: `Check: ${typoMatches.join(", ")}.` });
   }
 
   const firstNameCount = (lower.match(/\b(i|my|me)\b/g) ?? []).length;
@@ -1252,13 +929,7 @@ function renderEssayResults(draft: string): void {
     checks.push({
       kind: "warn",
       title: "Your voice is hard to hear",
-      detail: "No first-person words found. Use “I”, “my” and “me” to say what you did and what you learned.",
-    });
-  } else if (firstNameCount > 0) {
-    checks.push({
-      kind: "ok",
-      title: "Your voice is on the page",
-      detail: `You use first-person words ${firstNameCount} time${firstNameCount === 1 ? "" : "s"}. Check that your actions, not just your feelings, are clear.`,
+      detail: "No first-person words found. Use “I”, “my”, and “me” to say what you did.",
     });
   }
 
@@ -1266,30 +937,29 @@ function renderEssayResults(draft: string): void {
     checks.push({
       kind: "warn",
       title: "This draft is very short",
-      detail: "Add one full scene with what you did, what happened and what it shows about you.",
+      detail: "Add one full scene: what you did, what happened, and what it shows.",
     });
   }
 
-  const limit = ESSAY_LIMITS[essayType.value] ?? 650;
+  const limit = ESSAY_LIMITS[essayTypeValue()] ?? 650;
   if (wordCount > limit) {
     checks.push({
       kind: "warn",
       title: "Over the usual word range",
-      detail: `You have ${wordCount} words. Many essays of this type ask for about ${limit} words or fewer. Check the exact prompt limit.`,
+      detail: `You have ${wordCount} words. Many essays of this type ask for about ${limit} or fewer.`,
     });
   }
 
   const warnings = checks.filter((check) => check.kind === "warn").length;
   const summary =
     warnings === 0
-      ? "No major flags from these local checks. Read the draft aloud and ask a teacher or friend for feedback."
+      ? "No major flags from these checks. Read it aloud and ask a teacher or friend for feedback."
       : warnings <= 2
-        ? "A few clear fixes will make this draft stronger. Start with the flagged items below."
-        : "Several fixes are flagged. Start with the first items below, then check again.";
+        ? "A few clear fixes will strengthen this draft."
+        : "Start with the first flagged items, then run another read.";
 
-  essayResults.innerHTML = `
-    <p class="kicker">Local essay checks</p>
-    <p class="essay-summary">${summary}</p>
+  byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
+    <p class="essay-summary">${escapeHtml(summary)}</p>
     <div class="essay-stats">
       <div class="essay-stat"><strong>${wordCount}</strong><span>words</span></div>
       <div class="essay-stat"><strong>${avgSentence}</strong><span>avg words / sentence</span></div>
@@ -1298,127 +968,667 @@ function renderEssayResults(draft: string): void {
     <ul class="essay-list">
       ${checks
         .map(
-          (check) => `
-        <li class="essay-item essay-item--${check.kind}">
-          <strong>${escapeHtml(check.title)}</strong>
-          <span>${escapeHtml(check.detail)}</span>
-        </li>`,
+          (check) =>
+            `<li class="essay-item essay-item--${check.kind}"><span class="essay-item__dot">${check.kind === "warn" ? "!" : "✓"}</span><div><strong>${escapeHtml(check.title)}</strong><span>${escapeHtml(check.detail)}</span></div></li>`,
         )
         .join("")}
     </ul>
-    <p class="assessment__note">Local checks only. Arthic does not rewrite your essay or predict admission.</p>`;
+    <p class="essay-note">Rule-based checks only. Arthic does not rewrite your essay or predict admission.</p>`;
 }
 
-essayDraft.addEventListener("input", () => {
-  updateEssayCount();
-  saveEssay();
-});
-essayPrompt.addEventListener("input", saveEssay);
-essayType.addEventListener("change", saveEssay);
+function essayTypeValue(): string {
+  return byId<HTMLSelectElement>("essay-type").value;
+}
 
-essayForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  saveEssay();
-  renderEssayResults(essayDraft.value);
-  if (window.matchMedia("(max-width: 980px)").matches && essayDraft.value.trim()) {
-    essayResults.scrollIntoView({ behavior: "smooth", block: "start" });
+// ---------- Cloud state ----------
+
+function cloudSnapshot() {
+  return {
+    profile: profileInput ?? {},
+    shortlist,
+    plan: planState,
+    statuses,
+    prefs,
+    essay: essayState,
+    saved_scholarships: savedScholarships,
+  };
+}
+
+function setSyncStatus(text: string, isError = false): void {
+  const status = byId("sync-status");
+  status.textContent = text;
+  status.classList.toggle("is-error", isError);
+}
+
+function scheduleSave(): void {
+  if (!session) return;
+  setSyncStatus("Saving…");
+  if (saveTimer !== undefined) window.clearTimeout(saveTimer);
+  saveTimer = window.setTimeout(() => {
+    saveTimer = undefined;
+    void flushSave();
+  }, 450);
+}
+
+async function flushSave(): Promise<void> {
+  if (!session) return;
+  if (saving) {
+    pendingSave = true;
+    return;
   }
-});
-
-essayClear.addEventListener("click", () => {
-  essayType.value = "personal";
-  essayPrompt.value = "";
-  essayDraft.value = "";
-  essayState = { type: "personal", prompt: "", draft: "" };
-  removeStored(ESSAY_KEY);
-  updateEssayCount();
-  renderEssayEmpty();
-  essayDraft.focus();
-});
-
-// ---------- Clear data ----------
-clearDataButton.addEventListener("click", () => {
-  if (!window.confirm("Clear your profile, shortlist, plan, statuses, essay draft and saved scholarships from this browser?")) return;
-  for (const key of [PROFILE_KEY, LIST_KEY, PLAN_KEY, STATUS_KEY, PREFS_KEY, ESSAY_KEY, SCHOLARSHIP_KEY, ...LEGACY_KEYS]) {
-    removeStored(key);
+  saving = true;
+  try {
+    await saveCloudData(cloudSnapshot());
+    setSyncStatus("All changes saved");
+    const saved = byId("profile-saved");
+    if (saved.textContent) saved.textContent = "Saved to your account";
+  } catch (error) {
+    if (error instanceof AuthError) {
+      handleSessionLost();
+    } else {
+      setSyncStatus("Could not save. Retrying…", true);
+      const saved = byId("profile-saved");
+      if (saved.textContent) saved.textContent = "Not saved yet";
+      if (session) {
+        if (saveTimer !== undefined) window.clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(() => {
+          saveTimer = undefined;
+          void flushSave();
+        }, 4000);
+      }
+    }
+  } finally {
+    saving = false;
+    if (pendingSave) {
+      pendingSave = false;
+      void flushSave();
+    }
   }
-  selectedIds = [];
-  compareIds = [];
-  assessedId = null;
+}
+
+function parsePlan(value: unknown): PlanState {
+  if (!value || typeof value !== "object") return { deadline: "", done: [] };
+  const raw = value as Partial<PlanState>;
+  if (typeof raw.deadline !== "string" || !Array.isArray(raw.done)) return { deadline: "", done: [] };
+  return {
+    deadline: raw.deadline,
+    done: raw.done.filter((id): id is string => typeof id === "string" && PLAN_TASKS.some((task) => task.id === id)),
+  };
+}
+
+function parseStatuses(value: unknown): Record<string, string> {
+  const result: Record<string, string> = {};
+  if (!value || typeof value !== "object") return result;
+  for (const [key, status] of Object.entries(value as Record<string, unknown>)) {
+    if (UNIVERSITIES.some((school) => school.id === key) && typeof status === "string" && APPLY_STATUS_VALUES.includes(status)) {
+      result[key] = status;
+    }
+  }
+  return result;
+}
+
+function parsePrefs(value: unknown): PrefsState {
+  if (!value || typeof value !== "object") return { region: "All", budget: "any" };
+  const raw = value as Partial<PrefsState>;
+  const region = typeof raw.region === "string" && REGIONS.includes(raw.region as "All" | Region) ? (raw.region as "All" | Region) : "All";
+  const budget = raw.budget === "low" || raw.budget === "mid" || raw.budget === "high" ? raw.budget : "any";
+  return { region, budget };
+}
+
+function parseEssay(value: unknown): EssayState {
+  if (!value || typeof value !== "object") return { type: "common", prompt: "", draft: "" };
+  const raw = value as Partial<EssayState>;
+  return {
+    type: typeof raw.type === "string" && ESSAY_TYPE_VALUES.includes(raw.type) ? raw.type : "common",
+    prompt: typeof raw.prompt === "string" ? raw.prompt : "",
+    draft: typeof raw.draft === "string" ? raw.draft : "",
+  };
+}
+
+function hydrateState(record: Awaited<ReturnType<typeof loadCloudData>>): void {
+  profileInput = record && isValidProfile(record.profile) ? record.profile : null;
+  shortlist =
+    record && Array.isArray(record.shortlist)
+      ? [
+          ...new Set(
+            record.shortlist.filter(
+              (id): id is string => typeof id === "string" && UNIVERSITIES.some((school) => school.id === id),
+            ),
+          ),
+        ]
+      : [];
+  planState = parsePlan(record?.plan);
+  statuses = parseStatuses(record?.statuses);
+  prefs = parsePrefs(record?.prefs);
+  essayState = parseEssay(record?.essay);
+  savedScholarships =
+    record && Array.isArray(record.saved_scholarships)
+      ? record.saved_scholarships.filter(
+          (id): id is string => typeof id === "string" && SCHOLARSHIPS.some((item) => item.id === id),
+        )
+      : [];
+  activeRegion = prefs.region;
+  activeField = "All";
+  searchQuery = "";
+  scholarshipRegion = "All";
+  scholarshipLevel = "All";
+  assessedId = shortlist[0] ?? null;
+}
+
+// ---------- Auth / routing ----------
+
+function showView(view: "landing" | "auth" | "app"): void {
+  byId("landing").hidden = view !== "landing";
+  byId("auth-view").hidden = view !== "auth";
+  byId("app-view").hidden = view !== "app";
+}
+
+function setHash(hash: string): void {
+  if (window.location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+function updateAuthUI(): void {
+  const signup = authMode === "signup";
+  byId("auth-title").textContent = signup ? "Create your account" : "Welcome back";
+  byId("auth-sub").textContent = signup ? "Start building your application in one place." : "Log in to open your workspace.";
+  byId("auth-name-field").hidden = !signup;
+  byId("auth-submit").textContent = signup ? "Create account" : "Log in";
+  byId("auth-switch-text").textContent = signup ? "Already have an account?" : "New to Arthic?";
+  byId("auth-switch").textContent = signup ? "Log in" : "Create an account";
+  const password = byId<HTMLInputElement>("auth-password");
+  password.type = "password";
+  password.autocomplete = signup ? "new-password" : "current-password";
+  const toggle = byId<HTMLButtonElement>("auth-toggle-password");
+  toggle.textContent = "Show";
+  toggle.setAttribute("aria-label", "Show password");
+  const error = byId("auth-error");
+  error.hidden = true;
+  error.textContent = "";
+}
+
+function setAuthMode(mode: AuthMode): void {
+  authMode = mode;
+  showView("auth");
+  updateAuthUI();
+  setHash(mode === "signup" ? "#/signup" : "#/login");
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function showAuthError(message: string): void {
+  const error = byId("auth-error");
+  error.textContent = message;
+  error.hidden = false;
+}
+
+function startSessionRefresh(): void {
+  if (sessionRefreshTimer !== undefined) window.clearInterval(sessionRefreshTimer);
+  sessionRefreshTimer = window.setInterval(() => {
+    void getSession();
+  }, 5 * 60 * 1000);
+}
+
+function updateAccountUI(): void {
+  const name = session?.user.name || "Student";
+  const initials =
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? "")
+      .join("") || "A";
+  byId("account-avatar").textContent = initials;
+  byId("account-name").textContent = name.split(/\s+/)[0] || name;
+  byId("account-menu-name").textContent = name;
+  byId("account-menu-email").textContent = session?.user.email ?? "";
+}
+
+function closeAccountMenu(): void {
+  byId("account-menu").hidden = true;
+  byId("account-button").setAttribute("aria-expanded", "false");
+}
+
+function resetStateForSignOut(): void {
+  if (saveTimer !== undefined) {
+    window.clearTimeout(saveTimer);
+    saveTimer = undefined;
+  }
+  if (sessionRefreshTimer !== undefined) {
+    window.clearInterval(sessionRefreshTimer);
+    sessionRefreshTimer = undefined;
+  }
+  saving = false;
+  pendingSave = false;
+  session = null;
+  profileInput = null;
+  shortlist = [];
+  planState = { deadline: "", done: [] };
   statuses = {};
   prefs = { region: "All", budget: "any" };
+  essayState = { type: "common", prompt: "", draft: "" };
   savedScholarships = [];
-  planState = { deadline: "", done: [] };
-  planDeadline.value = "";
-  planEmpty.hidden = false;
-  planBody.hidden = true;
-  prefRegion.value = "All";
-  prefBudget.value = "any";
-  essayType.value = "personal";
-  essayPrompt.value = "";
-  essayDraft.value = "";
-  essayState = { type: "personal", prompt: "", draft: "" };
+  assessedId = null;
+  activeRegion = "All";
+  activeField = "All";
+  searchQuery = "";
+  scholarshipRegion = "All";
+  scholarshipLevel = "All";
+  resetProfileForm();
+  setFieldValue("essay-type", "common");
+  setFieldValue("essay-prompt", "");
+  setFieldValue("essay-draft", "");
   updateEssayCount();
-  renderEssayEmpty();
-  resetProfile();
-  renderPlan();
-  renderTracker();
-  renderScholarships();
-});
-
-// ---------- Nav highlight ----------
-function initNavHighlight(): void {
-  if (!("IntersectionObserver" in window)) return;
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".site-nav a[data-nav]")];
-  const setCurrent = (id: string) => {
-    for (const link of links) link.classList.toggle("is-current", link.dataset.nav === id);
-  };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setCurrent(entry.target.id);
-      }
-    },
-    { rootMargin: "-35% 0px -55% 0px" },
-  );
-  for (const id of ["check", "unis", "plan", "scholarships", "essay"]) {
-    const section = document.getElementById(id);
-    if (section) observer.observe(section);
-  }
+  byId<HTMLInputElement>("auth-password").value = "";
+  const error = byId("auth-error");
+  error.hidden = true;
+  error.textContent = "";
 }
 
-function init(): void {
-  footerYear.textContent = String(new Date().getFullYear());
-  statUnis.textContent = String(UNIVERSITIES.length);
-  statScholarships.textContent = String(SCHOLARSHIPS.length);
-  for (const key of LEGACY_KEYS) removeStored(key);
+function handleSessionLost(): void {
+  clearSession();
+  resetStateForSignOut();
+  closeAccountMenu();
+  setAuthMode("login");
+  showAuthError("Your session has ended. Log in again.");
+}
 
-  uniField.value = activeField;
-  uniBudget.value = activeBudget;
-  prefRegion.value = prefs.region;
-  prefBudget.value = prefs.budget;
-  planDeadline.value = planState.deadline;
-  essayType.value = essayState.type;
-  essayPrompt.value = essayState.prompt;
-  essayDraft.value = essayState.draft;
+async function enterApp(nextSession: Session): Promise<void> {
+  session = nextSession;
+  let loadFailed = false;
+  let record: Awaited<ReturnType<typeof loadCloudData>> = null;
+  try {
+    record = await loadCloudData();
+  } catch (error) {
+    if (error instanceof AuthError) {
+      handleSessionLost();
+      return;
+    }
+    loadFailed = true;
+  }
 
-  renderFilters();
-  renderScholarships();
-  renderPlan();
+  hydrateState(record);
+  prepareAppLists();
+  if (profileInput) fillProfileForm(profileInput);
+  else resetProfileForm();
+  byId("profile-saved").textContent = "";
+  setFieldValue("essay-type", essayState.type);
+  setFieldValue("essay-prompt", essayState.prompt);
+  setFieldValue("essay-draft", essayState.draft);
   updateEssayCount();
   if (essayState.draft.trim()) renderEssayResults(essayState.draft);
   else renderEssayEmpty();
-  initNavHighlight();
 
-  if (isValidProfile(storedProfile)) {
-    fillProfileForm(storedProfile);
-    applyProfile(storedProfile, false);
+  updateAccountUI();
+  closeAccountMenu();
+  setSyncStatus(loadFailed ? "Could not load saved work." : "All changes saved", loadFailed);
+  showView("app");
+
+  const hash = window.location.hash;
+  const hashTab = hash.startsWith("#/app/") ? hash.split("/")[2] : "";
+  const targetTab: AppTab = TAB_PAGES.has(hashTab ?? "") ? (hashTab as AppTab) : "overview";
+  switchTab(targetTab, false);
+  setHash(`#/app/${targetTab}`);
+  startSessionRefresh();
+}
+
+function switchTab(tab: AppTab, updateHash = true): void {
+  if (!session) return;
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-app-tab]")) {
+    button.classList.toggle("is-active", button.dataset.appTab === tab);
+  }
+  for (const page of document.querySelectorAll<HTMLElement>("[data-app-page]")) {
+    page.hidden = page.dataset.appPage !== tab;
+  }
+  if (tab === "overview") renderOverview();
+  else if (tab === "profile") renderProfileSide();
+  else if (tab === "chance") renderChance();
+  else if (tab === "universities") renderUniversities();
+  else if (tab === "planner") renderPlanner();
+  else if (tab === "scholarships") renderScholarships();
+  if (updateHash) setHash(`#/app/${tab}`);
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function syncRouteFromLocation(): void {
+  const hash = window.location.hash;
+  if (session) {
+    if (hash.startsWith("#/app")) {
+      showView("app");
+      const tab = hash.split("/")[2];
+      switchTab(TAB_PAGES.has(tab ?? "") ? (tab as AppTab) : "overview", false);
+    } else {
+      showView("app");
+      switchTab("overview", false);
+      setHash("#/app/overview");
+    }
+    return;
+  }
+  if (hash === "#/login" || hash === "#/signup") {
+    authMode = hash === "#/signup" ? "signup" : "login";
+    showView("auth");
+    updateAuthUI();
+  } else if (hash.startsWith("#/app")) {
+    authMode = "login";
+    showView("auth");
+    updateAuthUI();
+    setHash("#/login");
   } else {
-    updateCompleteness(null);
-    renderUniversities();
-    renderMyList();
-    renderTracker();
+    showView("landing");
   }
 }
 
-init();
+function openAuth(mode: AuthMode): void {
+  setAuthMode(mode);
+  const focusTarget = mode === "signup" ? byId<HTMLInputElement>("auth-name") : byId<HTMLInputElement>("auth-email");
+  window.setTimeout(() => focusTarget.focus(), 30);
+}
+
+async function handleSignOut(): Promise<void> {
+  closeAccountMenu();
+  await signOut();
+  resetStateForSignOut();
+  showView("landing");
+  setHash("#/");
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+// ---------- Actions ----------
+
+function toggleShortlist(id: string): void {
+  if (!UNIVERSITIES.some((school) => school.id === id)) return;
+  if (shortlist.includes(id)) shortlist = shortlist.filter((value) => value !== id);
+  else shortlist = [...shortlist, id];
+  scheduleSave();
+  renderOverview();
+  renderProfileSide();
+  renderChance();
+  renderUniversities();
+  renderPlanner();
+}
+
+function toggleScholarship(id: string): void {
+  if (!SCHOLARSHIPS.some((item) => item.id === id)) return;
+  if (savedScholarships.includes(id)) savedScholarships = savedScholarships.filter((value) => value !== id);
+  else savedScholarships = [...savedScholarships, id];
+  scheduleSave();
+  renderScholarships();
+}
+
+// ---------- Events ----------
+
+function bindEvents(): void {
+  byId("footer-year").textContent = String(new Date().getFullYear());
+
+  byId("auth-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const error = byId("auth-error");
+    error.hidden = true;
+    error.textContent = "";
+    const name = byId<HTMLInputElement>("auth-name").value.trim();
+    const email = byId<HTMLInputElement>("auth-email").value.trim();
+    const password = byId<HTMLInputElement>("auth-password").value;
+
+    if (authMode === "signup" && name.length < 2) {
+      showAuthError("Enter your full name.");
+      byId<HTMLInputElement>("auth-name").focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAuthError("Enter a valid email address.");
+      byId<HTMLInputElement>("auth-email").focus();
+      return;
+    }
+    if (password.length < 8) {
+      showAuthError("Use at least 8 characters for your password.");
+      byId<HTMLInputElement>("auth-password").focus();
+      return;
+    }
+
+    const submit = byId<HTMLButtonElement>("auth-submit");
+    submit.disabled = true;
+    submit.textContent = authMode === "signup" ? "Creating account…" : "Logging in…";
+    try {
+      const nextSession = authMode === "signup" ? await signUp(name, email, password) : await signIn(email, password);
+      await enterApp(nextSession);
+    } catch (caught) {
+      showAuthError(caught instanceof AuthError ? caught.message : "Something went wrong. Please try again.");
+    } finally {
+      submit.disabled = false;
+      submit.textContent = authMode === "signup" ? "Create account" : "Log in";
+    }
+  });
+
+  byId("auth-switch").addEventListener("click", () => {
+    const nextMode: AuthMode = authMode === "login" ? "signup" : "login";
+    byId<HTMLInputElement>("auth-password").value = "";
+    setAuthMode(nextMode);
+    const target = nextMode === "signup" ? byId<HTMLInputElement>("auth-name") : byId<HTMLInputElement>("auth-email");
+    target.focus();
+  });
+
+  byId("auth-toggle-password").addEventListener("click", () => {
+    const input = byId<HTMLInputElement>("auth-password");
+    const toggle = byId<HTMLButtonElement>("auth-toggle-password");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.textContent = show ? "Hide" : "Show";
+    toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+
+  byId("profile-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const next = readProfileForm();
+    const error = byId("profile-error");
+    if (!next) {
+      error.textContent = "Enter a grade average from 0 to 100 and choose your curriculum.";
+      error.hidden = false;
+      return;
+    }
+    error.hidden = true;
+    profileInput = next;
+    byId("profile-saved").textContent = "Saving…";
+    scheduleSave();
+    renderOverview();
+    renderProfileSide();
+    renderChance();
+    renderUniversities();
+  });
+
+  byId("plan-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = byId<HTMLInputElement>("plan-deadline").value;
+    planState.deadline = value;
+    if (!value) planState.done = [];
+    scheduleSave();
+    renderPlanner();
+    renderOverview();
+  });
+
+  byId("essay-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = byId("essay-results");
+    const draft = byId<HTMLTextAreaElement>("essay-draft").value;
+    const prompt = byId<HTMLInputElement>("essay-prompt").value;
+    const draftChanged = draft !== essayState.draft || prompt !== essayState.prompt;
+    syncEssayFromForm();
+    if (draftChanged) scheduleSave();
+    renderEssayResults(draft);
+    if (window.matchMedia("(max-width: 960px)").matches && draft.trim()) {
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  byId("essay-clear").addEventListener("click", () => {
+    essayState = { type: "common", prompt: "", draft: "" };
+    setFieldValue("essay-type", "common");
+    setFieldValue("essay-prompt", "");
+    setFieldValue("essay-draft", "");
+    updateEssayCount();
+    renderEssayEmpty();
+    scheduleSave();
+    byId<HTMLTextAreaElement>("essay-draft").focus();
+  });
+
+  byId("account-button").addEventListener("click", (event) => {
+    event.stopPropagation();
+    const menu = byId("account-menu");
+    const willOpen = menu.hidden;
+    menu.hidden = !willOpen;
+    byId("account-button").setAttribute("aria-expanded", String(willOpen));
+  });
+
+  byId("sign-out").addEventListener("click", () => {
+    void handleSignOut();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAccountMenu();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    if (!target) return;
+
+    const authTrigger = target.closest<HTMLElement>("[data-auth]");
+    if (authTrigger) {
+      event.preventDefault();
+      openAuth(authTrigger.dataset.auth === "signup" ? "signup" : "login");
+      return;
+    }
+
+    const tabButton = target.closest<HTMLElement>("[data-app-tab]");
+    if (tabButton) {
+      event.preventDefault();
+      const tab = tabButton.dataset.appTab;
+      if (tab && TAB_PAGES.has(tab)) switchTab(tab as AppTab);
+      return;
+    }
+
+    const goto = target.closest<HTMLElement>("[data-goto-page]");
+    if (goto) {
+      event.preventDefault();
+      const page = goto.dataset.gotoPage;
+      if (page && TAB_PAGES.has(page)) {
+        if (session) switchTab(page as AppTab);
+        else openAuth("login");
+      }
+      return;
+    }
+
+    const toggle = target.closest<HTMLElement>("[data-toggle-shortlist]");
+    if (toggle) {
+      event.preventDefault();
+      toggleShortlist(toggle.dataset.toggleShortlist ?? "");
+      return;
+    }
+
+    const chance = target.closest<HTMLElement>("[data-chance]");
+    if (chance) {
+      event.preventDefault();
+      assessedId = chance.dataset.chance ?? null;
+      if (session) switchTab("chance");
+      return;
+    }
+
+    const saveScholarship = target.closest<HTMLElement>("[data-save-scholarship]");
+    if (saveScholarship) {
+      event.preventDefault();
+      toggleScholarship(saveScholarship.dataset.saveScholarship ?? "");
+      return;
+    }
+
+    const regionButton = target.closest<HTMLElement>("[data-region-filter]");
+    if (regionButton) {
+      event.preventDefault();
+      setRegion(regionButton.dataset.regionFilter ?? "All");
+      return;
+    }
+
+    if (!target.closest(".account")) closeAccountMenu();
+  });
+
+  document.addEventListener("change", (event) => {
+    const target = event.target as HTMLInputElement | HTMLSelectElement | null;
+    if (!target) return;
+
+    if (target.id === "uni-field") {
+      activeField = target.value as "All" | FieldKey;
+      renderUniversities();
+      return;
+    }
+    if (target.id === "chance-uni") {
+      assessedId = target.value || null;
+      renderChance();
+      return;
+    }
+    if (target.id === "scholarship-region") {
+      scholarshipRegion = target.value as "All" | ScholarshipRegion;
+      renderScholarships();
+      return;
+    }
+    if (target.id === "scholarship-level") {
+      scholarshipLevel = target.value as "All" | ScholarshipLevel;
+      renderScholarships();
+      return;
+    }
+    if (target.id === "essay-type") {
+      syncEssayFromForm();
+      scheduleSave();
+      return;
+    }
+    if (target instanceof HTMLInputElement && target.dataset.planTask) {
+      const id = target.dataset.planTask;
+      if (target.checked) {
+        if (!planState.done.includes(id)) planState.done = [...planState.done, id];
+      } else {
+        planState.done = planState.done.filter((value) => value !== id);
+      }
+      scheduleSave();
+      renderPlanner();
+      renderOverview();
+      return;
+    }
+    if (target instanceof HTMLSelectElement && target.dataset.statusSchool) {
+      const id = target.dataset.statusSchool;
+      statuses = { ...statuses, [id]: target.value };
+      scheduleSave();
+      renderTracker();
+    }
+  });
+
+  document.addEventListener("input", (event) => {
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement | null;
+    if (!target) return;
+    if (target.id === "uni-search") {
+      searchQuery = target.value;
+      renderUniversities();
+    } else if (target.id === "essay-draft") {
+      syncEssayFromForm();
+      updateEssayCount();
+      scheduleSave();
+    } else if (target.id === "essay-prompt") {
+      syncEssayFromForm();
+      scheduleSave();
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    syncRouteFromLocation();
+  });
+}
+
+async function init(): Promise<void> {
+  bindEvents();
+  try {
+    const existing = await getSession();
+    if (existing) {
+      await enterApp(existing);
+    } else {
+      syncRouteFromLocation();
+    }
+  } catch {
+    syncRouteFromLocation();
+  }
+  byId("boot").hidden = true;
+}
+
+void init();
