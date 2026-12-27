@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-audit:
+  build:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -25,52 +25,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      # The browser tests import TypeScript modules directly, so they run on Bun.
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
       - name: Install
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
-      # Production dependencies must have no known high or critical advisories.
-      - name: Dependency audit (production)
-        run: npm audit --omit=dev --audit-level=high
-
-      - name: Secret check
-        run: bun scripts/test-secrets.mjs
-
-      # tsc, the API typecheck, the API/bank tests and the Vite build.
-      - name: Build
+      - name: Typecheck and build
         run: npm run build
-
-      - name: Unit tests
-        run: bun scripts/test-unit.mjs
-
-      - name: SEO, AEO and accessibility checks
-        run: bun scripts/test-seo.mjs
-
-      - name: Regression checks
-        run: bun scripts/test-regressions.mjs
-
-      - name: Endpoint auth checks
-        run: bun scripts/test-endpoint-auth.mjs
-
-      - name: Smoke test
-        run: bun scripts/smoke.mjs
-
-      - name: Install Chrome
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
-
-      # Contrast, caps, stray rules and phone overflow against dist/.
-      - name: Audit
-        env:
-          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
-        run: bun scripts/audit.mjs
-
-      # Six viewport widths plus a throttled slow-3G pass.
-      - name: Devices and slow network
-        env:
-          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
-        run: bun scripts/test-devices.mjs

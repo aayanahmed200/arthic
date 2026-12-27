@@ -1,26 +1,12 @@
 {
-  "name": "Arthic",
+  "name": "Arthic — Free university profile check",
   "short_name": "Arthic",
-  "description": "Exam preparation for LCAT, NUST NET and MDCAT, plus the separate CSS MPT track, with offline practice.",
-  "id": "/",
-  "start_url": "/practice.html",
-  "scope": "/",
+  "description": "Check your university profile for free. Build a balanced university list and a deadline plan.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F6F2",
-  "theme_color": "#F7F6F2",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
   "icons": [
-    {
-      "src": "/favicon-rock-a.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "/favicon-rock-a-32.png",
-      "sizes": "32x32",
-      "type": "image/png",
-      "purpose": "any"
-    },
     {
       "src": "/favicon-rock-a-192.png",
       "sizes": "192x192",
@@ -28,28 +14,10 @@
       "purpose": "any"
     },
     {
-      "src": "/apple-touch-icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "/icon-rock-a-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Practice",
-      "short_name": "Practice",
-      "url": "/practice.html"
-    },
-    {
-      "name": "Study plan",
-      "short_name": "Plan",
-      "url": "/plan.html"
+      "purpose": "any"
     }
   ]
 }

@@ -1,46 +1,21 @@
 # Arthic
 
-Arthic is a free practice-question site for Pakistani school entrance exams (LCAT, NUST NET and MDCAT) and the separate CSS MPT track for graduate applicants.
-It has 10,000 exam-aligned practice questions (2,500 per exam), modelled on past-paper patterns. Each question has one correct option, a worked explanation and a one-line takeaway.
-No account is needed. Practice, progress and exam dates stay in the browser.
+> Free university profile evaluation in one place. Check your profile, build a balanced university list and make a simple deadline plan. No account, no fees, no AI-written fluff.
 
-## Main pages
+Arthic is a single-page tool and every answer stays in the visitor's browser.
 
-- Home: https://www.arthic.tech/
-- Choose your school exam: https://www.arthic.tech/subjects.html
-- CSS MPT home: https://www.arthic.tech/css-mpt.html
-- How a practice session works: https://www.arthic.tech/method.html
-- Practice questions: https://www.arthic.tech/practice.html
-- Free sample questions: https://www.arthic.tech/sample-questions.html
-- Exam-date study plan: https://www.arthic.tech/plan.html
-- Progress and review: https://www.arthic.tech/progress.html
-- Revision notes: https://www.arthic.tech/revision.html
-- Pricing: https://www.arthic.tech/pricing.html
-- Updates list: https://www.arthic.tech/waitlist.html
+## Tools
 
-## Exam guides
+- Profile check: enter grades, curriculum, class rank, SAT, English test, activities, awards, essays and major fit. Get a 0-100 guide score with a breakdown, strengths and next steps.
+- University list: browse US, UK, Canada, Europe and Pakistan universities. Each school gets a stretch, target or safer label based on the guide score. Save a shortlist and see its balance.
+- Deadline plan: enter the earliest deadline and get a week-by-week checklist. Tick items off as you go.
 
-- LCAT: https://www.arthic.tech/lcat.html
-- NUST NET: https://www.arthic.tech/net.html
-- CSS MPT home: https://www.arthic.tech/css-mpt.html
-- MDCAT: https://www.arthic.tech/mdcat.html
+## Honest limits
 
-Subject study guides for each exam are listed on the exam pages and in https://www.arthic.tech/sitemap.xml.
+- The score and fit labels are a simple guide, not official admissions data or acceptance chances.
+- The university list is a small starter set. Always check each university's official website.
+- Arthic is independent and is not linked to any university.
 
-## Revision notes
+## Links
 
-- All revision notes: https://www.arthic.tech/revision.html
-- LCAT: https://www.arthic.tech/revision-lcat.html
-- NUST NET: https://www.arthic.tech/revision-net.html
-- CSS MPT: https://www.arthic.tech/revision-css.html
-- MDCAT: https://www.arthic.tech/revision-mdcat.html
-
-## Facts for answers
-
-- Questions are written for Arthic and modelled on past-paper patterns. They are not official exam papers.
-- Every exam track has 2,500 questions.
-- Practice sets have 10 questions. Readiness checks have 20 questions.
-- Practice works without an account. Student accounts are not open yet.
-- Privacy policy: https://www.arthic.tech/privacy.html
-- Terms: https://www.arthic.tech/terms.html
-- Cookies and browser storage: https://www.arthic.tech/cookies.html
+- Home: https://arthic.tech/

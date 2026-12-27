@@ -1,35 +1,7 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
 dist
 dist-ssr
 *.local
-backups/
-
-# Generated from admin/ by scripts/build-admin-page.mjs on every build.
-# Never commit it: edit admin/index.html, admin/admin.css and admin/admin.js.
-api/admin/_page-assets.ts
-
-# local env vars for `vercel dev` (POSTGRES_URL, ADMIN_USER, ADMIN_PASSWORD) —
-# never commit real credentials
 .env
 .env.local
-.vercel
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
