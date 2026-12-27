@@ -80,9 +80,10 @@
               "Profile Guide Score",
               "Chance Me university review",
               "Balanced shortlist and compare",
-              "Application planner and status tracker",
+              "Application workspace with deadlines, checklists, and notes",
               "Scholarship finder",
-              "Essay Final Read"
+              "Essay Final Read with three reader lenses and version history",
+              "Cost planner"
             ],
             "publisher": { "@id": "https://www.arthic.tech/#org" },
             "image": "https://www.arthic.tech/og-image.png"
@@ -543,7 +544,7 @@
             <button type="button" class="app-nav__item" data-app-tab="profile">Profile</button>
             <button type="button" class="app-nav__item" data-app-tab="chance">Chance Me</button>
             <button type="button" class="app-nav__item" data-app-tab="universities">Universities</button>
-            <button type="button" class="app-nav__item" data-app-tab="planner">Planner</button>
+            <button type="button" class="app-nav__item" data-app-tab="planner">Applications</button>
             <button type="button" class="app-nav__item" data-app-tab="essay">Essay</button>
             <button type="button" class="app-nav__item" data-app-tab="costs">Costs</button>
             <button type="button" class="app-nav__item" data-app-tab="scholarships">Scholarships</button>
@@ -753,6 +754,7 @@
               <select id="chance-uni"></select>
             </div>
           </div>
+          <div class="chance-picks" id="chance-shortlist" aria-label="Schools on your shortlist" hidden></div>
           <div class="chance-layout">
             <div class="chance-main" id="chance-content"></div>
             <aside class="chance-side" id="chance-profile-card"></aside>
@@ -802,8 +804,8 @@
           <div class="page-head">
             <div>
               <p class="eyebrow">Applications</p>
-              <h1>Planner</h1>
-              <p class="page-lead">One deadline, seven clear steps, and a status for every school.</p>
+              <h1>Application workspace</h1>
+              <p class="page-lead">One deadline plan, a checklist for every school, and notes in one place.</p>
             </div>
           </div>
           <div class="planner-layout">
@@ -841,6 +843,19 @@
               </div>
               <div id="app-tracker"></div>
             </aside>
+          </div>
+          <div class="workspace-layout">
+            <section class="card workspace-list-card">
+              <div class="card__head">
+                <div>
+                  <h2>School checklists</h2>
+                  <p class="muted small">Deadlines, documents, and notes for every shortlisted school.</p>
+                </div>
+                <span class="count-badge" id="workspace-count">0</span>
+              </div>
+              <div id="workspace-list"></div>
+            </section>
+            <section class="card workspace-detail" id="workspace-detail"></section>
           </div>
         </section>
 
@@ -882,6 +897,16 @@
             </form>
             <aside class="card essay-results" id="essay-results" aria-live="polite"></aside>
           </div>
+          <section class="card essay-history-card">
+            <div class="card__head">
+              <div>
+                <h2>Version history</h2>
+                <p class="muted small">&ldquo;Get a final read&rdquo; saves a version so you can restore an earlier draft.</p>
+              </div>
+              <span class="count-badge" id="essay-history-count">0</span>
+            </div>
+            <div id="essay-history"></div>
+          </section>
         </section>
 
         <section class="app-page" data-app-page="costs" hidden>

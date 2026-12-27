@@ -63,17 +63,38 @@ interface PlanTask {
   detail: string;
 }
 
+interface EssayVersion {
+  id: string;
+  savedAt: string;
+  type: string;
+  prompt: string;
+  draft: string;
+  words: number;
+}
+
 interface EssayState {
   type: string;
   prompt: string;
   draft: string;
+  history: EssayVersion[];
 }
+
+type ReaderLens = "academic" | "community" | "critical";
 
 interface EssayCheck {
   kind: "warn" | "ok";
+  lens: ReaderLens;
   title: string;
   detail: string;
 }
+
+interface SchoolApplication {
+  deadline: string;
+  checklist: string[];
+  notes: string;
+}
+
+type ApplicationsState = Record<string, SchoolApplication>;
 
 interface PrefsState {
   region: "All" | Region;
@@ -101,6 +122,31 @@ const APPLY_STATUSES = [
 ];
 const APPLY_STATUS_VALUES = APPLY_STATUSES.map((item) => item.value);
 const ESSAY_LIMITS: Record<string, number> = { common: 650, personal: 650, supplemental: 250, sop: 800, scholarship: 500 };
+const ESSAY_TYPE_LABELS: Record<string, string> = {
+  common: "Common App essay",
+  personal: "Personal statement",
+  supplemental: "Supplemental essay",
+  sop: "Statement of purpose",
+  scholarship: "Scholarship essay",
+};
+const READER_LENSES: Array<{ key: ReaderLens; label: string; short: string; blurb: string }> = [
+  { key: "academic", label: "Academic reader", short: "Academic", blurb: "Structure, sentence length, concrete detail, and word range." },
+  { key: "community", label: "Community reader", short: "Community", blurb: "Voice, named people and places, and the change you show." },
+  { key: "critical", label: "Critical reader", short: "Critical", blurb: "Clichés, opening hook, repetition, and spelling." },
+];
+const APP_REQUIREMENTS = [
+  { id: "form", label: "Application form" },
+  { id: "essay", label: "Essays and supplements" },
+  { id: "recs", label: "Recommendation letters" },
+  { id: "transcript", label: "Transcript and grades" },
+  { id: "tests", label: "Tests and English requirement" },
+  { id: "aid", label: "Scholarships or financial aid" },
+  { id: "submit", label: "Final check before submit" },
+];
+const SCHOOL_NAME_STOP_WORDS = new Set([
+  "University", "College", "Institute", "School", "National", "Technology", "Science", "Sciences", "Academy",
+  "The", "And", "For", "Of",
+]);
 
 const PLAN_TASKS: PlanTask[] = [
   { id: "list", weeks: 12, title: "Build a balanced shortlist", detail: "Pick reach, target and likely schools." },
@@ -153,8 +199,11 @@ let shortlist: string[] = [];
 let planState: PlanState = { deadline: "", done: [] };
 let statuses: Record<string, string> = {};
 let prefs: PrefsState = { region: "All", budget: "any" };
-let essayState: EssayState = { type: "common", prompt: "", draft: "" };
+let essayState: EssayState = { type: "common", prompt: "", draft: "", history: [] };
+let essayLens: ReaderLens = "academic";
 let savedScholarships: string[] = [];
+let applications: ApplicationsState = {};
+let activeAppSchool: string | null = null;
 let costs: CostsState = {};
 let activeCostSchool: string | null = null;
 let assessedId: string | null = null;
@@ -659,10 +708,30 @@ function stackItemHTML(name: string, label: string, value: number): string {
   </div>`;
 }
 
+function renderChancePicks(): void {
+  const wrap = byId("chance-shortlist");
+  const selected = shortlist
+    .map((id) => UNIVERSITIES.find((school) => school.id === id))
+    .filter((school): school is University => Boolean(school));
+  if (!selected.length) {
+    wrap.hidden = true;
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.hidden = false;
+  wrap.innerHTML = `<span class="chance-picks__label">Your shortlist</span>${selected
+    .map(
+      (school) =>
+        `<button class="chance-pick${school.id === assessedId ? " is-active" : ""}" type="button" data-chance="${school.id}" aria-pressed="${school.id === assessedId}"><img src="${logoFor(school.id)}" width="22" height="22" alt="" /><span>${escapeHtml(shortName(school))}</span></button>`,
+    )
+    .join("")}`;
+}
+
 function renderChance(): void {
   const select = byId<HTMLSelectElement>("chance-uni");
   if (!select.options.length) prepareAppLists();
   select.value = assessedId && UNIVERSITIES.some((school) => school.id === assessedId) ? assessedId : "";
+  renderChancePicks();
 
   const content = byId("chance-content");
   const side = byId("chance-profile-card");
@@ -768,6 +837,113 @@ function renderTracker(): void {
     .join("");
 }
 
+function getApplication(id: string): SchoolApplication {
+  return applications[id] ?? { deadline: "", checklist: [], notes: "" };
+}
+
+function updateApplication(id: string, patch: Partial<SchoolApplication>, save = true): void {
+  const next = { ...getApplication(id), ...patch };
+  if (!next.deadline && next.checklist.length === 0 && !next.notes.trim()) {
+    delete applications[id];
+  } else {
+    applications = { ...applications, [id]: next };
+  }
+  if (save) scheduleSave();
+}
+
+function deadlineHint(dateValue: string): string {
+  if (!dateValue) return "No deadline set";
+  const days = daysUntil(dateValue);
+  if (days === null) return "No deadline set";
+  if (days < 0) return `Passed ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ago`;
+  if (days === 0) return "Due today";
+  return `${days} day${days === 1 ? "" : "s"} left`;
+}
+
+function renderApplicationWorkspace(): void {
+  const list = byId("workspace-list");
+  const detail = byId("workspace-detail");
+  const selected = shortlist
+    .map((id) => UNIVERSITIES.find((school) => school.id === id))
+    .filter((school): school is University => Boolean(school));
+  byId("workspace-count").textContent = String(selected.length);
+
+  if (!selected.length) {
+    activeAppSchool = null;
+    list.innerHTML = `<div class="tracker-empty"><p class="muted small">Add schools from Universities to build a checklist and deadline for each one.</p><button class="btn btn--sm btn--ghost" type="button" data-goto-page="universities">Add universities</button></div>`;
+    detail.innerHTML = `<div class="workspace-empty"><span class="workspace-empty__icon">✓</span><h2>Your school checklists live here.</h2><p>Shortlist schools to track a deadline, documents, and notes for every application.</p><button class="btn btn--sm btn--primary" type="button" data-goto-page="universities">Explore universities</button></div>`;
+    return;
+  }
+
+  if (!activeAppSchool || !selected.some((school) => school.id === activeAppSchool)) activeAppSchool = selected[0].id;
+
+  list.innerHTML = selected
+    .map((school) => {
+      const app = getApplication(school.id);
+      const done = APP_REQUIREMENTS.filter((item) => app.checklist.includes(item.id)).length;
+      const pct = Math.round((done / APP_REQUIREMENTS.length) * 100);
+      const status = statuses[school.id] && APPLY_STATUS_VALUES.includes(statuses[school.id]) ? statuses[school.id] : "not-started";
+      const statusLabel = APPLY_STATUSES.find((item) => item.value === status)?.label ?? "Not started";
+      const active = school.id === activeAppSchool;
+      return `<button class="workspace-item${active ? " is-active" : ""}" type="button" data-app-open="${school.id}" aria-pressed="${active}">
+        <img src="${logoFor(school.id)}" width="34" height="34" alt="" loading="lazy" />
+        <span class="workspace-item__main">
+          <strong>${escapeHtml(school.name)}</strong>
+          <span>${escapeHtml(deadlineHint(app.deadline))} · ${done}/${APP_REQUIREMENTS.length} tasks</span>
+          <span class="workspace-progress"><i style="width: ${pct}%"></i></span>
+        </span>
+        <span class="status-pill" data-status="${status}">${escapeHtml(statusLabel)}</span>
+      </button>`;
+    })
+    .join("");
+
+  const school = selected.find((item) => item.id === activeAppSchool) ?? selected[0];
+  activeAppSchool = school.id;
+  const app = getApplication(school.id);
+  const done = APP_REQUIREMENTS.filter((item) => app.checklist.includes(item.id)).length;
+  const pct = Math.round((done / APP_REQUIREMENTS.length) * 100);
+  const status = statuses[school.id] && APPLY_STATUS_VALUES.includes(statuses[school.id]) ? statuses[school.id] : "not-started";
+
+  detail.innerHTML = `<div class="workspace-detail__head">
+      <div class="school-head">
+        <img class="school-logo school-logo--lg" src="${logoFor(school.id)}" width="48" height="48" alt="" />
+        <div><h2>${escapeHtml(school.name)}</h2><p>${escapeHtml(school.place)} · <a href="${escapeHtml(school.website)}" target="_blank" rel="noopener noreferrer">Official site ↗</a></p></div>
+      </div>
+      <label class="field workspace-status"><span>Status</span>
+        <select data-status-school="${school.id}" aria-label="Application status for ${escapeHtml(school.name)}">
+          ${APPLY_STATUSES.map((item) => `<option value="${item.value}" ${item.value === status ? "selected" : ""}>${item.label}</option>`).join("")}
+        </select>
+      </label>
+    </div>
+    <div class="workspace-detail__grid">
+      <div class="workspace-block">
+        <div class="workspace-block__head"><h3>Deadline</h3><span class="muted small">${escapeHtml(deadlineHint(app.deadline))}</span></div>
+        <label class="sr-only" for="app-deadline">Deadline for ${escapeHtml(school.name)}</label>
+        <input id="app-deadline" type="date" value="${escapeHtml(app.deadline)}" data-app-deadline="${school.id}" />
+        <p class="muted small">Use the deadline on the school's official page. Earlier deadlines can go into the deadline plan above.</p>
+      </div>
+      <div class="workspace-block">
+        <div class="workspace-block__head"><h3>Checklist</h3><span class="muted small">${done}/${APP_REQUIREMENTS.length} done</span></div>
+        <span class="workspace-progress workspace-progress--lg"><i style="width: ${pct}%"></i></span>
+        <ul class="app-checklist">
+          ${APP_REQUIREMENTS.map((item) => {
+            const checked = app.checklist.includes(item.id);
+            return `<li><label><input type="checkbox" data-app-check="${item.id}" ${checked ? "checked" : ""} /><span>${escapeHtml(item.label)}</span></label></li>`;
+          }).join("")}
+        </ul>
+      </div>
+    </div>
+    <div class="workspace-notes">
+      <label for="app-notes">Notes</label>
+      <textarea id="app-notes" data-app-notes="${school.id}" rows="3" maxlength="4000" placeholder="Portal login steps, fee amounts, document reminders, or questions for the admissions office.">${escapeHtml(app.notes)}</textarea>
+    </div>
+    <div class="workspace-detail__foot">
+      <button class="btn btn--sm btn--soft" type="button" data-chance="${school.id}">Chance Me</button>
+      <button class="btn btn--sm btn--soft" type="button" data-cost-open="${school.id}">Estimate cost</button>
+      <span class="muted small">A planning checklist, not the school's official list. Confirm requirements on the official page.</span>
+    </div>`;
+}
+
 function renderPlanner(): void {
   const deadlineInput = byId<HTMLInputElement>("plan-deadline");
   deadlineInput.value = planState.deadline;
@@ -797,6 +973,7 @@ function renderPlanner(): void {
     }).join("");
   }
   renderTracker();
+  renderApplicationWorkspace();
 }
 
 // ---------- Scholarships ----------
@@ -843,17 +1020,98 @@ function updateEssayCount(): void {
 
 function syncEssayFromForm(): void {
   essayState = {
+    ...essayState,
     type: byId<HTMLSelectElement>("essay-type").value,
     prompt: byId<HTMLInputElement>("essay-prompt").value,
     draft: byId<HTMLTextAreaElement>("essay-draft").value,
   };
 }
 
+function saveEssayVersion(): void {
+  const draft = byId<HTMLTextAreaElement>("essay-draft").value;
+  const prompt = byId<HTMLInputElement>("essay-prompt").value;
+  const type = byId<HTMLSelectElement>("essay-type").value;
+  const trimmed = draft.trim();
+  if (!trimmed) return;
+  const latest = essayState.history[0];
+  if (latest && latest.draft === trimmed && latest.type === type && latest.prompt === prompt) return;
+  const version: EssayVersion = {
+    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    savedAt: new Date().toISOString(),
+    type,
+    prompt,
+    draft,
+    words: trimmed.split(/\s+/).filter(Boolean).length,
+  };
+  essayState = { ...essayState, type, prompt, draft, history: [version, ...essayState.history].slice(0, 8) };
+}
+
+function renderEssayHistory(): void {
+  const wrap = byId("essay-history");
+  byId("essay-history-count").textContent = String(essayState.history.length);
+  if (!essayState.history.length) {
+    wrap.innerHTML = `<p class="muted small">No versions yet. Paste a draft and press “Get a final read” to save your first version.</p>`;
+    return;
+  }
+  wrap.innerHTML = essayState.history
+    .map((version, index) => {
+      const saved = new Date(version.savedAt);
+      const when = Number.isNaN(saved.getTime())
+        ? "Saved draft"
+        : saved.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      const snippet = version.draft.replace(/\s+/g, " ").trim();
+      const label = index === 0 ? "Latest version" : `Version ${essayState.history.length - index}`;
+      return `<div class="history-row">
+        <div class="history-row__meta">
+          <strong>${escapeHtml(label)}</strong>
+          <span>${escapeHtml(when)} · ${version.words} words · ${escapeHtml(ESSAY_TYPE_LABELS[version.type] ?? "Essay")}</span>
+        </div>
+        <p class="history-row__snippet">${escapeHtml(snippet.slice(0, 160))}${snippet.length > 160 ? "…" : ""}</p>
+        <button class="btn btn--sm btn--ghost" type="button" data-essay-restore="${version.id}">Restore</button>
+      </div>`;
+    })
+    .join("");
+}
+
+function restoreEssayVersion(id: string): void {
+  const version = essayState.history.find((item) => item.id === id);
+  if (!version) return;
+  essayState = { ...essayState, type: version.type, prompt: version.prompt, draft: version.draft };
+  setFieldValue("essay-type", version.type);
+  setFieldValue("essay-prompt", version.prompt);
+  setFieldValue("essay-draft", version.draft);
+  updateEssayCount();
+  renderEssayResults(version.draft);
+  scheduleSave();
+  byId<HTMLTextAreaElement>("essay-draft").focus();
+}
+
+function findSchoolMentions(text: string): Array<{ school: University; keyword: string }> {
+  const lower = text.toLowerCase();
+  const mentions: Array<{ school: University; keyword: string }> = [];
+  for (const id of shortlist) {
+    const school = UNIVERSITIES.find((item) => item.id === id);
+    if (!school) continue;
+    const acronym = shortName(school);
+    if (acronym.length >= 2 && acronym.length <= 6 && /^[A-Z0-9-]+$/.test(acronym) && new RegExp(`\\b${acronym.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(text)) {
+      mentions.push({ school, keyword: acronym });
+      continue;
+    }
+    const keywords = school.name
+      .split(/\s+/)
+      .map((word) => word.replace(/[^A-Za-z]/g, ""))
+      .filter((word) => word.length >= 4 && !SCHOOL_NAME_STOP_WORDS.has(word));
+    const hit = keywords.find((word) => new RegExp(`\\b${word}\\b`, "i").test(lower));
+    if (hit) mentions.push({ school, keyword: hit });
+  }
+  return mentions;
+}
+
 function renderEssayEmpty(): void {
   byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
     <div class="essay-empty">
       <h3>Your final read will show here.</h3>
-      <p class="muted small">Paste a draft and press “Get a final read”. We check clichés, repeated words, long sentences, and missing detail.</p>
+      <p class="muted small">Paste a draft and press “Get a final read”. Read it through three lenses: Academic, Community, and Critical. Each read checks school mentions and saves a version.</p>
     </div>`;
 }
 
@@ -876,42 +1134,46 @@ function renderEssayResults(draft: string): void {
   if (foundPhrases.length) {
     checks.push({
       kind: "warn",
+      lens: "critical",
       title: `${foundPhrases.length} generic phrase${foundPhrases.length === 1 ? "" : "s"} found`,
       detail: `Replace ${foundPhrases.slice(0, 3).map((phrase) => `“${phrase}”`).join(", ")}${foundPhrases.length > 3 ? "…" : ""} with a specific moment or result.`,
     });
   } else {
-    checks.push({ kind: "ok", title: "No common clichés found", detail: "Your draft avoids our starter list of overused phrases." });
+    checks.push({ kind: "ok", lens: "critical", title: "No common clichés found", detail: "Your draft avoids our starter list of overused phrases." });
   }
 
   const firstSentenceWords = (sentenceParts[0] ?? trimmed).split(/\s+/).filter(Boolean).length;
   if (firstSentenceWords > 32) {
     checks.push({
       kind: "warn",
+      lens: "critical",
       title: "Your opening sentence is long",
       detail: `It has about ${firstSentenceWords} words. Shorten it and start with one clear image or moment.`,
     });
   } else if (firstSentenceWords > 0) {
-    checks.push({ kind: "ok", title: "Opening length is easy to follow", detail: `The first sentence has about ${firstSentenceWords} words.` });
+    checks.push({ kind: "ok", lens: "critical", title: "Opening length is easy to follow", detail: `The first sentence has about ${firstSentenceWords} words.` });
   }
 
   if (wordCount > 180 && paragraphs < 3) {
     checks.push({
       kind: "warn",
+      lens: "academic",
       title: "The draft is one long block",
       detail: `It has ${paragraphs} paragraph${paragraphs === 1 ? "" : "s"}. Break it into at least three so each idea has room.`,
     });
   } else if (paragraphs >= 3) {
-    checks.push({ kind: "ok", title: "Paragraph shape looks clear", detail: `${paragraphs} paragraphs found.` });
+    checks.push({ kind: "ok", lens: "academic", title: "Paragraph shape looks clear", detail: `${paragraphs} paragraphs found.` });
   }
 
   if (avgSentence > 26) {
     checks.push({
       kind: "warn",
+      lens: "academic",
       title: "Sentences are quite long",
       detail: `Your average sentence is about ${avgSentence} words. Split the longest ones in two.`,
     });
   } else {
-    checks.push({ kind: "ok", title: "Sentence length is comfortable", detail: `Your average sentence is about ${avgSentence} words.` });
+    checks.push({ kind: "ok", lens: "academic", title: "Sentence length is comfortable", detail: `Your average sentence is about ${avgSentence} words.` });
   }
 
   const tokens = lower.match(/[a-z][a-z'-]{3,}/g) ?? [];
@@ -924,6 +1186,7 @@ function renderEssayResults(draft: string): void {
   if (repeated.length) {
     checks.push({
       kind: "warn",
+      lens: "critical",
       title: "Some words repeat often",
       detail: repeated.map(([word, count]) => `“${word}” appears ${count} times`).join("; ") + ".",
     });
@@ -933,12 +1196,14 @@ function renderEssayResults(draft: string): void {
   if (detailMatches.length === 0) {
     checks.push({
       kind: "warn",
+      lens: "academic",
       title: "Add concrete detail",
       detail: "No numbers or amounts found. Add a real result, size, date, or count.",
     });
   } else {
     checks.push({
       kind: "ok",
+      lens: "academic",
       title: "Concrete details present",
       detail: `${detailMatches.length} number${detailMatches.length === 1 ? "" : "s"} or amount${detailMatches.length === 1 ? "" : "s"} found.`,
     });
@@ -946,21 +1211,77 @@ function renderEssayResults(draft: string): void {
 
   const typoMatches = COMMON_TYPOS.filter(([pattern]) => pattern.test(lower)).map(([, label]) => label);
   if (typoMatches.length) {
-    checks.push({ kind: "warn", title: "Spelling to check", detail: `Check: ${typoMatches.join(", ")}.` });
+    checks.push({ kind: "warn", lens: "critical", title: "Spelling to check", detail: `Check: ${typoMatches.join(", ")}.` });
   }
 
   const firstNameCount = (lower.match(/\b(i|my|me)\b/g) ?? []).length;
-  if (wordCount > 80 && firstNameCount === 0) {
+  if (wordCount > 80) {
+    if (firstNameCount === 0) {
+      checks.push({
+        kind: "warn",
+        lens: "community",
+        title: "Your voice is hard to hear",
+        detail: "No first-person words found. Use “I”, “my”, and “me” to say what you did.",
+      });
+    } else {
+      checks.push({
+        kind: "ok",
+        lens: "community",
+        title: "First-person voice present",
+        detail: `Found ${firstNameCount} first-person word${firstNameCount === 1 ? "" : "s"}. Make sure they show what you chose or changed.`,
+      });
+    }
+  }
+
+  const nameStop = new Set([
+    "The", "This", "That", "They", "There", "Then", "When", "What", "While", "After", "Before", "Because", "Also",
+    "Every", "Some", "Most", "Many", "Each", "From", "With", "Your", "Their", "Our", "And", "But", "For", "Not",
+    "One", "Two", "Three", "Finally", "First", "Second", "Last", "However", "Growing", "Learning", "Working",
+    "Building", "Making", "During", "Through", "Although", "Since", "Using", "Being", "Having", "My", "His", "Her",
+    "Ever", "Once", "Today", "Now", "Still", "Even", "Only", "Just", "Both", "When", "Where", "Who", "Why", "How",
+  ]);
+  const properNames = [
+    ...new Set((trimmed.match(/\b[A-Z][a-z]{2,}\b/g) ?? []).filter((word) => !nameStop.has(word))),
+  ].slice(0, 5);
+  if (properNames.length) {
+    checks.push({
+      kind: "ok",
+      lens: "community",
+      title: "Named people, places, or groups found",
+      detail: `Found: ${properNames.join(", ")}. Specific names make a story easier to picture.`,
+    });
+  } else {
     checks.push({
       kind: "warn",
-      title: "Your voice is hard to hear",
-      detail: "No first-person words found. Use “I”, “my”, and “me” to say what you did.",
+      lens: "community",
+      title: "Add a real name or place",
+      detail: "No specific names found. Name a person, club, place, or group so the reader can picture the scene.",
+    });
+  }
+
+  const actionMatch = trimmed.match(
+    /\b(built|led|raised|won|organized|created|started|taught|improved|grew|published|designed|volunteered|collected|trained|launched|founded|helped|changed|increased|reduced|mentored|coordinated)\b/i,
+  );
+  if (actionMatch) {
+    checks.push({
+      kind: "ok",
+      lens: "community",
+      title: "Shows action or change",
+      detail: `Found the action word “${actionMatch[0].toLowerCase()}”. Make sure the result or change is clear too.`,
+    });
+  } else {
+    checks.push({
+      kind: "warn",
+      lens: "community",
+      title: "Show what you did or changed",
+      detail: "No clear action word found. Say what you built, led, or changed, and what happened next.",
     });
   }
 
   if (wordCount < 80) {
     checks.push({
       kind: "warn",
+      lens: "academic",
       title: "This draft is very short",
       detail: "Add one full scene: what you did, what happened, and what it shows.",
     });
@@ -970,18 +1291,37 @@ function renderEssayResults(draft: string): void {
   if (wordCount > limit) {
     checks.push({
       kind: "warn",
+      lens: "academic",
       title: "Over the usual word range",
       detail: `You have ${wordCount} words. Many essays of this type ask for about ${limit} or fewer.`,
     });
   }
 
-  const warnings = checks.filter((check) => check.kind === "warn").length;
+  const mentions = findSchoolMentions(trimmed);
+  const essayType = essayTypeValue();
+  const mentionNames = mentions.map((item) => shortName(item.school)).join(", ");
+  const mentionNote = mentions.length
+    ? essayType === "supplemental" || essayType === "sop" || essayType === "scholarship"
+      ? `This draft mentions ${mentionNames}. Check that the mention fits this prompt and school.`
+      : `This draft mentions ${mentionNames}. ${ESSAY_TYPE_LABELS[essayType] ?? "This essay"} often goes to more than one school, so make sure naming one school is intended.`
+    : shortlist.length
+      ? "No shortlisted school names found."
+      : "Shortlist schools to check for accidental school names.";
+
+  const activeLens = READER_LENSES.find((lens) => lens.key === essayLens) ?? READER_LENSES[0];
+  const lensChecks = checks.filter((check) => check.lens === activeLens.key);
+  const lensWarnings = lensChecks.filter((check) => check.kind === "warn").length;
   const summary =
-    warnings === 0
-      ? "No major flags from these checks. Read it aloud and ask a teacher or friend for feedback."
-      : warnings <= 2
-        ? "A few clear fixes will strengthen this draft."
-        : "Start with the first flagged items, then run another read.";
+    lensWarnings === 0
+      ? `The ${activeLens.short.toLowerCase()} reader found no flags. Read it aloud and ask a teacher or friend for feedback.`
+      : lensWarnings <= 2
+        ? `The ${activeLens.short.toLowerCase()} reader flagged ${lensWarnings} item${lensWarnings === 1 ? "" : "s"} to strengthen.`
+        : `The ${activeLens.short.toLowerCase()} reader flagged ${lensWarnings} items. Start with the top ones, then run another read.`;
+
+  const tabs = READER_LENSES.map((lens) => {
+    const lensWarnCount = checks.filter((check) => check.lens === lens.key && check.kind === "warn").length;
+    return `<button class="reader-tab${lens.key === activeLens.key ? " is-active" : ""}" type="button" role="tab" aria-selected="${lens.key === activeLens.key}" data-reader-lens="${lens.key}">${lens.short}${lensWarnCount ? `<span class="reader-tab__count">${lensWarnCount}</span>` : ""}</button>`;
+  }).join("");
 
   byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
     <p class="essay-summary">${escapeHtml(summary)}</p>
@@ -990,8 +1330,14 @@ function renderEssayResults(draft: string): void {
       <div class="essay-stat"><strong>${avgSentence}</strong><span>avg words / sentence</span></div>
       <div class="essay-stat"><strong>${paragraphs}</strong><span>paragraph${paragraphs === 1 ? "" : "s"}</span></div>
     </div>
+    <div class="school-mentions${mentions.length ? " has-mention" : ""}">
+      <strong>School mention check</strong>
+      <span>${escapeHtml(mentionNote)}</span>
+    </div>
+    <div class="reader-tabs" role="tablist" aria-label="Reader lens">${tabs}</div>
+    <p class="reader-blurb">${escapeHtml(activeLens.blurb)}</p>
     <ul class="essay-list">
-      ${checks
+      ${lensChecks
         .map(
           (check) =>
             `<li class="essay-item essay-item--${check.kind}"><span class="essay-item__dot">${check.kind === "warn" ? "!" : "✓"}</span><div><strong>${escapeHtml(check.title)}</strong><span>${escapeHtml(check.detail)}</span></div></li>`,
@@ -1161,7 +1507,7 @@ function cloudSnapshot() {
     prefs,
     essay: essayState,
     saved_scholarships: savedScholarships,
-    applications: {},
+    applications,
     costs,
   };
 }
@@ -1269,13 +1615,58 @@ function parseCosts(value: unknown): CostsState {
   return result;
 }
 
+function parseApplication(value: unknown): SchoolApplication {
+  const empty: SchoolApplication = { deadline: "", checklist: [], notes: "" };
+  if (!value || typeof value !== "object") return empty;
+  const raw = value as Partial<SchoolApplication>;
+  return {
+    deadline: typeof raw.deadline === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.deadline) ? raw.deadline : "",
+    checklist: Array.isArray(raw.checklist)
+      ? [...new Set(raw.checklist.filter((id): id is string => typeof id === "string" && APP_REQUIREMENTS.some((item) => item.id === id)))]
+      : [],
+    notes: typeof raw.notes === "string" ? raw.notes.slice(0, 4000) : "",
+  };
+}
+
+function parseApplications(value: unknown): ApplicationsState {
+  const result: ApplicationsState = {};
+  if (!value || typeof value !== "object") return result;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!UNIVERSITIES.some((school) => school.id === key)) continue;
+    const app = parseApplication(raw);
+    if (app.deadline || app.checklist.length || app.notes.trim()) result[key] = app;
+  }
+  return result;
+}
+
+function parseEssayHistory(value: unknown): EssayVersion[] {
+  if (!Array.isArray(value)) return [];
+  const versions: EssayVersion[] = [];
+  for (const raw of value) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = raw as Partial<EssayVersion>;
+    if (typeof item.id !== "string" || typeof item.draft !== "string" || !item.draft.trim()) continue;
+    versions.push({
+      id: item.id,
+      savedAt: typeof item.savedAt === "string" ? item.savedAt : new Date().toISOString(),
+      type: typeof item.type === "string" && ESSAY_TYPE_VALUES.includes(item.type) ? item.type : "common",
+      prompt: typeof item.prompt === "string" ? item.prompt : "",
+      draft: item.draft,
+      words: typeof item.words === "number" && Number.isFinite(item.words) ? Math.max(0, Math.round(item.words)) : item.draft.trim().split(/\s+/).filter(Boolean).length,
+    });
+    if (versions.length >= 8) break;
+  }
+  return versions;
+}
+
 function parseEssay(value: unknown): EssayState {
-  if (!value || typeof value !== "object") return { type: "common", prompt: "", draft: "" };
+  if (!value || typeof value !== "object") return { type: "common", prompt: "", draft: "", history: [] };
   const raw = value as Partial<EssayState>;
   return {
     type: typeof raw.type === "string" && ESSAY_TYPE_VALUES.includes(raw.type) ? raw.type : "common",
     prompt: typeof raw.prompt === "string" ? raw.prompt : "",
     draft: typeof raw.draft === "string" ? raw.draft : "",
+    history: parseEssayHistory(raw.history),
   };
 }
 
@@ -1295,6 +1686,9 @@ function hydrateState(record: Awaited<ReturnType<typeof loadCloudData>>): void {
   statuses = parseStatuses(record?.statuses);
   prefs = parsePrefs(record?.prefs);
   essayState = parseEssay(record?.essay);
+  essayLens = "academic";
+  applications = parseApplications(record?.applications);
+  activeAppSchool = null;
   costs = parseCosts(record?.costs);
   activeCostSchool = null;
   savedScholarships =
@@ -1400,7 +1794,10 @@ function resetStateForSignOut(): void {
   planState = { deadline: "", done: [] };
   statuses = {};
   prefs = { region: "All", budget: "any" };
-  essayState = { type: "common", prompt: "", draft: "" };
+  essayState = { type: "common", prompt: "", draft: "", history: [] };
+  essayLens = "academic";
+  applications = {};
+  activeAppSchool = null;
   costs = {};
   activeCostSchool = null;
   savedScholarships = [];
@@ -1457,6 +1854,7 @@ async function enterApp(nextSession: Session): Promise<void> {
   updateEssayCount();
   if (essayState.draft.trim()) renderEssayResults(essayState.draft);
   else renderEssayEmpty();
+  renderEssayHistory();
 
   updateAccountUI();
   closeAccountMenu();
@@ -1649,10 +2047,10 @@ function bindEvents(): void {
     event.preventDefault();
     const result = byId("essay-results");
     const draft = byId<HTMLTextAreaElement>("essay-draft").value;
-    const prompt = byId<HTMLInputElement>("essay-prompt").value;
-    const draftChanged = draft !== essayState.draft || prompt !== essayState.prompt;
     syncEssayFromForm();
-    if (draftChanged) scheduleSave();
+    saveEssayVersion();
+    scheduleSave();
+    renderEssayHistory();
     renderEssayResults(draft);
     if (window.matchMedia("(max-width: 960px)").matches && draft.trim()) {
       result.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1669,12 +2067,13 @@ function bindEvents(): void {
   });
 
   byId("essay-clear").addEventListener("click", () => {
-    essayState = { type: "common", prompt: "", draft: "" };
+    essayState = { type: "common", prompt: "", draft: "", history: essayState.history };
     setFieldValue("essay-type", "common");
     setFieldValue("essay-prompt", "");
     setFieldValue("essay-draft", "");
     updateEssayCount();
     renderEssayEmpty();
+    renderEssayHistory();
     scheduleSave();
     byId<HTMLTextAreaElement>("essay-draft").focus();
   });
@@ -1737,6 +2136,33 @@ function bindEvents(): void {
       event.preventDefault();
       assessedId = chance.dataset.chance ?? null;
       if (session) switchTab("chance");
+      return;
+    }
+
+    const appOpen = target.closest<HTMLElement>("[data-app-open]");
+    if (appOpen) {
+      event.preventDefault();
+      activeAppSchool = appOpen.dataset.appOpen ?? null;
+      renderApplicationWorkspace();
+      return;
+    }
+
+    const readerTab = target.closest<HTMLElement>("[data-reader-lens]");
+    if (readerTab) {
+      event.preventDefault();
+      const lens = readerTab.dataset.readerLens;
+      if (lens === "academic" || lens === "community" || lens === "critical") {
+        essayLens = lens;
+        renderEssayResults(byId<HTMLTextAreaElement>("essay-draft").value);
+      }
+      return;
+    }
+
+    const restoreVersion = target.closest<HTMLElement>("[data-essay-restore]");
+    if (restoreVersion) {
+      event.preventDefault();
+      restoreEssayVersion(restoreVersion.dataset.essayRestore ?? "");
+      renderEssayHistory();
       return;
     }
 
@@ -1812,6 +2238,23 @@ function bindEvents(): void {
     if (target.id === "essay-type") {
       syncEssayFromForm();
       scheduleSave();
+      const draft = byId<HTMLTextAreaElement>("essay-draft").value;
+      if (draft.trim()) renderEssayResults(draft);
+      return;
+    }
+    if (target instanceof HTMLInputElement && target.dataset.appDeadline) {
+      updateApplication(target.dataset.appDeadline, { deadline: target.value });
+      renderApplicationWorkspace();
+      return;
+    }
+    if (target instanceof HTMLInputElement && target.dataset.appCheck && activeAppSchool) {
+      const itemId = target.dataset.appCheck;
+      const current = getApplication(activeAppSchool).checklist;
+      const nextChecklist = target.checked
+        ? [...new Set([...current, itemId])]
+        : current.filter((value) => value !== itemId);
+      updateApplication(activeAppSchool, { checklist: nextChecklist });
+      renderApplicationWorkspace();
       return;
     }
     if (target instanceof HTMLInputElement && target.dataset.planTask) {
@@ -1831,6 +2274,7 @@ function bindEvents(): void {
       statuses = { ...statuses, [id]: target.value };
       scheduleSave();
       renderTracker();
+      renderApplicationWorkspace();
     }
   });
 
@@ -1849,6 +2293,8 @@ function bindEvents(): void {
       scheduleSave();
     } else if (target.id === "cost-coa" || target.id === "cost-aid" || target.id === "cost-years") {
       saveCostFromForm();
+    } else if (target.dataset.appNotes) {
+      updateApplication(target.dataset.appNotes, { notes: target.value });
     }
   });
 
