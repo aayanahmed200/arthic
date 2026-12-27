@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
-    <title>Arthic — Your university application, one step at a time</title>
-    <meta name="description" content="A simpler way to plan university applications. Understand your profile, explore universities and organise your next steps with Arthic." />
+    <title>Arthic — Plan your university journey</title>
+    <meta name="description" content="Understand your profile, explore universities and organise your applications with Arthic — a friendly, free starting point for your university journey." />
     <link rel="canonical" href="https://arthic.tech/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -15,33 +15,33 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arthic" />
-    <meta property="og:title" content="Arthic — Your university application, one step at a time" />
-    <meta property="og:description" content="Understand your profile, explore universities and organise your next steps." />
+    <meta property="og:title" content="Arthic — Plan your university journey" />
+    <meta property="og:description" content="Understand your profile, explore universities and organise your applications." />
     <meta property="og:url" content="https://arthic.tech/" />
     <meta property="og:image" content="https://arthic.tech/arthic-campus-hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Arthic — Your university application, one step at a time" />
-    <meta name="twitter:description" content="Understand your profile, explore universities and organise your next steps." />
+    <meta name="twitter:title" content="Arthic — Plan your university journey" />
+    <meta name="twitter:description" content="A friendly, free starting point for your university journey." />
     <meta name="twitter:image" content="https://arthic.tech/arthic-campus-hero.webp" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-
     <header class="site-header">
       <div class="wrap site-header__inner">
         <a class="brand" href="#top" aria-label="Arthic home">
-          <span class="brand__owl" aria-hidden="true">a</span>
-          <span class="brand__word">arthic<span>.</span></span>
+          <img src="/arthic-icon-512.png" width="36" height="36" alt="" />
+          <span>arthic<span class="brand__dot">.</span></span>
         </a>
         <button class="menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
           <span></span><span></span><span></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-          <a href="#how">How it works</a>
-          <a href="#check" data-nav="check">Profile check</a>
+          <a href="#all-features">Features</a>
           <a href="#unis" data-nav="unis">Universities</a>
-          <a href="#plan" data-nav="plan">Planner</a>
+          <a href="#how">For students</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">More</a>
         </nav>
         <a class="btn btn--primary btn--sm nav-cta" href="#check">Get started <span aria-hidden="true">↗</span></a>
       </div>
@@ -50,381 +50,267 @@
     <main id="main">
       <section class="hero wrap">
         <div class="hero__copy">
-          <div class="hero__eyebrow"><span class="eyebrow-dot"></span> YOUR UNIVERSITY SIDEKICK</div>
-          <h1>Make your next move.<br /><span>Then the next.</span></h1>
-          <p class="hero__lede">University applications can feel like a lot. Arthic helps you understand where you stand, find schools worth exploring and keep your next step clear.</p>
+          <p class="eyebrow"><span class="eyebrow__spark"></span> YOUR UNIVERSITY SIDEKICK</p>
+          <h1>Get ready for your <span>next chapter.</span></h1>
+          <p class="hero__lede">Profile insights, university discovery and a plan that makes the next step feel simple. Everything you need to start shaping your university journey.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#check">Check my profile <span aria-hidden="true">→</span></a>
-            <a class="btn btn--secondary" href="#how">See how it works</a>
+            <a class="btn btn--primary" href="#check">Start planning — it’s free <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--quiet" href="#all-features">Explore features</a>
           </div>
-          <div class="hero__notes">
-            <span><span class="note-check">✓</span> Free to use</span>
-            <span><span class="note-check">✓</span> No account needed</span>
-            <span><span class="note-check">✓</span> Saved on your device</span>
+          <div class="hero__trust">
+            <span><span class="trust-check">✓</span> Free to use</span>
+            <span><span class="trust-check">✓</span> No account needed</span>
+            <span><span class="trust-check">✓</span> Private by default</span>
           </div>
-          <p class="hero__small">For O Levels, A Levels, FSc, IB and other pathways.</p>
         </div>
-        <div class="hero__art">
-          <div class="hero__art-sky"></div>
-          <img src="/arthic-campus-hero.webp" width="1300" height="512" alt="Arthic's owl mascot reading outside a university campus" fetchpriority="high" />
-          <div class="hero__art-caption"><span class="caption-star">✦</span> Big plans start with one small step.</div>
+        <div class="hero__visual" aria-label="Arthic owl reading at a university campus">
+          <div class="hero__cloud hero__cloud--one"></div>
+          <div class="hero__cloud hero__cloud--two"></div>
+          <div class="hero__image-wrap">
+            <img class="hero__campus" src="/arthic-campus-hero.webp" width="1300" height="512" alt="Arthic's owl mascot reading a book in front of a university campus" fetchpriority="high" />
+          </div>
+          <span class="hero__caption">ONE STEP AT A TIME <span>✦</span></span>
         </div>
       </section>
 
-      <section class="school-strip" aria-label="Explore universities in different countries">
+      <section class="school-strip" aria-label="Student pathways supported">
         <div class="wrap school-strip__inner">
-          <span class="school-strip__label">EXPLORE OPTIONS IN</span>
+          <span class="school-strip__label">MADE FOR YOUR PATHWAY</span>
           <div class="school-strip__names">
-            <span>Pakistan</span><i></i><span>United States</span><i></i><span>United Kingdom</span><i></i><span>Canada</span><i></i><span>Europe</span>
+            <span>O Levels</span><i></i><span>A Levels</span><i></i><span>FSc / HSSC</span><i></i><span>IB</span><i></i><span>International</span>
           </div>
         </div>
       </section>
 
-      <section class="section journey wrap" id="journey" aria-labelledby="journey-title">
-        <div class="journey__top">
-          <div>
-            <p class="kicker">YOUR APPLICATION JOURNEY</p>
-            <h2 id="journey-title">A little progress adds up.</h2>
-            <p class="section-lede">Pick up where you left off. Your progress is saved in this browser.</p>
-          </div>
-          <div class="journey-progress">
-            <div class="journey-progress__label">
-              <span id="journey-progress-label">0 of 3 steps started</span>
-              <strong id="journey-progress-percent">0%</strong>
-            </div>
-            <div class="progress-track" id="journey-progressbar" role="progressbar" aria-label="University journey progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
-              <span id="journey-progress-fill"></span>
-            </div>
-          </div>
-        </div>
+      <section class="stats-strip wrap" aria-label="Arthic at a glance">
+        <div class="stat"><strong>24</strong><span>starter universities</span></div>
+        <div class="stat"><strong>5</strong><span>regions to explore</span></div>
+        <div class="stat"><strong>3</strong><span>tools in one place</span></div>
+        <div class="stat__note">A clear place to begin.<br /><b>Built for students, not spreadsheets.</b></div>
+      </section>
 
-        <div class="journey-grid">
-          <article class="journey-card journey-card--profile" data-journey-step="profile">
-            <div class="journey-card__head"><span class="journey-icon">01</span><span class="journey-card__label">KNOW YOURSELF</span></div>
-            <h3>Check your profile</h3>
-            <p id="overview-score-label">Get a clearer picture of your current academics and activities.</p>
-            <div class="journey-card__metric"><strong id="overview-score-number">—</strong><span>profile guide score</span></div>
-            <a href="#check" class="text-link">Check my profile <span aria-hidden="true">→</span></a>
-            <span class="journey-card__status" id="step-profile-status">Not started</span>
-          </article>
-          <article class="journey-card journey-card--schools" data-journey-step="list">
-            <div class="journey-card__head"><span class="journey-icon">02</span><span class="journey-card__label">FIND YOUR FIT</span></div>
-            <h3>Build a shortlist</h3>
-            <p id="overview-list-label">Save universities you want to learn more about.</p>
-            <div class="journey-card__metric"><strong id="overview-list-number">0</strong><span>saved universities</span></div>
-            <a href="#unis" class="text-link">Explore universities <span aria-hidden="true">→</span></a>
-            <span class="journey-card__status" id="step-list-status">Not started</span>
-          </article>
-          <article class="journey-card journey-card--plan" data-journey-step="plan">
-            <div class="journey-card__head"><span class="journey-icon">03</span><span class="journey-card__label">MAKE IT HAPPEN</span></div>
-            <h3>Plan your applications</h3>
-            <p id="overview-plan-label">Turn a deadline into a manageable checklist.</p>
-            <div class="journey-card__metric"><strong id="overview-plan-number">—</strong><span>milestones completed</span></div>
-            <a href="#plan" class="text-link">Open my planner <span aria-hidden="true">→</span></a>
-            <span class="journey-card__status" id="step-plan-status">Not started</span>
-          </article>
-        </div>
-
-        <div class="next-move">
-          <div class="next-move__mascot"><img src="/arthic-owl-guide.webp" width="112" height="112" alt="" loading="lazy" /></div>
-          <div class="next-move__copy">
-            <p class="kicker">A GOOD PLACE TO START</p>
-            <h3 id="journey-next">Start with your profile. We’ll take it from there.</h3>
-            <p>No race, no streak to maintain. Just a useful next step, whenever you’re ready.</p>
+      <section class="feature-story feature-story--first" id="how">
+        <div class="wrap feature-story__inner">
+          <div class="feature-story__media feature-story__media--profile">
+            <div class="profile-preview">
+              <div class="preview-window__top"><span></span><span></span><span></span><small>YOUR PROFILE SNAPSHOT</small></div>
+              <div class="profile-preview__body">
+                <div class="preview-score"><span class="preview-score__ring">✓</span><span><b>Your starting point</b><small>A guide, not a prediction</small></span></div>
+                <div class="preview-bars"><i style="width:88%"></i><i style="width:70%"></i><i style="width:54%"></i><i style="width:76%"></i></div>
+                <div class="preview-note"><span>✦</span><b>One useful next step</b><small>Build on what you already do well.</small></div>
+              </div>
+            </div>
+            <img class="feature-mascot feature-mascot--profile" src="/arthic-owl-guide.webp" width="390" height="390" alt="Arthic's owl mascot holding a profile checklist" loading="lazy" />
           </div>
-          <a class="btn btn--primary btn--sm" id="journey-next-link" href="#check">Let’s go <span aria-hidden="true">→</span></a>
+          <div class="feature-story__copy">
+            <p class="kicker">START WITH WHAT YOU HAVE</p>
+            <h2>Get to know your profile.</h2>
+            <p class="feature-story__lead">Your grades are one part of your story. Bring your academics, activities, awards and interests together to see where you stand today.</p>
+            <ul class="feature-points">
+              <li><span>✓</span> A simple guide score with a clear breakdown</li>
+              <li><span>✓</span> Strengths worth building on</li>
+              <li><span>✓</span> Practical next steps you can actually take</li>
+            </ul>
+            <a class="text-link" href="#check">Check my profile <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
 
-      <section class="section section--tint" id="how" aria-labelledby="how-title">
+      <section class="feature-story feature-story--reverse">
+        <div class="wrap feature-story__inner">
+          <div class="feature-story__media feature-story__media--schools">
+            <div class="school-preview">
+              <div class="school-preview__head"><span>YOUR UNIVERSITY LIST</span><b>Explore</b></div>
+              <div class="school-preview__item"><span class="school-monogram school-monogram--blue">O</span><span><b>University of Oxford</b><small>Oxford, United Kingdom</small></span><i>↗</i></div>
+              <div class="school-preview__item"><span class="school-monogram school-monogram--orange">L</span><span><b>LUMS</b><small>Lahore, Pakistan</small></span><i>↗</i></div>
+              <div class="school-preview__item"><span class="school-monogram school-monogram--green">T</span><span><b>University of Toronto</b><small>Toronto, Canada</small></span><i>↗</i></div>
+              <div class="school-preview__foot"><span>3 saved so far</span><span>View shortlist →</span></div>
+            </div>
+            <div class="region-orbit"><span>US</span><span>UK</span><span>CA</span><span>EU</span><span>PK</span></div>
+          </div>
+          <div class="feature-story__copy">
+            <p class="kicker">A WORLD OF POSSIBILITIES</p>
+            <h2>Find universities worth exploring.</h2>
+            <p class="feature-story__lead">Discover a starting set of universities across Pakistan and abroad. Search by name, city or region, compare guide-fit labels and save the schools you want to research further.</p>
+            <ul class="feature-points">
+              <li><span>✓</span> Browse universities across five regions</li>
+              <li><span>✓</span> Filter and search in seconds</li>
+              <li><span>✓</span> Keep your shortlist in one place</li>
+            </ul>
+            <a class="text-link" href="#unis">Explore universities <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-story feature-story--planner">
+        <div class="wrap feature-story__inner">
+          <div class="feature-story__media feature-story__media--planner">
+            <div class="planner-preview">
+              <div class="planner-preview__top"><span>YOUR APPLICATION PLAN</span><b>7 milestones</b></div>
+              <div class="planner-preview__date"><b>12</b><span><small>YOUR NEXT DEADLINE</small>December 2027</span></div>
+              <div class="planner-preview__task"><span class="fake-check is-checked">✓</span><span><b>Build a balanced shortlist</b><small>Start with the options that fit your goals.</small></span></div>
+              <div class="planner-preview__task"><span class="fake-check"></span><span><b>Speak to potential recommenders</b><small>Give teachers time to prepare.</small></span></div>
+              <div class="planner-preview__task"><span class="fake-check"></span><span><b>Start your personal statement</b><small>Write in your own voice.</small></span></div>
+              <div class="planner-preview__progress"><i></i></div>
+            </div>
+            <img class="feature-mascot feature-mascot--planner" src="/arthic-owl-guide.webp" width="390" height="390" alt="Arthic's owl mascot holding a checklist" loading="lazy" />
+          </div>
+          <div class="feature-story__copy">
+            <p class="kicker">A PLAN THAT MOVES WITH YOU</p>
+            <h2>Make the big list feel smaller.</h2>
+            <p class="feature-story__lead">Add an upcoming deadline and turn the time ahead into manageable milestones. Tick things off, update your date and keep moving at your own pace.</p>
+            <ul class="feature-points">
+              <li><span>✓</span> A checklist built around your deadline</li>
+              <li><span>✓</span> Progress saved in your browser</li>
+              <li><span>✓</span> No streaks, pressure or perfect timelines</li>
+            </ul>
+            <a class="text-link" href="#plan">Build my application plan <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section all-features" id="all-features">
         <div class="wrap">
-          <div class="section-heading section-heading--row">
-            <div>
-              <p class="kicker">LESS GUESSWORK. MORE CLARITY.</p>
-              <h2 id="how-title">Everything starts to make sense.</h2>
-            </div>
-            <p class="section-lede">Three simple tools to help you move from “where do I even start?” to a plan you can actually follow.</p>
+          <div class="section-heading section-heading--center">
+            <p class="kicker">ALL THE ESSENTIALS</p>
+            <h2>Everything you need to get started.</h2>
+            <p class="section-lede">A few focused tools, brought together in one calm workspace.</p>
           </div>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <div class="feature-card__visual feature-card__visual--orange"><span class="feature-symbol">▤</span><span class="feature-card__number">01</span></div>
-              <div class="feature-card__body">
-                <p class="feature-card__tag">PROFILE CHECK</p>
-                <h3>See the bigger picture.</h3>
-                <p>Bring your grades, activities and goals together. Understand your strengths and see where you could focus next.</p>
-                <a class="text-link" href="#check">Check my profile <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-            <article class="feature-card">
-              <div class="feature-card__visual feature-card__visual--blue"><span class="feature-symbol">⌕</span><span class="feature-card__number">02</span></div>
-              <div class="feature-card__body">
-                <p class="feature-card__tag">UNIVERSITY FINDER</p>
-                <h3>Find places to picture yourself.</h3>
-                <p>Search a starter directory, compare guide-fit labels and save universities you want to research further.</p>
-                <a class="text-link" href="#unis">Explore universities <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-            <article class="feature-card">
-              <div class="feature-card__visual feature-card__visual--yellow"><span class="feature-symbol">✓</span><span class="feature-card__number">03</span></div>
-              <div class="feature-card__body">
-                <p class="feature-card__tag">APPLICATION PLANNER</p>
-                <h3>Make the big list feel smaller.</h3>
-                <p>Choose an upcoming deadline and work backwards with a checklist of useful milestones.</p>
-                <a class="text-link" href="#plan">Build my plan <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+          <div class="features-grid">
+            <a class="feature-tile" href="#check"><span class="tile-icon tile-icon--orange">◈</span><b>Profile check</b><small>Understand your starting point with a transparent guide score.</small></a>
+            <a class="feature-tile" href="#check"><span class="tile-icon tile-icon--yellow">✦</span><b>Strengths & next steps</b><small>See what is going well and choose where to focus next.</small></a>
+            <a class="feature-tile" href="#unis"><span class="tile-icon tile-icon--blue">⌕</span><b>University finder</b><small>Explore a starter directory across Pakistan and abroad.</small></a>
+            <a class="feature-tile" href="#unis"><span class="tile-icon tile-icon--green">▤</span><b>Search & filters</b><small>Find schools by name, location or region.</small></a>
+            <a class="feature-tile" href="#unis"><span class="tile-icon tile-icon--lavender">♡</span><b>Saved shortlist</b><small>Collect options and review the balance of your list.</small></a>
+            <a class="feature-tile" href="#plan"><span class="tile-icon tile-icon--orange">✓</span><b>Application planner</b><small>Break an upcoming deadline into practical milestones.</small></a>
+            <a class="feature-tile" href="#journey"><span class="tile-icon tile-icon--blue">↗</span><b>Progress snapshot</b><small>See your three foundations and choose the next move.</small></a>
+            <a class="feature-tile" href="#faq"><span class="tile-icon tile-icon--green">◉</span><b>Private by default</b><small>Your profile, shortlist and plan stay in this browser.</small></a>
           </div>
         </div>
       </section>
 
-      <section id="check" class="section wrap tool-section" aria-labelledby="check-title">
-        <div class="section-heading">
-          <p class="kicker">01 / PROFILE CHECK</p>
-          <h2 id="check-title">Let’s get to know your starting point.</h2>
-          <p class="section-lede">Share a few details about your academics and interests. You’ll get a transparent guide score and practical ideas for what to work on next.</p>
+      <section class="section proof-section" id="journey">
+        <div class="wrap">
+          <div class="section-heading section-heading--center">
+            <p class="kicker">A LITTLE LESS OVERWHELMING</p>
+            <h2>Your journey, one step at a time.</h2>
+            <p class="section-lede">No need to do everything today. Start with one foundation and let your progress build from there.</p>
+          </div>
+          <div class="proof-grid">
+            <article class="proof-card proof-card--orange"><span class="proof-card__number">01</span><h3>Know where you are.</h3><p>Get a useful snapshot of your profile and the areas you want to develop.</p><span class="proof-card__footer">ASSESS</span></article>
+            <article class="proof-card proof-card--blue"><span class="proof-card__number">02</span><h3>Explore your options.</h3><p>Build a shortlist that reflects your interests and the pathways you want to explore.</p><span class="proof-card__footer">DISCOVER</span></article>
+            <article class="proof-card proof-card--yellow"><span class="proof-card__number">03</span><h3>Make a plan that fits.</h3><p>Turn the next deadline into a few manageable actions, at your own pace.</p><span class="proof-card__footer">PREPARE</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tint" id="journey-workspace">
+        <div class="wrap journey-workspace">
+          <div class="journey-workspace__head">
+            <div><p class="kicker">YOUR WORKSPACE</p><h2>A little progress adds up.</h2><p class="section-lede">Your profile, shortlist and checklist stay saved in this browser.</p></div>
+            <div class="journey-progress"><div class="journey-progress__label"><span id="journey-progress-label">0 of 3 foundations in place</span><strong id="journey-progress-percent">0%</strong></div><div class="progress-track" id="journey-progressbar" role="progressbar" aria-label="University journey progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="journey-progress-fill"></span></div></div>
+          </div>
+          <div class="journey-grid">
+            <article class="journey-card" data-journey-step="profile"><div class="journey-card__top"><span class="journey-card__number">01</span><span id="step-profile-status">Not started</span></div><h3>Profile snapshot</h3><p id="overview-score-label">Start with a few details about your academics and interests.</p><div class="journey-card__metric"><strong id="overview-score-number">—</strong><small>profile guide score</small></div><a class="text-link" href="#check">Check profile →</a></article>
+            <article class="journey-card" data-journey-step="list"><div class="journey-card__top"><span class="journey-card__number">02</span><span id="step-list-status">Not started</span></div><h3>Saved universities</h3><p id="overview-list-label">Collect options that are worth exploring.</p><div class="journey-card__metric"><strong id="overview-list-number">0</strong><small>saved universities</small></div><a class="text-link" href="#unis">Explore schools →</a></article>
+            <article class="journey-card" data-journey-step="plan"><div class="journey-card__top"><span class="journey-card__number">03</span><span id="step-plan-status">Not started</span></div><h3>Plan milestones</h3><p id="overview-plan-label">Add a deadline when you are ready to plan backwards.</p><div class="journey-card__metric"><strong id="overview-plan-number">—</strong><small>milestones complete</small></div><a class="text-link" href="#plan">Open planner →</a></article>
+          </div>
+          <div class="next-move"><img src="/arthic-owl-guide.webp" width="80" height="80" alt="" loading="lazy" /><div class="next-move__copy"><p class="kicker">YOUR NEXT MOVE</p><h3 id="journey-next">Start with your profile. Everything else can follow.</h3><p>No race, no streak to maintain. Just one useful next step.</p></div><a class="btn btn--primary btn--sm" id="journey-next-link" href="#check">Get started →</a></div>
+        </div>
+      </section>
+
+      <section class="section tool-section wrap" id="check">
+        <div class="section-heading section-heading--center">
+          <p class="kicker">YOUR FIRST STEP</p>
+          <h2>Get to know your profile.</h2>
+          <p class="section-lede">Share a few details about your academics and interests. Arthic will turn them into a transparent guide score and a few practical ideas for what to do next.</p>
         </div>
         <div class="check-grid">
           <form class="surface-card profile-form" id="profile-form" novalidate>
-            <div class="card-heading">
-              <div><p class="kicker">YOUR DETAILS</p><h3>Academic snapshot</h3></div>
-              <span class="card-heading__step">ABOUT 2 MIN</span>
-            </div>
+            <div class="card-heading"><div><p class="kicker">YOUR DETAILS</p><h3>Academic snapshot</h3></div><span class="card-heading__step">ABOUT 2 MIN</span></div>
             <div class="field-grid">
-              <div class="field">
-                <label for="grades">Grade average (%)</label>
-                <input id="grades" name="grades" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 86" required />
-              </div>
-              <div class="field">
-                <label for="curriculum">Curriculum</label>
-                <select id="curriculum" name="curriculum">
-                  <option value="pakistani">Pakistani board (FSc / HSSC)</option>
-                  <option value="alevels">A Levels</option>
-                  <option value="ib">IB</option>
-                  <option value="us">US high school</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="rank">Class rank</label>
-                <select id="rank" name="rank">
-                  <option value="unknown">Not available</option>
-                  <option value="top1">Top 1%</option>
-                  <option value="top5">Top 5%</option>
-                  <option value="top10">Top 10%</option>
-                  <option value="top25">Top 25%</option>
-                  <option value="top50">Top 50%</option>
-                  <option value="lower">Below top 50%</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="sat">SAT score <span class="field__optional">Optional</span></label>
-                <input id="sat" name="sat" type="number" min="400" max="1600" step="10" inputmode="numeric" placeholder="e.g. 1320" />
-              </div>
-              <div class="field">
-                <label for="english">English qualification</label>
-                <select id="english" name="english">
-                  <option value="none">Not taken yet</option>
-                  <option value="medium">English-medium school</option>
-                  <option value="ielts65">IELTS 6.5</option>
-                  <option value="ielts7">IELTS 7.0+</option>
-                  <option value="toefl100">TOEFL 100+</option>
-                  <option value="duolingo120">Duolingo 120+</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="field">Intended field</label>
-                <select id="field" name="field">
-                  <option value="cs-eng">Computer science / Engineering</option>
-                  <option value="medicine">Medicine / Health</option>
-                  <option value="business">Business / Economics</option>
-                  <option value="humanities">Humanities / Law</option>
-                  <option value="science">Natural sciences</option>
-                  <option value="arts">Arts / Design</option>
-                  <option value="undecided">Undecided</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="activities">Activities</label>
-                <select id="activities" name="activities">
-                  <option value="0">None yet</option>
-                  <option value="1">A few school clubs</option>
-                  <option value="2" selected>Several with a leadership role</option>
-                  <option value="3">Strong impact and leadership</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="awards">Awards and recognition</label>
-                <select id="awards" name="awards">
-                  <option value="0">None yet</option>
-                  <option value="1">School level</option>
-                  <option value="2">Regional or provincial</option>
-                  <option value="3">National or international</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="essays">Essay progress</label>
-                <select id="essays" name="essays">
-                  <option value="0">Not started</option>
-                  <option value="1">Drafting</option>
-                  <option value="2">Mostly done</option>
-                  <option value="3">Polished and reviewed</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="majorFit">Connection to your major</label>
-                <select id="majorFit" name="majorFit">
-                  <option value="0">Still exploring</option>
-                  <option value="1">Some related subjects</option>
-                  <option value="2">Clear major with projects</option>
-                  <option value="3">Deep focus with evidence</option>
-                </select>
-              </div>
+              <div class="field"><label for="grades">Grade average (%)</label><input id="grades" name="grades" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 86" required /></div>
+              <div class="field"><label for="curriculum">Curriculum</label><select id="curriculum" name="curriculum"><option value="pakistani">Pakistani board (FSc / HSSC)</option><option value="alevels">A Levels</option><option value="ib">IB</option><option value="us">US high school</option><option value="other">Other</option></select></div>
+              <div class="field"><label for="rank">Class rank</label><select id="rank" name="rank"><option value="unknown">Not available</option><option value="top1">Top 1%</option><option value="top5">Top 5%</option><option value="top10">Top 10%</option><option value="top25">Top 25%</option><option value="top50">Top 50%</option><option value="lower">Below top 50%</option></select></div>
+              <div class="field"><label for="sat">SAT score <span class="field__optional">Optional</span></label><input id="sat" name="sat" type="number" min="400" max="1600" step="10" inputmode="numeric" placeholder="e.g. 1320" /></div>
+              <div class="field"><label for="english">English qualification</label><select id="english" name="english"><option value="none">Not taken yet</option><option value="medium">English-medium school</option><option value="ielts65">IELTS 6.5</option><option value="ielts7">IELTS 7.0+</option><option value="toefl100">TOEFL 100+</option><option value="duolingo120">Duolingo 120+</option></select></div>
+              <div class="field"><label for="field">Intended field</label><select id="field" name="field"><option value="cs-eng">Computer science / Engineering</option><option value="medicine">Medicine / Health</option><option value="business">Business / Economics</option><option value="humanities">Humanities / Law</option><option value="science">Natural sciences</option><option value="arts">Arts / Design</option><option value="undecided">Undecided</option></select></div>
+              <div class="field"><label for="activities">Activities</label><select id="activities" name="activities"><option value="0">None yet</option><option value="1">A few school clubs</option><option value="2" selected>Several with a leadership role</option><option value="3">Strong impact and leadership</option></select></div>
+              <div class="field"><label for="awards">Awards and recognition</label><select id="awards" name="awards"><option value="0">None yet</option><option value="1">School level</option><option value="2">Regional or provincial</option><option value="3">National or international</option></select></div>
+              <div class="field"><label for="essays">Essay progress</label><select id="essays" name="essays"><option value="0">Not started</option><option value="1">Drafting</option><option value="2">Mostly done</option><option value="3">Polished and reviewed</option></select></div>
+              <div class="field"><label for="majorFit">Connection to your major</label><select id="majorFit" name="majorFit"><option value="0">Still exploring</option><option value="1">Some related subjects</option><option value="2">Clear major with projects</option><option value="3">Deep focus with evidence</option></select></div>
             </div>
             <p class="form-error" id="profile-error" role="alert" hidden></p>
-            <div class="form-actions">
-              <button class="btn btn--primary" type="submit">See my profile <span aria-hidden="true">→</span></button>
-              <button class="btn btn--secondary" type="button" id="profile-sample">Try an example</button>
-              <button class="btn btn--text" type="button" id="profile-reset">Reset</button>
-            </div>
+            <div class="form-actions"><button class="btn btn--primary" type="submit">See my profile <span aria-hidden="true">→</span></button><button class="btn btn--secondary" type="button" id="profile-sample">Try an example</button><button class="btn btn--text" type="button" id="profile-reset">Reset</button></div>
             <p class="privacy-note"><span aria-hidden="true">◉</span> Your answers stay in this browser. They are not uploaded to a server.</p>
           </form>
-
           <aside class="surface-card result-card" id="profile-result" aria-live="polite">
-            <div class="result-empty" id="result-empty">
-              <img src="/arthic-owl-guide.webp" width="210" height="210" alt="Arthic's owl mascot holding a checklist" loading="lazy" />
-              <p class="kicker">YOUR PROFILE SNAPSHOT</p>
-              <h3>Your first checkpoint.</h3>
-              <p>Complete the form to see your profile guide score, the areas that are going well and a few ideas for what to do next.</p>
-              <span class="result-empty__hint">✦ Start where you are. Build from there.</span>
-            </div>
+            <div class="result-empty" id="result-empty"><img src="/arthic-owl-guide.webp" width="220" height="220" alt="Arthic's owl mascot holding a checklist" loading="lazy" /><p class="kicker">YOUR PROFILE SNAPSHOT</p><h3>Your first checkpoint.</h3><p>Complete the form to see your guide score, what is going well and ideas for your next step.</p><span class="result-empty__hint">✦ Start where you are. Build from there.</span></div>
             <div id="result-body" hidden>
               <div class="result-card__head"><p class="kicker">YOUR PROFILE GUIDE SCORE</p><span class="result-card__badge">A planning guide</span></div>
-              <div class="result-top">
-                <p class="result-score"><span id="result-score-number">0</span><span>/100</span></p>
-                <div class="result-top__meta"><span class="fit" id="result-band">Strong</span><p id="result-summary"></p></div>
-              </div>
+              <div class="result-top"><p class="result-score"><span id="result-score-number">0</span><span>/100</span></p><div class="result-top__meta"><span class="fit" id="result-band">Strong</span><p id="result-summary"></p></div></div>
               <p class="result-disclaimer">This score is a simple guide based on your answers. It is not an admission probability, official index or guarantee of a decision.</p>
               <ul class="breakdown" id="result-breakdown"></ul>
-              <div class="result-lists">
-                <div><h3>What’s going well</h3><ul class="tick-list" id="result-strengths"></ul></div>
-                <div><h3>Ideas for your next step</h3><ol class="step-list" id="result-next"></ol></div>
-              </div>
+              <div class="result-lists"><div><h3>What’s going well</h3><ul class="tick-list" id="result-strengths"></ul></div><div><h3>Ideas for your next step</h3><ol class="step-list" id="result-next"></ol></div></div>
             </div>
           </aside>
         </div>
-        <div class="rubric surface-card" aria-label="How the guide score is calculated">
-          <div class="rubric__head"><p class="kicker">CLEAR AND TRANSPARENT</p><h3>How the score is worked out</h3><p>These are the five areas and their weights.</p></div>
-          <ul class="rubric__list">
-            <li><strong>40</strong><span>Academics</span><small>Grades, rank, tests</small></li>
-            <li><strong>20</strong><span>Activities</span><small>Depth and leadership</small></li>
-            <li><strong>15</strong><span>Awards</span><small>Recognition and impact</small></li>
-            <li><strong>15</strong><span>Essays</span><small>Draft progress</small></li>
-            <li><strong>10</strong><span>Major fit</span><small>Subjects and projects</small></li>
-          </ul>
-        </div>
+        <div class="rubric surface-card"><div class="rubric__head"><p class="kicker">CLEAR AND TRANSPARENT</p><h3>How the score is worked out</h3><p>These are the five areas and their weights.</p></div><ul class="rubric__list"><li><strong>40</strong><span>Academics</span><small>Grades, rank, tests</small></li><li><strong>20</strong><span>Activities</span><small>Depth and leadership</small></li><li><strong>15</strong><span>Awards</span><small>Recognition and impact</small></li><li><strong>15</strong><span>Essays</span><small>Draft progress</small></li><li><strong>10</strong><span>Major fit</span><small>Subjects and projects</small></li></ul></div>
       </section>
 
-      <section id="unis" class="section section--tint" aria-labelledby="unis-title">
+      <section id="unis" class="section section--tint tool-section">
         <div class="wrap">
-          <div class="section-heading section-heading--row">
-            <div><p class="kicker">02 / UNIVERSITY FINDER</p><h2 id="unis-title">Find schools that make you curious.</h2></div>
-            <p class="section-lede">Search, explore and save options for your shortlist. Use the guide labels as a starting point, then check each programme’s official requirements.</p>
-          </div>
+          <div class="section-heading section-heading--center"><p class="kicker">FIND YOUR FIT</p><h2>Discover schools that inspire you.</h2><p class="section-lede">Search a starter directory, compare guide-fit labels and save universities you want to research further. Always confirm the latest details with each university.</p></div>
           <div class="list-layout">
             <div class="uni-browser">
-              <div class="uni-tools">
-                <label class="search-field" for="uni-search">
-                  <span class="sr-only">Search universities</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
-                  <input id="uni-search" type="search" placeholder="Search by university, city or country" autocomplete="off" />
-                </label>
-                <p class="uni-count" id="uni-count" aria-live="polite"></p>
-              </div>
+              <div class="uni-tools"><label class="search-field" for="uni-search"><span class="sr-only">Search universities</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="uni-search" type="search" placeholder="Search by university, city or country" autocomplete="off" /></label><p class="uni-count" id="uni-count" aria-live="polite"></p></div>
               <div class="filter-row" id="region-filters" role="group" aria-label="Filter universities by region"></div>
               <div class="uni-grid" id="uni-grid"></div>
             </div>
-            <aside class="surface-card my-list" aria-live="polite">
-              <div class="my-list__head"><div><p class="kicker">YOUR SAVED SCHOOLS</p><h3>My shortlist</h3></div><span class="count-bubble" id="list-count">0</span></div>
-              <p class="my-list__message" id="list-message">Save a university to start building your shortlist.</p>
-              <ul class="balance" id="list-balance"></ul>
-              <ul class="my-list__items" id="my-list-items"></ul>
-              <a class="text-link my-list__link" href="#plan">Next: make an application plan <span aria-hidden="true">→</span></a>
-            </aside>
+            <aside class="surface-card my-list" aria-live="polite"><div class="my-list__head"><div><p class="kicker">YOUR SAVED SCHOOLS</p><h3>My shortlist</h3></div><span class="count-bubble" id="list-count">0</span></div><p class="my-list__message" id="list-message">Save a university to start building your shortlist.</p><ul class="balance" id="list-balance"></ul><ul class="my-list__items" id="my-list-items"></ul><a class="text-link my-list__link" href="#plan">Next: make an application plan <span aria-hidden="true">→</span></a></aside>
           </div>
           <p class="directory-note"><span>ⓘ</span> This is an early directory of 24 universities, not a live admissions database. Guide lines are illustrative, not acceptance rates or official thresholds.</p>
         </div>
       </section>
 
-      <section id="plan" class="section wrap tool-section" aria-labelledby="plan-title-heading">
-        <div class="section-heading section-heading--row">
-          <div><p class="kicker">03 / APPLICATION PLANNER</p><h2 id="plan-title-heading">One deadline. A few clear steps.</h2></div>
-          <p class="section-lede">Choose the earliest deadline you’re working towards. Arthic will help break the run-up into manageable milestones.</p>
-        </div>
+      <section id="plan" class="section wrap tool-section">
+        <div class="section-heading section-heading--center"><p class="kicker">MAKE YOUR PLAN</p><h2>Turn your deadline into a roadmap.</h2><p class="section-lede">Choose the earliest deadline you’re working towards. Arthic will help break the time ahead into manageable milestones.</p></div>
         <div class="plan-layout">
-          <form class="surface-card card--plan-form" id="plan-form">
-            <div class="plan-form__icon">↗</div>
-            <p class="kicker">SET YOUR TIMELINE</p>
-            <h3>What’s your next deadline?</h3>
-            <label for="plan-deadline">Earliest application deadline</label>
-            <input id="plan-deadline" name="deadline" type="date" required />
-            <button class="btn btn--primary" type="submit">Build my checklist <span aria-hidden="true">→</span></button>
-            <p class="privacy-note">You can change the date whenever you need. Your completed steps stay saved for the same deadline.</p>
-          </form>
-          <div class="surface-card plan-card" aria-live="polite">
-            <div class="plan-empty" id="plan-empty">
-              <div class="plan-empty__art">✓</div>
-              <p class="kicker">YOUR APPLICATION PLAN</p>
-              <h3>Your checklist will live here.</h3>
-              <p>Add a date to turn the weeks ahead into a handful of manageable steps.</p>
-            </div>
-            <div id="plan-body" hidden>
-              <div class="plan-head">
-                <div><p class="kicker">YOUR APPLICATION PLAN</p><h3 id="plan-title"></h3><p class="plan-countdown" id="plan-countdown"></p></div>
-                <p class="plan-progress" id="plan-progress"></p>
-              </div>
-              <ul class="plan-tasks" id="plan-tasks"></ul>
-              <p class="plan-footnote">A flexible checklist, not a rulebook. Adjust it to the universities you’re applying to and their official requirements.</p>
-            </div>
-          </div>
+          <form class="surface-card card--plan-form" id="plan-form"><div class="plan-form__icon">↗</div><p class="kicker">SET YOUR TIMELINE</p><h3>What’s your next deadline?</h3><label for="plan-deadline">Earliest application deadline</label><input id="plan-deadline" name="deadline" type="date" required /><button class="btn btn--primary" type="submit">Build my checklist <span aria-hidden="true">→</span></button><p class="privacy-note">You can change the date whenever you need. Your completed steps stay saved for the same deadline.</p></form>
+          <div class="surface-card plan-card" aria-live="polite"><div class="plan-empty" id="plan-empty"><div class="plan-empty__art">✓</div><p class="kicker">YOUR APPLICATION PLAN</p><h3>Your checklist will live here.</h3><p>Add a date to turn the weeks ahead into a handful of manageable steps.</p></div><div id="plan-body" hidden><div class="plan-head"><div><p class="kicker">YOUR APPLICATION PLAN</p><h3 id="plan-title"></h3><p class="plan-countdown" id="plan-countdown"></p></div><p class="plan-progress" id="plan-progress"></p></div><ul class="plan-tasks" id="plan-tasks"></ul><p class="plan-footnote">A flexible checklist, not a rulebook. Adjust it to the universities you’re applying to and their official requirements.</p></div></div>
         </div>
       </section>
 
-      <section class="section section--tint community-section">
-        <div class="wrap community-card">
-          <div class="community-card__copy">
-            <p class="kicker">YOU DON’T HAVE TO FIGURE IT ALL OUT ALONE</p>
-            <h2>Good questions are better shared.</h2>
-            <p>Talk through the university journey with other students in the Arthic community.</p>
-            <a class="btn btn--primary" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer">Join the Arthic community <span aria-hidden="true">↗</span></a>
-          </div>
-          <img src="/arthic-owl-guide.webp" width="200" height="200" alt="" loading="lazy" />
-        </div>
+      <section class="section final-cta" id="pricing">
+        <div class="wrap final-cta__inner"><div class="final-cta__copy"><p class="kicker">FREE TO START. YOUR PACE, YOUR PLAN.</p><h2>Ready to take your first step?</h2><p>Start with your profile, explore your options and make a plan that works for you.</p><a class="btn btn--primary" href="#check">Get started for free <span aria-hidden="true">↗</span></a></div><img src="/arthic-owl-guide.webp" width="260" height="260" alt="Arthic's owl mascot with a checklist" loading="lazy"/></div>
       </section>
 
-      <section class="section faq-section wrap" aria-labelledby="faq-title">
-        <div class="section-heading"><p class="kicker">GOOD TO KNOW</p><h2 id="faq-title">A few things you might be wondering.</h2></div>
+      <section class="section faq-section wrap" id="faq">
+        <div class="section-heading section-heading--center"><p class="kicker">GOOD TO KNOW</p><h2>Frequently asked questions.</h2></div>
         <div class="faq-list">
-          <details><summary>Is Arthic free?</summary><p>Yes. The current profile checker, university directory and application planner are free to use.</p></details>
+          <details><summary>What is Arthic?</summary><p>Arthic is a student planning tool that brings a profile guide, university starter directory and application checklist together in one place.</p></details>
+          <details><summary>Is Arthic free to use?</summary><p>Yes. The current profile checker, university directory and application planner are free to use.</p></details>
           <details><summary>Do I need to create an account?</summary><p>No account is needed. Your profile, shortlist and checklist are saved locally in the browser you are using.</p></details>
           <details><summary>Does the profile guide score predict admission?</summary><p>No. It is a simple planning guide based on your answers, not an admissions probability, official university index or guarantee.</p></details>
-          <details><summary>Are the university requirements live?</summary><p>No. The directory is a starter set. Always verify deadlines, programme requirements, fees and scholarships on each university’s official website.</p></details>
+          <details><summary>Are university requirements live?</summary><p>No. The directory is a starter set. Always verify deadlines, programme requirements, fees and scholarships on each university’s official website.</p></details>
+          <details><summary>Is my information private?</summary><p>Your profile, shortlist and planner are stored in your browser using local storage. They are not uploaded to an Arthic account or server in the current release.</p></details>
         </div>
       </section>
+
+      <section class="community-cta"><div class="wrap community-cta__inner"><div><p class="kicker">KEEP THE CONVERSATION GOING</p><h2>Good questions are better shared.</h2><p>Connect with other students and talk through the university journey together.</p><a class="btn btn--dark" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer">Join the Arthic community <span aria-hidden="true">↗</span></a></div><img src="/arthic-owl-guide.webp" width="140" height="140" alt="" loading="lazy"/></div></section>
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
         <div class="site-footer__main">
-          <div class="footer-brand">
-            <a class="brand brand--footer" href="#top" aria-label="Arthic home"><span class="brand__owl" aria-hidden="true">a</span><span class="brand__word">arthic<span>.</span></span></a>
-            <p>A little less guesswork. A little more direction. One step at a time.</p>
-          </div>
-          <div class="footer-links"><a href="#check">Profile check</a><a href="#unis">Universities</a><a href="#plan">Application planner</a><a href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
+          <div class="footer-brand"><a class="brand brand--footer" href="#top" aria-label="Arthic home"><img src="/arthic-icon-512.png" width="32" height="32" alt=""/><span>arthic<span class="brand__dot">.</span></span></a><p>A little less guesswork. A little more direction. One step at a time.</p></div>
+          <div class="footer-column"><b>Explore</b><a href="#all-features">Features</a><a href="#check">Profile check</a><a href="#unis">Universities</a><a href="#plan">Application planner</a></div>
+          <div class="footer-column"><b>For students</b><a href="#how">How it works</a><a href="#journey-workspace">My journey</a><a href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer">Community ↗</a></div>
+          <div class="footer-column"><b>Support</b><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="mailto:hello@arthic.tech">Contact</a></div>
         </div>
         <div class="site-footer__bottom"><p>© <span id="footer-year">2026</span> Arthic. Independent student planning tool.</p><button class="btn btn--text btn--sm" type="button" id="clear-data">Clear my data</button></div>
       </div>
     </footer>
-
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
