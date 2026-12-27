@@ -203,7 +203,7 @@
         </div>
         <h3 class="study-question__text" id="question-prompt" tabindex="-1" data-question-prompt>Pick an exam to start a practice session.</h3>
         <p class="study-question__instruction" data-question-instruction>Tap an answer. It is marked at once, with the reason.</p>
-        <div class="study-options" role="group" aria-label="Answer choices" data-question-options></div>
+        <div class="study-options" role="radiogroup" aria-label="Answer choices" data-question-options></div>
         <div class="study-feedback" data-question-feedback role="status" aria-live="polite" hidden>
           <div class="study-feedback__head">
             <span class="study-feedback__title study-feedback__badge" data-feedback-title></span>
@@ -291,6 +291,7 @@
     <div class="progress-backup__actions">
       <button class="home-button home-button--secondary" type="button" data-practice-export>Copy progress code</button>
       <button class="home-button home-button--secondary" type="button" data-practice-import>Restore from code</button>
+      <button class="home-button home-button--secondary" type="button" data-clear-progress>Clear saved progress</button>
     </div>
     <span class="plan-share__status" data-practice-backup-status role="status" aria-live="polite"></span>
   </section>

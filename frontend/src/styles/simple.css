@@ -10748,3 +10748,11 @@ html body .diff-chip--challenging {
     grid-template-columns: 1fr;
   }
 }
+
+/* Roomier answer targets and a text label for correct answers, not colour alone. */
+html body .study-option {
+  min-height: 48px;
+}
+html body .study-option.is-correct .study-option__mark {
+  color: #0f4029;
+}

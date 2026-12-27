@@ -1215,17 +1215,24 @@ function updateAvailableCount(): void {
         text.textContent = option.text;
         button.append(key, text);
         const isPicked = mockActive ? picked === option.key : Boolean(savedAnswer && option.key === savedAnswer.selected);
-        button.setAttribute("aria-pressed", String(isPicked));
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-checked", String(isPicked));
         if (savedAnswer) {
           button.disabled = true;
           if (option.key === savedAnswer.correct) {
             button.classList.add("is-correct");
             button.setAttribute("aria-label", "Correct answer: " + option.text);
+            const mark = document.createElement("span");
+            mark.className = "study-option__mark";
+            mark.setAttribute("aria-hidden", "true");
+            mark.textContent = "✓ Correct";
+            button.append(mark);
           } else if (option.key === savedAnswer.selected && !savedAnswer.isCorrect) {
             button.classList.add("is-incorrect");
             const mark = document.createElement("span");
             mark.className = "study-option__mark";
-            mark.textContent = "Your answer";
+            mark.setAttribute("aria-hidden", "true");
+            mark.textContent = "✗ Your answer";
             button.append(mark);
           }
         } else if (mockActive) {
@@ -1243,6 +1250,11 @@ function updateAvailableCount(): void {
           if (option.key === revealKey) {
             button.classList.add("is-correct");
             button.setAttribute("aria-label", "Correct answer: " + option.text);
+            const mark = document.createElement("span");
+            mark.className = "study-option__mark";
+            mark.setAttribute("aria-hidden", "true");
+            mark.textContent = "✓ Correct";
+            button.append(mark);
           }
         } else {
           button.disabled = isSubmitting;
@@ -1454,12 +1466,29 @@ function updateAvailableCount(): void {
       nextButton!.disabled = true;
       finishButton!.disabled = true;
       try {
-        const response = await fetch("/api/study/check", {
-          method: "POST",
-          headers: { Accept: "application/json", "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify({ questionId: question.id, selectedOption: optionKey }),
-        });
+        let response: Response | null = null;
+        let lastError: unknown = null;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          try {
+            response = await fetch("/api/study/check", {
+              method: "POST",
+              headers: { Accept: "application/json", "Content-Type": "application/json" },
+              credentials: "same-origin",
+              body: JSON.stringify({ questionId: question.id, selectedOption: optionKey }),
+            });
+            // Client errors will not fix themselves. Server and network errors retry.
+            if (response.ok || response.status < 500) break;
+            lastError = new Error("Answer check failed with " + response.status);
+          } catch (error) {
+            lastError = error;
+          }
+          if (attempt < 2) {
+            feedbackTitle!.textContent = "Connection lost — retrying…";
+            feedbackPoints!.textContent = "Keep this page open. We will try again.";
+            await new Promise((resolve) => window.setTimeout(resolve, 800 * 2 ** attempt));
+          }
+        }
+        if (!response) throw lastError ?? new Error("Answer check failed");
         if (!response.ok) throw new Error("Answer check failed with " + response.status);
         const result = await response.json() as {
           questionId?: unknown; selectedOption?: unknown; correctOption?: unknown;
@@ -2304,13 +2333,14 @@ function updateAvailableCount(): void {
       saveActiveSession();
     }));
 
-    // Desktop keys: A to D pick an option, Enter moves on.
+    // Desktop keys: A to D or 1 to 4 pick an option, Enter or N moves on.
     window.addEventListener("keydown", (event) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented) return;
       if (setupPanel && !setupPanel.hidden) return;
       const target = event.target instanceof HTMLElement ? event.target : null;
       if (target && target.closest("input, textarea, select, [contenteditable='true']")) return;
-      const letter = event.key.toUpperCase();
+      const numberKeys: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D" };
+      const letter = numberKeys[event.key] ?? event.key.toUpperCase();
       if (letter === "A" || letter === "B" || letter === "C" || letter === "D") {
         const option = Array.from(root.querySelectorAll<HTMLButtonElement>(".study-option")).find((button) =>
           !button.disabled && button.querySelector(".study-option__key")?.textContent?.trim().toUpperCase() === letter);
@@ -2320,11 +2350,13 @@ function updateAvailableCount(): void {
         }
         return;
       }
-      if (event.key === "Enter" && !(target && target.matches("button, a"))) {
+      const wantsNext = event.key === "Enter" && !(target && target.matches("button, a"))
+        || event.key === "n" || event.key === "N" || event.key === "ArrowRight";
+      if (wantsNext) {
         if (nextButton && nextButton.offsetParent !== null && !nextButton.disabled) {
           event.preventDefault();
           nextButton.click();
-        } else if (finishButton && finishButton.offsetParent !== null && !finishButton.disabled) {
+        } else if (event.key === "Enter" && finishButton && finishButton.offsetParent !== null && !finishButton.disabled) {
           event.preventDefault();
           finishButton.click();
         }

@@ -1,6 +1,6 @@
 import { initCommon } from "./lib/common-init";
-import { HISTORY_STORAGE_KEY, loadHistory } from "./lib/local-history";
-import { loadProgress } from "./lib/local-progress";
+import { HISTORY_STORAGE_KEY, clearHistory, loadHistory } from "./lib/local-history";
+import { clearProgress, loadProgress } from "./lib/local-progress";
 import {
   decodeProgressBackup,
   hasSavedProgressLocally,
@@ -275,6 +275,7 @@ shareProgress?.addEventListener("click", () => {
 
 const exportButton = document.querySelector<HTMLButtonElement>("[data-export-progress]");
 const importButton = document.querySelector<HTMLButtonElement>("[data-import-progress]");
+const clearLocalButton = document.querySelector<HTMLButtonElement>("[data-clear-local]");
 const backupStatus = document.querySelector<HTMLElement>("[data-progress-backup-status]");
 const sayBackup = (message: string): void => {
   if (backupStatus) backupStatus.textContent = message;
@@ -303,6 +304,16 @@ exportButton?.addEventListener("click", async () => {
   }
   window.prompt("Copy this progress code:", code);
   sayBackup("Copy the code in the box, then keep it safe.");
+});
+
+clearLocalButton?.addEventListener("click", () => {
+  if (!window.confirm("Clear saved progress, practice history, an unfinished quiz, plan checkmarks and exam dates in this browser?")) return;
+  clearProgress();
+  clearHistory();
+  window.localStorage.removeItem("arthic:active-session:v1");
+  window.localStorage.removeItem("arthic.plan.done.v1");
+  render();
+  sayBackup("Local data cleared in this browser.");
 });
 
 importButton?.addEventListener("click", () => {
