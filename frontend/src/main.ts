@@ -37,6 +37,19 @@ interface PlanTask {
   detail: string;
 }
 
+const SAMPLE_PROFILE: ProfileInput = {
+  grades: 90,
+  curriculum: "alevels",
+  rank: "top5",
+  sat: 1450,
+  english: "ielts7",
+  activities: 2,
+  awards: 2,
+  essays: 2,
+  majorFit: 2,
+  field: "cs-eng",
+};
+
 const PLAN_TASKS: PlanTask[] = [
   {
     id: "list",
@@ -109,6 +122,7 @@ function qs<T extends Element>(selector: string): T {
 const profileForm = qs<HTMLFormElement>("#profile-form");
 const profileError = qs<HTMLParagraphElement>("#profile-error");
 const profileReset = qs<HTMLButtonElement>("#profile-reset");
+const profileSample = qs<HTMLButtonElement>("#profile-sample");
 const resultEmpty = qs<HTMLDivElement>("#result-empty");
 const resultBody = qs<HTMLDivElement>("#result-body");
 const resultScoreNumber = qs<HTMLSpanElement>("#result-score-number");
@@ -119,6 +133,8 @@ const resultStrengths = qs<HTMLUListElement>("#result-strengths");
 const resultNext = qs<HTMLOListElement>("#result-next");
 
 const regionFilters = qs<HTMLDivElement>("#region-filters");
+const uniSearch = qs<HTMLInputElement>("#uni-search");
+const uniCount = qs<HTMLParagraphElement>("#uni-count");
 const uniGrid = qs<HTMLDivElement>("#uni-grid");
 const listCount = qs<HTMLSpanElement>("#list-count");
 const listMessage = qs<HTMLParagraphElement>("#list-message");
@@ -130,6 +146,7 @@ const planDeadline = qs<HTMLInputElement>("#plan-deadline");
 const planEmpty = qs<HTMLDivElement>("#plan-empty");
 const planBody = qs<HTMLDivElement>("#plan-body");
 const planTitle = qs<HTMLHeadingElement>("#plan-title");
+const planCountdown = qs<HTMLParagraphElement>("#plan-countdown");
 const planProgress = qs<HTMLParagraphElement>("#plan-progress");
 const planTasks = qs<HTMLUListElement>("#plan-tasks");
 const clearDataButton = qs<HTMLButtonElement>("#clear-data");
@@ -138,6 +155,7 @@ const footerYear = qs<HTMLSpanElement>("#footer-year");
 let profileInput: ProfileInput | null = null;
 let profileScore: number | null = null;
 let activeRegion: "All" | Region = "All";
+let searchQuery = "";
 
 const storedProfile = loadStored<unknown>(PROFILE_KEY, null);
 function readList(): string[] {
@@ -309,8 +327,16 @@ function renderFilters(): void {
 }
 
 function renderUniversities(): void {
-  const schools = UNIVERSITIES.filter((school) => activeRegion === "All" || school.region === activeRegion);
-  uniGrid.innerHTML = schools.map(universityCard).join("");
+  const query = searchQuery.trim().toLowerCase();
+  const schools = UNIVERSITIES.filter((school) => {
+    const inRegion = activeRegion === "All" || school.region === activeRegion;
+    const haystack = `${school.name} ${school.place} ${school.region} ${school.note}`.toLowerCase();
+    return inRegion && (query === "" || haystack.includes(query));
+  });
+  uniCount.textContent = `${schools.length} school${schools.length === 1 ? "" : "s"}`;
+  uniGrid.innerHTML = schools.length
+    ? schools.map(universityCard).join("")
+    : `<p class="uni-empty">No schools match that search. Try another name or clear the search.</p>`;
 }
 
 function renderMyList(): void {
@@ -385,6 +411,18 @@ function renderPlan(): void {
   planEmpty.hidden = true;
   planBody.hidden = false;
   planTitle.textContent = `Deadline: ${formatDate(deadline)}`;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const daysLeft = Math.round((deadline.getTime() - today.getTime()) / 86400000);
+  if (daysLeft < 0) {
+    planCountdown.textContent = "That deadline has passed. Add a new date to update the plan.";
+  } else if (daysLeft === 0) {
+    planCountdown.textContent = "Deadline is today.";
+  } else if (daysLeft < 14) {
+    planCountdown.textContent = `${daysLeft} day${daysLeft === 1 ? "" : "s"} left.`;
+  } else {
+    planCountdown.textContent = `${Math.floor(daysLeft / 7)} weeks left (${daysLeft} days).`;
+  }
   planTasks.innerHTML = PLAN_TASKS.map((task) => {
     const done = planState.done.includes(task.id);
     return `
@@ -430,6 +468,11 @@ regionFilters.addEventListener("click", (event) => {
   renderUniversities();
 });
 
+uniSearch.addEventListener("input", () => {
+  searchQuery = uniSearch.value;
+  renderUniversities();
+});
+
 uniGrid.addEventListener("click", (event) => {
   const button = (event.target as Element).closest<HTMLButtonElement>("[data-add]");
   if (!button) return;
@@ -461,6 +504,15 @@ profileForm.addEventListener("submit", (event) => {
 });
 
 profileReset.addEventListener("click", resetProfile);
+
+profileSample.addEventListener("click", () => {
+  hideProfileError();
+  fillProfileForm(SAMPLE_PROFILE);
+  applyProfile(SAMPLE_PROFILE, true);
+  if (window.matchMedia("(max-width: 980px)").matches) {
+    qs<HTMLElement>("#profile-result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
 
 planForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -505,10 +557,31 @@ clearDataButton.addEventListener("click", () => {
   renderPlan();
 });
 
+function initNavHighlight(): void {
+  if (!("IntersectionObserver" in window)) return;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".site-nav a[data-nav]")];
+  const setCurrent = (id: string) => {
+    for (const link of links) link.classList.toggle("is-current", link.dataset.nav === id);
+  };
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      }
+    },
+    { rootMargin: "-35% 0px -55% 0px" },
+  );
+  for (const id of ["check", "unis", "plan"]) {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  }
+}
+
 function init(): void {
   footerYear.textContent = String(new Date().getFullYear());
   renderFilters();
   renderPlan();
+  initNavHighlight();
 
   if (isValidProfile(storedProfile)) {
     fillProfileForm(storedProfile);

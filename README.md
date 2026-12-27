@@ -1,54 +1,48 @@
 # Arthic
 
-> Free university profile evaluation in one place. Check your profile, build a balanced university list and make a simple deadline plan. No account, no fees, no AI-written fluff.
+> Free university profile evaluation in one place: check your profile, build a balanced university list and make a simple deadline plan.
 
-**Live site:** [arthic.tech](https://arthic.tech/)
+**Live application:** [arthic.tech](https://arthic.tech/)
 
-## What it does
+[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/) [![CSS](https://img.shields.io/badge/css-663399?style=for-the-badge&logo=css&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-- **Profile check** — enter your grades, tests, activities, awards, essays and intended major. Get a clear 0–100 guide score, a breakdown by area, your strengths and the next steps that help most.
-- **University list** — browse a starter set of universities in the US, UK, Canada, Europe and Pakistan. Each one gets a simple fit label for your profile: stretch, target or safer. Add schools to your list and see whether it is balanced.
-- **Deadline plan** — enter your earliest deadline and get a week-by-week checklist. Tick items off as you go.
-- **Private by default** — everything stays in your browser with `localStorage`. No account, no server, no analytics, no AI chat.
+## Overview
 
-## Honest limits
+Arthic turns the information students already have into a clear guide for university applications. A short profile form scores five areas out of 100, a searchable university starter list shows stretch, target and safer choices for that score, and a deadline plan turns the earliest deadline into a week-by-week checklist.
 
-- The profile score is a simple guide built from the information you enter. It is not an official admissions index and it does not predict a decision.
-- Fit labels are our own guide based on your score. They are not acceptance probabilities and not official admission data.
-- The university list is a small starter set. Always check deadlines, tests and requirements on each university's official website.
-- Arthic is independent and is not linked to any university.
+The site is free and needs no account. Everything stays in the browser with `localStorage`; there is no backend, tracking or AI chat.
 
-## Stack
+## Highlights
 
-- Vite + TypeScript
-- Plain CSS
-- Browser `localStorage`
-- Poppins via `@fontsource/poppins`
+- Profile check for grades, curriculum, class rank, SAT, English test, activities, awards, essays and major fit.
+- Guide score out of 100 with a breakdown by area, strengths and the three next steps that help most.
+- Sample profile button that fills the form so a new visitor can see the whole flow in one click.
+- Searchable university starter list across the US, UK, Canada, Europe and Pakistan, with stretch, target and safer labels and a list-balance check.
+- Deadline plan with a countdown, dated milestones and checkboxes that stay saved.
+- Browser-only storage with clear-data controls and no sign-up.
 
-The site is a single static page with no backend.
+## Implementation
 
-## Run locally
+The frontend is a single Vite page written in TypeScript with plain CSS and Poppins. `src/profile.ts` holds the scoring rules, `src/universities.ts` holds the university guide lines and fit labels, and `src/main.ts` handles form state, saved data and rendering.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Build and preview:
-
-```bash
-cd frontend
-npm run build
-npm run preview
-```
+Vercel runs `npm run build` in `frontend/` and serves `frontend/dist`. There are no serverless functions, database tables or environment variables.
 
 ## Repository structure
 
-- `frontend/` — the site: `index.html`, `src/main.ts`, `src/profile.ts`, `src/universities.ts` and `src/styles.css`.
-- `frontend/public/` — logo, favicons, manifest and `robots.txt`.
-- `LICENSE` — MIT licence for the code. The Arthic name and wordmark are not covered by it.
+- `frontend/index.html` — the single-page layout and copy.
+- `frontend/src/main.ts` — form handling, saved state, search, list balance and deadline plan.
+- `frontend/src/profile.ts` — profile types, validation and scoring rules.
+- `frontend/src/universities.ts` — university starter list, fit labels and balance logic.
+- `frontend/src/styles.css` — warm-paper design tokens, layout and responsive styles.
+- `frontend/public/` — logo, favicons, manifest, social image, robots, sitemap and `llms.txt`.
+- `.github/workflows/verify.yml` — installs and builds the frontend on pushes and pull requests.
 
-## Deploy
+## Status and limitations
 
-Pushes to `main` deploy automatically through Vercel. The build runs `npm run build` in `frontend/` and serves `frontend/dist`.
+The profile score is a simple guide built from the answers entered. It is not an official admissions index and it does not predict a decision. The stretch, target and safer labels come from our own guide lines, not acceptance rates or official admission data. The university list is a small starter set of 24 schools; always check deadlines, tests and requirements on each university's official website. Arthic is independent and is not linked to any university.
+
+Saved profiles, lists and plans stay in one browser and do not sync between devices. The site is English-only.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

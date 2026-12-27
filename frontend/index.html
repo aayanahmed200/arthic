@@ -36,9 +36,9 @@
           <span>Arthic</span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="#check">Profile check</a>
-          <a href="#unis">Universities</a>
-          <a href="#plan">Deadline plan</a>
+          <a href="#check" data-nav="check">Profile check</a>
+          <a href="#unis" data-nav="unis">Universities</a>
+          <a href="#plan" data-nav="plan">Deadline plan</a>
         </nav>
         <a class="btn btn--primary btn--sm nav-cta" href="#check">Check my profile</a>
       </div>
@@ -207,6 +207,7 @@
             <p class="form-error" id="profile-error" role="alert" hidden></p>
             <div class="form-actions">
               <button class="btn btn--primary" type="submit">Check my profile</button>
+              <button class="btn btn--ghost" type="button" id="profile-sample">Try sample profile</button>
               <button class="btn btn--ghost" type="button" id="profile-reset">Reset profile</button>
             </div>
             <p class="privacy-note">Your answers stay in this browser. Nothing is sent to a server.</p>
@@ -247,6 +248,20 @@
             </div>
           </aside>
         </div>
+
+        <div class="rubric" aria-label="How the guide score is built">
+          <div class="rubric__head">
+            <h3>How the score is built</h3>
+            <p>Five areas add up to 100. No hidden magic.</p>
+          </div>
+          <ul class="rubric__list">
+            <li class="rubric__item"><strong>40</strong><span>Academics</span><small>Grades, rank, SAT, English</small></li>
+            <li class="rubric__item"><strong>20</strong><span>Activities</span><small>Depth, leadership, impact</small></li>
+            <li class="rubric__item"><strong>15</strong><span>Awards</span><small>School to national level</small></li>
+            <li class="rubric__item"><strong>15</strong><span>Essays</span><small>Draft status and review</small></li>
+            <li class="rubric__item"><strong>10</strong><span>Major fit</span><small>Subjects, projects, story</small></li>
+          </ul>
+        </div>
       </section>
 
       <section id="unis" class="section section--tint">
@@ -262,6 +277,14 @@
 
           <div class="list-layout">
             <div class="uni-browser">
+              <div class="uni-tools">
+                <label class="search-field" for="uni-search">
+                  <span class="sr-only">Search universities</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                  <input id="uni-search" type="search" placeholder="Search university, city or country" autocomplete="off" />
+                </label>
+                <p class="uni-count" id="uni-count" aria-live="polite"></p>
+              </div>
               <div class="filter-row" id="region-filters" role="group" aria-label="Filter universities by region"></div>
               <div class="uni-grid" id="uni-grid"></div>
             </div>
@@ -304,6 +327,7 @@
                 <div>
                   <p class="kicker">Your deadline plan</p>
                   <h3 id="plan-title"></h3>
+                  <p class="plan-countdown" id="plan-countdown"></p>
                 </div>
                 <p class="plan-progress" id="plan-progress"></p>
               </div>
