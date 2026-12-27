@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Arthic — University application planning</title>
+<desc id="desc">Check your student profile, explore university options and organise application deadlines.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcfcfd"/><stop offset="1" stop-color="#f5f6f8"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaa33d"/><stop offset="1" stop-color="#df8a0c"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1c2737" flood-opacity=".11"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1070" cy="130" r="230" fill="#f7efe2"/>
+<circle cx="1000" cy="565" r="200" fill="#eef2f8"/>
+<rect x="76" y="72" width="210" height="38" rx="19" fill="#f1f3f6"/>
+<text x="96" y="97" fill="#6f7886" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.5">UNIVERSITY PLANNING</text>
+<text x="76" y="225" fill="#1b202a" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">Your university</text>
+<text x="76" y="312" fill="#1b202a" font-family="Arial,sans-serif" font-size="76" font-weight="700" letter-spacing="-3">journey, organised.</text>
+<text x="80" y="385" fill="#697586" font-family="Arial,sans-serif" font-size="27">Profile insights, university options and clear next steps.</text>
+<rect x="78" y="445" width="280" height="60" rx="12" fill="url(#accent)"/>
+<text x="106" y="483" fill="#fff" font-family="Arial,sans-serif" font-size="23" font-weight="700">Start planning for free</text>
+<text x="78" y="566" fill="#8b94a0" font-family="Arial,sans-serif" font-size="20">arthic.tech</text>
+<g filter="url(#shadow)">
+  <rect x="770" y="92" width="344" height="456" rx="24" fill="#fff" stroke="#e2e5e9" stroke-width="2"/>
+  <rect x="770" y="92" width="344" height="54" rx="24" fill="#f6f7f9"/>
+  <path d="M770 124 Q770 146 792 146 H1092 Q1114 146 1114 124" fill="#f6f7f9"/>
+  <circle cx="798" cy="119" r="6" fill="#e6a17e"/><circle cx="817" cy="119" r="6" fill="#e8c36f"/><circle cx="836" cy="119" r="6" fill="#83b18d"/>
+  <text x="867" y="125" fill="#8c95a1" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">MY UNIVERSITY PLAN</text>
+  <text x="808" y="185" fill="#87909d" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">YOUR NEXT STEPS</text>
+  <rect x="808" y="205" width="268" height="78" rx="12" fill="#fbfcfd" stroke="#e8ebef"/>
+  <rect x="825" y="224" width="34" height="34" rx="9" fill="#edf2fb"/>
+  <path d="M835 241 l7 7 13 -16" fill="none" stroke="#6485b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="875" y="238" fill="#344054" font-family="Arial,sans-serif" font-size="17" font-weight="700">Review your profile</text>
+  <text x="875" y="260" fill="#929ba7" font-family="Arial,sans-serif" font-size="13">See where you are starting</text>
+  <rect x="808" y="297" width="268" height="78" rx="12" fill="#fbfcfd" stroke="#e8ebef"/>
+  <rect x="825" y="316" width="34" height="34" rx="9" fill="#eef7f0"/>
+  <circle cx="842" cy="333" r="8" fill="none" stroke="#58a171" stroke-width="2.5"/>
+  <text x="875" y="330" fill="#344054" font-family="Arial,sans-serif" font-size="17" font-weight="700">Explore universities</text>
+  <text x="875" y="352" fill="#929ba7" font-family="Arial,sans-serif" font-size="13">Find options worth researching</text>
+  <rect x="808" y="389" width="268" height="78" rx="12" fill="#fbfcfd" stroke="#e8ebef"/>
+  <rect x="825" y="408" width="34" height="34" rx="9" fill="#fff5e7"/>
+  <path d="M834 421 h16 M834 428 h16 M834 435 h10" stroke="#c28b39" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="875" y="422" fill="#344054" font-family="Arial,sans-serif" font-size="17" font-weight="700">Plan your deadlines</text>
+  <text x="875" y="444" fill="#929ba7" font-family="Arial,sans-serif" font-size="13">Turn dates into clear next steps</text>
+  <rect x="808" y="490" width="268" height="7" rx="3.5" fill="#edf0f3"/>
+  <rect x="808" y="490" width="94" height="7" rx="3.5" fill="#df8a0c"/>
+</g>
+</svg>

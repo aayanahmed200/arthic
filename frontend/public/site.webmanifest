@@ -1,11 +1,11 @@
 {
-  "name": "Arthic — Your university journey, figured out",
+  "name": "Arthic — University Application Planner",
   "short_name": "Arthic",
-  "description": "Understand your profile, explore university options and plan your applications.",
+  "description": "Check your student profile, explore universities and plan application deadlines.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f7f4",
-  "theme_color": "#101c39",
+  "background_color": "#fcfcfd",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/arthic-icon-512.png",
