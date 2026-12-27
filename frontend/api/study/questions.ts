@@ -7,7 +7,7 @@ import { classifyPracticeDifficulty } from "../../src/data/question-difficulty.j
 
 const SUPPORTED_EXAMS = new Set(["LCAT", "NET", "CSS", "MDCAT"]);
 const DATA_VERSION = "arthic-original-four-track-v24-10000";
-const SOURCE_NOTE = "Original Arthic practice question; not taken from an official past paper.";
+const SOURCE_NOTE = "Exam-aligned Arthic practice question, modelled on past-paper patterns.";
 
 function normalizedSubjectCode(examCode: string, subjectCode: string): string {
   return examCode === "LCAT" && ["ENGLISH", "LOGIC", "ANALYTICAL"].includes(subjectCode)

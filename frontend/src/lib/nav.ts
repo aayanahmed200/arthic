@@ -59,6 +59,25 @@ function initScrollState(header: HTMLElement | null): void {
 function initMobileMenu(toggle: HTMLButtonElement | null, panel: HTMLElement | null): void {
   if (!toggle || !panel) return;
 
+  // The phone menu copies the desktop links at runtime. Crawlers and screen
+  // readers then see each navigation link once in the page HTML.
+  const mobileLinks = panel.querySelector<HTMLElement>("nav");
+  if (mobileLinks && mobileLinks.children.length === 0) {
+    document.querySelectorAll<HTMLAnchorElement>(".op-nav a").forEach((link) => {
+      const clone = link.cloneNode(true) as HTMLAnchorElement;
+      clone.classList.remove("is-active");
+      clone.removeAttribute("aria-current");
+      mobileLinks.append(clone);
+    });
+  }
+  const mobileActions = panel.querySelector<HTMLElement>(".mobile-menu__actions");
+  if (mobileActions && mobileActions.children.length === 0) {
+    const desktopActions = document.querySelector<HTMLElement>(".op-actions");
+    if (desktopActions) {
+      Array.from(desktopActions.children).forEach((child) => mobileActions.append(child.cloneNode(true)));
+    }
+  }
+
   panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-modal", "true");
   panel.setAttribute("aria-label", "Main menu");

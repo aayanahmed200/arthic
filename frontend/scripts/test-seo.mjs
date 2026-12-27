@@ -142,7 +142,7 @@ assert.match(robots, /Disallow: \/admin/, "robots.txt should disallow /admin");
 // llms.txt gives answer engines a plain summary and key links.
 const llms = await readFile(path.join(root, "public/llms.txt"), "utf8");
 assert.match(llms, /^# Arthic/m, "llms.txt title");
-assert.match(llms, /10,000 original questions/, "llms.txt explains the question bank");
+assert.match(llms, /10,000 exam-aligned practice questions/, "llms.txt explains the question bank");
 for (const link of [ORIGIN + "/", ORIGIN + "/plan.html", ORIGIN + "/revision.html", ORIGIN + "/privacy.html"]) {
   assert.equal(llms.includes(link), true, `llms.txt should link ${link}`);
 }

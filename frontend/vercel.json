@@ -78,6 +78,10 @@
       "destination": "/practice.html"
     },
     {
+      "source": "/pricing",
+      "destination": "/pricing.html"
+    },
+    {
       "source": "/css-mpt",
       "destination": "/css-mpt.html"
     }
@@ -126,6 +130,26 @@
     {
       "source": "/study-preview.html",
       "destination": "/practice.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/method.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works.html",
+      "destination": "/method.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/waitlist.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/waitlist.html",
       "permanent": true
     },
     {

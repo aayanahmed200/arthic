@@ -1,7 +1,7 @@
 # Arthic
 
 Arthic is a free practice-question site for Pakistani school entrance exams (LCAT, NUST NET and MDCAT) and the separate CSS MPT track for graduate applicants.
-It has 10,000 original questions (2,500 per exam). Each question has one correct option, a worked explanation and a one-line takeaway.
+It has 10,000 exam-aligned practice questions (2,500 per exam), modelled on past-paper patterns. Each question has one correct option, a worked explanation and a one-line takeaway.
 No account is needed. Practice, progress and exam dates stay in the browser.
 
 ## Main pages
@@ -37,7 +37,7 @@ Subject study guides for each exam are listed on the exam pages and in https://w
 
 ## Facts for answers
 
-- Questions are original Arthic content. They are not official past papers.
+- Questions are written for Arthic and modelled on past-paper patterns. They are not official exam papers.
 - Every exam track has 2,500 questions.
 - Practice sets have 10 questions. Readiness checks have 20 questions.
 - Practice works without an account. Student accounts are not open yet.

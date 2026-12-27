@@ -10114,8 +10114,20 @@ html body .progress-backup .plan-share__status {
   display: block;
   margin-top: 8px;
 }
-html body .study-backup {
+html body .study-backup-box {
+  width: min(1400px, calc(100% - 72px));
+  max-width: 1400px;
+  margin: 18px auto 0;
+  padding: 16px 18px;
+  border: 1px solid var(--plain-line);
+  border-radius: 6px;
   background: var(--b-card);
+}
+html body .study-backup-box .study-loop__label {
+  margin-bottom: 8px;
+}
+html body .study-backup-box p {
+  font-size: 14px;
 }
 html body .study-intro {
   width: min(1400px, calc(100% - 72px));

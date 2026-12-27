@@ -22,7 +22,12 @@ import {
   setExamDate,
   type LocalProgress,
 } from "./lib/local-progress";
-import { readStoredProgressBackupCode } from "./lib/progress-backup";
+import {
+  decodeProgressBackup,
+  hasSavedProgressLocally,
+  readStoredProgressBackupCode,
+  saveProgressBackup,
+} from "./lib/progress-backup";
 import { track } from "./lib/telemetry";
 import { OFFLINE_SAMPLES } from "./data/offline-samples";
 import { shareOrSaveResultCard, scoreBand, type ResultCardInput, type ResultWeakSubject } from "./lib/result-card";
@@ -251,6 +256,9 @@ if (root) {
   const progressSummary = root.querySelector<HTMLElement>("[data-progress-summary]");
   const accountNote = root.querySelector<HTMLElement>("[data-account-note]");
   const clearProgressButton = root.querySelector<HTMLButtonElement>("[data-clear-progress]");
+  const practiceExportButton = root.querySelector<HTMLButtonElement>("[data-practice-export]");
+  const practiceImportButton = root.querySelector<HTMLButtonElement>("[data-practice-import]");
+  const practiceBackupStatus = root.querySelector<HTMLElement>("[data-practice-backup-status]");
   const questionActions = root.querySelector<HTMLElement>(".study-question__actions");
   const studyProgress = root.querySelector<HTMLElement>(".study-progress");
   const sessionHeading = root.querySelector<HTMLElement>("#study-session-heading");
@@ -499,6 +507,24 @@ if (root) {
         : null;
     }
 
+    // A plain visit starts on the last used exam, or LCAT, and loads question 1 at once.
+    const LAST_EXAM_KEY = "arthic:last-exam:v1";
+    function saveLastExam(code: string): void {
+      try {
+        window.localStorage.setItem(LAST_EXAM_KEY, code);
+      } catch {
+        // The quiz still runs when storage is blocked.
+      }
+    }
+    if (!activeExam) {
+      try {
+        const saved = window.localStorage.getItem(LAST_EXAM_KEY) ?? "";
+        if ((EXAM_CODES as readonly string[]).includes(saved)) activeExam = saved;
+      } catch {
+        // Ignore blocked storage.
+      }
+    }
+    if (!activeExam) activeExam = "LCAT";
     // Update native selects and their custom dropdown labels before listeners bind.
     if (activeExam) {
       examSelect!.value = activeExam;
@@ -1245,7 +1271,7 @@ function updateAvailableCount(): void {
       const revealKey = !savedAnswer && isDeferred() && mockSubmitted ? keyFor(question)?.answer : undefined;
       if (!savedAnswer && !isDeferred()) questionShownAt = Date.now();
       else questionShownAt = null;
-      number!.textContent = "QUESTION " + (questionIndex + 1) + " / " + questions.length;
+      number!.textContent = "Question " + (questionIndex + 1) + " of " + questions.length;
       topic!.textContent = question.topic;
       prompt!.textContent = question.prompt;
       instruction!.textContent = savedAnswer
@@ -1880,7 +1906,7 @@ function updateAvailableCount(): void {
 
     function showSessionUi(): void {
       if (sessionLength) {
-        sessionLength.textContent = questions.length + (questions.length === 1 ? " QUESTION" : " QUESTIONS");
+        sessionLength.textContent = questions.length + (questions.length === 1 ? " question" : " questions");
       }
       setupPanel!.hidden = true;
       studySession!.hidden = false;
@@ -1965,6 +1991,7 @@ function updateAvailableCount(): void {
     async function startQuiz(): Promise<void> {
       if (isPreparingQuiz || isSubmitting || !quizForm!.reportValidity()) return;
       activeExam = examSelect!.value;
+      if (EXAM_CODES.includes(activeExam as typeof EXAM_CODES[number])) saveLastExam(activeExam);
       if (!EXAM_CODES.includes(activeExam as typeof EXAM_CODES[number])) {
         examSelect!.focus();
         return;
@@ -2099,6 +2126,7 @@ function updateAvailableCount(): void {
 
     examSelect!.addEventListener("change", () => {
       activeExam = examSelect!.value;
+      if (EXAM_CODES.includes(activeExam as typeof EXAM_CODES[number])) saveLastExam(activeExam);
       activeSubject = "ALL";
       subjectFilter!.value = "ALL";
       QUESTION_FEED_READY = ensureActiveFeed();
@@ -2140,6 +2168,45 @@ function updateAvailableCount(): void {
       refreshResumeButton();
       updateProgressSummary();
       if (!quizStarted) updateAvailableCount();
+    });
+    const sayPracticeBackup = (message: string): void => {
+      if (practiceBackupStatus) practiceBackupStatus.textContent = message;
+    };
+    practiceExportButton?.addEventListener("click", async () => {
+      const code = readStoredProgressBackupCode();
+      if (!code) {
+        sayPracticeBackup("No saved progress in this browser to copy yet.");
+        return;
+      }
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          sayPracticeBackup("Progress code copied. Keep it safe.");
+          return;
+        }
+      } catch {
+        // Fall back to the visible prompt.
+      }
+      window.prompt("Copy this progress code:", code);
+      sayPracticeBackup("Copy the code in the box, then keep it safe.");
+    });
+    practiceImportButton?.addEventListener("click", () => {
+      const code = window.prompt("Paste your progress code:");
+      if (!code) return;
+      const backup = decodeProgressBackup(code);
+      if (!backup) {
+        sayPracticeBackup("That code is not valid. Check that you copied all of it.");
+        return;
+      }
+      if (hasSavedProgressLocally() && !window.confirm("This browser already has saved progress. Replace it with the backup?")) {
+        sayPracticeBackup("Backup not restored.");
+        return;
+      }
+      saveProgressBackup(backup);
+      progress = loadProgress();
+      updateProgressSummary();
+      refreshResumeButton();
+      sayPracticeBackup("Progress restored in this browser.");
     });
     window.addEventListener("storage", (event) => {
       if (event.key !== PROGRESS_STORAGE_KEY) return;

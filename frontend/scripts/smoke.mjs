@@ -78,7 +78,7 @@ try {
   for (const [pathname, marker] of [
     ["/robots.txt", "Sitemap:"],
     ["/sitemap.xml", "https://www.arthic.tech/"],
-    ["/llms.txt", "10,000 original questions"],
+    ["/llms.txt", "10,000 exam-aligned practice questions"],
     ["/site.webmanifest", '"name"'],
     ["/sw.js", "caches"],
     ["/favicon.ico", ""],

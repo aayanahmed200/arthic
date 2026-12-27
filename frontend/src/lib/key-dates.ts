@@ -17,8 +17,13 @@ export function initKeyDates(): void {
     if (Number.isNaN(target.getTime())) return;
 
     const days = Math.round((target.getTime() - todayStart) / 86400000);
+    // A past date is hidden instead of shown as stale copy.
+    if (days < 0) {
+      node.hidden = true;
+      return;
+    }
     const label = node.dataset.countdownLabel;
-    let text = "Date passed. Check for a new date.";
+    let text = "Today";
     if (days > 1) text = days + " days to go";
     else if (days === 1) text = "Tomorrow";
     else if (days === 0) text = "Today";

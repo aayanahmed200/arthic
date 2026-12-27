@@ -102,12 +102,12 @@ try {
     const before = readFileSync(file, "utf8");
     let after = cleanCopy(before)
       .replace(/\b\d{1,3}(?:,\d{3})+(?= questions?)/g, format(total))
-      .replace(/\b\d{1,3}(?:,\d{3})+(?= original questions)/g, format(total))
+      .replace(/\b\d{1,3}(?:,\d{3})+(?= (?:original|exam-aligned) questions)/g, format(total))
       .replace(/data-bank-total>\s*[\d,]+/g, `data-bank-total>${format(total)}`)
-      .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>original questions)/g, `$1${format(total)}`)
+      .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>(?:original|exam-aligned) questions)/g, `$1${format(total)}`)
       .replace(/(<strong>)[\d,]+(?=<\/strong>\s*<span>questions per exam)/g, `$1${format(perExam)}`)
       .replace(/\bEach exam has [\d,]+(?= questions)/g, `Each exam has ${format(perExam)}`)
-      .replace(/\bEach track has [\d,]+(?= original questions)/g, `Each track has ${format(perExam)}`)
+      .replace(/\bEach track has [\d,]+(?= (?:original|exam-aligned) questions)/g, `Each track has ${format(perExam)}`)
       .replace(/\b\d[\d,]*(?= for each exam)/g, format(perExam))
       .replace(/\b\d[\d,]*(?= questions in each exam track)/g, format(perExam))
       .replace(/(data-home-counter>01 \/ )[\d,]+/g, `$1${perExam}`);
@@ -127,7 +127,7 @@ try {
       .replace(/(<span class="career-intro__aside-label">[^<]*<\/span>\s*<strong>)[\d,]+(?=<\/strong>)/g, `$1${format(perExam)}`)
       .replace(/(\bFrom the )[\d,]+(?=-question )/g, `$1${format(perExam)}`)
       .replace(/(<span>[^<]*· )[\d,]+(?= questions<\/span>)/g, `$1${format(perExam)}`)
-      .replace(/(\bwith )[\d,]+(?= original practice questions)/g, `$1${format(perExam)}`);
+      .replace(/(\bwith )[\d,]+(?= (?:original|exam-aligned) practice questions)/g, `$1${format(perExam)}`);
     after = after.replace(/<article class="exam-subject-card">[\s\S]*?<\/article>/g, (article) => {
       const href = /href="\/([^"]+\.html)"/.exec(article)?.[1];
       if (!href || !GUIDE_PAGES[href] || GUIDE_PAGES[href][0] !== examCode) return article;
@@ -152,7 +152,7 @@ try {
     const rows = topicRows(list);
     const topicCount = rows.length;
     let after = cleanCopy(before)
-      .replace(/\b\d[\d,]* original practice questions/g, `${format(count)} original practice questions`)
+      .replace(/\b\d[\d,]* (original|exam-aligned) practice questions/g, `${format(count)} $1 practice questions`)
       .replace(/(<span class="career-intro__aside-label">[^<]*<\/span>\s*<strong>)[\d,]+(?=<\/strong>)/g, `$1${format(count)}`)
       .replace(/(<span>[^<]*· )[\d,]+(?= questions<\/span>)/g, `$1${format(count)}`)
       .replace(/[\d,]+ topics at easy/g, `${format(topicCount)} topics at easy`)
