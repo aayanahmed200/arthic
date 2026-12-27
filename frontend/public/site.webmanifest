@@ -1,20 +1,14 @@
 {
-  "name": "Arthic — Free university profile check",
+  "name": "Arthic — Your university journey, figured out",
   "short_name": "Arthic",
-  "description": "Check your university profile for free. Build a balanced university list and a deadline plan.",
+  "description": "Understand your profile, explore university options and plan your applications.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f6f2",
-  "theme_color": "#f7f6f2",
+  "background_color": "#f7f7f4",
+  "theme_color": "#101c39",
   "icons": [
     {
-      "src": "/favicon-rock-a-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icon-rock-a-512.png",
+      "src": "/arthic-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
