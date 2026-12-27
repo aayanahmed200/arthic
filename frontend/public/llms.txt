@@ -1,21 +1,35 @@
 # Arthic
 
-> Free university profile evaluation in one place. Check your profile, build a balanced university list and make a simple deadline plan. No account, no fees, no AI-written fluff.
+> Arthic is a privacy-first university admissions companion. Its current browser-first workspace helps students understand their academic profile, explore a starter university directory and plan application milestones.
 
-Arthic is a single-page tool and every answer stays in the visitor's browser.
+Canonical site: https://arthic.tech/
 
-## Tools
+## Current tools
 
-- Profile check: enter grades, curriculum, class rank, SAT, English test, activities, awards, essays and major fit. Get a 0-100 guide score with a breakdown, strengths and next steps.
-- University list: browse US, UK, Canada, Europe and Pakistan universities. Each school gets a stretch, target or safer label based on the guide score. Save a shortlist and see its balance.
-- Deadline plan: enter the earliest deadline and get a week-by-week checklist. Tick items off as you go.
+- **Profile guide:** A 0–100 profile-strength guide based on grades, curriculum, class rank, test qualifications, activities, awards, essay progress and major fit. It includes a transparent category breakdown and practical next steps.
+- **University explorer:** Search and filter a starter directory of 24 universities across Pakistan, the US, UK, Canada and Europe. Save choices to a browser-local shortlist and view illustrative guide-fit labels.
+- **Application planner:** Add an upcoming deadline to generate a backwards-planned checklist. Completion state is stored in the same browser.
+- **Journey dashboard:** See whether a profile, shortlist and plan have been started, and get one suggested next action.
+- **Community:** https://discord.gg/Ercenz4v8u
 
-## Honest limits
+## Privacy
 
-- The score and fit labels are a simple guide, not official admissions data or acceptance chances.
-- The university list is a small starter set. Always check each university's official website.
-- Arthic is independent and is not linked to any university.
+The current release stores student progress in browser localStorage. There is no account system, server-side student profile, remote database, AI advisor, analytics integration or cloud sync. Visitors can clear local data from the footer control. Do not enter highly sensitive identity or financial documents.
+
+## Accuracy and limitations
+
+- The score is an illustrative profile-strength aid, not an official admissions index or an admission probability.
+- Fit labels are based on internal guide lines and are not acceptance rates or official university thresholds.
+- The university directory is a 24-entry starter set, not a live or comprehensive database.
+- Deadlines, admission requirements, fees, programmes and scholarships must be checked on official university websites.
+- Arthic is independent and is not affiliated with the universities listed.
+- Scholarships, essay editing, mentoring, document vaults, AI advising, parent views and verified admitted-student profiles are roadmap concepts, not live features.
+
+## Product approach
+
+The experience favours user choice, clear feedback, manageable milestones and visible progress. It does not use public leaderboards, missed-day penalties or admission guarantees.
 
 ## Links
 
 - Home: https://arthic.tech/
+- Discord: https://discord.gg/Ercenz4v8u
