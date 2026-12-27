@@ -1,14 +1,20 @@
 {
-  "name": "Arthic — University Application Planner",
+  "name": "Arthic — Your university journey, figured out.",
   "short_name": "Arthic",
-  "description": "Check your student profile, explore universities and plan application deadlines.",
+  "description": "Free profile check, university matcher, Chance Me assessment, scholarship finder, essay checks and application planner for Pakistan and international students.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fcfcfd",
-  "theme_color": "#ffffff",
+  "background_color": "#f7f6f2",
+  "theme_color": "#f7f6f2",
   "icons": [
     {
-      "src": "/arthic-icon-512.png",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

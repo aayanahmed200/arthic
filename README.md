@@ -1,57 +1,71 @@
 # Arthic
 
-> **Your university journey, figured out.** A calm, privacy-first workspace for understanding your profile, exploring university options and planning the next application steps.
+> Your university journey, figured out. A free, browser-first university admissions companion for Pakistan and international applicants.
 
-**Live site:** https://arthic.tech/  
-**Community:** https://discord.gg/Ercenz4v8u
+**Live application:** [arthic.tech](https://arthic.tech/)
+**Community:** [Discord](https://discord.gg/Ercenz4v8u)
 
-## What Arthic does today
+[![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/) [![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-Arthic brings three practical parts of the admissions journey together:
+## Overview
 
-- **Assess your profile.** Enter grades, curriculum, class rank, SAT, English qualification, activities, awards, essay progress and intended field. Get a transparent 0–100 profile-strength guide, category breakdown, strengths and suggested next steps.
-- **Explore universities.** Search a 24-university starter directory across Pakistan, the US, UK, Canada and Europe. See an illustrative guide-fit label, save options to a shortlist and review its balance.
-- **Plan applications.** Add an upcoming deadline to create a backwards-planned checklist. Tick milestones off and return to your saved progress.
+Arthic helps students go from checking their profile to choosing universities, finding scholarships and organising their applications. It follows five pillars: assess, discover, compare, prepare and apply.
 
-The dashboard brings the profile, shortlist and plan into one view. A context-aware next step helps students decide what to do next without forcing a daily streak or public ranking.
+The site is free and needs no account. Everything stays in the browser with `localStorage`. There is no backend, no tracking and no essay-writing AI.
 
-## Principles
+## Highlights
 
-Arthic is designed around student choice, useful feedback and supportive progress:
+- **Profile check and Guide Score:** grades, curriculum, class rank, SAT/ACT, English test, field, extracurriculars, leadership, awards, projects and major story become a 0-100 score across seven areas. Includes a breakdown, strengths, next steps, a what-if simulator and a downloadable text report.
+- **Chance Me:** each university gets a Reach, Target or Likely label with reasons, gaps and next steps. Labels are guides, not acceptance probabilities.
+- **University Matcher and shortlist:** 36 starter universities across Pakistan, the US, the UK, Canada and Europe. Filter by region, field and cost band. Save a shortlist, check its balance, get suggested picks and compare up to three schools.
+- **Application Planner:** seven dated tasks from your earliest deadline, a countdown and a per-school application status tracker.
+- **Scholarship Finder:** 11 scholarships and aid programmes for Pakistani and international students, with region and level filters and local saves.
+- **Essay Studio:** local checks for generic phrases, repeated words, long sentences, paragraph shape and concrete detail. It points out problems and never rewrites the essay.
+- **Pakistan-first data:** 12 Pakistani universities, entry test notes for NET, FAST and ECAT, and support for FSc, O Levels, A Levels, IB, AP and US high school profiles.
+- **Brand assets:** owl logo, mascot, illustration set, footer campus art and owl avatars are stored in `frontend/public`.
 
-- Students choose their own priorities and pace.
-- Feedback explains a guide score rather than hiding its calculation.
-- Milestones make larger tasks easier to begin.
-- Progress is visible without public leaderboards, streak penalties or shame-based reminders.
-- The default experience is account-free and browser-first.
+## Roadmap
 
-## Privacy and data
+The next modules are listed in the site's Community section: an AI admissions mentor that understands your profile, verified admitted student profiles, a mentor network, a document vault and CV builder, a parent view with student-controlled sharing, and interview practice.
 
-The current release stores the profile, shortlist and application checklist in the visitor's browser using `localStorage`. There is no account system, server-side student profile, remote database, AI chat or analytics integration in this release. Clearing site data or changing browsers can remove or separate saved information. The site includes a local-data reset control.
+## Tech stack
 
-Do not enter highly sensitive identity or financial documents: the current release is not a document vault.
+- TypeScript + Vite for the static web app
+- Plain CSS with a small set of design tokens
+- Poppins via `@fontsource/poppins`
+- Browser `localStorage` for profile, shortlist, plan, statuses, preferences, essay draft and saved scholarships
+- Vercel for static hosting
 
-## Important limitations
+TypeScript and Vite are used instead of Rust because the app is fully static and browser-only. A Rust/WASM layer would add build and tooling cost without a runtime benefit here.
 
-- The guide score is an illustrative profile-strength aid, not an official admissions index or an admission probability.
-- University fit labels are based on internal guide lines. They are not validated admission odds or official university thresholds.
-- The directory contains 24 starter entries, not a comprehensive or live university database.
-- Fees, deadlines, programme availability, admission requirements and scholarships are not live-synced. Confirm them on each university's official website before making decisions.
-- Arthic is independent and is not affiliated with the universities listed.
-- Scholarship matching, essays, mentor matching, document storage, parent access, AI guidance and verified admitted-student profiles are roadmap ideas, not currently implemented features.
+## Repository structure
 
-## Stack
+```text
+arthic/
+├── frontend/
+│   ├── index.html
+│   ├── vercel.json
+│   ├── public/
+│   │   ├── images/
+│   │   ├── favicon.ico
+│   │   ├── icon-192.png
+│   │   ├── icon-512.png
+│   │   ├── apple-touch-icon.png
+│   │   ├── og-image.png
+│   │   ├── robots.txt
+│   │   ├── sitemap.xml
+│   │   ├── llms.txt
+│   │   └── site.webmanifest
+│   └── src/
+│       ├── main.ts
+│       ├── profile.ts
+│       ├── universities.ts
+│       ├── scholarships.ts
+│       └── styles.css
+└── README.md
+```
 
-- Vite
-- TypeScript
-- Plain CSS
-- Poppins font assets via `@fontsource/poppins`
-- Browser `localStorage`
-- Vercel static deployment
-
-Rust is not used because this project is a lightweight browser-based frontend; TypeScript is the direct, maintainable fit for the current application.
-
-## Run locally
+## Local development
 
 ```bash
 cd frontend
@@ -59,27 +73,20 @@ npm install
 npm run dev
 ```
 
-Build and preview:
+Build for production:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Project structure
+## Status and limits
 
-- `frontend/index.html` — accessible page structure, copy and search metadata.
-- `frontend/src/main.ts` — browser state, profile form, saved shortlist, planner, dashboard and interactions.
-- `frontend/src/profile.ts` — profile input validation and guide-score calculation.
-- `frontend/src/universities.ts` — starter university data and illustrative guide-fit logic.
-- `frontend/src/styles.css` — responsive visual system and component styles.
-- `frontend/public/` — mascot, favicons, social preview, manifest and search-crawler resources.
-- `.github/workflows/verify.yml` — TypeScript build verification.
-
-## Deployment
-
-Vercel builds the `frontend/` project with `npm run build` and publishes `frontend/dist`. The repository's verification workflow runs the same production build on pushes and pull requests.
+- Guide lines, cost bands and entry test notes are broad starter guides. They are not official admissions data.
+- The university and scholarship lists are small starter sets. Always confirm requirements, deadlines, fees and scholarship rules on official pages.
+- Essay Studio is a local rule-based check. It is not an AI writer or an official grammar score.
+- Profile, shortlist, plan, tracker, essay draft and scholarship saves live only in the current browser. Use "Clear my data" in the footer to remove them.
+- The roadmap modules are not built yet and are marked as upcoming on the site.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The Arthic name and visual identity are separate from the software licence.
+MIT

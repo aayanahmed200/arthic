@@ -1,18 +1,31 @@
 export type RankKey = "unknown" | "top1" | "top5" | "top10" | "top25" | "top50" | "lower";
 export type EnglishKey = "none" | "medium" | "ielts65" | "ielts7" | "toefl100" | "duolingo120";
-export type AreaKey = "academics" | "activities" | "awards" | "essays" | "majorFit";
+export type CurriculumKey = "pakistani" | "olevels" | "alevels" | "ib" | "ap" | "us" | "other";
+export type FieldKey = "cs-eng" | "medicine" | "business" | "humanities" | "science" | "arts";
+export type ProfileField = FieldKey | "undecided";
+export type AreaKey = "academics" | "tests" | "activities" | "leadership" | "awards" | "experience" | "subject";
+export type WhatIfKey =
+  | "none"
+  | "grades"
+  | "sat"
+  | "activities"
+  | "leadership"
+  | "awards"
+  | "experience"
+  | "subject";
 
 export interface ProfileInput {
   grades: number;
-  curriculum: string;
+  curriculum: CurriculumKey;
   rank: RankKey;
   sat: number | null;
   english: EnglishKey;
+  field: ProfileField;
   activities: number;
+  leadership: number;
   awards: number;
-  essays: number;
-  majorFit: number;
-  field: string;
+  experience: number;
+  subjectFit: number;
 }
 
 export interface AreaScore {
@@ -33,118 +46,208 @@ export interface ProfileResult {
   nextSteps: string[];
 }
 
+export interface Completeness {
+  pct: number;
+  done: number;
+  total: number;
+  missing: string[];
+}
+
+export const FIELD_LABELS: Record<ProfileField, string> = {
+  "cs-eng": "Computer science / Engineering",
+  medicine: "Medicine / Health",
+  business: "Business / Economics",
+  humanities: "Humanities / Law",
+  science: "Natural sciences",
+  arts: "Arts / Design",
+  undecided: "Undecided",
+};
+
+export const FIELD_SHORT: Record<FieldKey, string> = {
+  "cs-eng": "CS / Engineering",
+  medicine: "Medicine",
+  business: "Business",
+  humanities: "Humanities",
+  science: "Sciences",
+  arts: "Arts / Design",
+};
+
+export const CURRICULUM_LABELS: Record<CurriculumKey, string> = {
+  pakistani: "Pakistani board (FSc / HSSC)",
+  olevels: "O Levels",
+  alevels: "A Levels",
+  ib: "IB Diploma",
+  ap: "AP courses",
+  us: "US high school",
+  other: "Other",
+};
+
+const CURRICULUM_KEYS: CurriculumKey[] = ["pakistani", "olevels", "alevels", "ib", "ap", "us", "other"];
+const RANK_KEYS: RankKey[] = ["unknown", "top1", "top5", "top10", "top25", "top50", "lower"];
+const ENGLISH_KEYS: EnglishKey[] = ["none", "medium", "ielts65", "ielts7", "toefl100", "duolingo120"];
+const FIELD_KEYS: ProfileField[] = ["cs-eng", "medicine", "business", "humanities", "science", "arts", "undecided"];
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 const RANK_POINTS: Record<RankKey, number> = {
   unknown: 1,
-  top1: 6,
-  top5: 5,
-  top10: 4,
+  top1: 5,
+  top5: 4,
+  top10: 3,
   top25: 2,
   top50: 1,
   lower: 0,
 };
 
-const ENGLISH_POINTS: Record<EnglishKey, number> = {
-  none: 0,
-  medium: 2,
-  ielts65: 2,
-  ielts7: 4,
-  toefl100: 4,
-  duolingo120: 4,
+const CURRICULUM_POINTS: Record<CurriculumKey, number> = {
+  pakistani: 2,
+  olevels: 3,
+  alevels: 4,
+  ib: 4,
+  ap: 4,
+  us: 3,
+  other: 1,
 };
 
-const ACTIVITY_POINTS = [2, 8, 14, 20];
-const AWARD_POINTS = [2, 6, 10, 15];
-const ESSAY_POINTS = [2, 6, 11, 15];
-const MAJOR_POINTS = [2, 5, 8, 10];
+const ENGLISH_POINTS: Record<EnglishKey, number> = {
+  none: 0,
+  medium: 3,
+  ielts65: 3,
+  ielts7: 5,
+  toefl100: 5,
+  duolingo120: 5,
+};
 
 const AREA_LABELS: Record<AreaKey, string> = {
   academics: "Academics",
-  activities: "Activities",
+  tests: "Standardised tests",
+  activities: "Extracurriculars",
+  leadership: "Leadership",
   awards: "Awards",
-  essays: "Essays",
-  majorFit: "Major fit",
-};
-
-const AREA_NOTES: Record<AreaKey, string> = {
-  academics: "Grades, class rank, SAT and English.",
-  activities: "Depth, leadership and impact.",
-  awards: "Recognition outside your school.",
-  essays: "Draft status and feedback.",
-  majorFit: "A clear link between you and your field.",
+  experience: "Experience",
+  subject: "Subject alignment",
 };
 
 const ACTIONS: Record<AreaKey, string> = {
-  academics: "Choose one subject or test area to work on next. Track your progress instead of chasing a single number.",
-  activities: "Choose an activity you genuinely enjoy. Build your skills over time and note what you contribute.",
-  awards: "If a project interests you, consider sharing it in a showcase or competition that suits your goals.",
-  essays: "Write a first draft around one specific moment or question. Ask someone you trust to read it.",
-  majorFit: "Try a small project, course or reading related to your field. Notice what you enjoy exploring.",
+  academics: "Raise your grades where you can. Aim for 85%+ and a strong class rank.",
+  tests: "Plan one English test and, if your schools ask for it, set a target SAT or entry score.",
+  activities: "Go deeper in one or two activities. Write down what changed because of you.",
+  leadership: "Take one clear role with a result. A small project you lead beats a long member list.",
+  awards: "Use one strong project to enter a regional or national competition or showcase.",
+  experience: "Add one project, internship or research task that connects to your intended major.",
+  subject: "Link your major to one project or course you can explain in two clear sentences.",
 };
 
 const STRENGTHS: Record<AreaKey, string> = {
-  academics: "You have a useful academic foundation to build on.",
-  activities: "Your activities show involvement and a willingness to contribute.",
-  awards: "Your recognition reflects work you have taken beyond the classroom.",
-  essays: "You have made a start on telling your story. Keep refining it in your own voice.",
-  majorFit: "You are building a clearer connection between your interests and your intended field.",
+  academics: "Your grades, rank and curriculum give you a strong base.",
+  tests: "Your test scores support your academic record.",
+  activities: "Your activities show real commitment and impact.",
+  leadership: "Your leadership shows that you make things happen.",
+  awards: "Your awards stand out beyond school level.",
+  experience: "Your projects and experience connect to your goals.",
+  subject: "Your major choice connects clearly to what you have done.",
 };
 
 export function scoreProfile(input: ProfileInput): ProfileResult {
   let gradePoints: number;
-  if (input.grades >= 90) gradePoints = 22;
-  else if (input.grades >= 85) gradePoints = 19;
-  else if (input.grades >= 80) gradePoints = 16;
-  else if (input.grades >= 75) gradePoints = 12;
-  else if (input.grades >= 70) gradePoints = 8;
-  else if (input.grades >= 60) gradePoints = 4;
+  if (input.grades >= 90) gradePoints = 16;
+  else if (input.grades >= 85) gradePoints = 14;
+  else if (input.grades >= 80) gradePoints = 12;
+  else if (input.grades >= 75) gradePoints = 9;
+  else if (input.grades >= 70) gradePoints = 6;
+  else if (input.grades >= 60) gradePoints = 3;
   else gradePoints = 1;
+
+  const rankPoints = RANK_POINTS[input.rank] ?? 1;
+  const curriculumPoints = CURRICULUM_POINTS[input.curriculum] ?? 1;
+  const academics = clamp(gradePoints + rankPoints + curriculumPoints, 0, 25);
 
   let satPoints = 0;
   if (input.sat !== null) {
-    if (input.sat >= 1500) satPoints = 8;
-    else if (input.sat >= 1400) satPoints = 6;
-    else if (input.sat >= 1300) satPoints = 4;
-    else if (input.sat >= 1200) satPoints = 2;
-    else if (input.sat >= 1100) satPoints = 1;
+    if (input.sat >= 1500) satPoints = 10;
+    else if (input.sat >= 1400) satPoints = 8;
+    else if (input.sat >= 1300) satPoints = 6;
+    else if (input.sat >= 1200) satPoints = 4;
+    else if (input.sat >= 1100) satPoints = 2;
   }
+  const englishPoints = ENGLISH_POINTS[input.english] ?? 0;
+  const tests = clamp(satPoints + englishPoints, 0, 15);
 
-  const academics = clamp(
-    gradePoints + RANK_POINTS[input.rank] + satPoints + ENGLISH_POINTS[input.english],
-    0,
-    40,
-  );
-  const activities = ACTIVITY_POINTS[clamp(Math.round(input.activities), 0, 3)] ?? 2;
-  const awards = AWARD_POINTS[clamp(Math.round(input.awards), 0, 3)] ?? 2;
-  const essays = ESSAY_POINTS[clamp(Math.round(input.essays), 0, 3)] ?? 2;
-  const majorFit = MAJOR_POINTS[clamp(Math.round(input.majorFit), 0, 3)] ?? 2;
+  const activityPoints = [0, 5, 10, 15][clamp(Math.round(input.activities), 0, 3)] ?? 0;
+  const leadershipPoints = [0, 4, 7, 10][clamp(Math.round(input.leadership), 0, 3)] ?? 0;
+  const awardPoints = [0, 3, 6, 10][clamp(Math.round(input.awards), 0, 3)] ?? 0;
+  const experiencePoints = [0, 3, 7, 10][clamp(Math.round(input.experience), 0, 3)] ?? 0;
+  const subjectPoints = [2, 6, 11, 15][clamp(Math.round(input.subjectFit), 0, 3)] ?? 2;
 
   const breakdown: AreaScore[] = [
-    { key: "academics", label: AREA_LABELS.academics, value: academics, max: 40, note: AREA_NOTES.academics },
-    { key: "activities", label: AREA_LABELS.activities, value: activities, max: 20, note: AREA_NOTES.activities },
-    { key: "awards", label: AREA_LABELS.awards, value: awards, max: 15, note: AREA_NOTES.awards },
-    { key: "essays", label: AREA_LABELS.essays, value: essays, max: 15, note: AREA_NOTES.essays },
-    { key: "majorFit", label: AREA_LABELS.majorFit, value: majorFit, max: 10, note: AREA_NOTES.majorFit },
+    {
+      key: "academics",
+      label: AREA_LABELS.academics,
+      value: academics,
+      max: 25,
+      note: `${gradePoints}/16 grades · ${rankPoints}/5 rank · ${curriculumPoints}/4 curriculum`,
+    },
+    {
+      key: "tests",
+      label: AREA_LABELS.tests,
+      value: tests,
+      max: 15,
+      note: `${satPoints}/10 SAT/ACT · ${englishPoints}/5 English test`,
+    },
+    {
+      key: "activities",
+      label: AREA_LABELS.activities,
+      value: activityPoints,
+      max: 15,
+      note: "Depth and impact of your activities",
+    },
+    {
+      key: "leadership",
+      label: AREA_LABELS.leadership,
+      value: leadershipPoints,
+      max: 10,
+      note: "Roles where you led a team or started something",
+    },
+    {
+      key: "awards",
+      label: AREA_LABELS.awards,
+      value: awardPoints,
+      max: 10,
+      note: "Recognition from school to national level",
+    },
+    {
+      key: "experience",
+      label: AREA_LABELS.experience,
+      value: experiencePoints,
+      max: 10,
+      note: "Internships, research and personal projects",
+    },
+    {
+      key: "subject",
+      label: AREA_LABELS.subject,
+      value: subjectPoints,
+      max: 15,
+      note: "How clearly your major links to your work",
+    },
   ];
 
-  const total = Math.round(academics + activities + awards + essays + majorFit);
+  const total = Math.round(breakdown.reduce((sum, area) => sum + area.value, 0));
 
   let band = "Early days";
   let bandKey: ProfileResult["bandKey"] = "early";
-  let summary = "You have a starting point. Choose one subject or activity to give a little attention next.";
+  let summary = "You have time to build the basics. Focus on grades and one activity you care about.";
   if (total >= 85) {
     band = "Very strong";
     bandKey = "top";
-    summary = "You have built several strong elements. Tailor each application to the school and programme.";
+    summary = "Your profile is strong on paper. Now essays, fit and school choices matter most.";
   } else if (total >= 70) {
     band = "Strong";
     bandKey = "strong";
-    summary = "There is a solid mix here. Choose one area you would most like to strengthen next.";
+    summary = "You have a solid profile. Fix the weakest area and your list gets much stronger.";
   } else if (total >= 55) {
     band = "Getting there";
     bandKey = "building";
-    summary = "Some good foundations are already in place. One manageable improvement can be a useful next step.";
+    summary = "The base is there. A few focused months can lift your profile a lot.";
   }
 
   const byRatio = [...breakdown].sort((a, b) => b.value / b.max - a.value / a.max);
@@ -153,6 +256,36 @@ export function scoreProfile(input: ProfileInput): ProfileResult {
   const nextSteps = weakest.map((area) => ACTIONS[area.key]);
 
   return { total, band, bandKey, summary, breakdown, strengths, nextSteps };
+}
+
+export function applyWhatIf(input: ProfileInput, key: WhatIfKey): ProfileInput {
+  const next: ProfileInput = { ...input };
+  if (key === "grades") next.grades = clamp(Math.round((input.grades + 5) * 10) / 10, 0, 100);
+  if (key === "sat") next.sat = clamp((input.sat ?? 1100) + 100, 400, 1600);
+  if (key === "activities") next.activities = clamp(input.activities + 1, 0, 3);
+  if (key === "leadership") next.leadership = clamp(input.leadership + 1, 0, 3);
+  if (key === "awards") next.awards = clamp(input.awards + 1, 0, 3);
+  if (key === "experience") next.experience = clamp(input.experience + 1, 0, 3);
+  if (key === "subject") next.subjectFit = clamp(input.subjectFit + 1, 0, 3);
+  return next;
+}
+
+export function getCompleteness(input: ProfileInput): Completeness {
+  const checks: Array<[boolean, string]> = [
+    [Number.isFinite(input.grades), "grade average"],
+    [Boolean(CURRICULUM_KEYS.includes(input.curriculum)), "curriculum"],
+    [input.rank !== "unknown", "class rank"],
+    [input.sat !== null || input.english !== "none", "SAT/ACT or English test"],
+    [input.field !== "undecided", "intended field"],
+    [input.activities > 0, "activities"],
+    [input.leadership > 0, "leadership"],
+    [input.awards > 0, "awards"],
+    [input.experience > 0, "experience or projects"],
+    [input.subjectFit > 0, "major story"],
+  ];
+  const missing = checks.filter(([ok]) => !ok).map(([, label]) => label);
+  const done = checks.length - missing.length;
+  return { pct: Math.round((done / checks.length) * 100), done, total: checks.length, missing };
 }
 
 export function isValidProfile(value: unknown): value is ProfileInput {
@@ -164,13 +297,18 @@ export function isValidProfile(value: unknown): value is ProfileInput {
     input.grades >= 0 &&
     input.grades <= 100 &&
     typeof input.curriculum === "string" &&
+    CURRICULUM_KEYS.includes(input.curriculum as CurriculumKey) &&
     typeof input.rank === "string" &&
-    (input.sat === null || (typeof input.sat === "number" && Number.isFinite(input.sat))) &&
+    RANK_KEYS.includes(input.rank as RankKey) &&
+    (input.sat === null || (typeof input.sat === "number" && Number.isFinite(input.sat) && input.sat >= 400 && input.sat <= 1600)) &&
     typeof input.english === "string" &&
+    ENGLISH_KEYS.includes(input.english as EnglishKey) &&
+    typeof input.field === "string" &&
+    FIELD_KEYS.includes(input.field as ProfileField) &&
     typeof input.activities === "number" &&
+    typeof input.leadership === "number" &&
     typeof input.awards === "number" &&
-    typeof input.essays === "number" &&
-    typeof input.majorFit === "number" &&
-    typeof input.field === "string"
+    typeof input.experience === "number" &&
+    typeof input.subjectFit === "number"
   );
 }

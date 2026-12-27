@@ -1,35 +1,34 @@
 # Arthic
 
-> Arthic is a privacy-first university admissions companion. Its current browser-first workspace helps students understand their academic profile, explore a starter university directory and plan application milestones.
+> Your university journey, figured out. A free, browser-first university admissions companion for Pakistan and international applicants.
 
-Canonical site: https://arthic.tech/
+Arthic is a single-page web app. It needs no account, sends no personal data to a server and saves your work in your browser with local storage.
 
-## Current tools
+## Tools
 
-- **Profile guide:** A 0–100 profile-strength guide based on grades, curriculum, class rank, test qualifications, activities, awards, essay progress and major fit. It includes a transparent category breakdown and practical next steps.
-- **University explorer:** Search and filter a starter directory of 24 universities across Pakistan, the US, UK, Canada and Europe. Save choices to a browser-local shortlist and view illustrative guide-fit labels.
-- **Application planner:** Add an upcoming deadline to generate a backwards-planned checklist. Completion state is stored in the same browser.
-- **Journey dashboard:** See whether a profile, shortlist and plan have been started, and get one suggested next action.
-- **Community:** https://discord.gg/Ercenz4v8u
+- Profile check and Guide Score: enter grades, curriculum, class rank, SAT/ACT, English test, intended field, extracurriculars, leadership, awards, projects and major story. Get a 0-100 Guide Score across seven areas with a breakdown, strengths, next steps, a what-if simulator and a downloadable report.
+- Chance Me: assess a university with Reach, Target or Likely labels, reasons, missing items and next steps. Labels are a guide, not acceptance probabilities.
+- University Matcher and shortlist: explore 36 starter universities in Pakistan, the US, the UK, Canada and Europe. Filter by region, field and cost band. Save a shortlist, see its balance, get suggested picks and compare up to three schools.
+- Application Planner: add your earliest deadline to get seven dated tasks, a countdown and a per-school application status tracker.
+- Scholarship Finder: check 11 scholarships and aid programmes for Pakistani and international students, filter by region and level, and save the ones to revisit.
+- Essay Studio: paste a draft for local checks on clichés, repeated words, long sentences, structure and concrete detail. Arthic does not write or rewrite essays.
 
-## Privacy
+## Pakistan focus
 
-The current release stores student progress in browser localStorage. There is no account system, server-side student profile, remote database, AI advisor, analytics integration or cloud sync. Visitors can clear local data from the footer control. Do not enter highly sensitive identity or financial documents.
+The starter list includes 12 Pakistani universities: LUMS, NUST, FAST-NUCES, GIKI, IBA Karachi, Habib University, Aga Khan University, COMSATS University, UET Lahore, Punjab University, Air University and NED University. Profiles can use FSc, O Levels, A Levels, IB, AP or US high school records.
 
-## Accuracy and limitations
+## Honest limits
 
-- The score is an illustrative profile-strength aid, not an official admissions index or an admission probability.
-- Fit labels are based on internal guide lines and are not acceptance rates or official university thresholds.
-- The university directory is a 24-entry starter set, not a live or comprehensive database.
-- Deadlines, admission requirements, fees, programmes and scholarships must be checked on official university websites.
-- Arthic is independent and is not affiliated with the universities listed.
-- Scholarships, essay editing, mentoring, document vaults, AI advising, parent views and verified admitted-student profiles are roadmap concepts, not live features.
+- The Guide Score and Reach, Target and Likely labels are simple guides. They are not official admissions data, acceptance rates or promises of admission.
+- The university and scholarship lists are starter sets. Requirements, deadlines, fees and scholarship rules change. Always confirm on the official page.
+- Essay Studio uses fixed local rules. It is not an AI writer or a grammar grader.
+- Arthic is independent and is not linked to any university.
 
-## Product approach
+## Community
 
-The experience favours user choice, clear feedback, manageable milestones and visible progress. It does not use public leaderboards, missed-day penalties or admission guarantees.
+- Discord: https://discord.gg/Ercenz4v8u
 
 ## Links
 
 - Home: https://arthic.tech/
-- Discord: https://discord.gg/Ercenz4v8u
+- Sitemap: https://arthic.tech/sitemap.xml
