@@ -2,7 +2,7 @@
 
 > Your university journey, figured out. A free, browser-first university admissions companion for Pakistan and international applicants.
 
-**Live application:** [arthic.tech](https://arthic.tech/)
+**Live application:** [www.arthic.tech](https://www.arthic.tech/)
 **Community:** [Discord](https://discord.gg/Ercenz4v8u)
 
 [![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/) [![CSS](https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)

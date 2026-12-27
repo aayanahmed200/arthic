@@ -30,5 +30,5 @@ The starter list includes 12 Pakistani universities: LUMS, NUST, FAST-NUCES, GIK
 
 ## Links
 
-- Home: https://arthic.tech/
-- Sitemap: https://arthic.tech/sitemap.xml
+- Home: https://www.arthic.tech/
+- Sitemap: https://www.arthic.tech/sitemap.xml

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arthic.tech/sitemap.xml
+Sitemap: https://www.arthic.tech/sitemap.xml
