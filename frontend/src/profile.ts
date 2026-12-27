@@ -76,19 +76,19 @@ const AREA_NOTES: Record<AreaKey, string> = {
 };
 
 const ACTIONS: Record<AreaKey, string> = {
-  academics: "Raise grades or test scores. Aim for 85%+ and SAT 1350+ if you can.",
-  activities: "Go deeper in one or two activities. Write down what changed because of you.",
-  awards: "Use one strong project to enter a regional or national competition or showcase.",
-  essays: "Start one personal statement draft about a specific moment. Ask a teacher for feedback.",
-  majorFit: "Link your major to one project, course or activity you can explain in two sentences.",
+  academics: "Choose one subject or test area to work on next. Track your progress instead of chasing a single number.",
+  activities: "Choose an activity you genuinely enjoy. Build your skills over time and note what you contribute.",
+  awards: "If a project interests you, consider sharing it in a showcase or competition that suits your goals.",
+  essays: "Write a first draft around one specific moment or question. Ask someone you trust to read it.",
+  majorFit: "Try a small project, course or reading related to your field. Notice what you enjoy exploring.",
 };
 
 const STRENGTHS: Record<AreaKey, string> = {
-  academics: "Your grades and tests give you a strong base.",
-  activities: "Your activities show real commitment and leadership.",
-  awards: "Your awards stand out beyond school level.",
-  essays: "Your essays are in good shape. Keep polishing the story.",
-  majorFit: "Your major choice connects clearly to what you have done.",
+  academics: "You have a useful academic foundation to build on.",
+  activities: "Your activities show involvement and a willingness to contribute.",
+  awards: "Your recognition reflects work you have taken beyond the classroom.",
+  essays: "You have made a start on telling your story. Keep refining it in your own voice.",
+  majorFit: "You are building a clearer connection between your interests and your intended field.",
 };
 
 export function scoreProfile(input: ProfileInput): ProfileResult {
@@ -132,19 +132,19 @@ export function scoreProfile(input: ProfileInput): ProfileResult {
 
   let band = "Early days";
   let bandKey: ProfileResult["bandKey"] = "early";
-  let summary = "You have time to build the basics. Focus on grades and one activity you care about.";
+  let summary = "You have a starting point. Choose one subject or activity to give a little attention next.";
   if (total >= 85) {
     band = "Very strong";
     bandKey = "top";
-    summary = "Your profile is strong on paper. Now the details, essays and school fit matter most.";
+    summary = "You have built several strong elements. Tailor each application to the school and programme.";
   } else if (total >= 70) {
     band = "Strong";
     bandKey = "strong";
-    summary = "You have a solid profile. Fix the weakest area and your list gets much stronger.";
+    summary = "There is a solid mix here. Choose one area you would most like to strengthen next.";
   } else if (total >= 55) {
     band = "Getting there";
     bandKey = "building";
-    summary = "The base is there. A few focused months can lift your profile a lot.";
+    summary = "Some good foundations are already in place. One manageable improvement can be a useful next step.";
   }
 
   const byRatio = [...breakdown].sort((a, b) => b.value / b.max - a.value / a.max);
