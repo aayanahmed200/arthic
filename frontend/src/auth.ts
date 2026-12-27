@@ -27,6 +27,8 @@ export interface CloudRecord {
   prefs: unknown;
   essay: unknown;
   saved_scholarships: unknown;
+  applications: unknown;
+  costs: unknown;
 }
 
 export interface CloudPayload {
@@ -37,6 +39,8 @@ export interface CloudPayload {
   prefs: unknown;
   essay: unknown;
   saved_scholarships: unknown;
+  applications: unknown;
+  costs: unknown;
 }
 
 export class AuthError extends Error {
@@ -250,7 +254,7 @@ export async function loadCloudData(): Promise<CloudRecord | null> {
   let response: Response;
   try {
     response = await fetch(
-      `${SUPABASE_URL}/rest/v1/arthic_user_data?user_id=eq.${encodeURIComponent(session.user.id)}&select=profile,shortlist,plan,statuses,prefs,essay,saved_scholarships`,
+      `${SUPABASE_URL}/rest/v1/arthic_user_data?user_id=eq.${encodeURIComponent(session.user.id)}&select=profile,shortlist,plan,statuses,prefs,essay,saved_scholarships,applications,costs`,
       { headers: restHeaders(session.access_token) },
     );
   } catch {

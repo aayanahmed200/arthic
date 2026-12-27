@@ -48,7 +48,7 @@ import {
   type Session,
 } from "./auth";
 
-type AppTab = "overview" | "profile" | "chance" | "universities" | "planner" | "essay" | "scholarships";
+type AppTab = "overview" | "profile" | "chance" | "universities" | "planner" | "essay" | "costs" | "scholarships";
 type AuthMode = "login" | "signup";
 
 interface PlanState {
@@ -80,7 +80,15 @@ interface PrefsState {
   budget: "any" | CostBand;
 }
 
-const APP_TABS: AppTab[] = ["overview", "profile", "chance", "universities", "planner", "essay", "scholarships"];
+interface CostPlan {
+  coa: number | null;
+  aid: number | null;
+  years: number;
+}
+
+type CostsState = Record<string, CostPlan>;
+
+const APP_TABS: AppTab[] = ["overview", "profile", "chance", "universities", "planner", "essay", "costs", "scholarships"];
 const TAB_PAGES = new Set<string>(APP_TABS);
 const ESSAY_TYPE_VALUES = ["common", "personal", "supplemental", "sop", "scholarship"];
 const APPLY_STATUSES = [
@@ -147,6 +155,8 @@ let statuses: Record<string, string> = {};
 let prefs: PrefsState = { region: "All", budget: "any" };
 let essayState: EssayState = { type: "common", prompt: "", draft: "" };
 let savedScholarships: string[] = [];
+let costs: CostsState = {};
+let activeCostSchool: string | null = null;
 let assessedId: string | null = null;
 let authMode: AuthMode = "login";
 let activeRegion: "All" | Region = "All";
@@ -201,6 +211,12 @@ function currentResult(): ProfileResult | null {
 
 function fitLabel(fit: FitInfo): string {
   return fit.key === "unknown" ? "Profile first" : fit.label;
+}
+
+const moneyFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+function formatMoney(value: number): string {
+  return moneyFormatter.format(Math.max(0, Math.round(value)));
 }
 
 function shortName(school: University): string {
@@ -521,6 +537,14 @@ function prepareAppLists(): void {
       .map((level) => `<option value="${level}">${escapeHtml(LEVEL_LABELS[level])}</option>`)
       .join("");
   levelSelect.value = scholarshipLevel;
+
+  const costSchool = byId<HTMLSelectElement>("cost-school");
+  costSchool.innerHTML =
+    `<option value="">Choose a university</option>` +
+    [...UNIVERSITIES]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((school) => `<option value="${school.id}">${escapeHtml(school.name)}</option>`)
+      .join("");
 }
 
 function renderShortlistSide(result: ProfileResult | null): void {
@@ -712,7 +736,8 @@ function renderChance(): void {
     </div>
     <div class="chance-actions">
       <button class="btn ${added ? "btn--added" : "btn--primary"}" type="button" data-toggle-shortlist="${school.id}">${added ? "On your shortlist ✓" : "Add to shortlist"}</button>
-      <a class="btn btn--soft" href="${escapeHtml(school.website)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>
+      <button class="btn btn--soft" type="button" data-cost-open="${school.id}">Estimate cost</button>
+      <a class="btn btn--ghost" href="${escapeHtml(school.website)}" target="_blank" rel="noopener noreferrer">Official site ↗</a>
       <button class="btn btn--ghost" type="button" data-goto-page="profile">Update profile</button>
       <span class="muted">A guide for planning, not an admission probability.</span>
     </div>`;
@@ -980,6 +1005,151 @@ function essayTypeValue(): string {
   return byId<HTMLSelectElement>("essay-type").value;
 }
 
+// ---------- Cost planner ----------
+
+function readCostAmount(id: string): number | null {
+  const raw = byId<HTMLInputElement>(id).value.trim();
+  if (raw === "") return null;
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
+function costYears(): number {
+  const raw = byId<HTMLInputElement>("cost-years").value.trim();
+  if (raw === "") return 4;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed)) return 4;
+  return Math.min(7, Math.max(1, Math.round(parsed)));
+}
+
+function renderCostPreview(): void {
+  const preview = byId("cost-preview");
+  const meta = byId("cost-meta");
+  const school = activeCostSchool ? UNIVERSITIES.find((item) => item.id === activeCostSchool) ?? null : null;
+
+  if (!school) {
+    meta.textContent = "Pick a university to see its cost band and start a plan.";
+    preview.innerHTML = `<div class="cost-empty"><span class="cost-preview__eyebrow">Your cost plan</span><h2>Start with a university</h2><p>Choose a school, then enter its yearly cost of attendance and the aid you expect. Arthic shows your net price and multi-year total.</p></div>`;
+    return;
+  }
+
+  const bandNote = `${COST_LABELS[school.cost]} cost band · ${AID_LABELS[school.aid]}`;
+  meta.textContent = `${bandNote} · Check the school's official page for current costs and aid rules.`;
+  const coa = readCostAmount("cost-coa");
+  const aid = readCostAmount("cost-aid") ?? 0;
+  const years = costYears();
+  const schoolHead = `<div class="cost-school"><img src="${logoFor(school.id)}" alt="" width="44" height="44" /><div><strong>${escapeHtml(school.name)}</strong><span>${escapeHtml(school.place)}</span></div></div>`;
+
+  if (coa === null) {
+    preview.innerHTML = `<span class="cost-preview__eyebrow">Your cost plan</span>${schoolHead}<div class="cost-empty cost-empty--compact"><h2>Add cost of attendance</h2><p>Enter the school's yearly cost of attendance to see your net price. ${escapeHtml(bandNote)}.</p></div>`;
+    return;
+  }
+
+  const net = Math.max(0, coa - aid);
+  const total = net * years;
+  const aidTotal = aid * years;
+  const aidShare = coa > 0 ? Math.min(100, (aid / coa) * 100) : 0;
+  const netShare = coa > 0 ? Math.max(0, 100 - aidShare) : 0;
+  const yearLabel = years === 1 ? "year" : "years";
+
+  preview.innerHTML = `<span class="cost-preview__eyebrow">Your cost plan</span>${schoolHead}
+    <div class="cost-preview__price">
+      <span>Net price per year</span>
+      <strong>${formatMoney(net)}</strong>
+      <em>${years}-${yearLabel} net total: ${formatMoney(total)}</em>
+    </div>
+    <div class="cost-breakdown">
+      <div class="cost-line"><span>Cost of attendance</span><strong>${formatMoney(coa)}</strong></div>
+      <div class="cost-line"><span>Grants and scholarships</span><strong>− ${formatMoney(aid)}</strong></div>
+      <div class="cost-line"><span>Aid over ${years} ${yearLabel}</span><strong>${formatMoney(aidTotal)}</strong></div>
+      <div class="cost-line cost-line--total"><span>Total net for ${years} ${yearLabel}</span><strong>${formatMoney(total)}</strong></div>
+    </div>
+    <div class="cost-bar"><span class="cost-bar__aid" style="width: ${aidShare.toFixed(1)}%"></span><span class="cost-bar__net" style="width: ${netShare.toFixed(1)}%"></span></div>
+    <div class="cost-legend"><span><i class="cost-legend__aid"></i>Aid ${Math.round(aidShare)}%</span><span><i class="cost-legend__net"></i>Net ${Math.round(netShare)}%</span></div>
+    <p class="cost-disclaimer">Illustrative estimate based on the numbers you entered. Confirm current costs and aid rules on the school's official page.</p>`;
+}
+
+function renderCostSaved(): void {
+  const container = byId("cost-saved");
+  const entries = Object.entries(costs)
+    .map(([id, plan]) => ({ school: UNIVERSITIES.find((item) => item.id === id), plan }))
+    .filter((entry): entry is { school: University; plan: CostPlan } => Boolean(entry.school))
+    .sort((a, b) => a.school.name.localeCompare(b.school.name));
+
+  if (entries.length === 0) {
+    container.innerHTML = `<p class="muted small">No saved cost plans yet. Pick a university above and enter its costs to keep a plan here.</p>`;
+    return;
+  }
+
+  container.innerHTML = entries
+    .map(({ school, plan }) => {
+      const net = plan.coa !== null ? Math.max(0, plan.coa - (plan.aid ?? 0)) : null;
+      const subtitle =
+        net !== null
+          ? `${formatMoney(net)} net / year · ${formatMoney(net * plan.years)} over ${plan.years} yr`
+          : `Aid ${formatMoney(plan.aid ?? 0)} / year`;
+      return `<div class="cost-row">
+        <img src="${logoFor(school.id)}" alt="" width="34" height="34" />
+        <div class="cost-row__name"><strong>${escapeHtml(school.name)}</strong><span>${escapeHtml(subtitle)}</span></div>
+        <div class="cost-row__amount"><strong>${net !== null ? `${formatMoney(net)}/yr` : "—"}</strong><span>${net !== null ? `${plan.years} years` : "Add cost"}</span></div>
+        <div class="cost-row__actions">
+          <button class="btn btn--ghost" type="button" data-cost-open="${school.id}">Open</button>
+          <button class="btn btn--ghost" type="button" data-cost-remove="${school.id}">Remove</button>
+        </div>
+      </div>`;
+    })
+    .join("");
+}
+
+function renderCostPage(fillForm = true): void {
+  const select = byId<HTMLSelectElement>("cost-school");
+  if (!activeCostSchool && shortlist.length > 0) activeCostSchool = shortlist[0];
+  if (activeCostSchool && !UNIVERSITIES.some((school) => school.id === activeCostSchool)) activeCostSchool = null;
+  select.value = activeCostSchool ?? "";
+
+  if (fillForm) {
+    const plan = activeCostSchool ? costs[activeCostSchool] : undefined;
+    byId<HTMLInputElement>("cost-coa").value = plan && plan.coa !== null ? String(plan.coa) : "";
+    byId<HTMLInputElement>("cost-aid").value = plan && plan.aid !== null ? String(plan.aid) : "";
+    byId<HTMLInputElement>("cost-years").value = String(plan?.years ?? 4);
+    const error = byId("cost-error");
+    error.hidden = true;
+    error.textContent = "";
+  }
+  renderCostPreview();
+  renderCostSaved();
+}
+
+function saveCostFromForm(): void {
+  if (!activeCostSchool) return;
+  const coaInput = byId<HTMLInputElement>("cost-coa");
+  const aidInput = byId<HTMLInputElement>("cost-aid");
+  const yearsInput = byId<HTMLInputElement>("cost-years");
+  const error = byId("cost-error");
+  const rawCoa = coaInput.value.trim();
+  const rawAid = aidInput.value.trim();
+  const invalid = [rawCoa, rawAid].some((value) => value !== "" && (!Number.isFinite(Number(value)) || Number(value) < 0));
+  error.hidden = !invalid;
+  error.textContent = invalid ? "Enter amounts of 0 or more." : "";
+  if (invalid) {
+    renderCostPreview();
+    return;
+  }
+
+  const years = costYears();
+  yearsInput.value = String(years);
+  const coa = rawCoa === "" ? null : Number(rawCoa);
+  const aid = rawAid === "" ? null : Number(rawAid);
+  if (coa === null && aid === null) {
+    delete costs[activeCostSchool];
+  } else {
+    costs = { ...costs, [activeCostSchool]: { coa, aid, years } };
+  }
+  scheduleSave();
+  renderCostPreview();
+  renderCostSaved();
+}
+
 // ---------- Cloud state ----------
 
 function cloudSnapshot() {
@@ -991,6 +1161,8 @@ function cloudSnapshot() {
     prefs,
     essay: essayState,
     saved_scholarships: savedScholarships,
+    applications: {},
+    costs,
   };
 }
 
@@ -1075,6 +1247,28 @@ function parsePrefs(value: unknown): PrefsState {
   return { region, budget };
 }
 
+function parseCostPlan(value: unknown): CostPlan | null {
+  if (!value || typeof value !== "object") return null;
+  const raw = value as Partial<CostPlan>;
+  const coa = typeof raw.coa === "number" && Number.isFinite(raw.coa) && raw.coa >= 0 ? raw.coa : null;
+  const aid = typeof raw.aid === "number" && Number.isFinite(raw.aid) && raw.aid >= 0 ? raw.aid : null;
+  const years =
+    typeof raw.years === "number" && Number.isFinite(raw.years) ? Math.min(7, Math.max(1, Math.round(raw.years))) : 4;
+  if (coa === null && aid === null) return null;
+  return { coa, aid, years };
+}
+
+function parseCosts(value: unknown): CostsState {
+  const result: CostsState = {};
+  if (!value || typeof value !== "object") return result;
+  for (const [key, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!UNIVERSITIES.some((school) => school.id === key)) continue;
+    const plan = parseCostPlan(raw);
+    if (plan) result[key] = plan;
+  }
+  return result;
+}
+
 function parseEssay(value: unknown): EssayState {
   if (!value || typeof value !== "object") return { type: "common", prompt: "", draft: "" };
   const raw = value as Partial<EssayState>;
@@ -1101,6 +1295,8 @@ function hydrateState(record: Awaited<ReturnType<typeof loadCloudData>>): void {
   statuses = parseStatuses(record?.statuses);
   prefs = parsePrefs(record?.prefs);
   essayState = parseEssay(record?.essay);
+  costs = parseCosts(record?.costs);
+  activeCostSchool = null;
   savedScholarships =
     record && Array.isArray(record.saved_scholarships)
       ? record.saved_scholarships.filter(
@@ -1205,6 +1401,8 @@ function resetStateForSignOut(): void {
   statuses = {};
   prefs = { region: "All", budget: "any" };
   essayState = { type: "common", prompt: "", draft: "" };
+  costs = {};
+  activeCostSchool = null;
   savedScholarships = [];
   assessedId = null;
   activeRegion = "All";
@@ -1213,6 +1411,9 @@ function resetStateForSignOut(): void {
   scholarshipRegion = "All";
   scholarshipLevel = "All";
   resetProfileForm();
+  setFieldValue("cost-coa", "");
+  setFieldValue("cost-aid", "");
+  setFieldValue("cost-years", "4");
   setFieldValue("essay-type", "common");
   setFieldValue("essay-prompt", "");
   setFieldValue("essay-draft", "");
@@ -1283,6 +1484,7 @@ function switchTab(tab: AppTab, updateHash = true): void {
   else if (tab === "chance") renderChance();
   else if (tab === "universities") renderUniversities();
   else if (tab === "planner") renderPlanner();
+  else if (tab === "costs") renderCostPage(true);
   else if (tab === "scholarships") renderScholarships();
   if (updateHash) setHash(`#/app/${tab}`);
   window.scrollTo({ top: 0, behavior: "auto" });
@@ -1457,6 +1659,15 @@ function bindEvents(): void {
     }
   });
 
+  byId("cost-clear").addEventListener("click", () => {
+    if (activeCostSchool) {
+      delete costs[activeCostSchool];
+      scheduleSave();
+    }
+    renderCostPage(true);
+    byId<HTMLInputElement>("cost-coa").focus();
+  });
+
   byId("essay-clear").addEventListener("click", () => {
     essayState = { type: "common", prompt: "", draft: "" };
     setFieldValue("essay-type", "common");
@@ -1529,6 +1740,25 @@ function bindEvents(): void {
       return;
     }
 
+    const costOpen = target.closest<HTMLElement>("[data-cost-open]");
+    if (costOpen) {
+      event.preventDefault();
+      activeCostSchool = costOpen.dataset.costOpen ?? null;
+      if (session) switchTab("costs");
+      return;
+    }
+
+    const costRemove = target.closest<HTMLElement>("[data-cost-remove]");
+    if (costRemove) {
+      event.preventDefault();
+      const id = costRemove.dataset.costRemove ?? "";
+      delete costs[id];
+      scheduleSave();
+      if (activeCostSchool === id) renderCostPage(true);
+      else renderCostSaved();
+      return;
+    }
+
     const saveScholarship = target.closest<HTMLElement>("[data-save-scholarship]");
     if (saveScholarship) {
       event.preventDefault();
@@ -1558,6 +1788,15 @@ function bindEvents(): void {
     if (target.id === "chance-uni") {
       assessedId = target.value || null;
       renderChance();
+      return;
+    }
+    if (target.id === "cost-school") {
+      activeCostSchool = target.value || null;
+      renderCostPage(true);
+      return;
+    }
+    if (target.id === "cost-coa" || target.id === "cost-aid" || target.id === "cost-years") {
+      saveCostFromForm();
       return;
     }
     if (target.id === "scholarship-region") {
@@ -1608,6 +1847,8 @@ function bindEvents(): void {
     } else if (target.id === "essay-prompt") {
       syncEssayFromForm();
       scheduleSave();
+    } else if (target.id === "cost-coa" || target.id === "cost-aid" || target.id === "cost-years") {
+      saveCostFromForm();
     }
   });
 
