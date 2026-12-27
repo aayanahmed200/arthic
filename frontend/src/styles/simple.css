@@ -10531,3 +10531,220 @@ html body .worked-example__list strong {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Home: solution tabs, band ladder, plan preview and topic map ---------- */
+html body .solution-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+html body .solution-tab {
+  padding: 8px 14px;
+  border: 1px solid var(--b-line);
+  border-radius: 999px;
+  background: var(--b-card);
+  color: var(--b-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html body .solution-tab[aria-selected="true"] {
+  border-color: var(--b-ink);
+  background: var(--b-ink);
+  color: #ffffff;
+}
+html body .band-ladder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .band-ladder li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #4b4f54;
+  font-size: 13px;
+}
+html body .band-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+html body .band-chip--low {
+  background: #fbe9e4;
+  color: #7a1f0b;
+}
+html body .band-chip--mid {
+  background: #fdf1dd;
+  color: #7a4a0b;
+}
+html body .band-chip--high {
+  background: #eaf5ed;
+  color: #1f5c36;
+}
+html body .plan-preview {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--b-line);
+  border-radius: 8px;
+  background: var(--b-paper);
+}
+html body .plan-preview__head {
+  color: var(--b-ink);
+  font-size: 13px;
+}
+html body .plan-preview__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .plan-preview__list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--b-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+html body .plan-preview__list li span {
+  min-width: 44px;
+  color: #4b4f54;
+  font-weight: 600;
+}
+html body .plan-preview__list li strong {
+  font-weight: 500;
+}
+html body .drill-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--b-line);
+  border-radius: 8px;
+  background: var(--b-card);
+}
+html body .drill-preview > div {
+  display: grid;
+  gap: 2px;
+  color: #4b4f54;
+  font-size: 13px;
+}
+html body .drill-preview strong {
+  color: var(--b-ink);
+  font-size: 15px;
+}
+html body .drill-preview__label {
+  color: #4b4f54;
+  font-size: 12px;
+  font-weight: 600;
+}
+html body .drill-preview__button {
+  margin: 0;
+}
+html body .plan-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+html body .plan-preview__actions .home-button {
+  margin-top: 0;
+}
+html body .topic-map {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+html body .topic-map__exam {
+  padding: 18px;
+  border: 1px solid var(--b-line);
+  border-radius: var(--b-radius);
+  background: var(--b-card);
+  box-shadow: var(--b-shadow);
+}
+html body .topic-map__exam h3 {
+  margin: 0 0 12px;
+  color: var(--b-ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+html body .topic-map__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html body .topic-map__list li {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--b-line);
+  border-radius: 8px;
+  background: var(--b-paper);
+}
+html body .topic-map__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+html body .topic-map__name {
+  color: var(--b-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+html body .topic-map__count {
+  color: #4b4f54;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html body .topic-map__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+html body .diff-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+html body .diff-chip--easy {
+  background: #eaf5ed;
+  color: #1f5c36;
+}
+html body .diff-chip--standard {
+  background: #fdf1dd;
+  color: #7a4a0b;
+}
+html body .diff-chip--challenging {
+  background: #fbe9e4;
+  color: #7a1f0b;
+}
+@media (max-width: 900px) {
+  html body .topic-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  html body .topic-map {
+    grid-template-columns: 1fr;
+  }
+}

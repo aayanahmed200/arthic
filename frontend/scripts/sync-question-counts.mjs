@@ -58,6 +58,7 @@ function plural(count, one, many) {
 
 try {
   const { SAMPLE_QUESTIONS } = await server.ssrLoadModule("/api/study/_sample-content.ts");
+  const { classifyPracticeDifficulty } = await server.ssrLoadModule("/src/data/question-difficulty.ts");
   const total = SAMPLE_QUESTIONS.length;
   const exams = new Map();
   for (const question of SAMPLE_QUESTIONS) {
@@ -184,6 +185,48 @@ try {
       writeFileSync(file, after);
       changed += 1;
       console.log(`sync-question-counts: cleaned copy on ${page}`);
+    }
+  }
+
+  // Homepage high-yield topic map: top topics per exam with live counts.
+  const escapeHtml = (value) => String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+  const difficultyLabel = { EASY: "Easy", STANDARD: "Exam level", CHALLENGING: "Tricky" };
+  const topicMapHtml = [["LCAT", "LCAT"], ["NET", "NUST NET"], ["CSS", "CSS MPT"], ["MDCAT", "MDCAT"]].map(([code, label]) => {
+    const byTopic = new Map();
+    for (const question of SAMPLE_QUESTIONS.filter((item) => item.examCode === code)) {
+      if (!byTopic.has(question.topic)) {
+        byTopic.set(question.topic, { total: 0, EASY: 0, STANDARD: 0, CHALLENGING: 0 });
+      }
+      const row = byTopic.get(question.topic);
+      row.total += 1;
+      const band = question.difficulty ?? classifyPracticeDifficulty(question);
+      if (row[band] !== undefined) row[band] += 1;
+    }
+    const top = [...byTopic.entries()]
+      .sort((a, b) => b[1].total - a[1].total || a[0].localeCompare(b[0]))
+      .slice(0, 4);
+    const rows = top.map(([topic, row]) => {
+      const chips = ["EASY", "STANDARD", "CHALLENGING"]
+        .filter((band) => row[band] > 0)
+        .map((band) => `<span class="diff-chip diff-chip--${band.toLowerCase()}">${difficultyLabel[band]} ${format(row[band])}</span>`)
+        .join("");
+      return `          <li>\n            <div class="topic-map__row"><span class="topic-map__name">${escapeHtml(topic)}</span><span class="topic-map__count">${format(row.total)} questions</span></div>\n            <div class="topic-map__chips">${chips}</div>\n          </li>`;
+    }).join("\n");
+    return `        <article class="topic-map__exam">\n          <h3>${label}</h3>\n          <ul class="topic-map__list">\n${rows}\n          </ul>\n        </article>`;
+  }).join("\n");
+  const topicMapFile = path.join(root, "index.html");
+  const topicMapPattern = /<!-- topic-map:start -->[\s\S]*?<!-- topic-map:end -->/;
+  const topicMapBefore = readFileSync(topicMapFile, "utf8");
+  if (topicMapPattern.test(topicMapBefore)) {
+    const topicMapAfter = topicMapBefore.replace(topicMapPattern, `<!-- topic-map:start -->\n${topicMapHtml}\n<!-- topic-map:end -->`);
+    if (topicMapAfter !== topicMapBefore) {
+      writeFileSync(topicMapFile, topicMapAfter);
+      changed += 1;
+      console.log("sync-question-counts: updated index.html topic map");
     }
   }
 

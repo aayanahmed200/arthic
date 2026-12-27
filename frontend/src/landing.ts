@@ -28,6 +28,31 @@ challengeButtons.forEach((button) => {
   });
 });
 
+/* Homepage worked-example tabs: standard method and exam shortcut. */
+const solutionTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-solution-tab]"));
+const solutionPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-solution-panel]"));
+solutionTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.solutionTab;
+    solutionTabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    solutionPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.solutionPanel !== target;
+    });
+  });
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const offset = event.key === "ArrowRight" ? 1 : solutionTabs.length - 1;
+    const nextTab = solutionTabs[(index + offset) % solutionTabs.length];
+    nextTab?.focus();
+    nextTab?.click();
+  });
+});
+
 document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     const id = link.getAttribute("href")?.slice(1);
@@ -70,8 +95,9 @@ if (homeCard) {
   const difficultyTag = homeCard.querySelector<HTMLElement>("[data-home-difficulty]");
   const share = homeCard.querySelector<HTMLButtonElement>("[data-home-share]");
 
+  type HomeOptionNote = { key: string; note: string };
   // Keys arrive while the reader is still reading, so the tap is marked at once.
-  const keyCache = new Map<string, { answer: string; explanation: string; takeaway: string }>();
+  const keyCache = new Map<string, { answer: string; explanation: string; takeaway: string; optionNotes?: HomeOptionNote[] }>();
 
   const prefetchKey = async (questionId: string): Promise<void> => {
     if (!questionId || keyCache.has(questionId)) return;
@@ -86,10 +112,16 @@ if (homeCard) {
       const payload = await response.json() as { answers?: Array<Record<string, unknown>> };
       const entry = Array.isArray(payload.answers) ? payload.answers[0] : null;
       if (!entry || typeof entry.answer !== "string") return;
+      const notes = Array.isArray(entry.optionNotes)
+        ? (entry.optionNotes as Array<Record<string, unknown>>)
+            .filter((item) => typeof item.key === "string" && typeof item.note === "string")
+            .map((item) => ({ key: String(item.key), note: String(item.note) }))
+        : undefined;
       keyCache.set(questionId, {
         answer: entry.answer,
         explanation: typeof entry.explanation === "string" ? entry.explanation : "",
         takeaway: typeof entry.takeaway === "string" ? entry.takeaway : "",
+        ...(notes?.length ? { optionNotes: notes } : {}),
       });
     } catch {
       // No key preloaded: the answer is still checked on the server.
@@ -121,16 +153,22 @@ if (homeCard) {
     correctOption: string;
     explanation: string;
     takeaway: string;
+    optionNotes?: HomeOptionNote[];
   }): void => {
     if (!feedback || !feedbackTitle || !feedbackAnswer || !feedbackPoints || !choices) return;
 
     feedbackTitle.textContent = result.isCorrect ? "Correct" : "Incorrect";
     feedbackAnswer.textContent = "Answer: " + result.correctOption;
-    feedbackPoints.textContent = result.explanation
+    const lines = result.explanation
       .split(/\n+/)
       .map((line) => line.trim())
-      .filter(Boolean)
-      .join(" ");
+      .filter(Boolean);
+    if (result.takeaway) lines.push("Exam tip: " + result.takeaway);
+    const trapNote = selected && selected !== result.correctOption
+      ? result.optionNotes?.find((note) => note.key === selected)?.note
+      : undefined;
+    if (trapNote) lines.push("Why " + selected + " is a trap: " + trapNote);
+    feedbackPoints.textContent = lines.join(" ");
     feedback.dataset.result = result.isCorrect ? "correct" : "incorrect";
     feedback.hidden = false;
 
@@ -169,6 +207,7 @@ if (homeCard) {
         correctOption: known.answer,
         explanation: known.explanation,
         takeaway: known.takeaway,
+        optionNotes: known.optionNotes,
       });
       return;
     }
@@ -194,6 +233,7 @@ if (homeCard) {
         correctOption: string;
         explanation: string;
         takeaway: string;
+        optionNotes?: HomeOptionNote[];
         error?: string;
       };
       if (!response.ok) throw new Error(result.error || "Answer checking is unavailable.");

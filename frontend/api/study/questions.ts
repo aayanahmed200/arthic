@@ -119,15 +119,31 @@ async function mergedQuestions(examCode?: string): Promise<PublicQuestion[]> {
   return Array.from(merged.values());
 }
 
+function shuffled<T>(list: T[]): T[] {
+  for (let index = list.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [list[index], list[swap]] = [list[swap], list[index]];
+  }
+  return list;
+}
+
 function sampleQuestions(perExam: number): PublicQuestion[] {
   const out: PublicQuestion[] = [];
   for (const examCode of ["LCAT", "NET", "CSS", "MDCAT"]) {
-    const pool = allSamplePublic().filter((question) => question.examCode === examCode);
-    for (let index = pool.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [pool[index], pool[swap]] = [pool[swap], pool[index]];
+    const pool = shuffled(allSamplePublic().filter((question) => question.examCode === examCode));
+    const picked: PublicQuestion[] = [];
+    // One tricky, one exam-level and one easy question come first, so the home
+    // preview shows real exam depth. Any gap is filled from the rest of the pool.
+    for (const band of ["CHALLENGING", "STANDARD", "EASY"]) {
+      if (picked.length >= perExam) break;
+      const next = pool.find((question) => !picked.includes(question) && (question.difficulty ?? "STANDARD") === band);
+      if (next) picked.push(next);
     }
-    out.push(...pool.slice(0, Math.min(perExam, pool.length)));
+    for (const question of pool) {
+      if (picked.length >= perExam) break;
+      if (!picked.includes(question)) picked.push(question);
+    }
+    out.push(...picked.slice(0, Math.min(perExam, pool.length)));
   }
   return out;
 }
