@@ -479,7 +479,13 @@ function renderOverview(): void {
       : "schools on your list"
     : "No schools yet";
 
-  const days = daysUntil(planState.deadline);
+  const deadlineCandidates = [
+    planState.deadline,
+    ...shortlist.map((id) => applications[id]?.deadline ?? ""),
+  ].filter((value) => value && daysUntil(value) !== null);
+  deadlineCandidates.sort((a, b) => a.localeCompare(b));
+  const nextDeadline = deadlineCandidates.find((value) => (daysUntil(value) ?? -1) >= 0) ?? deadlineCandidates[0] ?? "";
+  const days = daysUntil(nextDeadline);
   byId("overview-deadline").textContent = days === null ? "—" : days < 0 ? "Passed" : `${days}d`;
   byId("overview-deadline-note").textContent =
     days === null ? "Set a deadline" : days < 0 ? "Update your deadline" : "Until your earliest deadline";
