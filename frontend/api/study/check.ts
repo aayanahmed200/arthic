@@ -37,6 +37,12 @@ async function handle(req: VercelRequest, res: VercelResponse) {
     )].slice(0, BATCH_MAX_IDS);
     if (!ids.length) return res.status(400).json({ error: "provide at least one question ID." });
 
+    // A normal quiz preload asks for its 10 or 20 questions once. Charge each
+    // requested key against a shared per-IP budget so a script cannot walk the
+    // whole bank through 20-ID batches. A student who starts two sets in a
+    // minute stays well inside this limit.
+    if (!(await checkRateLimit(req, res, "study-check-batch", 60, 60, ids.length))) return;
+
     const keys = new Map<string, {
       answer: string;
       explanation: string;

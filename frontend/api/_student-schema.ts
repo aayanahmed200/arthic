@@ -219,6 +219,19 @@ export function ensureStudentWorkspaceSchema(): Promise<void> {
         VALUES (1, 'student-workspace-foundation'), (2, 'question-bank-authoring'), (3, 'question-editorial-metadata'), (4, 'student-practice-progress'), (5, 'student-plan-access')
         ON CONFLICT (version) DO NOTHING;
       `;
+
+      // Every table holds student data or answer keys. The app reaches them
+      // through a server-side Postgres connection as the table owner. Enabling
+      // RLS with no policies blocks Supabase's anon and authenticated REST keys
+      // from reading student progress, sessions, or unpublished answers.
+      await sql`ALTER TABLE student_accounts ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE student_sessions ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE student_progress ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE question_bank ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE study_sessions ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE study_answers ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE student_data_requests ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE app_schema_migrations ENABLE ROW LEVEL SECURITY;`;
     })().catch((error) => {
       schemaPromise = null;
       throw error;

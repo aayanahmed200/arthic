@@ -119,6 +119,9 @@ export function ensureTelemetryTables(): Promise<void> {
         );
       `;
       await sql`CREATE INDEX IF NOT EXISTS api_errors_created_idx ON api_errors (created_at);`;
+      // Counts stay server-only; block public Supabase REST keys.
+      await sql`ALTER TABLE analytics_events ENABLE ROW LEVEL SECURITY;`;
+      await sql`ALTER TABLE api_errors ENABLE ROW LEVEL SECURITY;`;
     })().catch((err) => {
       // A role that may write but not create can still use the tables.
       if (isPermissionError(err)) {

@@ -25,7 +25,11 @@ function ensureRateLimitTable(): Promise<void> {
         count INTEGER NOT NULL DEFAULT 1
       );
     `
-      .then(() => undefined)
+      .then(async () => {
+        // Only the server connects through Postgres. RLS blocks Supabase's
+        // public anon and authenticated keys from reading request counters.
+        await sql`ALTER TABLE rate_limits ENABLE ROW LEVEL SECURITY;`;
+      })
       .catch((err) => {
         // A role that may write but not create: the table can still be used.
         if (isPermissionError(err)) {
@@ -57,19 +61,19 @@ export function getClientIp(req: VercelRequest): string {
 // a shared limiter fault must never take a form or the admin console down.
 const memoryWindows = new Map<string, { start: number; count: number }>();
 
-function memoryLimit(key: string, limit: number, windowSeconds: number): boolean {
+function memoryLimit(key: string, limit: number, windowSeconds: number, cost = 1): boolean {
   const now = Date.now();
   const window = memoryWindows.get(key);
   if (!window || now - window.start > windowSeconds * 1000) {
-    memoryWindows.set(key, { start: now, count: 1 });
+    memoryWindows.set(key, { start: now, count: cost });
     if (memoryWindows.size > 5000) {
       for (const [entry, value] of memoryWindows) {
         if (now - value.start > windowSeconds * 1000) memoryWindows.delete(entry);
       }
     }
-    return true;
+    return cost <= limit;
   }
-  window.count += 1;
+  window.count += cost;
   return window.count <= limit;
 }
 
@@ -81,19 +85,21 @@ export async function checkRateLimit(
   bucket: string,
   limit: number,
   windowSeconds: number,
+  cost = 1,
 ): Promise<boolean> {
   const key = `${bucket}:${getClientIp(req)}`;
   const interval = `${windowSeconds} seconds`;
+  const weight = Math.max(1, Math.min(1000, Math.trunc(cost)));
 
   try {
     await ensureRateLimitTable();
     const { rows } = await sql`
       INSERT INTO rate_limits (key, window_start, count)
-      VALUES (${key}, now(), 1)
+      VALUES (${key}, now(), ${weight})
       ON CONFLICT (key) DO UPDATE SET
         count = CASE
-          WHEN rate_limits.window_start < now() - ${interval}::interval THEN 1
-          ELSE rate_limits.count + 1
+          WHEN rate_limits.window_start < now() - ${interval}::interval THEN ${weight}
+          ELSE rate_limits.count + ${weight}
         END,
         window_start = CASE
           WHEN rate_limits.window_start < now() - ${interval}::interval THEN now()
@@ -124,7 +130,7 @@ export async function checkRateLimit(
     // Never fail the request because the counter is unwell: an outage of
     // this one table used to return 503 to every form and to the admin
     // console, which is a worse failure than a looser limit.
-    const allowed = memoryLimit(key, limit, windowSeconds);
+    const allowed = memoryLimit(key, limit, windowSeconds, weight);
     if (!allowed) {
       res.setHeader("Retry-After", String(windowSeconds));
       res.status(429).json({ error: "too many requests — slow down a little and try again shortly." });

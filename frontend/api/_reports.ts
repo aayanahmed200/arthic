@@ -39,6 +39,7 @@ export function ensureReportTable(): Promise<void> {
       .then(async () => {
         await sql`CREATE INDEX IF NOT EXISTS question_reports_status_idx ON question_reports (status, created_at DESC);`;
         await sql`CREATE INDEX IF NOT EXISTS question_reports_question_idx ON question_reports (question_id);`;
+        await sql`ALTER TABLE question_reports ENABLE ROW LEVEL SECURITY;`;
         return undefined;
       })
       .catch((err) => {

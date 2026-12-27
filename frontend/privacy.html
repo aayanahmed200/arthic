@@ -102,7 +102,7 @@
             <li><strong>Job application</strong>: your name, email, role, optional link, message, availability and start date.</li>
             <li><strong>Student account (not open yet)</strong>: when accounts open, sign-in stores your email, sign-in time and a copy of your practice progress (answered question IDs, wrong answers, review schedule and exam dates). Sign-in uses an emailed link. We do not store a password.</li>
           </ul>
-          <p>Practice works without an account. Your browser keeps practice progress, history and any unfinished session. This local data is not sent to us unless you sign in. We do not buy or import data about you. Each form has a hidden field that only spam bots fill in; we discard those submissions.</p>
+          <p>Practice works without an account. Your browser keeps practice progress, history and any unfinished session in localStorage. This local data is not sent to us unless you sign in. We do not buy or import data about you. Each form has a hidden field that only spam bots fill in; we discard those submissions.</p>
         </div>
       </details>
 
@@ -157,7 +157,7 @@
       <details class="legal-fold">
         <summary><h2>7. security</h2></summary>
         <div class="legal-fold__body">
-          <p>We use reasonable technical measures, including database access controls and encrypted connections, to protect your information. No system is fully secure, so we cannot guarantee absolute security.</p>
+          <p>We use reasonable technical measures, including database access controls (row-level security with no public read policies) and encrypted connections, to protect your information. No system is fully secure, so we cannot guarantee absolute security.</p>
         </div>
       </details>
 
