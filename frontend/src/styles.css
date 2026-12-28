@@ -53,6 +53,21 @@ img {
   max-width: 100%;
 }
 
+img[src^="/logos/"] {
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 2px;
+}
+
+img[src^="/logos/"].school-logo {
+  padding: 4px;
+}
+
+img[src^="/logos/"].school-logo--lg {
+  padding: 5px;
+}
+
 h1,
 h2,
 h3,
@@ -323,13 +338,46 @@ h3 {
 }
 
 .landing-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
-  background: rgba(251, 250, 248, 0.88);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: rgba(251, 250, 248, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(233, 229, 222, 0.7);
+}
+
+.site {
+  padding-top: 72px;
+}
+
+#universities,
+#how,
+#features,
+#tools,
+#faq {
+  scroll-margin-top: 88px;
+}
+
+.landing-header__discord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+.landing-header__discord img {
+  width: 22px;
+  height: 22px;
+}
+
+.landing-header__discord:hover {
+  background: #f1eee8;
 }
 
 .landing-header__inner {
@@ -553,9 +601,7 @@ h3 {
 
 .logo-band {
   padding: 46px 0 42px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .logo-grid {
@@ -999,6 +1045,19 @@ h3 {
   color: var(--ink);
 }
 
+.footer-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5865f2;
+  font-weight: 500;
+}
+
+.footer-discord img {
+  width: 18px;
+  height: 18px;
+}
+
 /* ---------- Auth ---------- */
 
 .auth {
@@ -1234,13 +1293,16 @@ h3 {
 
 .app {
   min-height: 100vh;
+  padding-top: var(--app-header-h, 66px);
   background: var(--paper);
 }
 
 .app-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
+  left: 0;
+  right: 0;
+  z-index: 60;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.93);
   backdrop-filter: blur(14px);
@@ -2954,9 +3016,7 @@ h3 {
 
 .metrics {
   padding: 34px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .metrics__grid {
@@ -4344,6 +4404,10 @@ h3 {
   .landing-header__inner {
     height: 62px;
     gap: 10px;
+  }
+
+  .site {
+    padding-top: 62px;
   }
 
   .brand {

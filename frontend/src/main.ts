@@ -1713,10 +1713,17 @@ function hydrateState(record: Awaited<ReturnType<typeof loadCloudData>>): void {
 
 // ---------- Auth / routing ----------
 
+function syncAppHeaderHeight(): void {
+  const header = document.querySelector<HTMLElement>(".app-header");
+  if (!header) return;
+  document.documentElement.style.setProperty("--app-header-h", `${header.offsetHeight}px`);
+}
+
 function showView(view: "landing" | "auth" | "app"): void {
   byId("landing").hidden = view !== "landing";
   byId("auth-view").hidden = view !== "auth";
   byId("app-view").hidden = view !== "app";
+  if (view === "app") syncAppHeaderHeight();
 }
 
 function setHash(hash: string): void {
@@ -2311,6 +2318,8 @@ function bindEvents(): void {
 
 async function init(): Promise<void> {
   bindEvents();
+  syncAppHeaderHeight();
+  window.addEventListener("resize", syncAppHeaderHeight);
   try {
     const existing = await getSession();
     if (existing) {

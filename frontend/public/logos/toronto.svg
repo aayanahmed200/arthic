@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UofT monogram">
-<rect width="64" height="64" rx="16" fill="#eaeff8"/>
-<path d="M32 7 53 19v26L32 57 11 45V19L32 7Z" fill="#1f3a6e"/><path d="M32 7 53 19v7L32 14 11 26v-7L32 7Z" fill="#ffffff" fill-opacity=".15"/>
-<text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="14" fill="#ffffff" letter-spacing="0">UofT</text>
-</svg>

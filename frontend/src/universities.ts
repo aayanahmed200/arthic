@@ -28,7 +28,7 @@ export interface FitInfo {
 }
 
 export function logoFor(id: string): string {
-  return `/logos/${id}.svg`;
+  return `/logos/${id}.png`;
 }
 
 export const REGIONS: Array<"All" | Region> = ["All", "Pakistan", "US", "UK", "Canada", "Europe"];
