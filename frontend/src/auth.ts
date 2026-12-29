@@ -193,6 +193,30 @@ export async function signUp(name: string, email: string, password: string): Pro
   return signIn(email, password);
 }
 
+export async function signInWithGoogle(tokenHash: string): Promise<Session> {
+  let response: Response;
+  try {
+    response = await fetch(`${SUPABASE_URL}/auth/v1/verify`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ type: "magiclink", token_hash: tokenHash }),
+    });
+  } catch {
+    throw new AuthError("Cannot reach the server. Check your connection and try again.");
+  }
+  const data = (await response.json().catch(() => ({}))) as TokenResponse;
+  if (!response.ok) {
+    throw new AuthError("Google sign in could not finish. Please try again.");
+  }
+  const session = buildSession(data);
+  if (!session) throw new AuthError("We could not start your session. Please try again.");
+  writeSession(session);
+  return session;
+}
+
 async function refreshSession(session: Session): Promise<Session | null> {
   try {
     const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {

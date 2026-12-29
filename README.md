@@ -11,12 +11,12 @@
 
 Arthic is a free, account-based admissions workspace. The landing page stays short and product-focused: a direct hero, university logo wall, three clear steps, a stats strip, concise product previews, an eight-tool grid, and a short FAQ. Creating an account opens the workspace: Overview, Profile, Chance Me, Universities, Applications, Essay, Costs, and Scholarships.
 
-Accounts and saved work use Supabase. The browser talks to Supabase Auth and the `arthic_user_data` table with row-level security, so each user can only read and write their own row. Account creation goes through a small Vercel function (`frontend/api/signup.ts`) that uses the server-only Supabase secret to create an email-confirmed user. The secret is never sent to the browser.
+Accounts and saved work use Supabase. The browser talks to Supabase Auth and the `arthic_user_data` table with row-level security, so each user can only read and write their own row. Account creation goes through a small Vercel function (`frontend/api/signup.ts`) that uses the server-only Supabase secret to create an email-confirmed user. Google sign-in uses a second Vercel function (`frontend/api/google.ts`) that runs the OAuth code flow, finds or creates the Supabase user, and hands the browser a one-time sign-in token. Secrets are never sent to the browser.
 
 ## What is inside
 
-- **Landing page:** direct hero, 18 university logo tiles, 01/02/03 steps, stats strip, four feature panels (Chance Me, Applications, Final Read, Cost planner), eight tool cards, a short FAQ, closing CTA, and a minimal footer.
-- **Auth:** email and password sign-up and login, session persistence, token refresh, sign out, and clear error messages. Tools are gated behind an account; there is no sample-profile option.
+- **Landing page:** direct hero, 36 university logo tiles, 01/02/03 steps, stats strip, four feature video previews (Chance Me, Applications, Final Read, Cost planner), eight tool cards, a short FAQ, closing CTA with the owl artwork, and a minimal footer.
+- **Auth:** email and password sign-up and login, Google sign-in, a night-scene sign-in panel with crest tiles, session persistence, token refresh, sign out, and clear error messages. Tools are gated behind an account; there is no sample-profile option.
 - **Overview:** Guide Score, shortlist count, next deadline, next steps, suggested universities, and the profile archetype card.
 - **Profile:** one compact form and a Guide Score across seven areas, with a profile archetype, six dimension bars, a radar chart, and the biggest improvement.
 - **Chance Me:** pick any of the 36 universities or a school from your shortlist to see what stands out, what to improve, and how you stack up for your intended major, academics, and activities.
@@ -31,7 +31,7 @@ Accounts and saved work use Supabase. The browser talks to Supabase Auth and the
 
 - TypeScript + Vite, plain CSS design tokens, Poppins via `@fontsource/poppins`
 - Supabase Auth and Postgres with RLS (`public.arthic_user_data`)
-- Vercel static hosting plus a serverless sign-up function at `/api/signup`
+- Vercel static hosting plus serverless functions at `/api/signup` and `/api/google`
 - Direct `fetch` clients for Supabase Auth and REST (no client SDK dependency)
 
 ### Environment variables
@@ -47,7 +47,11 @@ Serverless function only (Vercel, production + preview, sensitive):
 
 ```text
 ARTHIC_SUPABASE_SECRET=<server-only-secret-key>
+GOOGLE_CLIENT_ID=<google-oauth-web-client-id>
+GOOGLE_CLIENT_SECRET=<google-oauth-web-client-secret>
 ```
+
+Add `https://www.arthic.tech/api/google` as an authorized redirect URI on the Google OAuth client. For local sign-in tests, also add `http://localhost:5173/api/google`.
 
 `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are also accepted as fallbacks by the function. Never expose the secret key in the browser.
 
@@ -77,10 +81,12 @@ RLS is enabled with select, insert, update, and delete policies that require `au
 arthic/
 ├── frontend/
 │   ├── api/
+│   │   ├── google.ts
 │   │   └── signup.ts
 │   ├── public/
 │   │   ├── logos/            # 36 university logos (PNG)
-│   │   ├── images/           # owl logo, mascot, campus art, Discord icon
+│   │   ├── videos/           # four looping feature previews (MP4 + WebP posters)
+│   │   ├── images/           # owl logo, mascot art, night scene, crest tiles, Discord icon
 │   │   ├── favicon.ico
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png

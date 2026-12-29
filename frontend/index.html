@@ -103,16 +103,6 @@
     <div id="landing" class="site">
       <header class="landing-header">
         <div class="container landing-header__inner">
-          <a class="brand" href="#/" aria-label="Arthic home">
-            <img src="/images/logo-owl.webp" width="34" height="34" alt="" />
-            <span>Arthic</span>
-          </a>
-          <nav class="landing-nav" aria-label="Main">
-            <a href="#features">Features</a>
-            <a href="#universities">Universities</a>
-            <a href="#how">How it works</a>
-            <a href="#faq">FAQ</a>
-          </nav>
           <div class="landing-header__actions">
             <a class="landing-header__discord" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer" aria-label="Join Arthic on Discord">
               <img src="/images/discord.png" width="22" height="22" alt="" />
@@ -184,28 +174,9 @@
         <section class="logo-band" id="universities">
           <div class="container">
             <p class="eyebrow eyebrow--center">Where your shortlist can take you</p>
-            <div class="logo-grid">
-              <div class="logo-item"><img src="/logos/mit.png" width="36" height="36" alt="" loading="lazy" /><span>MIT</span></div>
-              <div class="logo-item"><img src="/logos/stanford.png" width="36" height="36" alt="" loading="lazy" /><span>Stanford</span></div>
-              <div class="logo-item"><img src="/logos/harvard.png" width="36" height="36" alt="" loading="lazy" /><span>Harvard</span></div>
-              <div class="logo-item"><img src="/logos/oxford.png" width="36" height="36" alt="" loading="lazy" /><span>Oxford</span></div>
-              <div class="logo-item"><img src="/logos/cambridge.png" width="36" height="36" alt="" loading="lazy" /><span>Cambridge</span></div>
-              <div class="logo-item"><img src="/logos/imperial.png" width="36" height="36" alt="" loading="lazy" /><span>Imperial</span></div>
-              <div class="logo-item"><img src="/logos/ucl.png" width="36" height="36" alt="" loading="lazy" /><span>UCL</span></div>
-              <div class="logo-item"><img src="/logos/toronto.png" width="36" height="36" alt="" loading="lazy" /><span>Toronto</span></div>
-              <div class="logo-item"><img src="/logos/ubc.png" width="36" height="36" alt="" loading="lazy" /><span>UBC</span></div>
-              <div class="logo-item"><img src="/logos/mcgill.png" width="36" height="36" alt="" loading="lazy" /><span>McGill</span></div>
-              <div class="logo-item"><img src="/logos/lums.png" width="36" height="36" alt="" loading="lazy" /><span>LUMS</span></div>
-              <div class="logo-item"><img src="/logos/nust.png" width="36" height="36" alt="" loading="lazy" /><span>NUST</span></div>
-              <div class="logo-item"><img src="/logos/fast.png" width="36" height="36" alt="" loading="lazy" /><span>FAST-NUCES</span></div>
-              <div class="logo-item"><img src="/logos/giki.png" width="36" height="36" alt="" loading="lazy" /><span>GIKI</span></div>
-              <div class="logo-item"><img src="/logos/iba.png" width="36" height="36" alt="" loading="lazy" /><span>IBA Karachi</span></div>
-              <div class="logo-item"><img src="/logos/aku.png" width="36" height="36" alt="" loading="lazy" /><span>Aga Khan</span></div>
-              <div class="logo-item"><img src="/logos/tudelft.png" width="36" height="36" alt="" loading="lazy" /><span>TU Delft</span></div>
-              <div class="logo-item"><img src="/logos/bocconi.png" width="36" height="36" alt="" loading="lazy" /><span>Bocconi</span></div>
-            </div>
+            <div class="logo-grid" id="logo-grid" aria-label="Universities in Arthic"></div>
             <p class="logo-band__note">
-              Plus 18 more inside.
+              All 36 universities are inside.
               <button class="link-btn" type="button" data-auth="signup">Create an account to explore</button>
             </p>
           </div>
@@ -252,37 +223,10 @@
                 <p>See how your profile reads for each university, with clear next steps to improve.</p>
                 <button class="btn btn--primary" type="button" data-auth="signup">Check your chances</button>
               </div>
-              <div class="feature-panel feature-panel--chance" aria-hidden="true">
-                <div class="mock-card mock-card--review">
-                  <p class="mock-label">Admissions profile review</p>
-                  <ul class="mock-checks">
-                    <li><span class="mock-icon mock-icon--ok">✓</span> Academic rigor fits your field</li>
-                    <li><span class="mock-icon mock-icon--ok">✓</span> Activities show real commitment</li>
-                    <li><span class="mock-icon mock-icon--miss">×</span> Add one stronger award or result</li>
-                  </ul>
-                  <div class="mock-improve">
-                    <span>Biggest improvement</span>
-                    <strong>Awards</strong>
-                  </div>
-                </div>
-                <div class="mock-card mock-card--profile">
-                  <span class="mock-kicker">My profile</span>
-                  <strong>The Scholar</strong>
-                  <div class="mock-radar">
-                    <svg viewBox="0 0 140 120" aria-hidden="true">
-                      <polygon points="70,10 112,35 112,85 70,110 28,85 28,35" fill="none" stroke="rgba(255,255,255,.2)" />
-                      <polygon points="70,27 98,43 98,77 70,93 42,77 42,43" fill="none" stroke="rgba(255,255,255,.18)" />
-                      <polygon points="70,43 84,51 84,69 70,77 56,69 56,51" fill="none" stroke="rgba(255,255,255,.16)" />
-                      <polygon points="70,16 107,39 102,80 70,101 35,78 36,42" fill="rgba(255,255,255,.16)" stroke="#ffffff" stroke-width="2" />
-                    </svg>
-                  </div>
-                  <div class="mock-bars">
-                    <div><span>Academic</span><i style="width: 88%"></i></div>
-                    <div><span>Activities</span><i style="width: 74%"></i></div>
-                    <div><span>Awards</span><i style="width: 64%"></i></div>
-                    <div><span>Major fit</span><i style="width: 82%"></i></div>
-                  </div>
-                </div>
+              <div class="feature-panel" aria-hidden="true">
+                <video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="/videos/chance-poster.webp" width="960" height="540">
+                  <source src="/videos/chance.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
 
@@ -293,28 +237,10 @@
                 <p>Track deadlines, documents, and status for every school in one clean list.</p>
                 <button class="btn btn--soft" type="button" data-auth="signup">Open the workspace</button>
               </div>
-              <div class="feature-panel feature-panel--tracker" aria-hidden="true">
-                <div class="mock-card mock-card--tracker">
-                  <div class="mock-tracker-head">
-                    <span>Applications</span>
-                    <span class="mock-dot"></span>
-                  </div>
-                  <div class="mock-row">
-                    <img src="/logos/oxford.png" width="34" height="34" alt="" loading="lazy" />
-                    <div><strong>University of Oxford</strong><span>Regular Decision</span></div>
-                    <em class="mock-status mock-status--progress">In progress</em>
-                  </div>
-                  <div class="mock-row">
-                    <img src="/logos/mit.png" width="34" height="34" alt="" loading="lazy" />
-                    <div><strong>MIT</strong><span>Early Action</span></div>
-                    <em class="mock-status">Not started</em>
-                  </div>
-                  <div class="mock-row">
-                    <img src="/logos/toronto.png" width="34" height="34" alt="" loading="lazy" />
-                    <div><strong>University of Toronto</strong><span>Documents</span></div>
-                    <em class="mock-status mock-status--done">Submitted</em>
-                  </div>
-                </div>
+              <div class="feature-panel" aria-hidden="true">
+                <video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="/videos/apps-poster.webp" width="960" height="540">
+                  <source src="/videos/apps.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
 
@@ -325,23 +251,10 @@
                 <p>Get a final read on your essay for clichés, repetition, and missing detail.</p>
                 <button class="btn btn--soft" type="button" data-auth="signup">Get a final read</button>
               </div>
-              <div class="feature-panel feature-panel--essay" aria-hidden="true">
-                <div class="mock-card mock-card--essay">
-                  <p class="mock-label">Final Read</p>
-                  <div class="mock-readers"><span class="is-active">Academic</span><span>Community</span><span>Critical</span></div>
-                  <div class="mock-feedback mock-feedback--warn">
-                    <span class="mock-icon mock-icon--warn">!</span>
-                    <div><strong>Common cliché</strong><span>Replace “ever since I was a child” with a real moment.</span></div>
-                  </div>
-                  <div class="mock-feedback mock-feedback--warn">
-                    <span class="mock-icon mock-icon--warn">!</span>
-                    <div><strong>Repeated word</strong><span>“passion” appears 4 times.</span></div>
-                  </div>
-                  <div class="mock-feedback mock-feedback--ok">
-                    <span class="mock-icon mock-icon--ok">✓</span>
-                    <div><strong>Concrete details present</strong><span>Numbers and results found.</span></div>
-                  </div>
-                </div>
+              <div class="feature-panel" aria-hidden="true">
+                <video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="/videos/essay-poster.webp" width="960" height="540">
+                  <source src="/videos/essay.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
 
@@ -352,22 +265,10 @@
                 <p>Start with the cost from an official page, add grants and scholarships, and plan your net price for every year.</p>
                 <button class="btn btn--soft" type="button" data-auth="signup">Calculate my costs</button>
               </div>
-              <div class="feature-panel feature-panel--cost" aria-hidden="true">
-                <div class="mock-card mock-card--cost">
-                  <div class="mock-cost-head">
-                    <span class="mock-label">Your cost plan</span>
-                    <span class="mock-example">Illustrative</span>
-                  </div>
-                  <div class="mock-cost-school">
-                    <img src="/logos/toronto.png" width="34" height="34" alt="" loading="lazy" />
-                    <div><strong>University of Toronto</strong><span>Example plan</span></div>
-                  </div>
-                  <div class="mock-cost-row"><span>Cost of attendance</span><strong>$58,000</strong></div>
-                  <div class="mock-cost-row"><span>Grants &amp; scholarships</span><strong>− $20,000</strong></div>
-                  <div class="mock-cost-net"><span>Net price per year</span><strong>$38,000</strong></div>
-                  <div class="mock-cost-bar"><i style="width: 66%"></i></div>
-                  <p class="mock-cost-note">Illustrative example based on numbers you would enter.</p>
-                </div>
+              <div class="feature-panel" aria-hidden="true">
+                <video class="feature-video" autoplay muted loop playsinline preload="metadata" poster="/videos/costs-poster.webp" width="960" height="540">
+                  <source src="/videos/costs.mp4" type="video/mp4" />
+                </video>
               </div>
             </div>
           </div>
@@ -458,7 +359,7 @@
                 <p>Create a free account and bring your profile, shortlist, deadlines, and essays into one place.</p>
                 <button class="btn btn--primary btn--lg" type="button" data-auth="signup">Create free account</button>
               </div>
-              <img class="cta-card__art" src="/images/footer-campus.webp" width="1200" height="400" alt="" loading="lazy" />
+              <img class="cta-card__art" src="/images/owl-hero.webp" width="1000" height="459" alt="" loading="lazy" />
             </div>
           </div>
         </section>
@@ -466,14 +367,9 @@
 
       <footer class="site-footer">
         <div class="container site-footer__inner">
-          <a class="brand brand--small" href="#/" aria-label="Arthic home">
-            <img src="/images/logo-owl.webp" width="26" height="26" alt="" />
-            <span>Arthic</span>
-          </a>
           <p>© <span id="footer-year">2026</span> Arthic</p>
-          <a class="footer-discord" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer">
-            <img src="/images/discord.png" width="18" height="18" alt="" />
-            <span>Discord</span>
+          <a class="footer-discord" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer" aria-label="Join Arthic on Discord">
+            <img src="/images/discord.png" width="22" height="22" alt="" />
           </a>
         </div>
       </footer>
@@ -493,8 +389,18 @@
             <li><span class="tick">✓</span> Check your chances at 36 universities</li>
             <li><span class="tick">✓</span> Track applications, deadlines, and essays</li>
           </ul>
+          <div class="auth__crests" aria-hidden="true">
+            <div class="auth__crest-row">
+              <span class="auth__crest"><img src="/images/crests/crest-02.webp" width="32" height="32" alt="" /></span>
+              <span class="auth__crest"><img src="/images/crests/crest-04.webp" width="32" height="32" alt="" /></span>
+              <span class="auth__crest"><img src="/images/crests/crest-07.webp" width="32" height="32" alt="" /></span>
+              <span class="auth__crest"><img src="/images/crests/crest-09.webp" width="32" height="32" alt="" /></span>
+              <span class="auth__crest"><img src="/images/crests/crest-10.webp" width="32" height="32" alt="" /></span>
+              <span class="auth__crest"><img src="/images/crests/crest-12.webp" width="32" height="32" alt="" /></span>
+            </div>
+            <span>36 universities inside</span>
+          </div>
         </div>
-        <img class="auth__owl" src="/images/mascot.webp" width="240" height="240" alt="" />
       </div>
       <div class="auth__main">
         <div class="auth__box">
@@ -502,6 +408,16 @@
           <img class="auth__logo" src="/images/logo-owl.webp" width="48" height="48" alt="" />
           <h1 id="auth-title">Welcome back</h1>
           <p class="auth__sub" id="auth-sub">Log in to open your workspace.</p>
+          <button class="auth__google" type="button" id="auth-google">
+            <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.5z"/>
+              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z"/>
+              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 35 44 24c0-1.2-.1-2.4-.4-3.5z"/>
+            </svg>
+            <span id="auth-google-label">Continue with Google</span>
+          </button>
+          <div class="auth__divider"><span>or use email</span></div>
           <form id="auth-form" novalidate>
             <div class="field auth__name-field" id="auth-name-field" hidden>
               <label for="auth-name">Full name</label>
@@ -541,10 +457,6 @@
     <div id="app-view" class="app" hidden>
       <header class="app-header">
         <div class="app-header__inner">
-          <a class="brand" href="#/app/overview" aria-label="Arthic workspace">
-            <img src="/images/logo-owl.webp" width="32" height="32" alt="" />
-            <span>Arthic</span>
-          </a>
           <nav class="app-nav" aria-label="Workspace">
             <button type="button" class="app-nav__item is-active" data-app-tab="overview">Overview</button>
             <button type="button" class="app-nav__item" data-app-tab="profile">Profile</button>
@@ -828,6 +740,7 @@
                 </form>
               </div>
               <div id="plan-empty" class="empty-state">
+                <img class="state-art state-art--sm" src="/images/mascot-plan.webp" width="110" height="110" alt="" loading="lazy" />
                 <h3>Set your earliest deadline.</h3>
                 <p class="muted small">Arthic will turn it into seven dated steps, from shortlist to submit.</p>
               </div>

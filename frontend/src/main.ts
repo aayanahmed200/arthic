@@ -43,6 +43,7 @@ import {
   loadCloudData,
   saveCloudData,
   signIn,
+  signInWithGoogle,
   signOut,
   signUp,
   type Session,
@@ -456,7 +457,7 @@ function renderOverviewSuggestions(result: ProfileResult | null): void {
   const note = byId("overview-suggest-note");
   if (!result || !profileInput) {
     note.textContent = "Complete your profile to see schools that fit.";
-    grid.innerHTML = `<div class="empty-mini">Add your stats and we will suggest three schools to start with.</div>`;
+    grid.innerHTML = `<div class="empty-mini"><img class="state-art state-art--sm" src="/images/mascot-compass.webp" width="96" height="96" alt="" loading="lazy" /><span>Add your stats and we will suggest three schools to start with.</span></div>`;
     return;
   }
   const suggestions = getSuggestions(profileInput, result.total, shortlist, "All", "any");
@@ -877,7 +878,7 @@ function renderApplicationWorkspace(): void {
   if (!selected.length) {
     activeAppSchool = null;
     list.innerHTML = `<div class="tracker-empty"><p class="muted small">Add schools from Universities to build a checklist and deadline for each one.</p><button class="btn btn--sm btn--ghost" type="button" data-goto-page="universities">Add universities</button></div>`;
-    detail.innerHTML = `<div class="workspace-empty"><span class="workspace-empty__icon">✓</span><h2>Your school checklists live here.</h2><p>Shortlist schools to track a deadline, documents, and notes for every application.</p><button class="btn btn--sm btn--primary" type="button" data-goto-page="universities">Explore universities</button></div>`;
+    detail.innerHTML = `<div class="workspace-empty"><img class="state-art state-art--md" src="/images/mascot-plan.webp" width="140" height="140" alt="" loading="lazy" /><h2>Your school checklists live here.</h2><p>Shortlist schools to track a deadline, documents, and notes for every application.</p><button class="btn btn--sm btn--primary" type="button" data-goto-page="universities">Explore universities</button></div>`;
     return;
   }
 
@@ -1116,6 +1117,7 @@ function findSchoolMentions(text: string): Array<{ school: University; keyword: 
 function renderEssayEmpty(): void {
   byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
     <div class="essay-empty">
+      <img class="state-art state-art--md" src="/images/mascot-essay.webp" width="140" height="140" alt="" loading="lazy" />
       <h3>Your final read will show here.</h3>
       <p class="muted small">Paste a draft and press “Get a final read”. Read it through three lenses: Academic, Community, and Critical. Each read checks school mentions and saves a version.</p>
     </div>`;
@@ -1381,7 +1383,7 @@ function renderCostPreview(): void {
 
   if (!school) {
     meta.textContent = "Pick a university to see its cost band and start a plan.";
-    preview.innerHTML = `<div class="cost-empty"><span class="cost-preview__eyebrow">Your cost plan</span><h2>Start with a university</h2><p>Choose a school, then enter its yearly cost of attendance and the aid you expect. Arthic shows your net price and multi-year total.</p></div>`;
+    preview.innerHTML = `<div class="cost-empty"><img class="state-art state-art--md" src="/images/mascot-costs.webp" width="140" height="140" alt="" loading="lazy" /><span class="cost-preview__eyebrow">Your cost plan</span><h2>Start with a university</h2><p>Choose a school, then enter its yearly cost of attendance and the aid you expect. Arthic shows your net price and multi-year total.</p></div>`;
     return;
   }
 
@@ -2018,6 +2020,10 @@ function bindEvents(): void {
     target.focus();
   });
 
+  byId("auth-google").addEventListener("click", () => {
+    window.location.assign("/api/google");
+  });
+
   byId("auth-toggle-password").addEventListener("click", () => {
     const input = byId<HTMLInputElement>("auth-password");
     const toggle = byId<HTMLButtonElement>("auth-toggle-password");
@@ -2316,16 +2322,65 @@ function bindEvents(): void {
   });
 }
 
+function readCookie(name: string): string {
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : "";
+}
+
+function clearCookie(name: string): void {
+  document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+}
+
+async function handleGoogleRedirect(): Promise<boolean> {
+  const failed = readCookie("arthic_google_error");
+  const token = readCookie("arthic_google");
+  if (failed) {
+    clearCookie("arthic_google_error");
+    authMode = "login";
+    showView("auth");
+    updateAuthUI();
+    setHash("#/login");
+    showAuthError("Google sign in did not finish. Please try again.");
+    return true;
+  }
+  if (!token) return false;
+  clearCookie("arthic_google");
+  authMode = "login";
+  showView("auth");
+  updateAuthUI();
+  setHash("#/login");
+  try {
+    const nextSession = await signInWithGoogle(token);
+    await enterApp(nextSession);
+  } catch (caught) {
+    showAuthError(caught instanceof AuthError ? caught.message : "Google sign in did not finish. Please try again.");
+  }
+  return true;
+}
+
+function renderLogoWall(): void {
+  const grid = document.querySelector<HTMLElement>("#logo-grid");
+  if (!grid) return;
+  grid.innerHTML = UNIVERSITIES.map(
+    (school) =>
+      `<div class="logo-item" title="${escapeHtml(school.name)}"><img src="${logoFor(school.id)}" width="52" height="52" alt="${escapeHtml(school.name)}" loading="lazy" /></div>`,
+  ).join("");
+}
+
 async function init(): Promise<void> {
   bindEvents();
+  renderLogoWall();
   syncAppHeaderHeight();
   window.addEventListener("resize", syncAppHeaderHeight);
   try {
-    const existing = await getSession();
-    if (existing) {
-      await enterApp(existing);
-    } else {
-      syncRouteFromLocation();
+    const googleHandled = await handleGoogleRedirect();
+    if (!googleHandled) {
+      const existing = await getSession();
+      if (existing) {
+        await enterApp(existing);
+      } else {
+        syncRouteFromLocation();
+      }
     }
   } catch {
     syncRouteFromLocation();
