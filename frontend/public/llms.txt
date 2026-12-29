@@ -29,6 +29,7 @@ University names, logos, and crests belong to their universities and are shown o
 
 - An account is required to use the tools. Your work is saved to your own workspace in Arthic's Supabase-backed database with row-level security.
 - Email and password, or Google sign-in, are used to sign in. Arthic does not sell personal data.
+- The workspace uses a left sidebar layout and offers light and dark themes. The theme choice is saved in your browser.
 
 ## Community
 

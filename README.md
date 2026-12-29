@@ -9,14 +9,16 @@
 
 ## Overview
 
-Arthic is a free, account-based admissions workspace. The landing page stays short and product-focused: a direct hero, university logo wall, three clear steps, a stats strip, concise product previews, an eight-tool grid, and a short FAQ. Creating an account opens the workspace: Overview, Profile, Chance Me, Universities, Applications, Essay, Costs, and Scholarships.
+Arthic is a free, account-based admissions workspace. The landing page stays short and product-focused: a direct hero, university logo wall, three clear steps, a stats strip, video previews, an eight-tool grid, and a short FAQ. Creating an account opens the workspace with a left sidebar and top bar: Overview, Profile, Chance Me, Universities, Applications, Essay, Costs, and Scholarships. A light and dark theme toggle is available across the site.
 
 Accounts and saved work use Supabase. The browser talks to Supabase Auth and the `arthic_user_data` table with row-level security, so each user can only read and write their own row. Account creation goes through a small Vercel function (`frontend/api/signup.ts`) that uses the server-only Supabase secret to create an email-confirmed user. Google sign-in uses a second Vercel function (`frontend/api/google.ts`) that runs the OAuth code flow, finds or creates the Supabase user, and hands the browser a one-time sign-in token. Secrets are never sent to the browser.
 
 ## What is inside
 
 - **Landing page:** direct hero, 36 university logo tiles, 01/02/03 steps, stats strip, four feature video previews (Chance Me, Applications, Final Read, Cost planner), eight tool cards, a short FAQ, closing CTA with the owl artwork, and a minimal footer.
-- **Auth:** email and password sign-up and login, Google sign-in, a night-scene sign-in panel with crest tiles, session persistence, token refresh, sign out, and clear error messages. Tools are gated behind an account; there is no sample-profile option.
+- **Auth:** a simple centered sign-in form with email and password, Google sign-in, and a night-scene image panel with crest tiles. Sessions persist, tokens refresh, and errors are clear. Tools are gated behind an account; there is no sample-profile option.
+- **App shell:** left sidebar navigation with icons, a top bar with the page title, theme toggle, and account menu, and the same eight pages. On small screens the sidebar becomes a horizontal tab strip.
+- **Theme:** light and dark themes with a toggle on the landing page, sign-in page, and app. The choice is saved in the browser.
 - **Overview:** Guide Score, shortlist count, next deadline, next steps, suggested universities, and the profile archetype card.
 - **Profile:** one compact form and a Guide Score across seven areas, with a profile archetype, six dimension bars, a radar chart, and the biggest improvement.
 - **Chance Me:** pick any of the 36 universities or a school from your shortlist to see what stands out, what to improve, and how you stack up for your intended major, academics, and activities.

@@ -1734,10 +1734,12 @@ function setHash(hash: string): void {
 
 function updateAuthUI(): void {
   const signup = authMode === "signup";
-  byId("auth-title").textContent = signup ? "Create your account" : "Welcome back";
-  byId("auth-sub").textContent = signup ? "Start building your application in one place." : "Log in to open your workspace.";
+  byId("auth-title").textContent = signup ? "Create your account" : "Sign in";
+  byId("auth-sub").textContent = signup
+    ? "Start your admissions workspace in one place."
+    : "Welcome back. Log in to open your workspace.";
   byId("auth-name-field").hidden = !signup;
-  byId("auth-submit").textContent = signup ? "Create account" : "Log in";
+  byId("auth-submit").textContent = signup ? "Create account" : "Continue with email";
   byId("auth-switch-text").textContent = signup ? "Already have an account?" : "New to Arthic?";
   byId("auth-switch").textContent = signup ? "Log in" : "Create an account";
   const password = byId<HTMLInputElement>("auth-password");
@@ -1892,6 +1894,9 @@ function switchTab(tab: AppTab, updateHash = true): void {
   for (const page of document.querySelectorAll<HTMLElement>("[data-app-page]")) {
     page.hidden = page.dataset.appPage !== tab;
   }
+  const tabButton = document.querySelector<HTMLButtonElement>(`[data-app-tab="${tab}"]`);
+  const topbarTitle = byId("app-topbar-title");
+  if (topbarTitle) topbarTitle.textContent = tabButton?.textContent?.trim() || "Overview";
   if (tab === "overview") renderOverview();
   else if (tab === "profile") renderProfileSide();
   else if (tab === "chance") renderChance();
@@ -1968,9 +1973,45 @@ function toggleScholarship(id: string): void {
   renderScholarships();
 }
 
+// ---------- Theme ----------
+
+const THEME_KEY = "arthic.theme.v1";
+
+function currentTheme(): "light" | "dark" {
+  try {
+    return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function applyTheme(theme: "light" | "dark"): void {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // The theme still applies for this page view.
+  }
+  const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  }
+}
+
+function initTheme(): void {
+  applyTheme(currentTheme());
+}
+
 // ---------- Events ----------
 
 function bindEvents(): void {
+  initTheme();
+  document.addEventListener("click", (event) => {
+    const toggle = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-theme-toggle]");
+    if (!toggle) return;
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
   byId("footer-year").textContent = String(new Date().getFullYear());
 
   byId("auth-form").addEventListener("submit", async (event) => {
@@ -2008,7 +2049,7 @@ function bindEvents(): void {
       showAuthError(caught instanceof AuthError ? caught.message : "Something went wrong. Please try again.");
     } finally {
       submit.disabled = false;
-      submit.textContent = authMode === "signup" ? "Create account" : "Log in";
+      submit.textContent = authMode === "signup" ? "Create account" : "Continue with email";
     }
   });
 
