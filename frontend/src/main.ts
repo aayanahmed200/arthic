@@ -453,33 +453,45 @@ function suggestionCardHTML(school: University): string {
   </article>`;
 }
 
-function renderOverviewSuggestions(result: ProfileResult | null): void {
-  const grid = byId("overview-suggestions");
-  const note = byId("overview-suggest-note");
-  if (!result || !profileInput) {
-    note.textContent = "Complete your profile to see schools that fit.";
-    grid.innerHTML = `<div class="empty-mini"><img class="state-art state-art--sm" src="/images/mascot-compass.webp" width="96" height="96" alt="" loading="lazy" /><span>Add your stats and we will suggest three schools to start with.</span></div>`;
-    return;
-  }
-  const suggestions = getSuggestions(profileInput, result.total, shortlist, "All", "any");
-  note.textContent = "Three picks based on your profile and shortlist.";
-  grid.innerHTML = suggestions.length
-    ? suggestions.map((school) => suggestionCardHTML(school)).join("")
-    : `<div class="empty-mini">No more suggestions for now. Explore all schools in Universities.</div>`;
+interface OverviewDeadline {
+  title: string;
+  date: string;
+  days: number;
+  logo?: string;
+}
+
+function overviewDateLabel(dateStr: string): string {
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function overviewDaysLabel(days: number): string {
+  if (days === 0) return "today";
+  const count = Math.abs(days);
+  const unit = `${count} day${count === 1 ? "" : "s"}`;
+  return days > 0 ? `in ${unit}` : `${unit} overdue`;
+}
+
+function overviewAppProgress(schoolId: string): number {
+  const app = applications[schoolId];
+  const status = statuses[schoolId] ?? "not-started";
+  const done = app ? APP_REQUIREMENTS.filter((item) => app.checklist.includes(item.id)).length : 0;
+  const checklistPct = Math.round((done / APP_REQUIREMENTS.length) * 100);
+  if (status === "submitted" || status === "decision") return 100;
+  if (status === "ready") return Math.max(checklistPct, 80);
+  if (status === "documents") return Math.max(checklistPct, 55);
+  if (status === "in-progress") return Math.max(checklistPct, 25);
+  return checklistPct;
 }
 
 function renderOverview(): void {
   const result = currentResult();
   const firstName = session?.user.name.trim().split(/\s+/)[0] || "there";
-  byId("overview-eyebrow").textContent = `${greetingWord()}, ${firstName}`;
+  byId("overview-eyebrow").textContent = `${greetingWord()},`;
+  byId("overview-name").textContent = firstName;
   byId("overview-score").textContent = result ? String(result.total) : "—";
-  byId("overview-score-note").textContent = result ? `${result.band} · Guide only` : "Complete your profile";
   byId("overview-shortlist").textContent = String(shortlist.length);
-  byId("overview-shortlist-note").textContent = shortlist.length
-    ? shortlist.length === 1
-      ? "school on your list"
-      : "schools on your list"
-    : "No schools yet";
 
   const deadlineCandidates = [
     planState.deadline,
@@ -489,50 +501,107 @@ function renderOverview(): void {
   const nextDeadline = deadlineCandidates.find((value) => (daysUntil(value) ?? -1) >= 0) ?? deadlineCandidates[0] ?? "";
   const days = daysUntil(nextDeadline);
   byId("overview-deadline").textContent = days === null ? "—" : days < 0 ? "Passed" : `${days}d`;
-  byId("overview-deadline-note").textContent =
-    days === null ? "Set a deadline" : days < 0 ? "Update your deadline" : "Until your earliest deadline";
 
   const primary = byId<HTMLButtonElement>("overview-primary");
-  primary.textContent = result ? "Update profile" : "Complete profile";
-  primary.dataset.gotoPage = "profile";
-
-  const steps: Array<{ title: string; detail: string; page: AppTab; action: string }> = [];
+  const primaryLabel = byId("overview-primary-label");
   if (!result) {
-    steps.push({ title: "Complete your profile", detail: "Add grades, tests, and activities to unlock your Guide Score.", page: "profile", action: "Start" });
-    steps.push({ title: "Explore universities", detail: "See all 150 schools and add a few to your shortlist.", page: "universities", action: "Explore" });
-    steps.push({ title: "Set your earliest deadline", detail: "Turn it into a seven-step application plan.", page: "planner", action: "Plan" });
+    primaryLabel.textContent = "Complete profile";
+    primary.dataset.gotoPage = "profile";
+  } else if (shortlist.length === 0) {
+    primaryLabel.textContent = "Start an application";
+    primary.dataset.gotoPage = "universities";
   } else {
-    const weakest = [...result.breakdown].sort((a, b) => a.value / a.max - b.value / b.max);
-    for (let index = 0; index < 2; index += 1) {
-      steps.push({
-        title: `Improve ${weakest[index].label.toLowerCase()}`,
-        detail: result.nextSteps[index],
-        page: "profile",
-        action: "Update",
-      });
-    }
-    if (shortlist.length < 3) {
-      steps.push({ title: "Build a balanced shortlist", detail: "Add reach, target, and likely schools.", page: "universities", action: "Browse" });
-    } else {
-      steps.push({ title: "Review your chances", detail: "Open Chance Me for a school on your list.", page: "chance", action: "Review" });
-    }
-    steps.push(
-      planState.deadline
-        ? { title: "Check your applications", detail: "Update the status of each school.", page: "planner", action: "Open" }
-        : { title: "Set your earliest deadline", detail: "Turn it into a seven-step application plan.", page: "planner", action: "Plan" },
-    );
+    primaryLabel.textContent = "Resume application";
+    primary.dataset.gotoPage = "planner";
   }
 
-  const visibleSteps = steps.slice(0, 4);
-  byId("overview-steps-count").textContent = `${visibleSteps.length} to do`;
-  byId("overview-next").innerHTML = visibleSteps
-    .map(
-      (step, index) =>
-        `<li><span class="next-num">${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(step.title)}</strong><p>${escapeHtml(step.detail)}</p></div><button class="link-btn" type="button" data-goto-page="${step.page}">${escapeHtml(step.action)}</button></li>`,
-    )
-    .join("");
-  byId("overview-profile-card").innerHTML = result ? profileCardHTML(result) : emptyProfileCardHTML();
-  renderOverviewSuggestions(result);
+  const appRows = shortlist
+    .map((id) => ({ id, school: UNIVERSITIES.find((item) => item.id === id) }))
+    .filter((row): row is { id: string; school: University } => Boolean(row.school));
+  byId("overview-applications").innerHTML = appRows.length
+    ? appRows
+        .slice(0, 6)
+        .map(({ id, school }, index) => {
+          const pct = overviewAppProgress(id);
+          return `<article class="ov-app-card ov-app-card--${(index % 3) + 1}">
+            <div class="ov-app-card__top"><span class="ov-app-card__badge"><img src="${logoFor(school.id)}" width="24" height="24" alt="" loading="lazy" /> Application</span></div>
+            <div class="ov-app-card__body">
+              <strong class="ov-app-card__title">${escapeHtml(school.name)}</strong>
+              <div class="ov-app-card__progress"><span>Progress</span><span>${pct}%</span></div>
+              <div class="ov-bar"><span style="width:${pct}%"></span></div>
+              <button class="ov-pill" type="button" data-goto-page="planner">Open <span aria-hidden="true">›</span></button>
+            </div>
+          </article>`;
+        })
+        .join("")
+    : `<article class="ov-app-card ov-app-card--1 ov-app-card--empty">
+        <div class="ov-app-card__top"><span class="ov-app-card__badge"><img src="/images/logo-owl.webp" width="24" height="24" alt="" /> College applications</span></div>
+        <div class="ov-app-card__body">
+          <strong class="ov-app-card__title">Start your first application</strong>
+          <div class="ov-app-card__progress"><span>Progress</span><span>0%</span></div>
+          <div class="ov-bar"><span style="width:0%"></span></div>
+          <button class="ov-pill" type="button" data-goto-page="universities">Open <span aria-hidden="true">›</span></button>
+        </div>
+      </article>`;
+
+  const essayWords = essayState.draft.trim() ? essayState.draft.trim().split(/\s+/).filter(Boolean).length : 0;
+  const essayLimit = ESSAY_LIMITS[essayState.type] ?? 650;
+  const essayPct = Math.min(100, Math.round((essayWords / essayLimit) * 100));
+  const essayTitle = essayState.type === "common" ? "Common App Essay" : ESSAY_TYPE_LABELS[essayState.type] ?? "Essay";
+  const essayNote = essayWords
+    ? `${essayWords} word${essayWords === 1 ? "" : "s"} · ${essayPct}% of ${essayLimit}`
+    : "Not started yet";
+  byId("overview-essays").innerHTML = `<button class="ov-essay-card" type="button" data-goto-page="essay">
+    <span class="ov-ring" style="--pct:${essayPct}"><span>${essayPct}%</span></span>
+    <span class="ov-essay-card__copy"><strong>${escapeHtml(essayTitle)}</strong><span>${escapeHtml(essayNote)}</span></span>
+    <span class="ov-essay-card__chev" aria-hidden="true">›</span>
+  </button>`;
+
+  const deadlineTasks: OverviewDeadline[] = [];
+  for (const row of appRows) {
+    const date = applications[row.id]?.deadline ?? "";
+    const taskDays = date ? daysUntil(date) : null;
+    if (date && taskDays !== null) {
+      deadlineTasks.push({ title: `${row.school.name} application`, date, days: taskDays, logo: logoFor(row.id) });
+    }
+  }
+  if (planState.deadline && daysUntil(planState.deadline) !== null && !deadlineTasks.some((task) => task.date === planState.deadline)) {
+    deadlineTasks.push({ title: "Application deadline", date: planState.deadline, days: daysUntil(planState.deadline) ?? 0 });
+  }
+  deadlineTasks.sort((a, b) => a.date.localeCompare(b.date));
+
+  const plannerList = byId("overview-planner-list");
+  plannerList.innerHTML = deadlineTasks.length
+    ? deadlineTasks
+        .slice(0, 5)
+        .map((task) => {
+          const icon = task.logo
+            ? `<img src="${task.logo}" width="22" height="22" alt="" loading="lazy" />`
+            : `<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+          return `<button class="ov-task" type="button" data-goto-page="planner">
+            <span class="ov-task__icon">${icon}</span>
+            <span class="ov-task__copy"><strong>${escapeHtml(task.title)}</strong><span>${escapeHtml(overviewDateLabel(task.date))} · ${escapeHtml(overviewDaysLabel(task.days))}</span></span>
+            <span class="ov-task__chev" aria-hidden="true">›</span>
+          </button>`;
+        })
+        .join("")
+    : `<div class="ov-planner__empty"><span class="ov-task__icon"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M12 13.5v3M10.5 15h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><strong>No deadlines planned yet</strong><span>Add a shortlist school or set your earliest deadline to build a plan.</span></div><button class="ov-pill" type="button" data-goto-page="planner">Open planner</button></div>`;
+
+  const overdue = deadlineTasks.filter((task) => task.days < 0);
+  const today = deadlineTasks.filter((task) => task.days === 0);
+  byId("overview-overdue-count").textContent = `${overdue.length} to do`;
+  byId("overview-overdue").innerHTML = overdue.length
+    ? overdue
+        .slice(0, 4)
+        .map((task) => `<div class="ov-mini-row"><strong>${escapeHtml(task.title)}</strong><span>${escapeHtml(overviewDaysLabel(task.days))}</span></div>`)
+        .join("")
+    : `<span class="ov-planner__nothing">Nothing overdue</span>`;
+  byId("overview-today").innerHTML = today.length
+    ? today
+        .slice(0, 4)
+        .map((task) => `<div class="ov-mini-row"><strong>${escapeHtml(task.title)}</strong><span>${escapeHtml(overviewDateLabel(task.date))}</span></div>`)
+        .join("")
+    : `<span class="ov-planner__nothing">Nothing planned</span>`;
 }
 
 // ---------- Universities ----------
@@ -1776,7 +1845,7 @@ function startSessionRefresh(): void {
 }
 
 const AVATAR_KEY = "arthic.avatar.v1";
-const AVATAR_COUNT = 16;
+const AVATAR_COUNT = 12;
 
 function avatarFile(index: number): string {
   return `/images/pfps/owl-${String(index).padStart(2, "0")}.webp`;
@@ -1820,7 +1889,12 @@ function closeSiteMenu(): void {
 
 function updateAccountUI(): void {
   const name = session?.user.name || "Student";
-  byId("account-avatar").innerHTML = `<img src="${currentAvatarUrl()}" alt="" />`;
+  const avatarMarkup = `<img src="${currentAvatarUrl()}" alt="" />`;
+  byId("account-avatar").innerHTML = avatarMarkup;
+  const sidebarAvatar = document.getElementById("sidebar-avatar");
+  if (sidebarAvatar) sidebarAvatar.innerHTML = avatarMarkup;
+  const sidebarName = document.getElementById("sidebar-name");
+  if (sidebarName) sidebarName.textContent = name;
   byId("account-name").textContent = name.split(/\s+/)[0] || name;
   byId("account-menu-name").textContent = name;
   byId("account-menu-email").textContent = session?.user.email ?? "";
@@ -1910,6 +1984,7 @@ async function enterApp(nextSession: Session): Promise<void> {
   else renderEssayEmpty();
   renderEssayHistory();
 
+  if (!hasChosenTheme()) applyTheme("dark");
   updateAccountUI();
   closeAccountMenu();
   setSyncStatus(loadFailed ? "Could not load saved work." : "All changes saved", loadFailed);
@@ -2031,6 +2106,15 @@ function toggleScholarship(id: string): void {
 // ---------- Theme ----------
 
 const THEME_KEY = "arthic.theme.v1";
+const THEME_CHOSEN_KEY = "arthic.theme.chosen";
+
+function hasChosenTheme(): boolean {
+  try {
+    return localStorage.getItem(THEME_CHOSEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
 
 function currentTheme(): "light" | "dark" {
   try {
@@ -2067,6 +2151,11 @@ function bindEvents(): void {
   document.addEventListener("click", (event) => {
     const toggle = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-theme-toggle]");
     if (!toggle) return;
+    try {
+      localStorage.setItem(THEME_CHOSEN_KEY, "1");
+    } catch {
+      // The toggle still works for this page view.
+    }
     applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
   byId("footer-year").textContent = String(new Date().getFullYear());

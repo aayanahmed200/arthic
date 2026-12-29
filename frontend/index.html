@@ -103,6 +103,10 @@
     <div id="landing" class="site">
       <header class="landing-header">
         <div class="container landing-header__inner">
+          <a class="brand-mark" href="#/" aria-label="Arthic home">
+            <img src="/images/logo-owl.webp" width="38" height="38" alt="" />
+            <span>Arthic</span>
+          </a>
           <nav class="site-nav" aria-label="Main">
             <div class="site-nav__item site-nav__item--menu">
               <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="site-mega">Features <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -425,7 +429,7 @@
         </div>
       </div>
       <div class="auth__panel" aria-hidden="true">
-        <img class="auth__art" src="/images/owl-camp.webp" width="1000" height="1000" alt="Arthic owl reading a map at a campsite" />
+        <img class="auth__art" src="/images/auth-night.webp" width="914" height="1600" alt="Arthic owl reading a map at a night campsite" />
         <div class="auth__crests">
           <div class="auth__crest-row">
             <span class="auth__crest"><img src="/images/crests/crest-02.webp" width="30" height="30" alt="" /></span>
@@ -442,7 +446,10 @@
 
     <div id="app-view" class="app" hidden>
       <aside class="app-sidebar">
-        <p class="app-sidebar__label">Workspace</p>
+        <div class="app-sidebar__top">
+          <a class="app-brand" href="#/"><img src="/images/logo-owl.webp" width="34" height="34" alt="" /><span>Arthic</span></a>
+        </div>
+        <div class="app-sidebar__tabs" aria-hidden="true"><span>SAT</span><span>ACT</span><span>AP</span><span class="is-active">College</span></div>
         <nav class="app-nav" aria-label="Workspace">
             <button type="button" class="app-nav__item is-active" data-app-tab="overview"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-5H9v5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Overview</button>
             <button type="button" class="app-nav__item" data-app-tab="profile"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Profile</button>
@@ -454,9 +461,12 @@
             <button type="button" class="app-nav__item" data-app-tab="scholarships"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m9.5 20 2.5-3 2.5 3M12 6.5l.9 1.7 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3L12 6.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Scholarships</button>
             <button type="button" class="app-nav__item" data-app-tab="settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Settings</button>
         </nav>
-        <div class="app-sidebar__note">
-          <img src="/images/mascot-plan.webp" width="76" height="76" alt="" loading="lazy" />
-          <p>Your work saves to your account automatically.</p>
+        <div class="app-sidebar__foot">
+          <button class="app-sidebar__profile" type="button" data-goto-page="settings" aria-label="Open settings">
+            <span class="account__avatar" id="sidebar-avatar"><img src="/images/pfps/owl-01.webp" alt="" /></span>
+            <span class="app-sidebar__name" id="sidebar-name">Account</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
         </div>
       </aside>
       <div class="app-body">
@@ -482,51 +492,60 @@
         </header>
 
       <main class="app-main" id="app-main">
-        <section class="app-page" data-app-page="overview">
-          <div class="page-head">
-            <div>
-              <p class="eyebrow" id="overview-eyebrow">Your workspace</p>
-              <h1>Your admissions workspace.</h1>
-              <p class="page-lead">Here is where you stand and what to do next.</p>
+        <section class="app-page ov-page" data-app-page="overview">
+          <div class="ov-topline">
+            <p class="ov-kicker">College workspace</p>
+            <div class="ov-chips">
+              <span class="ov-chip"><span class="ov-chip__dot"></span>Guide Score <strong id="overview-score">—</strong></span>
+              <span class="ov-chip">Shortlist <strong id="overview-shortlist">0</strong></span>
+              <span class="ov-chip"><span class="ov-chip__dot ov-chip__dot--blue"></span>Deadline <strong id="overview-deadline">—</strong></span>
             </div>
-            <button class="btn btn--primary" type="button" id="overview-primary" data-goto-page="profile">Complete profile</button>
           </div>
-          <div class="stat-grid">
-            <article class="stat-card">
-              <span class="stat-card__label">Guide Score</span>
-              <strong id="overview-score">—</strong>
-              <span class="stat-card__note" id="overview-score-note">Complete your profile</span>
-            </article>
-            <article class="stat-card">
-              <span class="stat-card__label">Shortlist</span>
-              <strong id="overview-shortlist">0</strong>
-              <span class="stat-card__note" id="overview-shortlist-note">No schools yet</span>
-            </article>
-            <article class="stat-card">
-              <span class="stat-card__label">Next deadline</span>
-              <strong id="overview-deadline">—</strong>
-              <span class="stat-card__note" id="overview-deadline-note">Set a deadline</span>
-            </article>
+          <h1 class="ov-greeting"><span id="overview-eyebrow">Good afternoon,</span> <span class="ov-name" id="overview-name">there</span></h1>
+          <p class="ov-sub">Here is where you stand and what to do next.</p>
+          <div class="ov-actions">
+            <button class="btn btn--primary ov-resume" type="button" id="overview-primary" data-goto-page="profile">
+              <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8 4.5 2.8Z" fill="currentColor"/></svg>
+              <span id="overview-primary-label">Resume application</span>
+            </button>
+            <button class="ov-link" type="button" data-goto-page="profile">Open my profile <span aria-hidden="true">↗</span></button>
+            <span class="ov-applicant">First-year applicant <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="overview-grid">
-            <section class="card">
-              <div class="card__head">
-                <h2>Next steps</h2>
-                <span class="muted small" id="overview-steps-count"></span>
-              </div>
-              <ul class="next-list" id="overview-next"></ul>
-            </section>
-            <div id="overview-profile-card"></div>
-          </div>
-          <section class="card overview-suggest">
-            <div class="card__head">
-              <div>
-                <h2>Suggested for you</h2>
-                <p class="muted small" id="overview-suggest-note">Complete your profile to see schools that fit.</p>
-              </div>
-              <button class="link-btn" type="button" data-goto-page="universities">View all</button>
+
+          <section class="ov-section">
+            <div class="ov-section__head">
+              <h2><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5ZM6.5 11.7V17c2 1.2 9 1.2 11 0v-5.3M21 9.5V15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>My Applications</h2>
+              <button class="ov-more" type="button" data-goto-page="universities">+ Add application</button>
             </div>
-            <div class="suggest-grid" id="overview-suggestions"></div>
+            <div class="ov-apps" id="overview-applications"></div>
+          </section>
+
+          <section class="ov-section">
+            <div class="ov-section__head">
+              <h2><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6V3.5ZM14.5 3.5V7H18M9 11h6M9 14.5h6M9 18h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>My Essays</h2>
+              <button class="ov-more" type="button" data-goto-page="essay">View all essays <span aria-hidden="true">›</span></button>
+            </div>
+            <div class="ov-essays" id="overview-essays"></div>
+          </section>
+
+          <section class="ov-section">
+            <div class="ov-section__head">
+              <h2><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14h2M13.5 14h2M8.5 17h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Application Planner</h2>
+              <button class="ov-more" type="button" data-goto-page="planner">Open planner <span aria-hidden="true">›</span></button>
+            </div>
+            <div class="ov-planner">
+              <div class="ov-planner__list" id="overview-planner-list"></div>
+              <div class="ov-planner__side">
+                <div class="ov-planner__box">
+                  <div class="ov-planner__side-head"><span>Overdue</span><span class="ov-planner__side-count" id="overview-overdue-count">0 to do</span></div>
+                  <div class="ov-planner__rows" id="overview-overdue"></div>
+                </div>
+                <div class="ov-planner__box">
+                  <div class="ov-planner__side-head"><span>Today</span><button class="ov-more" type="button" data-goto-page="planner">+ Add</button></div>
+                  <div class="ov-planner__rows" id="overview-today"></div>
+                </div>
+              </div>
+            </div>
           </section>
         </section>
 
