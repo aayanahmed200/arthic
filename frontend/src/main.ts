@@ -2372,6 +2372,22 @@ function clearCookie(name: string): void {
   document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
 }
 
+const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
+  cancelled: "Google sign in was cancelled. Try again when you are ready.",
+  state: "Your Google sign in link expired or is not valid. Please try again.",
+  oauth: "Google could not sign you in. Please try again.",
+  config: "Google sign in is not set up right now. Use email and password to sign in.",
+  token: "Google did not return a sign in token. Please try again.",
+  claims: "We could not verify your Google account. Please try again.",
+  account: "We could not create or find your Arthic account. Please try again.",
+  link: "We could not finish signing you in. Please try again.",
+  server: "Google sign in failed on our side. Please try again.",
+};
+
+function googleErrorMessage(code: string): string {
+  return GOOGLE_ERROR_MESSAGES[code] ?? "Google sign in did not finish. Please try again.";
+}
+
 async function handleGoogleRedirect(): Promise<boolean> {
   const failed = readCookie("arthic_google_error");
   const token = readCookie("arthic_google");
@@ -2381,7 +2397,7 @@ async function handleGoogleRedirect(): Promise<boolean> {
     showView("auth");
     updateAuthUI();
     setHash("#/login");
-    showAuthError("Google sign in did not finish. Please try again.");
+    showAuthError(googleErrorMessage(failed));
     return true;
   }
   if (!token) return false;

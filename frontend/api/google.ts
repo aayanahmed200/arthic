@@ -16,6 +16,19 @@ const DEFAULT_CLIENT_ID = "526342551400-t3htc3d5b1fohid81gb19vrleua9vinf.apps.go
 const STATE_COOKIE = "arthic_google_state";
 const TOKEN_COOKIE = "arthic_google";
 const ERROR_COOKIE = "arthic_google_error";
+const USERS_PER_PAGE = 1000;
+const MAX_USER_PAGES = 200;
+
+type GoogleErrorCode =
+  | "cancelled"
+  | "state"
+  | "oauth"
+  | "config"
+  | "token"
+  | "claims"
+  | "account"
+  | "link"
+  | "server";
 
 type GoogleTokenResponse = {
   id_token?: string;
@@ -83,6 +96,29 @@ function decodeJwtPayload(token: string): GoogleClaims | null {
   }
 }
 
+async function findUserIdByEmail(
+  supabaseUrl: string,
+  headers: Record<string, string>,
+  email: string,
+): Promise<string> {
+  for (let page = 1; page <= MAX_USER_PAGES; page++) {
+    const response = await fetch(
+      `${supabaseUrl}/auth/v1/admin/users?page=${page}&per_page=${USERS_PER_PAGE}`,
+      { headers },
+    );
+    if (!response.ok) return "";
+    const payload = (await response.json().catch(() => null)) as
+      | AdminUser[]
+      | { users?: AdminUser[] }
+      | null;
+    const users = Array.isArray(payload) ? payload : (payload?.users ?? []);
+    const match = users.find((user) => (user.email ?? "").trim().toLowerCase() === email);
+    if (match?.id) return match.id;
+    if (users.length === 0) return "";
+  }
+  return "";
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   res.setHeader("Cache-Control", "no-store");
 
@@ -107,10 +143,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   const state = first(query.state);
   const oauthError = first(query.error);
 
-  const fail = (): void => {
+  const fail = (errorCode: GoogleErrorCode, detail = ""): void => {
+    console.error(`[arthic-google] sign-in failed at ${errorCode}${detail ? `: ${detail}` : ""}`);
     res.setHeader("Set-Cookie", [
       `${STATE_COOKIE}=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax${secure}`,
-      `${ERROR_COOKIE}=1; Max-Age=120; Path=/; SameSite=Lax${secure}`,
+      `${ERROR_COOKIE}=${errorCode}; Max-Age=120; Path=/; SameSite=Lax${secure}`,
     ]);
     res.status(302);
     res.setHeader("Location", `${origin}/#/login`);
@@ -119,7 +156,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
 
   const start = (): void => {
     if (!clientSecret) {
-      fail();
+      fail("config", "GOOGLE_CLIENT_SECRET is missing");
       return;
     }
     const nextState = randomState();
@@ -146,12 +183,20 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   }
 
   const cookies = parseCookies(req);
-  if (oauthError || !code || !state || !cookies[STATE_COOKIE] || cookies[STATE_COOKIE] !== state) {
-    fail();
+  if (!state || !cookies[STATE_COOKIE] || cookies[STATE_COOKIE] !== state) {
+    fail("state");
+    return;
+  }
+  if (oauthError) {
+    fail(oauthError === "access_denied" ? "cancelled" : "oauth", oauthError);
+    return;
+  }
+  if (!code) {
+    fail("token", "missing authorization code");
     return;
   }
   if (!clientSecret || !supabaseSecret) {
-    fail();
+    fail("config", !clientSecret ? "GOOGLE_CLIENT_SECRET is missing" : "Supabase admin secret is missing");
     return;
   }
 
@@ -169,7 +214,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     });
     const tokenData = (await tokenResponse.json().catch(() => ({}))) as GoogleTokenResponse;
     if (!tokenResponse.ok || !tokenData.id_token) {
-      fail();
+      fail("token", tokenData.error ?? `HTTP ${tokenResponse.status}`);
       return;
     }
 
@@ -177,7 +222,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     const email = claims?.email?.trim().toLowerCase() ?? "";
     const verified = claims?.email_verified === true || claims?.email_verified === "true";
     if (!claims || claims.aud !== clientId || !email || !verified) {
-      fail();
+      fail("claims", !claims ? "bad id_token" : claims.aud !== clientId ? "client mismatch" : !email ? "no email" : "email not verified");
       return;
     }
     const name = (claims.name ?? "").trim() || email.split("@")[0];
@@ -203,17 +248,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       const created = (await createResponse.json().catch(() => ({}))) as AdminUser;
       userId = created.id ?? "";
     } else {
-      const listResponse = await fetch(`${supabaseUrl}/auth/v1/admin/users?page=1&per_page=1000`, {
-        headers: adminHeaders,
-      });
-      if (listResponse.ok) {
-        const listed = (await listResponse.json().catch(() => ({}))) as { users?: AdminUser[] };
-        const found = (listed.users ?? []).find((user) => (user.email ?? "").toLowerCase() === email);
-        userId = found?.id ?? "";
+      const detail = await createResponse.text().catch(() => "");
+      const alreadyExists =
+        createResponse.status === 409 ||
+        createResponse.status === 422 ||
+        /already|exists|registered/i.test(detail);
+      if (!alreadyExists) {
+        fail("account", `create user HTTP ${createResponse.status}`);
+        return;
       }
+      userId = await findUserIdByEmail(supabaseUrl, adminHeaders, email);
     }
     if (!userId) {
-      fail();
+      fail("account", "user lookup failed");
       return;
     }
 
@@ -228,7 +275,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     };
     const tokenHash = linkData.hashed_token ?? linkData.properties?.hashed_token ?? "";
     if (!linkResponse.ok || !tokenHash) {
-      fail();
+      fail("link", `generate link HTTP ${linkResponse.status}`);
       return;
     }
 
@@ -239,7 +286,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     res.status(302);
     res.setHeader("Location", `${origin}/#/login`);
     res.end();
-  } catch {
-    fail();
+  } catch (caught) {
+    fail("server", caught instanceof Error ? caught.message : "unexpected error");
   }
 }
