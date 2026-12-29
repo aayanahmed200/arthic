@@ -103,14 +103,26 @@
     <div id="landing" class="site">
       <header class="landing-header">
         <div class="container landing-header__inner">
+          <nav class="site-nav" aria-label="Main">
+            <div class="site-nav__item site-nav__item--menu">
+              <button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="site-mega">Features <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="site-mega" id="site-mega" hidden>
+              <a class="site-mega__link" href="#tools"><span class="site-mega__icon"><img src="/images/icons/icon-01.png" width="26" height="26" alt="" /></span><span>Guide Score</span></a>
+              <a class="site-mega__link" href="#features"><span class="site-mega__icon"><img src="/images/icons/icon-02.png" width="26" height="26" alt="" /></span><span>Chance Me</span></a>
+              <a class="site-mega__link" href="#universities"><span class="site-mega__icon"><img src="/images/icons/icon-03.png" width="26" height="26" alt="" /></span><span>Universities</span></a>
+              <a class="site-mega__link" href="#tools"><span class="site-mega__icon"><img src="/images/icons/icon-04.png" width="26" height="26" alt="" /></span><span>Shortlist & compare</span></a>
+              <a class="site-mega__link" href="#features"><span class="site-mega__icon"><img src="/images/icons/icon-05.png" width="26" height="26" alt="" /></span><span>Applications</span></a>
+              <a class="site-mega__link" href="#features"><span class="site-mega__icon"><img src="/images/icons/icon-06.png" width="26" height="26" alt="" /></span><span>Final Read</span></a>
+              <a class="site-mega__link" href="#features"><span class="site-mega__icon"><img src="/images/icons/icon-07.png" width="26" height="26" alt="" /></span><span>Cost planner</span></a>
+              <a class="site-mega__link" href="#tools"><span class="site-mega__icon"><img src="/images/icons/icon-08.png" width="26" height="26" alt="" /></span><span>Scholarships</span></a>
+              </div>
+            </div>
+            <a class="site-nav__link" href="#universities">Schools</a>
+            <a class="site-nav__link" href="#how">For admits</a>
+            <a class="site-nav__link" href="#faq">Pricing</a>
+            <a class="site-nav__link" href="#tools">More</a>
+          </nav>
           <div class="landing-header__actions">
-            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
-            <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
-            <a class="landing-header__discord" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer" aria-label="Join Arthic on Discord">
-              <img src="/images/discord.png" width="22" height="22" alt="" />
-            </a>
             <button class="btn btn--text" type="button" data-auth="login">Log in</button>
             <button class="btn btn--primary btn--sm" type="button" data-auth="signup">Get started</button>
           </div>
@@ -141,7 +153,7 @@
                 <img src="/logos/toronto.png" width="30" height="30" alt="University of Toronto" />
                 <img src="/logos/lums.png" width="30" height="30" alt="LUMS" />
                 <img src="/logos/nust.png" width="30" height="30" alt="NUST" />
-                <span>36 universities</span>
+                <span>150 universities</span>
               </div>
               <div class="hero__actions">
                 <button class="btn btn--primary btn--lg" type="button" data-auth="signup">Start for free</button>
@@ -149,20 +161,10 @@
               </div>
             </div>
 
-            <div class="hero__art" aria-hidden="true">
+            <div class="hero__art">
               <div class="hero-scene hero-scene--art">
                 <div class="hero-scene__canvas">
-                  <span class="hero-scene__ring hero-scene__ring--one"></span>
-                  <span class="hero-scene__ring hero-scene__ring--two"></span>
-                  <img class="hero-scene__hero" src="/images/owl-hero.webp" width="1000" height="459" alt="" />
-                </div>
-                <div class="hero-scene__float hero-scene__float--one">
-                  <img src="/logos/toronto.png" width="26" height="26" alt="" />
-                  <span>Shortlist</span>
-                </div>
-                <div class="hero-scene__float hero-scene__float--two">
-                  <img src="/logos/oxford.png" width="26" height="26" alt="" />
-                  <span>Chance Me</span>
+                  <img class="hero-scene__hero" src="/images/owl-camp.webp" width="1000" height="1000" alt="Arthic owl planning a college list at a campsite" />
                 </div>
               </div>
             </div>
@@ -174,7 +176,7 @@
             <p class="eyebrow eyebrow--center">Where your shortlist can take you</p>
             <div class="logo-grid" id="logo-grid" aria-label="Universities in Arthic"></div>
             <p class="logo-band__note">
-              All 36 universities are inside.
+              All 150 universities are inside.
               <button class="link-btn" type="button" data-auth="signup">Create an account to explore</button>
             </p>
           </div>
@@ -182,7 +184,10 @@
 
         <section class="section steps" id="how">
           <div class="container">
-            <h2 class="section-title">Plan, apply, and decide smarter.</h2>
+            <div class="how-head">
+              <p class="eyebrow eyebrow--center">How Arthic works</p>
+              <h2 class="section-title">Plan, apply, and decide smarter.</h2>
+            </div>
             <div class="steps-grid">
               <article class="step">
                 <span class="step__num">01</span>
@@ -200,15 +205,14 @@
                 <p>Track requirements, deadlines, and next steps.</p>
               </article>
             </div>
-          </div>
-        </section>
-
-        <section class="metrics" aria-label="Arthic in numbers">
-          <div class="container metrics__grid">
-            <div class="metric"><strong>36</strong><span>Universities across five regions</span></div>
-            <div class="metric"><strong>11</strong><span>Scholarships and aid programmes</span></div>
-            <div class="metric"><strong>7</strong><span>Areas in every Guide Score</span></div>
-            <div class="metric"><strong>6</strong><span>Dimensions in your profile read</span></div>
+            <div class="metrics" aria-label="Arthic in numbers">
+              <div class="metrics__grid">
+                <div class="metric"><strong>150</strong><span>Universities across five regions</span></div>
+                <div class="metric"><strong>11</strong><span>Scholarships and aid programmes</span></div>
+                <div class="metric"><strong>7</strong><span>Areas in every Guide Score</span></div>
+                <div class="metric"><strong>6</strong><span>Dimensions in your profile read</span></div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -278,42 +282,42 @@
             <p class="section-sub">One workspace from your first score to your final read.</p>
             <div class="tool-grid">
               <article class="tool-card">
-                <span class="tool-icon tool-icon--peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m12 7.6 1.4 3 3.2.4-2.3 2.2.6 3.1-2.9-1.5-2.9 1.5.6-3.1-2.3-2.2 3.2-.4L12 7.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-01.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Guide Score</h3>
                 <p>Seven areas, one clear score, and one next step.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-02.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Chance Me</h3>
-                <p>See how your profile reads at 36 universities.</p>
+                <p>See how your profile reads at 150 universities.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 20h16M6 20V9l6-4 6 4v11M9.5 20v-4h5v4M9.5 11.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-03.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Universities</h3>
                 <p>Search, filter, and shortlist schools that fit.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--cream" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h10M17.5 15.5l1.8 1.8 3-3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-04.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Shortlist &amp; compare</h3>
                 <p>Balance reach, target, and likely choices.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="4" y="5.5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8 3.5v4M16 3.5v4m-7 7 2 2 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-05.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Applications</h3>
                 <p>Deadlines, requirements, and status in one place.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 19c2.5-.5 4-1.5 5-3.5M14.5 5.5l4 4-8.5 8.5-4.5.5.5-4.5 8.5-8.5ZM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-06.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Final Read</h3>
                 <p>Catch clichés, repetition, and missing detail.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h7M8.5 12h1.5M13.5 12h2M8.5 16h1.5M13.5 16h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-07.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Cost planner</h3>
                 <p>Turn reported costs and aid into a yearly plan.</p>
               </article>
               <article class="tool-card">
-                <span class="tool-icon tool-icon--cream" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m9.5 20 2.5-3 2.5 3M12 6.5l.9 1.7 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3L12 6.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+                <span class="tool-icon" aria-hidden="true"><img src="/images/icons/icon-08.png" width="58" height="58" alt="" loading="lazy" /></span>
                 <h3>Scholarships</h3>
                 <p>11 aid programmes to filter and save.</p>
               </article>
@@ -364,27 +368,17 @@
       </main>
 
       <footer class="site-footer">
-        <div class="container site-footer__inner">
+                <div class="container site-footer__inner">
           <p>© <span id="footer-year">2026</span> Arthic</p>
-          <a class="footer-discord" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener noreferrer" aria-label="Join Arthic on Discord">
-            <img src="/images/discord.png" width="22" height="22" alt="" />
-          </a>
+          <p>Free admissions workspace</p>
         </div>
       </footer>
     </div>
 
     <section id="auth-view" class="auth" hidden aria-labelledby="auth-title">
       <div class="auth__main">
-        <a class="auth__back" href="#/">← Back to home</a>
-        <button class="theme-toggle auth__theme" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
-          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
+        <a class="auth__back" href="#/" aria-label="Back to home" title="Back to home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H6M12 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="auth__box">
-          <a class="auth__brand" href="#/" aria-label="Arthic home">
-            <img src="/images/logo-owl.webp" width="40" height="40" alt="" />
-            <span>Arthic</span>
-          </a>
           <h1 id="auth-title">Sign in</h1>
           <p class="auth__sub" id="auth-sub">Welcome back. Log in to open your workspace.</p>
           <button class="auth__google" type="button" id="auth-google">
@@ -428,11 +422,10 @@
             <span id="auth-switch-text">New to Arthic?</span>
             <button type="button" class="link-btn" id="auth-switch">Create an account</button>
           </p>
-          <p class="auth__fine">Free to use. Your work is saved to your account.</p>
         </div>
       </div>
       <div class="auth__panel" aria-hidden="true">
-        <img class="auth__art" src="/images/auth-night.webp" width="914" height="1600" alt="" />
+        <img class="auth__art" src="/images/owl-camp.webp" width="1000" height="1000" alt="Arthic owl reading a map at a campsite" />
         <div class="auth__crests">
           <div class="auth__crest-row">
             <span class="auth__crest"><img src="/images/crests/crest-02.webp" width="30" height="30" alt="" /></span>
@@ -442,7 +435,7 @@
             <span class="auth__crest"><img src="/images/crests/crest-10.webp" width="30" height="30" alt="" /></span>
             <span class="auth__crest"><img src="/images/crests/crest-12.webp" width="30" height="30" alt="" /></span>
           </div>
-          <span>36 universities inside</span>
+          <span>150 universities inside</span>
         </div>
       </div>
     </section>
@@ -459,6 +452,7 @@
             <button type="button" class="app-nav__item" data-app-tab="essay"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 19c2.5-.5 4-1.5 5-3.5M14.5 5.5l4 4-8.5 8.5-4.5.5.5-4.5 8.5-8.5ZM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Essay</button>
             <button type="button" class="app-nav__item" data-app-tab="costs"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h7M8.5 12h1.5M13.5 12h2M8.5 16h1.5M13.5 16h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Costs</button>
             <button type="button" class="app-nav__item" data-app-tab="scholarships"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m9.5 20 2.5-3 2.5 3M12 6.5l.9 1.7 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3L12 6.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Scholarships</button>
+            <button type="button" class="app-nav__item" data-app-tab="settings"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Settings</button>
         </nav>
         <div class="app-sidebar__note">
           <img src="/images/mascot-plan.webp" width="76" height="76" alt="" loading="lazy" />
@@ -469,13 +463,9 @@
         <header class="app-topbar">
           <span class="app-topbar__title" id="app-topbar-title">Overview</span>
           <div class="app-topbar__actions">
-            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
-              <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-            <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
             <div class="account">
               <button type="button" class="account__button" id="account-button" aria-expanded="false" aria-haspopup="true">
-                <span class="account__avatar" id="account-avatar">A</span>
+                <span class="account__avatar" id="account-avatar"><img src="/images/pfps/owl-01.webp" alt="" /></span>
                 <span class="account__name" id="account-name">Account</span>
                 <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </button>
@@ -690,7 +680,7 @@
             <div>
               <p class="eyebrow">Explore</p>
               <h1>Universities</h1>
-              <p class="page-lead">36 schools across five regions. Add them to your shortlist as you go.</p>
+              <p class="page-lead">150 schools across five regions. Add them to your shortlist as you go.</p>
             </div>
           </div>
           <div class="uni-toolbar card">
@@ -909,6 +899,40 @@
             <span class="muted small" id="scholarship-count"></span>
           </div>
           <div id="scholarship-grid" class="scholar-grid"></div>
+        </section>
+
+        <section class="app-page" data-app-page="settings" hidden>
+          <div class="page-head">
+            <div>
+              <p class="eyebrow">Preferences</p>
+              <h1>Settings</h1>
+              <p class="page-lead">Choose how Arthic looks and pick your owl avatar.</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="card settings-card">
+              <div class="card__head">
+                <div>
+                  <h2>Appearance</h2>
+                  <p class="muted small">Switch between light and dark theme.</p>
+                </div>
+                <button class="theme-toggle settings-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
+                  <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="settings-theme-label" id="settings-theme-label">Dark theme</span>
+                </button>
+              </div>
+            </section>
+            <section class="card settings-card">
+              <div class="card__head">
+                <div>
+                  <h2>Profile picture</h2>
+                  <p class="muted small">Pick one of the custom owl avatars for your account.</p>
+                </div>
+              </div>
+              <div class="avatar-picker" id="avatar-picker" role="group" aria-label="Choose a profile picture"></div>
+            </section>
+          </div>
         </section>
       </main>
       </div>

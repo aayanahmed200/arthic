@@ -15,19 +15,19 @@ Accounts and saved work use Supabase. The browser talks to Supabase Auth and the
 
 ## What is inside
 
-- **Landing page:** direct hero, 36 university logo tiles, 01/02/03 steps, stats strip, four feature video previews (Chance Me, Applications, Final Read, Cost planner), eight tool cards, a short FAQ, closing CTA with the owl artwork, and a minimal footer.
+- **Landing page:** direct hero with the camping owl artwork, a feature dropdown menu, 58 university logo tiles, 01/02/03 steps with a stats strip, four feature previews (Chance Me, Applications, Final Read, Cost planner), eight tool cards with custom 3D icons, a short FAQ, closing CTA with the owl artwork, and a minimal footer.
 - **Auth:** a simple centered sign-in form with email and password, Google sign-in, and a night-scene image panel with crest tiles. Sessions persist, tokens refresh, and errors are clear. Tools are gated behind an account; there is no sample-profile option.
 - **App shell:** left sidebar navigation with icons, a top bar with the page title, theme toggle, and account menu, and the same eight pages. On small screens the sidebar becomes a horizontal tab strip.
 - **Theme:** light and dark themes with a toggle on the landing page, sign-in page, and app. The choice is saved in the browser.
 - **Overview:** Guide Score, shortlist count, next deadline, next steps, suggested universities, and the profile archetype card.
 - **Profile:** one compact form and a Guide Score across seven areas, with a profile archetype, six dimension bars, a radar chart, and the biggest improvement.
-- **Chance Me:** pick any of the 36 universities or a school from your shortlist to see what stands out, what to improve, and how you stack up for your intended major, academics, and activities.
-- **Universities:** 36 schools across Pakistan, the US, the UK, Canada, and Europe. Search, filter, add to shortlist, check balance, compare up to three schools, and get suggested picks.
+- **Chance Me:** pick any of the 150 universities or a school from your shortlist to see what stands out, what to improve, and how you stack up for your intended major, academics, and activities.
+- **Universities:** 150 schools across Pakistan, the US, the UK, Canada, and Europe. Search, filter, add to shortlist, check balance, compare up to three schools, and get suggested picks.
 - **Applications:** a seven-step deadline plan from your earliest deadline, a status tracker, and a per-school workspace with a deadline, a seven-item planning checklist, and notes for every shortlisted school.
 - **Scholarships:** 11 aid programmes with region and level filters and saved items.
 - **Essay Final Read:** rule-based checks viewed through three reader lenses (Academic, Community, Critical), with an accidental school-name check and up to eight saved versions you can restore. It never rewrites your essay.
 - **Costs:** a per-school net price planner. Enter cost of attendance, grants and scholarships, and years of study to see yearly net price, multi-year total, and a saved plan for each university.
-- **University logos:** 36 university logos and crests in `frontend/public/logos` as transparent PNG files with no tile or border. They belong to their universities and are used only to identify each school. Arthic is not affiliated with or endorsed by any university.
+- **University logos:** 58 university logos and crests in `frontend/public/logos` as transparent PNG files with no tile or border. They belong to their universities and are used only to identify each school. Arthic is not affiliated with or endorsed by any university.
 - **404 page:** a custom page at `frontend/public/404.html` with the 404 owl illustration, light and dark themes, and links back to home and the FAQ.
 
 ## Tech stack
@@ -87,7 +87,7 @@ arthic/
 │   │   ├── google.ts
 │   │   └── signup.ts
 │   ├── public/
-│   │   ├── logos/            # 36 university logos (PNG)
+│   │   ├── logos/            # 58 university logos (PNG)
 │   │   ├── videos/           # four looping feature previews (MP4 + WebP posters)
 │   │   ├── images/           # owl logo, mascot art, night scene, crest tiles, Discord icon
 │   │   ├── favicon.ico

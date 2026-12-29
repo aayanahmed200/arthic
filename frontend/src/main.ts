@@ -30,6 +30,7 @@ import {
   REGIONS,
   TEST_POLICY_LABELS,
   UNIVERSITIES,
+  wallLogos,
   type CostBand,
   type FitInfo,
   type Region,
@@ -49,7 +50,7 @@ import {
   type Session,
 } from "./auth";
 
-type AppTab = "overview" | "profile" | "chance" | "universities" | "planner" | "essay" | "costs" | "scholarships";
+type AppTab = "overview" | "profile" | "chance" | "universities" | "planner" | "essay" | "costs" | "scholarships" | "settings";
 type AuthMode = "login" | "signup";
 
 interface PlanState {
@@ -110,7 +111,7 @@ interface CostPlan {
 
 type CostsState = Record<string, CostPlan>;
 
-const APP_TABS: AppTab[] = ["overview", "profile", "chance", "universities", "planner", "essay", "costs", "scholarships"];
+const APP_TABS: AppTab[] = ["overview", "profile", "chance", "universities", "planner", "essay", "costs", "scholarships", "settings"];
 const TAB_PAGES = new Set<string>(APP_TABS);
 const ESSAY_TYPE_VALUES = ["common", "personal", "supplemental", "sop", "scholarship"];
 const APPLY_STATUSES = [
@@ -498,7 +499,7 @@ function renderOverview(): void {
   const steps: Array<{ title: string; detail: string; page: AppTab; action: string }> = [];
   if (!result) {
     steps.push({ title: "Complete your profile", detail: "Add grades, tests, and activities to unlock your Guide Score.", page: "profile", action: "Start" });
-    steps.push({ title: "Explore universities", detail: "See all 36 schools and add a few to your shortlist.", page: "universities", action: "Explore" });
+    steps.push({ title: "Explore universities", detail: "See all 150 schools and add a few to your shortlist.", page: "universities", action: "Explore" });
     steps.push({ title: "Set your earliest deadline", detail: "Turn it into a seven-step application plan.", page: "planner", action: "Plan" });
   } else {
     const weakest = [...result.breakdown].sort((a, b) => a.value / a.max - b.value / b.max);
@@ -1774,16 +1775,52 @@ function startSessionRefresh(): void {
   }, 5 * 60 * 1000);
 }
 
+const AVATAR_KEY = "arthic.avatar.v1";
+const AVATAR_COUNT = 16;
+
+function avatarFile(index: number): string {
+  return `/images/pfps/owl-${String(index).padStart(2, "0")}.webp`;
+}
+
+function currentAvatarIndex(): number {
+  try {
+    const stored = Number(localStorage.getItem(AVATAR_KEY));
+    if (Number.isInteger(stored) && stored >= 1 && stored <= AVATAR_COUNT) return stored;
+  } catch {
+    // Use the default avatar for this view.
+  }
+  const seed = session?.user.id || session?.user.email || "arthic";
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  return (hash % AVATAR_COUNT) + 1;
+}
+
+function currentAvatarUrl(): string {
+  return avatarFile(currentAvatarIndex());
+}
+
+function renderSettings(): void {
+  const picker = document.getElementById("avatar-picker");
+  if (!picker) return;
+  const active = currentAvatarIndex();
+  picker.innerHTML = Array.from({ length: AVATAR_COUNT }, (_, i) => {
+    const n = i + 1;
+    return `<button class="avatar-option${n === active ? " is-active" : ""}" type="button" data-avatar="${n}" aria-label="Use owl avatar ${n}" aria-pressed="${n === active}"><img src="${avatarFile(n)}" width="48" height="48" alt="" loading="lazy" /></button>`;
+  }).join("");
+  const label = document.getElementById("settings-theme-label");
+  if (label) label.textContent = document.documentElement.dataset.theme === "dark" ? "Dark theme: on" : "Dark theme: off";
+}
+
+function closeSiteMenu(): void {
+  const menu = document.getElementById("site-mega");
+  const trigger = document.querySelector<HTMLElement>(".site-nav__trigger");
+  if (menu) menu.hidden = true;
+  if (trigger) trigger.setAttribute("aria-expanded", "false");
+}
+
 function updateAccountUI(): void {
   const name = session?.user.name || "Student";
-  const initials =
-    name
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("") || "A";
-  byId("account-avatar").textContent = initials;
+  byId("account-avatar").innerHTML = `<img src="${currentAvatarUrl()}" alt="" />`;
   byId("account-name").textContent = name.split(/\s+/)[0] || name;
   byId("account-menu-name").textContent = name;
   byId("account-menu-email").textContent = session?.user.email ?? "";
@@ -1910,6 +1947,7 @@ function switchTab(tab: AppTab, updateHash = true): void {
   else if (tab === "planner") renderPlanner();
   else if (tab === "costs") renderCostPage(true);
   else if (tab === "scholarships") renderScholarships();
+  else if (tab === "settings") renderSettings();
   if (updateHash) setHash(`#/app/${tab}`);
   window.scrollTo({ top: 0, behavior: "auto" });
 }
@@ -2014,6 +2052,8 @@ function applyTheme(theme: "light" | "dark"): void {
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
   }
+  const themeLabel = document.getElementById("settings-theme-label");
+  if (themeLabel) themeLabel.textContent = theme === "dark" ? "Dark theme: on" : "Dark theme: off";
 }
 
 function initTheme(): void {
@@ -2168,12 +2208,40 @@ function bindEvents(): void {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeAccountMenu();
+    if (event.key === "Escape") {
+      closeAccountMenu();
+      closeSiteMenu();
+    }
   });
 
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
     if (!target) return;
+
+    const siteTrigger = target.closest<HTMLElement>(".site-nav__trigger");
+    if (siteTrigger) {
+      const menu = document.getElementById("site-mega");
+      const willOpen = menu?.hidden ?? false;
+      if (menu) menu.hidden = !willOpen;
+      siteTrigger.setAttribute("aria-expanded", String(willOpen));
+      return;
+    }
+    if (target.closest(".site-mega__link") || !target.closest(".site-nav__item--menu")) closeSiteMenu();
+
+    const avatarButton = target.closest<HTMLElement>("[data-avatar]");
+    if (avatarButton) {
+      const picked = Number(avatarButton.dataset.avatar);
+      if (Number.isInteger(picked) && picked >= 1 && picked <= AVATAR_COUNT) {
+        try {
+          localStorage.setItem(AVATAR_KEY, String(picked));
+        } catch {
+          // The avatar still applies for this page view.
+        }
+        updateAccountUI();
+        renderSettings();
+      }
+      return;
+    }
 
     const authTrigger = target.closest<HTMLElement>("[data-auth]");
     if (authTrigger) {
@@ -2435,10 +2503,15 @@ async function handleGoogleRedirect(): Promise<boolean> {
 function renderLogoWall(): void {
   const grid = document.querySelector<HTMLElement>("#logo-grid");
   if (!grid) return;
-  grid.innerHTML = UNIVERSITIES.map(
-    (school) =>
-      `<div class="logo-item" title="${escapeHtml(school.name)}"><img src="${logoFor(school.id)}" width="52" height="52" alt="${escapeHtml(school.name)}" loading="lazy" /></div>`,
-  ).join("");
+  grid.innerHTML = wallLogos()
+    .map((logo) => {
+      const school =
+        UNIVERSITIES.find((item) => item.id === logo) ??
+        UNIVERSITIES.find((item) => logoFor(item.id) === `/logos/${logo}.png`);
+      const name = school?.name ?? "University crest";
+      return `<div class="logo-item" title="${escapeHtml(name)}"><img src="/logos/${logo}.png" width="52" height="52" alt="${escapeHtml(name)}" loading="lazy" /></div>`;
+    })
+    .join("");
 }
 
 async function init(): Promise<void> {
