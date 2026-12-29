@@ -3,7 +3,7 @@
   --surface: #ffffff;
   --ink: #16171b;
   --body: #535760;
-  --muted: #7a7e87;
+  --muted: #686c75;
   --line: #e9e5de;
   --line-strong: #d9d4cb;
   --rust: #b23c1d;
@@ -17,7 +17,7 @@
   --surface: #131316;
   --ink: #f4f4f5;
   --body: #b9b9c2;
-  --muted: #85858f;
+  --muted: #8e8e99;
   --line: #232327;
   --line-strong: #34343a;
   --rust: #e56c42;
@@ -214,4 +214,13 @@ h1 {
   .actions {
     justify-content: center;
   }
+}
+
+[data-theme="dark"] .btn--primary {
+  background: #c24922;
+  color: #fff;
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  background: #a83b18;
 }

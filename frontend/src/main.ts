@@ -1895,6 +1895,12 @@ function switchTab(tab: AppTab, updateHash = true): void {
     page.hidden = page.dataset.appPage !== tab;
   }
   const tabButton = document.querySelector<HTMLButtonElement>(`[data-app-tab="${tab}"]`);
+  revealActiveTab(tabButton);
+  if (tabButton && typeof document.fonts?.ready?.then === "function") {
+    void document.fonts.ready.then(() => {
+      if (document.querySelector(".app-nav__item.is-active") === tabButton) revealActiveTab(tabButton);
+    });
+  }
   const topbarTitle = byId("app-topbar-title");
   if (topbarTitle) topbarTitle.textContent = tabButton?.textContent?.trim() || "Overview";
   if (tab === "overview") renderOverview();
@@ -1906,6 +1912,17 @@ function switchTab(tab: AppTab, updateHash = true): void {
   else if (tab === "scholarships") renderScholarships();
   if (updateHash) setHash(`#/app/${tab}`);
   window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+function revealActiveTab(tabButton: HTMLButtonElement | null): void {
+  if (!tabButton) return;
+  const nav = tabButton.parentElement;
+  if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return;
+  const navRect = nav.getBoundingClientRect();
+  const buttonRect = tabButton.getBoundingClientRect();
+  if (buttonRect.left < navRect.left + 4 || buttonRect.right > navRect.right - 4) {
+    nav.scrollLeft += (buttonRect.left + buttonRect.right) / 2 - (navRect.left + navRect.right) / 2;
+  }
 }
 
 function syncRouteFromLocation(): void {

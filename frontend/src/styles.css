@@ -3,7 +3,7 @@
   --surface: #ffffff;
   --ink: #16171b;
   --body: #535760;
-  --muted: #7a7e87;
+  --muted: #686c75;
   --line: #e9e5de;
   --line-strong: #d9d4cb;
   --rust: #b23c1d;
@@ -1090,7 +1090,7 @@ h3 {
 
 .field input::placeholder,
 .plan-form input::placeholder {
-  color: #a3a6ad;
+  color: var(--muted);
 }
 
 .field input:focus,
@@ -1234,7 +1234,7 @@ h3 {
 
 .app-sidebar__label {
   padding: 0 10px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -2761,7 +2761,7 @@ h3 {
 }
 
 .essay-textarea::placeholder {
-  color: #a3a6ad;
+  color: var(--muted);
 }
 
 .essay-editor__foot {
@@ -2887,7 +2887,7 @@ h3 {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--line);
-  color: #9a9da5;
+  color: var(--muted);
   font-size: 10.5px;
 }
 
@@ -4564,7 +4564,7 @@ h3 {
   --surface: #131316;
   --ink: #f4f4f5;
   --body: #b9b9c2;
-  --muted: #85858f;
+  --muted: #8e8e99;
   --line: #232327;
   --line-strong: #34343a;
   --rust: #e56c42;
@@ -4870,4 +4870,141 @@ html[data-theme="dark"] img[src="/logos/habib.png"],
 html[data-theme="dark"] img[src="/logos/berkeley.png"],
 html[data-theme="dark"] img[src="/logos/fast.png"] {
   filter: brightness(1.65) saturate(1.12);
+}
+
+/* ---------- App contrast fixes (light + dark) ---------- */
+
+[data-theme="dark"] .btn--primary,
+[data-theme="dark"] .account__avatar,
+[data-theme="dark"] .reader-tab__count,
+[data-theme="dark"] .pill.is-active,
+[data-theme="dark"] .skip-link {
+  background: #c24922;
+  color: #fff;
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  background: #a83b18;
+}
+
+[data-theme="dark"] .pill.is-active {
+  border-color: #c24922;
+}
+
+[data-theme="dark"] .field label,
+[data-theme="dark"] .workspace-status > span,
+[data-theme="dark"] .workspace-notes label,
+[data-theme="dark"] .app-checklist label,
+[data-theme="dark"] .check-list li,
+[data-theme="dark"] .compare-table td,
+[data-theme="dark"] .scholar-card__funding,
+[data-theme="dark"] .pill,
+[data-theme="dark"] .tag,
+[data-theme="dark"] .status-pill,
+[data-theme="dark"] .count-badge,
+[data-theme="dark"] .next-num,
+[data-theme="dark"] .cost-meta,
+[data-theme="dark"] .reader-tab {
+  color: var(--body);
+}
+
+[data-theme="dark"] .chance-pick {
+  background: var(--surface);
+  color: var(--body);
+}
+
+[data-theme="dark"] .chance-pick.is-active {
+  border-color: #6b3a28;
+  background: var(--rust-soft);
+  color: var(--rust-dark);
+}
+
+[data-theme="dark"] .fit-pill--reach {
+  background: rgba(240, 141, 119, 0.16);
+  color: #ffa08c;
+}
+
+[data-theme="dark"] .fit-pill--target {
+  background: rgba(227, 163, 58, 0.16);
+  color: #f1c57c;
+}
+
+[data-theme="dark"] .fit-pill--unknown {
+  background: var(--soft);
+  color: var(--body);
+}
+
+[data-theme="dark"] .status-pill {
+  background: var(--soft-2);
+}
+
+[data-theme="dark"] .status-pill[data-status="in-progress"] {
+  background: rgba(227, 163, 58, 0.16);
+  color: #f1c57c;
+}
+
+[data-theme="dark"] .status-pill[data-status="documents"] {
+  background: rgba(127, 169, 223, 0.16);
+  color: #b5cdf0;
+}
+
+[data-theme="dark"] .status-pill[data-status="ready"] {
+  background: var(--rust-soft);
+  color: var(--rust-dark);
+}
+
+[data-theme="dark"] .status-pill[data-status="submitted"] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+[data-theme="dark"] .status-pill[data-status="decision"] {
+  background: rgba(155, 143, 226, 0.18);
+  color: #c9bff8;
+}
+
+[data-theme="dark"] .workspace-item:hover {
+  background: var(--soft);
+}
+
+[data-theme="dark"] .workspace-item.is-active {
+  border-color: rgba(229, 108, 66, 0.4);
+  background: rgba(229, 108, 66, 0.14);
+}
+
+[data-theme="dark"] .reader-tab.is-active {
+  background: var(--soft-2);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .school-mentions {
+  background: var(--soft);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .school-mentions strong {
+  color: #dbe2dc;
+}
+
+[data-theme="dark"] .school-mentions span {
+  color: var(--body);
+}
+
+[data-theme="dark"] .school-mentions.has-mention {
+  background: rgba(227, 163, 58, 0.16);
+  border-color: rgba(227, 163, 58, 0.4);
+}
+
+[data-theme="dark"] .school-mentions.has-mention strong {
+  color: #f1c57c;
+}
+
+[data-theme="dark"] .uni-card__tags span,
+[data-theme="dark"] .balance-list li {
+  color: var(--body);
+}
+
+[data-theme="dark"] .history-row__snippet {
+  color: var(--muted);
 }
