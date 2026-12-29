@@ -58,17 +58,14 @@ img {
 
 img[src^="/logos/"] {
   object-fit: contain;
-  background: #fff;
-  border: 1px solid var(--line);
-  padding: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
-img[src^="/logos/"].school-logo {
-  padding: 4px;
-}
-
+img[src^="/logos/"].school-logo,
 img[src^="/logos/"].school-logo--lg {
-  padding: 5px;
+  padding: 0;
 }
 
 h1,
@@ -474,10 +471,8 @@ h3 {
 }
 
 .hero__logos img {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(21, 22, 26, 0.08);
+  width: 32px;
+  height: 32px;
 }
 
 .hero__logos span {
@@ -635,17 +630,15 @@ h3 {
 }
 
 .logo-item img {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   flex: none;
-  padding: 5px;
-  border-radius: 14px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+  transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
 .logo-item:hover img {
-  transform: translateY(-2px);
-  border-color: #cfc8bc;
+  transform: translateY(-2px) scale(1.04);
 }
 
 .logo-band__note {
@@ -746,10 +739,10 @@ h3 {
 .feature-panel {
   overflow: hidden;
   padding: 0;
-  border: 1px solid rgba(217, 212, 203, 0.7);
+  border: 1px solid var(--line);
   border-radius: 24px;
-  background: #1b2547;
-  box-shadow: 0 20px 44px rgba(28, 31, 38, 0.1);
+  background: #111114;
+  box-shadow: 0 20px 44px rgba(15, 15, 18, 0.14);
 }
 
 .feature-video {
@@ -758,7 +751,7 @@ h3 {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: #1b2547;
+  background: #111114;
 }
 
 .mock-card {
@@ -1444,7 +1437,8 @@ h3 {
   height: 100vh;
   padding: 20px 14px 18px;
   overflow-y: auto;
-  background: linear-gradient(180deg, #17203d 0%, #101730 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: #101013;
   color: rgba(255, 255, 255, 0.86);
 }
 
@@ -1515,13 +1509,13 @@ h3 {
 }
 
 .app-nav__item.is-active {
-  background: rgba(255, 255, 255, 0.12);
+  background: #202025;
   color: #fff;
 }
 
 .app-nav__item.is-active svg {
   opacity: 1;
-  color: #ffb26b;
+  color: #ff9e73;
 }
 
 .app-sidebar__note {
@@ -4971,31 +4965,31 @@ h3 {
 /* ---------- Theme: dark ---------- */
 
 [data-theme="dark"] {
-  --paper: #0c1222;
-  --surface: #141c30;
-  --ink: #f4f1ec;
-  --body: #c3c9d6;
-  --muted: #8e97ab;
-  --line: #222d47;
-  --line-strong: #33405e;
-  --rust: #e26a43;
-  --rust-dark: #f08862;
-  --rust-soft: rgba(226, 106, 67, 0.16);
+  --paper: #0a0a0c;
+  --surface: #131316;
+  --ink: #f4f4f5;
+  --body: #b9b9c2;
+  --muted: #85858f;
+  --line: #232327;
+  --line-strong: #34343a;
+  --rust: #e56c42;
+  --rust-dark: #f08560;
+  --rust-soft: rgba(229, 108, 66, 0.15);
   --gold: #e9ae4e;
   --green: #6cc79a;
   --green-soft: rgba(108, 199, 154, 0.15);
   --red: #f08d77;
   --red-soft: rgba(240, 141, 119, 0.15);
   --blue: #7fa9df;
-  --soft: #1b2438;
-  --soft-2: #24304a;
-  --field: #1b2438;
+  --soft: #1a1a1e;
+  --soft-2: #24242a;
+  --field: #17171b;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 36px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
 }
 
 [data-theme="dark"] .landing-header {
-  background: rgba(12, 18, 34, 0.9);
+  background: rgba(10, 10, 12, 0.88);
   border-bottom-color: var(--line);
 }
 
@@ -5012,7 +5006,7 @@ h3 {
 }
 
 [data-theme="dark"] .hero-scene__canvas {
-  background: linear-gradient(155deg, #1d2942 0%, #1a2238 48%, #152236 100%);
+  background: linear-gradient(155deg, #1b1b1f 0%, #151518 48%, #17171b 100%);
 }
 
 [data-theme="dark"] .hero-scene__ring {
@@ -5041,7 +5035,7 @@ h3 {
 }
 
 [data-theme="dark"] .cta-card {
-  background: linear-gradient(150deg, #1d2439 0%, #182036 55%, #152739 100%);
+  background: linear-gradient(150deg, #17171a 0%, #141416 55%, #191816 100%);
 }
 
 [data-theme="dark"] .field input[type="date"] {
@@ -5101,8 +5095,7 @@ h3 {
 }
 
 [data-theme="dark"] img[src^="/logos/"] {
-  background: #fff;
-  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
 }
 
 /* ---------- Responsive shell ---------- */
@@ -5181,4 +5174,105 @@ h3 {
     order: initial;
     flex-basis: auto;
   }
+}
+
+/* ---------- Refinements: custom owl hero art and OnePrep-style dark ---------- */
+
+.hero-scene__hero {
+  position: absolute;
+  right: -20%;
+  bottom: 3%;
+  width: 138%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 22px 30px rgba(24, 22, 20, 0.14));
+}
+
+.hero-scene--art .hero-scene__canvas {
+  border-radius: 32px;
+}
+
+[data-theme="dark"] .hero-scene__hero {
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.45));
+}
+
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .cost-preview {
+  background: linear-gradient(160deg, #161619 0%, #1c1c20 48%, #222227 100%);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .cost-empty {
+  background: #17171b;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .tool-icon--sky {
+  background: rgba(122, 162, 232, 0.14);
+  color: #9cbcf0;
+}
+
+[data-theme="dark"] .tool-icon--cream {
+  color: #f0c777;
+}
+
+[data-theme="dark"] .hero__logos img,
+[data-theme="dark"] .logo-item img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.22));
+}
+
+[data-theme="dark"] .logo-item:hover img {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+@media (max-width: 820px) {
+  .hero-scene__hero {
+    right: -14%;
+    width: 128%;
+  }
+}
+
+/* ---------- Dark-theme logo contrast ---------- */
+
+.hero-scene__hero {
+  right: 1%;
+  bottom: 6%;
+  width: 115%;
+}
+
+html[data-theme="dark"] img[src="/logos/tudelft.png"],
+html[data-theme="dark"] img[src="/logos/lums.png"],
+html[data-theme="dark"] img[src="/logos/nyu.png"],
+html[data-theme="dark"] img[src="/logos/qmul.png"],
+html[data-theme="dark"] img[src="/logos/ucl.png"],
+html[data-theme="dark"] img[src="/logos/toronto.png"],
+html[data-theme="dark"] img[src="/logos/ned.png"],
+html[data-theme="dark"] img[src="/logos/giki.png"],
+html[data-theme="dark"] img[src="/logos/mit.png"] {
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+}
+
+html[data-theme="dark"] img[src="/logos/uva.png"],
+html[data-theme="dark"] img[src="/logos/iba.png"],
+html[data-theme="dark"] img[src="/logos/bocconi.png"],
+html[data-theme="dark"] img[src="/logos/oxford.png"],
+html[data-theme="dark"] img[src="/logos/manchester.png"] {
+  filter: brightness(2.2) saturate(1.15);
+}
+
+html[data-theme="dark"] img[src="/logos/trinity.png"],
+html[data-theme="dark"] img[src="/logos/tum.png"],
+html[data-theme="dark"] img[src="/logos/edinburgh.png"],
+html[data-theme="dark"] img[src="/logos/harvard.png"],
+html[data-theme="dark"] img[src="/logos/uet.png"],
+html[data-theme="dark"] img[src="/logos/air.png"],
+html[data-theme="dark"] img[src="/logos/comsats.png"],
+html[data-theme="dark"] img[src="/logos/nust.png"],
+html[data-theme="dark"] img[src="/logos/imperial.png"],
+html[data-theme="dark"] img[src="/logos/waterloo.png"],
+html[data-theme="dark"] img[src="/logos/habib.png"],
+html[data-theme="dark"] img[src="/logos/berkeley.png"],
+html[data-theme="dark"] img[src="/logos/fast.png"] {
+  filter: brightness(1.65) saturate(1.12);
 }

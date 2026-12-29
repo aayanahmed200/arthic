@@ -27,7 +27,8 @@ Accounts and saved work use Supabase. The browser talks to Supabase Auth and the
 - **Scholarships:** 11 aid programmes with region and level filters and saved items.
 - **Essay Final Read:** rule-based checks viewed through three reader lenses (Academic, Community, Critical), with an accidental school-name check and up to eight saved versions you can restore. It never rewrites your essay.
 - **Costs:** a per-school net price planner. Enter cost of attendance, grants and scholarships, and years of study to see yearly net price, multi-year total, and a saved plan for each university.
-- **University logos:** 36 university logos and crests in `frontend/public/logos` as PNG tiles. They belong to their universities and are used only to identify each school. Arthic is not affiliated with or endorsed by any university.
+- **University logos:** 36 university logos and crests in `frontend/public/logos` as transparent PNG files with no tile or border. They belong to their universities and are used only to identify each school. Arthic is not affiliated with or endorsed by any university.
+- **404 page:** a custom page at `frontend/public/404.html` with the 404 owl illustration, light and dark themes, and links back to home and the FAQ.
 
 ## Tech stack
 
