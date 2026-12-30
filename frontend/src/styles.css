@@ -7967,8 +7967,8 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
 .auth__back:hover svg { transform: translateX(-2px); }
 .auth__back:active { transform: scale(0.95) !important; }
 
-/* Footer sharpness and vivid color */
-.site-footer__art img { opacity: 1 !important; filter: contrast(1.03) saturate(1.05); }
+/* Footer art stays exactly as uploaded, full width */
+.site-footer__art img { opacity: 1 !important; filter: none !important; }
 
 /* Auth: keep field background while typing, no back button */
 #auth-view .field input:focus,
@@ -7978,8 +7978,17 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
   .auth__main { padding: 48px 22px; }
 }
 
-/* Reviews: compact, smooth edge fade */
+/* Reviews: no side fade */
 .reviews-track {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.18) 24px, rgba(0, 0, 0, 0.65) 56px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.65) calc(100% - 56px), rgba(0, 0, 0, 0.18) calc(100% - 24px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.18) 24px, rgba(0, 0, 0, 0.65) 56px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.65) calc(100% - 56px), rgba(0, 0, 0, 0.18) calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Header and footer elements span the full screen like the reviews row */
+.landing-header__inner,
+.site-footer__inner {
+  max-width: none;
+  width: 100%;
+  padding-left: clamp(18px, 2.5vw, 40px);
+  padding-right: clamp(18px, 2.5vw, 40px);
 }
