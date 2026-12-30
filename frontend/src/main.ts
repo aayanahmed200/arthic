@@ -535,7 +535,7 @@ function renderOverview(): void {
         })
         .join("")
     : `<article class="ov-app-card ov-app-card--1 ov-app-card--empty">
-        <div class="ov-app-card__top"><span class="ov-app-card__badge"><img src="/images/logo-owl.webp" width="24" height="24" alt="" /> College applications</span></div>
+        <div class="ov-app-card__top"><span class="ov-app-card__badge"><img src="/images/logo-owl.webp?v=2" width="24" height="24" alt="" /> College applications</span></div>
         <div class="ov-app-card__body">
           <strong class="ov-app-card__title">Start your first application</strong>
           <div class="ov-app-card__progress"><span>Progress</span><span>0%</span></div>
@@ -948,7 +948,7 @@ function renderApplicationWorkspace(): void {
   if (!selected.length) {
     activeAppSchool = null;
     list.innerHTML = `<div class="tracker-empty"><p class="muted small">Add schools from Universities to build a checklist and deadline for each one.</p><button class="btn btn--sm btn--ghost" type="button" data-goto-page="universities">Add universities</button></div>`;
-    detail.innerHTML = `<div class="workspace-empty"><img class="state-art state-art--md" src="/images/mascot-plan.webp" width="140" height="140" alt="" loading="lazy" /><h2>Your school checklists live here.</h2><p>Shortlist schools to track a deadline, documents, and notes for every application.</p><button class="btn btn--sm btn--primary" type="button" data-goto-page="universities">Explore universities</button></div>`;
+    detail.innerHTML = `<div class="workspace-empty"><img class="state-art state-art--md" src="/images/mascot-plan.webp?v=2" width="140" height="140" alt="" loading="lazy" /><h2>Your school checklists live here.</h2><p>Shortlist schools to track a deadline, documents, and notes for every application.</p><button class="btn btn--sm btn--primary" type="button" data-goto-page="universities">Explore universities</button></div>`;
     return;
   }
 
@@ -1187,7 +1187,7 @@ function findSchoolMentions(text: string): Array<{ school: University; keyword: 
 function renderEssayEmpty(): void {
   byId("essay-results").innerHTML = `<p class="eyebrow">Final Read</p>
     <div class="essay-empty">
-      <img class="state-art state-art--md" src="/images/mascot-essay.webp" width="140" height="140" alt="" loading="lazy" />
+      <img class="state-art state-art--md" src="/images/mascot-essay.webp?v=2" width="140" height="140" alt="" loading="lazy" />
       <h3>Your final read will show here.</h3>
       <p class="muted small">Paste a draft and press “Get a final read”. Read it through three lenses: Academic, Community, and Critical. Each read checks school mentions and saves a version.</p>
     </div>`;
@@ -1453,7 +1453,7 @@ function renderCostPreview(): void {
 
   if (!school) {
     meta.textContent = "Pick a university to see its cost band and start a plan.";
-    preview.innerHTML = `<div class="cost-empty"><img class="state-art state-art--md" src="/images/mascot-costs.webp" width="140" height="140" alt="" loading="lazy" /><span class="cost-preview__eyebrow">Your cost plan</span><h2>Start with a university</h2><p>Choose a school, then enter its yearly cost of attendance and the aid you expect. Arthic shows your net price and multi-year total.</p></div>`;
+    preview.innerHTML = `<div class="cost-empty"><img class="state-art state-art--md" src="/images/mascot-costs.webp?v=2" width="140" height="140" alt="" loading="lazy" /><span class="cost-preview__eyebrow">Your cost plan</span><h2>Start with a university</h2><p>Choose a school, then enter its yearly cost of attendance and the aid you expect. Arthic shows your net price and multi-year total.</p></div>`;
     return;
   }
 
