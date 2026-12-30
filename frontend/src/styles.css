@@ -8010,3 +8010,63 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
   transform: none !important;
   backface-visibility: hidden;
 }
+
+/* Footer recovery: keep the forest artwork behind the existing footer content. */
+.site-footer {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: clamp(150px, 12.5vw, 230px) !important;
+  background: var(--paper, #fbf6ef) !important;
+}
+.site-footer__art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+.site-footer__art img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.site-footer__inner {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  visibility: visible !important;
+}
+.site-footer__copy,
+.site-footer__social,
+.site-footer__icon {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-footer__social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.site-footer__icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.site-footer__icon img {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+}
