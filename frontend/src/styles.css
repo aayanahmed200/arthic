@@ -7551,3 +7551,22 @@ html {
     padding: 20px;
   }
 }
+
+/* Ranking and More dropdown icons */
+.site-mega--list {
+  width: min(370px, 86vw);
+}
+
+.site-mega--more {
+  width: min(260px, 86vw);
+}
+
+.site-mega--list .site-mega__icon {
+  width: 38px;
+  height: 38px;
+}
+
+.site-mega--list .site-mega__icon img {
+  width: 26px;
+  height: 26px;
+}

@@ -2593,14 +2593,12 @@ async function handleGoogleRedirect(): Promise<boolean> {
   return true;
 }
 
-const WALL_SCHOOL_IDS = ["brown", "dartmouth", "rice", "vanderbilt", "emory", "notre-dame", "georgetown", "tufts", "st-andrews", "durham", "bath", "exeter", "mcmaster", "alberta", "ottawa", "western", "queens", "calgary"];
+const WALL_SCHOOLS = ["MIT", "Stanford", "Harvard", "Oxford", "Cambridge", "Imperial", "UCL", "University of Toronto", "UBC", "McGill", "LUMS", "NUST", "FAST", "GIKI", "IBA", "Aga Khan", "TU Delft", "Bocconi"];
 
 function renderLogoWall(): void {
   const grid = document.querySelector<HTMLElement>("#logo-grid");
   if (!grid) return;
-  grid.innerHTML = WALL_SCHOOL_IDS.map((id, index) => {
-    const school = UNIVERSITIES.find((item) => item.id === id);
-    const name = school?.name ?? "University";
+  grid.innerHTML = WALL_SCHOOLS.map((name, index) => {
     const crest = String(index + 1).padStart(2, "0");
     return `<div class="logo-item" tabindex="0" aria-label="${escapeHtml(name)}"><img src="/images/crests/crest-${crest}.webp" width="64" height="64" alt="" loading="lazy" draggable="false" /><span class="logo-tip" role="tooltip">${escapeHtml(name)}</span></div>`;
   }).join("");
