@@ -1,3 +1,5 @@
+import { bumpStat } from "./_stats";
+
 type ApiRequest = {
   method?: string;
   query?: Record<string, string | string[] | undefined>;
@@ -244,9 +246,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     });
 
     let userId = "";
+    let createdNewUser = false;
     if (createResponse.ok) {
       const created = (await createResponse.json().catch(() => ({}))) as AdminUser;
       userId = created.id ?? "";
+      createdNewUser = Boolean(userId);
     } else {
       const detail = await createResponse.text().catch(() => "");
       const alreadyExists =
@@ -262,6 +266,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     if (!userId) {
       fail("account", "user lookup failed");
       return;
+    }
+    if (createdNewUser) {
+      await bumpStat(supabaseUrl, supabaseSecret, "students");
     }
 
     const linkResponse = await fetch(`${supabaseUrl}/auth/v1/admin/generate_link`, {

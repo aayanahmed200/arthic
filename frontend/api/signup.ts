@@ -1,3 +1,5 @@
+import { bumpStat } from "./_stats";
+
 type ApiRequest = {
   method?: string;
   body?: unknown;
@@ -99,6 +101,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     }
 
     const created = (await upstream.json()) as { id?: string; email?: string };
+    await bumpStat(url, secret, "students");
     res.status(200).json({ ok: true, user: { id: created.id ?? "", email: created.email ?? email } });
   } catch {
     res.status(502).json({ error: "We could not create your account. Please try again." });

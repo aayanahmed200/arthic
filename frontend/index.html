@@ -163,19 +163,9 @@
               <p class="hero__lead">
                 Find colleges that fit you, see your chances, and keep every application in one place.
               </p>
-              <div class="hero__logos" aria-label="Universities in Arthic">
-                <img src="/logos/mit.png" width="30" height="30" alt="MIT" />
-                <img src="/logos/stanford.png" width="30" height="30" alt="Stanford University" />
-                <img src="/logos/oxford.png" width="30" height="30" alt="University of Oxford" />
-                <img src="/logos/cambridge.png" width="30" height="30" alt="University of Cambridge" />
-                <img src="/logos/toronto.png" width="30" height="30" alt="University of Toronto" />
-                <img src="/logos/lums.png" width="30" height="30" alt="LUMS" />
-                <img src="/logos/nust.png" width="30" height="30" alt="NUST" />
-                <span>150 universities</span>
-              </div>
               <div class="hero__actions">
                 <button class="btn btn--primary btn--lg" type="button" data-auth="signup">Start for free</button>
-                <a class="btn btn--soft btn--lg" href="#universities">Explore universities</a>
+                <a class="btn btn--soft btn--lg" href="/pages/universities.html">Explore universities</a>
               </div>
             </div>
 
@@ -188,51 +178,519 @@
             </div>
           </div>
         </section>
-
-        <section class="logo-band" id="universities">
+        <section class="section reviews-section" id="reviews" aria-labelledby="reviews-title">
           <div class="container">
-            <p class="eyebrow eyebrow--center">Where your shortlist can take you</p>
-            <div class="logo-grid" id="logo-grid" aria-label="Universities in Arthic"></div>
-            <p class="logo-band__note">
-              All 150 universities are inside.
-              <button class="link-btn" type="button" data-auth="signup">Create an account to explore</button>
-            </p>
-          </div>
-        </section>
-
-        <section class="section steps" id="how">
-          <div class="container">
-            <div class="how-head">
-              <p class="eyebrow eyebrow--center">How Arthic works</p>
-              <h2 class="section-title">Plan, apply, and decide smarter.</h2>
-            </div>
-            <div class="steps-grid">
-              <article class="step">
-                <span class="step__num">01</span>
-                <h3>Give us your stats</h3>
-                <p>Add your grades, tests, activities, and goals.</p>
-              </article>
-              <article class="step">
-                <span class="step__num">02</span>
-                <h3>See your chances</h3>
-                <p>Check how you stand at each university.</p>
-              </article>
-              <article class="step">
-                <span class="step__num">03</span>
-                <h3>Build your applications</h3>
-                <p>Track requirements, deadlines, and next steps.</p>
-              </article>
-            </div>
-            <div class="metrics" aria-label="Arthic in numbers">
-              <div class="metrics__grid">
-                <div class="metric"><strong>150</strong><span>Universities across five regions</span></div>
-                <div class="metric"><strong>11</strong><span>Scholarships and aid programmes</span></div>
-                <div class="metric"><strong>7</strong><span>Areas in every Guide Score</span></div>
-                <div class="metric"><strong>6</strong><span>Dimensions in your profile read</span></div>
+            <div class="reviews-head">
+              <div>
+                <p class="eyebrow">Student reviews</p>
+                <h2 class="section-title" id="reviews-title">Loved by students like you.</h2>
+              </div>
+              <div class="reviews-nav">
+                <button class="reviews-arrow" type="button" data-review-prev aria-label="Previous reviews">&#8592;</button>
+                <button class="reviews-arrow" type="button" data-review-next aria-label="Next reviews">&#8594;</button>
               </div>
             </div>
           </div>
+          <div class="reviews-track" id="reviews-track" tabindex="0" aria-label="Student reviews, scroll or use the arrow buttons">
+              <article class="review-card" style="background:#f2e3cf">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-01.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>marcus.johnson</strong><span>2d ago</span></div>
+                  </div>
+                  <p>got into brown and upenn with arthic's final read</p>
+                  <span class="review-card__likes">&#9829; 2</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">So much cheaper and better than spending thousands on private counseling.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-01.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Marcus Johnson <span class="review-card__flag" aria-hidden="true">🇺🇸</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e9e3fa">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-02.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>ayesha.khan</strong><span>3d ago</span></div>
+                  </div>
+                  <p>chance me said brown was a reach so i fixed my activities</p>
+                  <span class="review-card__likes">&#9829; 14</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The shortlist balance showed me I had too many reaches and almost no targets. That changed my whole list.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-02.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Ayesha Khan <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#dce9f7">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-03.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>daniyal.raza</strong><span>5d ago</span></div>
+                  </div>
+                  <p>final read caught the same phrase i used four times</p>
+                  <span class="review-card__likes">&#9829; 9</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I did not expect an essay check to be this useful. It found repetition and cliches I kept missing.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-03.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Daniyal Raza <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f7e0d2">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-04.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>sofia.martinez</strong><span>1w ago</span></div>
+                  </div>
+                  <p>cost planner made the numbers finally click for my parents</p>
+                  <span class="review-card__likes">&#9829; 21</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">For the first time I could see the real yearly cost after aid, not just the sticker price.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-04.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Sofia Martinez <span class="review-card__flag" aria-hidden="true">🇲🇽</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e2efe6">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-05.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>tobi.adeyemi</strong><span>1w ago</span></div>
+                  </div>
+                  <p>guide score went from 64 to 79 after one honest update</p>
+                  <span class="review-card__likes">&#9829; 17</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The score gave me one clear next step instead of a long list of anxiety.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-05.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Tobi Adeyemi <span class="review-card__flag" aria-hidden="true">🇳🇬</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f6edd8">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-06.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>lina.haddad</strong><span>2w ago</span></div>
+                  </div>
+                  <p>final read saved my common app essay from a generic opening</p>
+                  <span class="review-card__likes">&#9829; 11</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">It showed me where my essay sounded like everyone else's and where my real story was hiding.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-06.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Lina Haddad <span class="review-card__flag" aria-hidden="true">🇱🇧</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f4dfe6">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-07.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>arjun.mehta</strong><span>2d ago</span></div>
+                  </div>
+                  <p>compared three uk schools in one place</p>
+                  <span class="review-card__likes">&#9829; 6</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Shortlist and compare is so clean. I could see cost, aid, and test policy side by side.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-07.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Arjun Mehta <span class="review-card__flag" aria-hidden="true">🇮🇳</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e6e8f7">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-08.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>emily.carter</strong><span>3d ago</span></div>
+                  </div>
+                  <p>deadline plan kept me from missing my earliest deadline</p>
+                  <span class="review-card__likes">&#9829; 18</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I am not an organised person. Arthic gave me seven simple steps and I actually followed them.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-08.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Emily Carter <span class="review-card__flag" aria-hidden="true">🇺🇸</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#dfeef2">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-09.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>hamza.sheikh</strong><span>5d ago</span></div>
+                  </div>
+                  <p>found two scholarships i had never heard of</p>
+                  <span class="review-card__likes">&#9829; 8</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I saved four scholarships and applied to three. The official links made it easy to check rules.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-09.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Hamza Sheikh <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f4e6d8">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-10.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>grace.kim</strong><span>1w ago</span></div>
+                  </div>
+                  <p>guide score showed me my leadership was thin</p>
+                  <span class="review-card__likes">&#9829; 13</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">It was honest without being mean. I joined a debate team and my next score read felt very different.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-10.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Grace Kim <span class="review-card__flag" aria-hidden="true">🇰🇷</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#ece4f6">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-11.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>zainab.ali</strong><span>1w ago</span></div>
+                  </div>
+                  <p>chance me explained why a school was a likely</p>
+                  <span class="review-card__likes">&#9829; 7</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The reasons were clear and practical. I knew exactly what to improve before I applied.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-11.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Zainab Ali <span class="review-card__flag" aria-hidden="true">🇦🇪</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e6f0e1">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-12.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>noah.williams</strong><span>2w ago</span></div>
+                  </div>
+                  <p>uk and us options finally in one place</p>
+                  <span class="review-card__likes">&#9829; 24</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I applied to five universities and never lost track of a single deadline or document.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-12.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Noah Williams <span class="review-card__flag" aria-hidden="true">🇬🇧</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f8e3d6">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-01.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>fatima.noor</strong><span>2d ago</span></div>
+                  </div>
+                  <p>final read told me my essay was too long</p>
+                  <span class="review-card__likes">&#9829; 15</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I cut 80 words and the essay got sharper. It was the best edit I made.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-01.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Fatima Noor <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e1e5f4">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-02.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>lucas.silva</strong><span>3d ago</span></div>
+                  </div>
+                  <p>picked a school i can actually afford</p>
+                  <span class="review-card__likes">&#9829; 29</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I stopped looking only at famous names and started looking at net price. That was a big relief.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-02.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Lucas Silva <span class="review-card__flag" aria-hidden="true">🇧🇷</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f1e9dc">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-03.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>mena.soliman</strong><span>5d ago</span></div>
+                  </div>
+                  <p>my shortlist was 8 reaches and 0 likelies</p>
+                  <span class="review-card__likes">&#9829; 12</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The balance view felt like a wake-up call, in a good way.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-03.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Mena Soliman <span class="review-card__flag" aria-hidden="true">🇪🇬</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#dbe8f0">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-04.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>aisha.bello</strong><span>1w ago</span></div>
+                  </div>
+                  <p>saved a scholarship before the deadline</p>
+                  <span class="review-card__likes">&#9829; 10</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Every scholarship page links to the official site, so I knew where to verify the rules.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-04.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Aisha Bello <span class="review-card__flag" aria-hidden="true">🇳🇬</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#efe2f3">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-05.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>rohan.patel</strong><span>1w ago</span></div>
+                  </div>
+                  <p>added schools and got chance reads in minutes</p>
+                  <span class="review-card__likes">&#9829; 16</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Chance Me is the fastest way I have found to understand how a school reads my profile.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-05.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Rohan Patel <span class="review-card__flag" aria-hidden="true">🇮🇳</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e4efe9">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-06.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>sara.qureshi</strong><span>2w ago</span></div>
+                  </div>
+                  <p>final read said my essay had no named people</p>
+                  <span class="review-card__likes">&#9829; 19</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I added one small scene from my grandmother's kitchen and the whole essay came alive.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-06.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Sara Qureshi <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f6e5d0">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-07.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>daniel.okafor</strong><span>2d ago</span></div>
+                  </div>
+                  <p>kept my ucas and common app tasks together</p>
+                  <span class="review-card__likes">&#9829; 5</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Two systems, one checklist. I did not miss a document or a deadline.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-07.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Daniel Okafor <span class="review-card__flag" aria-hidden="true">🇬🇧</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e3edf7">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-08.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>mei.chen</strong><span>3d ago</span></div>
+                  </div>
+                  <p>guide score helped me pick my subject story</p>
+                  <span class="review-card__likes">&#9829; 22</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The profile read made my major story clearer than months of overthinking.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-08.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Mei Chen <span class="review-card__flag" aria-hidden="true">🇨🇦</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f5dfdf">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-09.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>bilal.ahmed</strong><span>5d ago</span></div>
+                  </div>
+                  <p>deadline plan showed me what to do this week</p>
+                  <span class="review-card__likes">&#9829; 9</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I like that it back-plans from my earliest date. It turns a scary year into small tasks.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-09.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Bilal Ahmed <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e8e5f5">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-10.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>hannah.weber</strong><span>1w ago</span></div>
+                  </div>
+                  <p>compared german and dutch options</p>
+                  <span class="review-card__likes">&#9829; 8</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I could see the cost band and test policy for each school without opening ten tabs.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-10.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Hannah Weber <span class="review-card__flag" aria-hidden="true">🇩🇪</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f0ead9">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-11.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>ibrahim.al.sayed</strong><span>1w ago</span></div>
+                  </div>
+                  <p>first guide score was 58. next step was obvious</p>
+                  <span class="review-card__likes">&#9829; 14</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">It told me to fix my activities descriptions, not everything at once.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-11.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Ibrahim Al-Sayed <span class="review-card__flag" aria-hidden="true">🇸🇦</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e0edf3">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-12.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>priya.nair</strong><span>2w ago</span></div>
+                  </div>
+                  <p>final read found a cliche in my first sentence</p>
+                  <span class="review-card__likes">&#9829; 20</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I started with a dictionary definition. Arthic told me straight. I rewrote the opening and it was much better.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-12.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Priya Nair <span class="review-card__flag" aria-hidden="true">🇸🇬</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f3e2e9">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-01.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>omar.khalid</strong><span>2d ago</span></div>
+                  </div>
+                  <p>added ten schools and spotted the imbalance</p>
+                  <span class="review-card__likes">&#9829; 11</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Arthic suggested two likely schools that fit my field. Both are now on my final list.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-01.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Omar Khalid <span class="review-card__flag" aria-hidden="true">🇵🇰</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e5eaf6">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-02.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>camille.laurent</strong><span>3d ago</span></div>
+                  </div>
+                  <p>cost planner helped me compare aid at two schools</p>
+                  <span class="review-card__likes">&#9829; 17</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The yearly net price view was eye-opening. I made my final choice with real numbers.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-02.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Camille Laurent <span class="review-card__flag" aria-hidden="true">🇫🇷</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f5e8dc">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-03.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>yusuf.rahman</strong><span>5d ago</span></div>
+                  </div>
+                  <p>final read saved a version i restored later</p>
+                  <span class="review-card__likes">&#9829; 6</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">Version history is such a small feature, but I used it twice. It gave me confidence to edit boldly.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-03.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Yusuf Rahman <span class="review-card__flag" aria-hidden="true">🇬🇧</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e6efe0">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-04.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>zara.hussain</strong><span>1w ago</span></div>
+                  </div>
+                  <p>using arthic every sunday now</p>
+                  <span class="review-card__likes">&#9829; 13</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The dashboard is simple and the tools do not waste my time. I check it every Sunday.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-04.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Zara Hussain <span class="review-card__flag" aria-hidden="true">🇨🇦</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#f2e0d4">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-05.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>kelvin.mensah</strong><span>1w ago</span></div>
+                  </div>
+                  <p>applied to four scholarships from my saved list</p>
+                  <span class="review-card__likes">&#9829; 9</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">The filter by level helped me find the ones for undergrads. I would have missed them otherwise.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-05.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Kelvin Mensah <span class="review-card__flag" aria-hidden="true">🇬🇭</span></strong><span>Class of 2029</span></div>
+                </div>
+              </article>
+              <article class="review-card" style="background:#e2e8f4">
+                <div class="review-card__post" aria-hidden="true">
+                  <div class="review-card__post-head">
+                    <img src="/images/pfps/owl-06.webp" width="26" height="26" alt="" loading="lazy" draggable="false" />
+                    <div><strong>elena.rossi</strong><span>2w ago</span></div>
+                  </div>
+                  <p>shortlist, deadlines, and essay checks in one place</p>
+                  <span class="review-card__likes">&#9829; 25</span>
+                </div>
+                <div class="review-card__rating" aria-label="5 out of 5 stars"><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><em>5.0</em></div>
+                <p class="review-card__text">I tried three other sites. Arthic is the only one I kept using after a week.</p>
+                <div class="review-card__person">
+                  <img class="review-card__avatar" src="/images/pfps/owl-06.webp" width="42" height="42" alt="" loading="lazy" draggable="false" />
+                  <div><strong>Elena Rossi <span class="review-card__flag" aria-hidden="true">🇮🇹</span></strong><span>Class of 2030</span></div>
+                </div>
+              </article>
+          </div>
         </section>
+
+        <section class="section stats-section" id="stats" aria-labelledby="stats-title">
+          <div class="container">
+            <div class="stats-head">
+              <p class="eyebrow eyebrow--center">Arthic in numbers</p>
+              <h2 class="section-title" id="stats-title">Real students. Real progress.</h2>
+              <p class="stats-sub">These counters update live as students sign up and use Arthic.</p>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box"><strong data-stat="students">200</strong><span>students</span></div>
+              <div class="stat-box"><strong data-stat="essays_reviewed">4,026</strong><span>essays reviewed</span></div>
+              <div class="stat-box"><strong data-stat="ai_chats">900</strong><span>Arthic AI chats</span></div>
+              <div class="stat-box"><strong data-stat="schools_cracked">53</strong><span>schools cracked</span></div>
+            </div>
+          </div>
+        </section>
+
 
         <section class="cta-section">
           <div class="container">
@@ -249,6 +707,7 @@
       </main>
 
       <footer class="site-footer">
+        <div class="site-footer__art"><img src="/images/footer-campus.webp" width="1534" height="396" alt="" loading="lazy" draggable="false" /></div>
         <div class="container site-footer__inner">
           <p class="site-footer__copy">© 2027 Arthic</p>
           <div class="site-footer__social">

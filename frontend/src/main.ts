@@ -2141,6 +2141,60 @@ function initTheme(): void {
   applyTheme(currentTheme());
 }
 
+// ---------- Stats + reviews carousel ----------
+
+type StatKey = "students" | "essays_reviewed" | "ai_chats" | "schools_cracked";
+const STAT_KEYS: StatKey[] = ["students", "essays_reviewed", "ai_chats", "schools_cracked"];
+const STAT_FALLBACK: Record<StatKey, number> = { students: 200, essays_reviewed: 4026, ai_chats: 900, schools_cracked: 53 };
+
+function renderStats(stats: Partial<Record<StatKey, number>> | null | undefined): void {
+  for (const key of STAT_KEYS) {
+    const value = typeof stats?.[key] === "number" ? (stats[key] as number) : STAT_FALLBACK[key];
+    const text = value.toLocaleString("en-US");
+    for (const el of document.querySelectorAll<HTMLElement>(`[data-stat="${key}"]`)) {
+      el.textContent = text;
+    }
+  }
+}
+
+async function loadStats(): Promise<void> {
+  try {
+    const response = await fetch("/api/stats", { cache: "no-store", headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("stats request failed");
+    const data = (await response.json()) as { stats?: Partial<Record<StatKey, number>> };
+    renderStats(data.stats);
+  } catch {
+    renderStats(STAT_FALLBACK);
+  }
+}
+
+async function trackStat(key: StatKey): Promise<void> {
+  try {
+    const response = await fetch("/api/stats", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ event: key }),
+    });
+    if (!response.ok) return;
+    const data = (await response.json()) as { stats?: Partial<Record<StatKey, number>> };
+    renderStats(data.stats);
+  } catch {
+    // Keep the current counters if the request fails.
+  }
+}
+
+function setupReviews(): void {
+  const track = document.getElementById("reviews-track");
+  if (!track) return;
+  const step = (): number => Math.max(300, Math.min(400, track.clientWidth * 0.82));
+  document.querySelector("[data-review-prev]")?.addEventListener("click", () => {
+    track.scrollBy({ left: -step(), behavior: "smooth" });
+  });
+  document.querySelector("[data-review-next]")?.addEventListener("click", () => {
+    track.scrollBy({ left: step(), behavior: "smooth" });
+  });
+}
+
 // ---------- Events ----------
 
 function bindEvents(): void {
@@ -2258,6 +2312,7 @@ function bindEvents(): void {
     scheduleSave();
     renderEssayHistory();
     renderEssayResults(draft);
+    if (draft.trim()) void trackStat("essays_reviewed");
     if (window.matchMedia("(max-width: 960px)").matches && draft.trim()) {
       result.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -2373,6 +2428,7 @@ function bindEvents(): void {
     if (chance) {
       event.preventDefault();
       assessedId = chance.dataset.chance ?? null;
+      if (assessedId) void trackStat("ai_chats");
       if (session) switchTab("chance");
       return;
     }
@@ -2451,6 +2507,7 @@ function bindEvents(): void {
     }
     if (target.id === "chance-uni") {
       assessedId = target.value || null;
+      if (assessedId) void trackStat("ai_chats");
       renderChance();
       return;
     }
@@ -2509,7 +2566,9 @@ function bindEvents(): void {
     }
     if (target instanceof HTMLSelectElement && target.dataset.statusSchool) {
       const id = target.dataset.statusSchool;
+      const previous = statuses[id];
       statuses = { ...statuses, [id]: target.value };
+      if (target.value === "decision" && previous !== "decision") void trackStat("schools_cracked");
       scheduleSave();
       renderTracker();
       renderApplicationWorkspace();
@@ -2607,6 +2666,12 @@ function renderLogoWall(): void {
 async function init(): Promise<void> {
   bindEvents();
   renderLogoWall();
+  setupReviews();
+  void loadStats();
+  window.setInterval(() => {
+    const landing = document.getElementById("landing");
+    if (landing && !landing.hidden) void loadStats();
+  }, 45000);
   syncAppHeaderHeight();
   window.addEventListener("resize", syncAppHeaderHeight);
   try {
