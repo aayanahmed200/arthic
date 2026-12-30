@@ -38,7 +38,6 @@ type SignupResult = {
   ok: boolean;
   status: number;
   error?: string;
-  detail?: string;
   userId?: string;
 };
 
@@ -228,7 +227,7 @@ async function sendWithResend(
     }
     console.error("resend send failed", mailRes.status, reason.slice(0, 240));
     await rollback();
-    return { ok: false, status: 502, error: "We could not send the verification email. Please try again.", detail: `resend ${mailRes.status}: ${reason.slice(0, 240)}` };
+    return { ok: false, status: 502, error: "We could not send the verification email. Please try again." };
   }
 
   return { ok: true, status: 200, userId };
@@ -311,7 +310,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       result = await sendWithSupabase(url, publishableKey, name, email, password, redirectTo);
     }
     if (!result.ok) {
-      res.status(result.status).json({ error: result.error, ...(result.detail ? { detail: result.detail } : {}) });
+      res.status(result.status).json({ error: result.error });
       return;
     }
 
