@@ -1842,8 +1842,26 @@ function setAuthMode(mode: AuthMode): void {
 
 function showAuthError(message: string): void {
   const error = byId("auth-error");
+  error.classList.remove("is-success");
   error.textContent = message;
   error.hidden = false;
+}
+
+function showAuthNotice(message: string, success = false): void {
+  const notice = byId("auth-error");
+  notice.classList.toggle("is-success", success);
+  notice.textContent = message;
+  notice.hidden = false;
+}
+
+function showVerificationSent(email: string): void {
+  setAuthMode("login");
+  byId<HTMLInputElement>("auth-email").value = email;
+  byId<HTMLInputElement>("auth-password").value = "";
+  byId("auth-title").textContent = "Check your inbox";
+  byId("auth-sub").textContent = `We sent a verification link to ${email}. Confirm your email, then log in to open your workspace.`;
+  showAuthNotice("Verification email sent. Check your inbox and spam folder.", true);
+  byId<HTMLInputElement>("auth-email").focus();
 }
 
 function startSessionRefresh(): void {
@@ -2042,6 +2060,16 @@ function revealActiveTab(tabButton: HTMLButtonElement | null): void {
 
 function syncRouteFromLocation(): void {
   const hash = window.location.hash;
+  const params = new URLSearchParams(window.location.search);
+  const fromVerification = params.get("verified") === "1" || /(?:^|[#&])type=signup(?:&|$)/.test(hash);
+  if (!session && fromVerification) {
+    history.replaceState(null, "", "/#/login");
+    authMode = "login";
+    showView("auth");
+    updateAuthUI();
+    showAuthNotice("Your email is verified. Log in to open your workspace.", true);
+    return;
+  }
   if (session) {
     if (hash.startsWith("#/app")) {
       showView("app");
@@ -2306,8 +2334,16 @@ function bindEvents(): void {
     submit.disabled = true;
     submit.textContent = authMode === "signup" ? "Creating account…" : "Logging in…";
     try {
-      const nextSession = authMode === "signup" ? await signUp(name, email, password) : await signIn(email, password);
-      await enterApp(nextSession);
+      if (authMode === "signup") {
+        const nextSession = await signUp(name, email, password);
+        if (!nextSession) {
+          showVerificationSent(email);
+          return;
+        }
+        await enterApp(nextSession);
+      } else {
+        await enterApp(await signIn(email, password));
+      }
     } catch (caught) {
       showAuthError(caught instanceof AuthError ? caught.message : "Something went wrong. Please try again.");
     } finally {

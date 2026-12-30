@@ -7955,3 +7955,18 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
   .auth__panel { display: none; }
   .auth__main { padding: 78px 22px 44px; }
 }
+
+/* Auth polish + verification message */
+.auth__box { padding-top: 34px; }
+#auth-view input, #auth-view button, #auth-view a { -webkit-tap-highlight-color: transparent; }
+#auth-view .field input:focus,
+#auth-view .field input:focus-visible { outline: none !important; box-shadow: none !important; border-color: transparent !important; background-color: var(--surface) !important; }
+#auth-view button:focus, #auth-view button:focus-visible,
+#auth-view a:focus, #auth-view a:focus-visible { outline: none !important; box-shadow: none !important; }
+#auth-view .password-toggle:focus, #auth-view .password-toggle:focus-visible { outline: none !important; box-shadow: none !important; background: transparent !important; }
+#auth-error.is-success { background: var(--green-soft); color: var(--green); }
+.auth__back { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.34s ease, border-color 0.34s ease, color 0.34s ease, box-shadow 0.34s ease !important; }
+.auth__back svg { transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+.auth__back:hover { transform: translateY(-2px) !important; box-shadow: 0 10px 22px rgba(23, 35, 61, 0.14) !important; }
+.auth__back:hover svg { transform: translateX(-2px); }
+.auth__back:active { transform: scale(0.95) !important; }

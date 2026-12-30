@@ -174,7 +174,7 @@ export async function signIn(email: string, password: string): Promise<Session> 
   return requestToken("token?grant_type=password", { email: email.trim().toLowerCase(), password }, email);
 }
 
-export async function signUp(name: string, email: string, password: string): Promise<Session> {
+export async function signUp(name: string, email: string, password: string): Promise<Session | null> {
   let response: Response;
   try {
     response = await fetch("/api/signup", {
@@ -186,10 +186,11 @@ export async function signUp(name: string, email: string, password: string): Pro
     throw new AuthError("Cannot reach the server. Check your connection and try again.");
   }
 
-  const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+  const data = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; needsVerification?: boolean };
   if (!response.ok || !data.ok) {
     throw new AuthError(data.error || "We could not create your account. Please try again.");
   }
+  if (data.needsVerification) return null;
   return signIn(email, password);
 }
 
