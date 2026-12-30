@@ -1,6 +1,7 @@
 type ApiRequest = {
   method?: string;
   body?: unknown;
+  headers?: Record<string, string | string[] | undefined>;
 };
 
 type ApiResponse = {
@@ -13,7 +14,9 @@ type StatKey = "students" | "essays_reviewed" | "ai_chats" | "schools_cracked";
 type StatCounts = Record<StatKey, number>;
 
 const FALLBACK_URL = "https://fjnuglngdygwxriifqjo.supabase.co";
+const FALLBACK_PUBLISHABLE_KEY = "sb_publishable_kl61zweQkypLa-NaC0e4Wg_4aTBK3_8";
 const STAT_KEYS: StatKey[] = ["students", "essays_reviewed", "ai_chats", "schools_cracked"];
+const USER_EVENTS: StatKey[] = ["essays_reviewed", "ai_chats", "schools_cracked"];
 const BASE: StatCounts = { students: 200, essays_reviewed: 4026, ai_chats: 900, schools_cracked: 53 };
 
 function getEnv(): Record<string, string | undefined> {
@@ -23,6 +26,27 @@ function getEnv(): Record<string, string | undefined> {
 
 function isStatKey(value: string): value is StatKey {
   return (STAT_KEYS as string[]).includes(value);
+}
+
+function bearerToken(req: ApiRequest): string {
+  const header = req.headers?.authorization ?? req.headers?.Authorization;
+  const raw = Array.isArray(header) ? header[0] ?? "" : header ?? "";
+  const match = /^Bearer\s+(.+)$/i.exec(raw.trim());
+  return match ? match[1].trim() : "";
+}
+
+async function hasValidSession(req: ApiRequest, url: string, env: Record<string, string | undefined>): Promise<boolean> {
+  const token = bearerToken(req);
+  if (!token) return false;
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_PUBLISHABLE_KEY || FALLBACK_PUBLISHABLE_KEY;
+  try {
+    const response = await fetch(`${url}/auth/v1/user`, {
+      headers: { apikey: key, Authorization: `Bearer ${token}`, Accept: "application/json" },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 function safeParse(value: string): unknown {
@@ -80,8 +104,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   if (req.method === "POST") {
     const body = (typeof req.body === "string" ? safeParse(req.body) : req.body) as { event?: unknown } | null;
     const event = typeof body?.event === "string" ? body.event : "";
-    if (!isStatKey(event)) {
+    if (!isStatKey(event) || !USER_EVENTS.includes(event)) {
       res.status(400).json({ error: "Unknown stat." });
+      return;
+    }
+    const signedIn = await hasValidSession(req, url, env);
+    if (!signedIn) {
+      res.status(401).json({ error: "Log in to update stats." });
       return;
     }
     if (secret) {

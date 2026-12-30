@@ -2208,10 +2208,13 @@ async function loadStats(animate = false): Promise<void> {
 }
 
 async function trackStat(key: StatKey): Promise<void> {
+  if (key === "students") return;
+  const token = session?.access_token;
+  if (!token) return;
   try {
     const response = await fetch("/api/stats", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${token}` },
       body: JSON.stringify({ event: key }),
     });
     if (!response.ok) return;
