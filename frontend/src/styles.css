@@ -7969,3 +7969,17 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
 
 /* Footer sharpness and vivid color */
 .site-footer__art img { opacity: 1 !important; filter: contrast(1.03) saturate(1.05); }
+
+/* Auth: keep field background while typing, no back button */
+#auth-view .field input:focus,
+#auth-view .field input:focus-visible { background-color: var(--soft) !important; border-color: transparent !important; }
+.auth__main { padding: 56px 32px; }
+@media (max-width: 960px) {
+  .auth__main { padding: 48px 22px; }
+}
+
+/* Reviews: compact, smooth edge fade */
+.reviews-track {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.18) 24px, rgba(0, 0, 0, 0.65) 56px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.65) calc(100% - 56px), rgba(0, 0, 0, 0.18) calc(100% - 24px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.18) 24px, rgba(0, 0, 0, 0.65) 56px, #000 88px, #000 calc(100% - 88px), rgba(0, 0, 0, 0.65) calc(100% - 56px), rgba(0, 0, 0, 0.18) calc(100% - 24px), transparent 100%);
+}
