@@ -1,7 +1,7 @@
 {
-  "name": "Arthic — Find colleges that fit you.",
+  "name": "Arthic — The world is yours to explore.",
   "short_name": "Arthic",
-  "description": "Find colleges that fit you, see your chances, and keep every application in one place. Free account for Guide Score, Chance Me, shortlist, deadlines, scholarships, and essay Final Read.",
+  "description": "A free college planning workspace. Find universities that fit, see your chances, build a shortlist, track applications, plan costs, and get an essay Final Read.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fbfaf8",

@@ -1,14 +1,14 @@
 # Arthic
 
-> Find colleges that fit you, see your chances, and keep every application in one place.
+> The world is yours to explore. Arthic is a free college planning workspace.
 
-Arthic is a free account-based admissions workspace for Pakistan and international applicants. Create an account to save your profile, shortlist, applications, cost plans, essay drafts and versions, and saved scholarships to your workspace.
+Arthic is a free account-based college planning workspace for Pakistan and international applicants. Create an account to save your profile, shortlist, applications, cost plans, essay drafts and versions, and saved scholarships to your workspace.
 
 ## Tools
 
 - Guide Score: enter grades, curriculum, class rank, SAT/ACT, English test, intended field, extracurriculars, leadership, awards, projects, and major story. Get a 0-100 Guide Score across seven areas, a profile archetype, six dimension bars and a radar chart, plus your biggest improvement.
-- Chance Me: choose any of the 36 universities or a school from your shortlist for a Reach, Target, or Likely review with what stands out, what to improve, and how you stack up. Labels are planning guides, not acceptance probabilities.
-- Universities and shortlist: 36 universities across Pakistan, the US, the UK, Canada, and Europe. Search, filter by region and field, add schools, check list balance, compare up to three schools, and see suggested picks.
+- Chance Me: choose any of the 150 universities or a school from your shortlist for a Reach, Target, or Likely review with what stands out, what to improve, and how you stack up. Labels are planning guides, not acceptance probabilities.
+- Universities and shortlist: 150 universities across Pakistan, the US, the UK, Canada, and Europe. Search, filter by region and field, add schools, check list balance, compare up to three schools, and see suggested picks.
 - Applications: set your earliest deadline for a seven-step back-planned checklist, track status for every shortlisted school, and keep a per-school deadline, planning checklist, and notes in one workspace.
 - Scholarships: 11 scholarships and aid programmes for Pakistani and international students. Filter by region and level, open the official page, and save items.
 - Essay Final Read: paste a draft and read it through three lenses: Academic (structure, sentence length, concrete detail, word range), Community (voice, named people and places, action or change), and Critical (clichés, opening hook, repetition, spelling). It also checks for accidental shortlisted school names and keeps up to eight versions you can restore. Arthic does not write or rewrite essays.

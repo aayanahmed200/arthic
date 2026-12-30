@@ -30,7 +30,6 @@ import {
   REGIONS,
   TEST_POLICY_LABELS,
   UNIVERSITIES,
-  wallLogos,
   type CostBand,
   type FitInfo,
   type Region,
@@ -1881,10 +1880,8 @@ function renderSettings(): void {
 }
 
 function closeSiteMenu(): void {
-  const menu = document.getElementById("site-mega");
-  const trigger = document.querySelector<HTMLElement>(".site-nav__trigger");
-  if (menu) menu.hidden = true;
-  if (trigger) trigger.setAttribute("aria-expanded", "false");
+  for (const menu of document.querySelectorAll<HTMLElement>(".site-mega")) menu.hidden = true;
+  for (const trigger of document.querySelectorAll<HTMLElement>(".site-nav__trigger")) trigger.setAttribute("aria-expanded", "false");
 }
 
 function updateAccountUI(): void {
@@ -2148,6 +2145,10 @@ function initTheme(): void {
 
 function bindEvents(): void {
   initTheme();
+  document.addEventListener("dragstart", (event) => {
+    const target = event.target as Element | null;
+    if (target?.closest?.("img")) event.preventDefault();
+  });
   document.addEventListener("click", (event) => {
     const toggle = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-theme-toggle]");
     if (!toggle) return;
@@ -2158,7 +2159,6 @@ function bindEvents(): void {
     }
     applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
-  byId("footer-year").textContent = String(new Date().getFullYear());
 
   byId("auth-form").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -2309,13 +2309,17 @@ function bindEvents(): void {
 
     const siteTrigger = target.closest<HTMLElement>(".site-nav__trigger");
     if (siteTrigger) {
-      const menu = document.getElementById("site-mega");
+      const menuId = siteTrigger.getAttribute("aria-controls");
+      const menu = menuId ? document.getElementById(menuId) : null;
       const willOpen = menu?.hidden ?? false;
-      if (menu) menu.hidden = !willOpen;
-      siteTrigger.setAttribute("aria-expanded", String(willOpen));
+      closeSiteMenu();
+      if (menu && willOpen) {
+        menu.hidden = false;
+        siteTrigger.setAttribute("aria-expanded", "true");
+      }
       return;
     }
-    if (target.closest(".site-mega__link") || !target.closest(".site-nav__item--menu")) closeSiteMenu();
+    if (target.closest(".site-mega__link") || target.closest(".site-nav__link") || !target.closest(".site-nav")) closeSiteMenu();
 
     const avatarButton = target.closest<HTMLElement>("[data-avatar]");
     if (avatarButton) {
@@ -2589,18 +2593,17 @@ async function handleGoogleRedirect(): Promise<boolean> {
   return true;
 }
 
+const WALL_SCHOOL_IDS = ["brown", "dartmouth", "rice", "vanderbilt", "emory", "notre-dame", "georgetown", "tufts", "st-andrews", "durham", "bath", "exeter", "mcmaster", "alberta", "ottawa", "western", "queens", "calgary"];
+
 function renderLogoWall(): void {
   const grid = document.querySelector<HTMLElement>("#logo-grid");
   if (!grid) return;
-  grid.innerHTML = wallLogos()
-    .map((logo) => {
-      const school =
-        UNIVERSITIES.find((item) => item.id === logo) ??
-        UNIVERSITIES.find((item) => logoFor(item.id) === `/logos/${logo}.png`);
-      const name = school?.name ?? "University crest";
-      return `<div class="logo-item" title="${escapeHtml(name)}"><img src="/logos/${logo}.png" width="52" height="52" alt="${escapeHtml(name)}" loading="lazy" /></div>`;
-    })
-    .join("");
+  grid.innerHTML = WALL_SCHOOL_IDS.map((id, index) => {
+    const school = UNIVERSITIES.find((item) => item.id === id);
+    const name = school?.name ?? "University";
+    const crest = String(index + 1).padStart(2, "0");
+    return `<div class="logo-item" tabindex="0" aria-label="${escapeHtml(name)}"><img src="/images/crests/crest-${crest}.webp" width="64" height="64" alt="" loading="lazy" draggable="false" /><span class="logo-tip" role="tooltip">${escapeHtml(name)}</span></div>`;
+  }).join("");
 }
 
 async function init(): Promise<void> {

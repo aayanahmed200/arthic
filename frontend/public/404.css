@@ -226,3 +226,35 @@ h1 {
 [data-theme="dark"] .btn--primary:hover {
   background: #a83b18;
 }
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #d9652f transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: #d9652f;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b94e1f;
+  background-clip: padding-box;
+}
