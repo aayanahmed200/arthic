@@ -179,6 +179,16 @@ async function sendWithResend(
     return { ok: false, status: failure.status, error: failure.error };
   }
 
+  const userId = typeof linkData.id === "string" ? linkData.id : linkData.user?.id;
+  const rollback = async (): Promise<void> => {
+    if (!userId) return;
+    try {
+      await fetch(`${url}/auth/v1/admin/users/${encodeURIComponent(userId)}`, { method: "DELETE", headers });
+    } catch {
+      // Best effort cleanup so a failed email does not leave a stuck account.
+    }
+  };
+
   let link = typeof linkData.action_link === "string" ? linkData.action_link.trim() : "";
   if (!link && typeof linkData.hashed_token === "string" && linkData.hashed_token.trim()) {
     const verifyUrl = new URL("/auth/v1/verify", url);
@@ -187,7 +197,10 @@ async function sendWithResend(
     verifyUrl.searchParams.set("redirect_to", redirectTo);
     link = verifyUrl.toString();
   }
-  if (!link) return { ok: false, status: 502, error: "We could not create your account. Please try again." };
+  if (!link) {
+    await rollback();
+    return { ok: false, status: 502, error: "We could not create your account. Please try again." };
+  }
 
   const message = welcomeEmail(name, link);
   const mailRes = await fetch(RESEND_API_URL, {
@@ -204,11 +217,20 @@ async function sendWithResend(
     }),
   });
   if (!mailRes.ok) {
-    console.error("signup email send failed", mailRes.status);
+    const raw = await mailRes.text().catch(() => "");
+    let reason = "";
+    try {
+      const parsed = JSON.parse(raw) as { message?: string; error?: string; name?: string };
+      reason = parsed.message || parsed.error || parsed.name || "";
+    } catch {
+      reason = raw;
+    }
+    console.error("resend send failed", mailRes.status, reason.slice(0, 240));
+    await rollback();
     return { ok: false, status: 502, error: "We could not send the verification email. Please try again." };
   }
 
-  return { ok: true, status: 200, userId: typeof linkData.id === "string" ? linkData.id : linkData.user?.id };
+  return { ok: true, status: 200, userId };
 }
 
 async function sendWithSupabase(
