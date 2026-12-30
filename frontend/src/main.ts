@@ -2737,7 +2737,6 @@ async function init(): Promise<void> {
   } catch {
     syncRouteFromLocation();
   }
-  byId("boot").hidden = true;
 }
 
 void init();

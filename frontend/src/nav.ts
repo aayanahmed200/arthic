@@ -37,12 +37,6 @@ export function closeSiteMenus(immediate = false): void {
 }
 
 function openSiteMenu(menu: HTMLElement, trigger: HTMLElement): void {
-  // Capture the panel that is already open, so the new panel can grow out of it.
-  const previous = navMenus()
-    .filter((item) => item !== menu && item.classList.contains("is-open"))
-    .map((item) => item.getBoundingClientRect())
-    .pop() ?? null;
-
   if (closeTimer) window.clearTimeout(closeTimer);
   for (const item of navMenus()) {
     if (item === menu) continue;
@@ -50,36 +44,11 @@ function openSiteMenu(menu: HTMLElement, trigger: HTMLElement): void {
     item.setAttribute("aria-hidden", "true");
   }
   for (const item of navTriggers()) item.setAttribute("aria-expanded", String(item === trigger));
-
   menu.hidden = false;
   menu.setAttribute("aria-hidden", "false");
-  // Force a style flush so the closed state can transition to the open state.
+  // Force the closed state to paint, then open on the next frame for a smooth transition.
   void menu.offsetWidth;
   menu.classList.add("is-open");
-
-  if (previous && !prefersReduced()) {
-    const parent = menu.offsetParent as HTMLElement | null;
-    const parentRect = parent ? parent.getBoundingClientRect() : { left: 0, top: 0 };
-    const natural = {
-      left: parentRect.left + menu.offsetLeft,
-      top: parentRect.top + menu.offsetTop,
-      width: menu.offsetWidth,
-      height: menu.offsetHeight,
-    };
-    if (natural.width > 0 && natural.height > 0) {
-      const dx = previous.left - natural.left;
-      const dy = previous.top - natural.top;
-      const sx = previous.width / natural.width;
-      const sy = previous.height / natural.height;
-      menu.animate(
-        [
-          { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 0.35 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 300, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
-      );
-    }
-  }
   hideMenusLater();
 }
 

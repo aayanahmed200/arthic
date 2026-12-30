@@ -7866,3 +7866,48 @@ html.page-leaving body { opacity: 0; }
   .site-mega { transition: none; }
   body { transition: none; }
 }
+/* Final fixes */
+html, body { max-width: 100%; overflow-x: clip; }
+
+/* Smooth, simple dropdown animation */
+.site-mega { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-6px) scale(0.98); transform-origin: top center; transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.18s ease; }
+.site-mega.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+.site-nav__trigger svg { transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+.site-nav__trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Footer: HD art in normal flow so it sits flush at the bottom, no white strip */
+.site-footer { position: relative; isolation: isolate; display: block; overflow: hidden; aspect-ratio: auto; min-height: 0; border: 0; padding: 0; background: var(--paper, #fbf6ef); }
+.site-footer__art { position: relative; inset: auto; z-index: -2; display: block; margin: 0; padding: 0; pointer-events: none; }
+.site-footer__art img { display: block; width: 100%; height: auto; margin-bottom: -1px; opacity: 0.8; }
+.site-footer::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, var(--paper, #fbf6ef) 0%, rgba(251, 246, 239, 0.14) 12%, rgba(251, 246, 239, 0) 36%, rgba(251, 246, 239, 0) 100%); }
+.site-footer__inner { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; width: 100%; margin: 0 auto; padding-top: 0; padding-bottom: 14px; }
+
+/* Reviews: full-bleed width at every resolution with soft edge fade */
+.reviews-section > .container { max-width: none; width: 100%; padding-left: 0; padding-right: 0; }
+.reviews-track { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
+
+/* Login / sign up: flat, clean surfaces instead of old glass style */
+.auth__back { border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 8px 20px rgba(23, 35, 61, 0.08); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.auth__back:hover { border-color: var(--rust); background: var(--rust); color: #fff; box-shadow: 0 10px 24px rgba(178, 74, 38, 0.24); transform: translateY(-1px); }
+.auth__google, [data-theme="dark"] .auth__google { border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; }
+.auth__google:hover, [data-theme="dark"] .auth__google:hover { border-color: var(--line-strong); background: var(--soft); box-shadow: none; transform: none; }
+.auth__box .btn--primary.auth__submit { border: 0; background: var(--rust); background-image: none; color: #fff; box-shadow: none; }
+.auth__box .btn--primary.auth__submit:hover { background: var(--rust-dark); background-image: none; box-shadow: none; transform: none; }
+.password-toggle { border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--muted); border-radius: 8px; }
+.password-toggle:hover { background: var(--soft); color: var(--ink); }
+.auth__switch, [data-theme="dark"] .auth__switch { display: block; width: auto; height: auto; margin: 18px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; text-align: center; color: var(--muted); font-size: 13.5px; }
+.auth__switch .link-btn { margin-left: 4px; padding: 0; border: 0; border-radius: 0; background: none; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: var(--rust); font-weight: 600; transform: none; }
+.auth__switch .link-btn:hover { color: var(--rust-dark); text-decoration: underline; background: none; border: 0; box-shadow: none; transform: none; }
+.auth__box .field input { background-color: var(--soft); }
+.auth__box .field input:focus { background-color: var(--surface); }
+
+@media (max-width: 640px) {
+  .site-footer__inner { padding-bottom: 10px; }
+  .site-footer__copy, .site-footer__icon { height: 32px; }
+  .site-footer__icon { width: 32px; }
+  .site-footer__copy { padding: 0 12px; font-size: 12px; }
+  .auth__box { padding: 26px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-mega { transition: none; }
+}
