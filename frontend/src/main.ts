@@ -3,6 +3,7 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/700.css";
 import "./styles.css";
+import { setupSiteNav } from "./nav";
 import {
   FIELD_LABELS,
   FIELD_SHORT,
@@ -1822,12 +1823,21 @@ function updateAuthUI(): void {
   error.textContent = "";
 }
 
+function replayAuthEnter(): void {
+  const box = document.querySelector<HTMLElement>(".auth__box");
+  if (!box) return;
+  box.classList.remove("auth-enter");
+  void box.offsetWidth;
+  box.classList.add("auth-enter");
+}
+
 function setAuthMode(mode: AuthMode): void {
   authMode = mode;
   showView("auth");
   updateAuthUI();
   setHash(mode === "signup" ? "#/signup" : "#/login");
   window.scrollTo({ top: 0, behavior: "auto" });
+  replayAuthEnter();
 }
 
 function showAuthError(message: string): void {
@@ -1877,11 +1887,6 @@ function renderSettings(): void {
   }).join("");
   const label = document.getElementById("settings-theme-label");
   if (label) label.textContent = document.documentElement.dataset.theme === "dark" ? "Dark theme: on" : "Dark theme: off";
-}
-
-function closeSiteMenu(): void {
-  for (const menu of document.querySelectorAll<HTMLElement>(".site-mega")) menu.hidden = true;
-  for (const trigger of document.querySelectorAll<HTMLElement>(".site-nav__trigger")) trigger.setAttribute("aria-expanded", "false");
 }
 
 function updateAccountUI(): void {
@@ -2230,6 +2235,11 @@ function setupReviews(): void {
   if (!track) return;
   const cards = Array.from(track.querySelectorAll<HTMLElement>(".review-card"));
   if (!cards.length) return;
+  // Shuffle on each visit so the carousel feels fresh.
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
   const flow = document.createElement("div");
   flow.className = "reviews-flow";
   const makeGroup = (clone: boolean): HTMLElement => {
@@ -2405,29 +2415,12 @@ function bindEvents(): void {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeAccountMenu();
-      closeSiteMenu();
-    }
+    if (event.key === "Escape") closeAccountMenu();
   });
 
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
     if (!target) return;
-
-    const siteTrigger = target.closest<HTMLElement>(".site-nav__trigger");
-    if (siteTrigger) {
-      const menuId = siteTrigger.getAttribute("aria-controls");
-      const menu = menuId ? document.getElementById(menuId) : null;
-      const willOpen = menu?.hidden ?? false;
-      closeSiteMenu();
-      if (menu && willOpen) {
-        menu.hidden = false;
-        siteTrigger.setAttribute("aria-expanded", "true");
-      }
-      return;
-    }
-    if (target.closest(".site-mega__link") || target.closest(".site-nav__link") || !target.closest(".site-nav")) closeSiteMenu();
 
     const avatarButton = target.closest<HTMLElement>("[data-avatar]");
     if (avatarButton) {
@@ -2717,6 +2710,7 @@ function renderLogoWall(): void {
 }
 
 async function init(): Promise<void> {
+  setupSiteNav();
   bindEvents();
   renderLogoWall();
   setupReviews();
