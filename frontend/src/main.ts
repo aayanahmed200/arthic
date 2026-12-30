@@ -2075,6 +2075,7 @@ async function handleSignOut(): Promise<void> {
   resetStateForSignOut();
   showView("landing");
   setHash("#/");
+  void loadStats(true);
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
@@ -2147,24 +2148,62 @@ type StatKey = "students" | "essays_reviewed" | "ai_chats" | "schools_cracked";
 const STAT_KEYS: StatKey[] = ["students", "essays_reviewed", "ai_chats", "schools_cracked"];
 const STAT_FALLBACK: Record<StatKey, number> = { students: 200, essays_reviewed: 4026, ai_chats: 900, schools_cracked: 53 };
 
+const STAT_COUNT_MS = 1500;
+let statsFrame = 0;
+
+function statText(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
 function renderStats(stats: Partial<Record<StatKey, number>> | null | undefined): void {
   for (const key of STAT_KEYS) {
     const value = typeof stats?.[key] === "number" ? (stats[key] as number) : STAT_FALLBACK[key];
-    const text = value.toLocaleString("en-US");
+    const text = statText(value);
     for (const el of document.querySelectorAll<HTMLElement>(`[data-stat="${key}"]`)) {
       el.textContent = text;
     }
   }
 }
 
-async function loadStats(): Promise<void> {
+function animateStats(stats: Partial<Record<StatKey, number>> | null | undefined): void {
+  const targets = STAT_KEYS.map((key) => ({
+    target: typeof stats?.[key] === "number" ? (stats[key] as number) : STAT_FALLBACK[key],
+    nodes: Array.from(document.querySelectorAll<HTMLElement>(`[data-stat="${key}"]`)),
+  })).filter((item) => item.nodes.length > 0);
+  if (!targets.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    renderStats(stats);
+    return;
+  }
+  if (statsFrame) cancelAnimationFrame(statsFrame);
+  const start = performance.now();
+  const tick = (now: number): void => {
+    const progress = Math.min(1, (now - start) / STAT_COUNT_MS);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    for (const item of targets) {
+      const text = statText(Math.round(item.target * eased));
+      for (const node of item.nodes) node.textContent = text;
+    }
+    if (progress < 1) {
+      statsFrame = requestAnimationFrame(tick);
+    } else {
+      statsFrame = 0;
+      renderStats(stats);
+    }
+  };
+  statsFrame = requestAnimationFrame(tick);
+}
+
+async function loadStats(animate = false): Promise<void> {
   try {
     const response = await fetch("/api/stats", { cache: "no-store", headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("stats request failed");
     const data = (await response.json()) as { stats?: Partial<Record<StatKey, number>> };
-    renderStats(data.stats);
+    if (animate) animateStats(data.stats);
+    else renderStats(data.stats);
   } catch {
-    renderStats(STAT_FALLBACK);
+    if (animate) animateStats(STAT_FALLBACK);
+    else renderStats(STAT_FALLBACK);
   }
 }
 
@@ -2186,13 +2225,24 @@ async function trackStat(key: StatKey): Promise<void> {
 function setupReviews(): void {
   const track = document.getElementById("reviews-track");
   if (!track) return;
-  const step = (): number => Math.max(300, Math.min(400, track.clientWidth * 0.82));
-  document.querySelector("[data-review-prev]")?.addEventListener("click", () => {
-    track.scrollBy({ left: -step(), behavior: "smooth" });
-  });
-  document.querySelector("[data-review-next]")?.addEventListener("click", () => {
-    track.scrollBy({ left: step(), behavior: "smooth" });
-  });
+  const cards = Array.from(track.querySelectorAll<HTMLElement>(".review-card"));
+  if (!cards.length) return;
+  const flow = document.createElement("div");
+  flow.className = "reviews-flow";
+  const makeGroup = (clone: boolean): HTMLElement => {
+    const group = document.createElement("div");
+    group.className = "reviews-group";
+    if (clone) group.setAttribute("aria-hidden", "true");
+    for (const card of cards) {
+      const copy = card.cloneNode(true) as HTMLElement;
+      if (clone) copy.setAttribute("aria-hidden", "true");
+      group.appendChild(copy);
+    }
+    return group;
+  };
+  flow.appendChild(makeGroup(false));
+  flow.appendChild(makeGroup(true));
+  track.replaceChildren(flow);
 }
 
 // ---------- Events ----------
@@ -2667,7 +2717,10 @@ async function init(): Promise<void> {
   bindEvents();
   renderLogoWall();
   setupReviews();
-  void loadStats();
+  void loadStats(true);
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) void loadStats(true);
+  });
   window.setInterval(() => {
     const landing = document.getElementById("landing");
     if (landing && !landing.hidden) void loadStats();
