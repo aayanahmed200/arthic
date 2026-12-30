@@ -7911,3 +7911,31 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .site-mega { transition: none; }
 }
+/* Final verification fixes */
+
+/* Cartoony review stars, no numeric scores */
+.review-card__rating { display: flex; align-items: center; gap: 2px; height: 24px; line-height: 1; }
+.review-card__rating em { display: none !important; }
+.review-star { width: 22px; height: 22px; flex: none; overflow: visible; filter: drop-shadow(1.5px 2px 0 rgba(52, 36, 24, 0.75)); transform-origin: center; }
+.review-star path { stroke: #352419; stroke-width: 2.1; stroke-linejoin: round; paint-order: stroke fill; }
+.review-star.is-on path { fill: #ffcb3d; }
+.review-star.is-off path { fill: #f0e1cf; }
+.review-star:nth-child(1) { transform: rotate(-8deg) translateY(1px); }
+.review-star:nth-child(2) { transform: rotate(4deg) translateY(-1px) scale(1.04); }
+.review-star:nth-child(3) { transform: rotate(-3deg); }
+.review-star:nth-child(4) { transform: rotate(7deg) translateY(-1px); }
+.review-star:nth-child(5) { transform: rotate(-5deg) translateY(1px); }
+
+/* One solid page background on every page, no gradient slop */
+html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
+[data-theme="dark"] body, [data-theme="dark"] .auth, [data-theme="dark"] .app {
+  background-color: var(--paper) !important;
+  background-image: none !important;
+}
+.hero-scene__canvas, [data-theme="dark"] .hero-scene__canvas { background: #f1ebe2; background-image: none; }
+[data-theme="dark"] .hero-scene__canvas { background: #1c1b20; }
+.cta-card, [data-theme="dark"] .cta-card { background: var(--soft); background-image: none; border: 1px solid var(--line); }
+[data-theme="dark"] .cta-card { background: #1a191e; }
+.mock__backdrop { background: #f0e9df; background-image: none; }
+.mock-bar > i { background: #d98a3a; background-image: none; }
+.site-footer::before { display: none; background: none; }

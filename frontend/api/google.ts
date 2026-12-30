@@ -1,4 +1,4 @@
-import { bumpStat } from "./_stats";
+import { bumpStat } from "./_stats.js";
 
 type ApiRequest = {
   method?: string;
