@@ -7992,3 +7992,21 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
   padding-left: clamp(18px, 2.5vw, 40px);
   padding-right: clamp(18px, 2.5vw, 40px);
 }
+
+/* Footer forest illustration: keep the vector artwork crisp at every viewport width. */
+.site-footer__art {
+  background: transparent !important;
+  overflow: hidden;
+}
+.site-footer__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  backface-visibility: hidden;
+}
