@@ -7884,7 +7884,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* Reviews: full-bleed width at every resolution with soft edge fade */
 .reviews-section > .container { max-width: none; width: 100%; padding-left: 0; padding-right: 0; }
-.reviews-track { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
+.reviews-track { -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.05) 3%, rgba(0, 0, 0, 0.22) 7%, rgba(0, 0, 0, 0.55) 11%, rgba(0, 0, 0, 0.86) 14.5%, #000 18%, #000 82%, rgba(0, 0, 0, 0.86) 85.5%, rgba(0, 0, 0, 0.55) 89%, rgba(0, 0, 0, 0.22) 93%, rgba(0, 0, 0, 0.05) 97%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.05) 3%, rgba(0, 0, 0, 0.22) 7%, rgba(0, 0, 0, 0.55) 11%, rgba(0, 0, 0, 0.86) 14.5%, #000 18%, #000 82%, rgba(0, 0, 0, 0.86) 85.5%, rgba(0, 0, 0, 0.55) 89%, rgba(0, 0, 0, 0.22) 93%, rgba(0, 0, 0, 0.05) 97%, transparent 100%); }
 
 /* Login / sign up: flat, clean surfaces instead of old glass style */
 .auth__back { border: 1px solid var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 8px 20px rgba(23, 35, 61, 0.08); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -7915,17 +7915,13 @@ html, body { max-width: 100%; overflow-x: clip; }
 /* Final verification fixes */
 
 /* Cartoony review stars, no numeric scores */
-.review-card__rating { display: flex; align-items: center; gap: 2px; height: 24px; line-height: 1; }
+.review-card__rating { display: flex; align-items: center; gap: 4px; height: 24px; line-height: 1; }
 .review-card__rating em { display: none !important; }
-.review-star { width: 22px; height: 22px; flex: none; overflow: visible; filter: drop-shadow(1.5px 2px 0 rgba(52, 36, 24, 0.75)); transform-origin: center; }
+.review-star { width: 22px; height: 22px; flex: none; overflow: visible; filter: drop-shadow(1.2px 1.6px 0 rgba(52, 36, 24, 0.72)); transform-origin: center; transform: none !important; }
 .review-star path { stroke: #352419; stroke-width: 2.1; stroke-linejoin: round; paint-order: stroke fill; }
 .review-star.is-on path { fill: #ffcb3d; }
 .review-star.is-off path { fill: #f0e1cf; }
-.review-star:nth-child(1) { transform: rotate(-8deg) translateY(1px); }
-.review-star:nth-child(2) { transform: rotate(4deg) translateY(-1px) scale(1.04); }
-.review-star:nth-child(3) { transform: rotate(-3deg); }
-.review-star:nth-child(4) { transform: rotate(7deg) translateY(-1px); }
-.review-star:nth-child(5) { transform: rotate(-5deg) translateY(1px); }
+.review-card__rating .review-star:nth-child(n) { transform: none !important; }
 
 /* One solid page background on every page, no gradient slop */
 html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
@@ -7970,3 +7966,6 @@ html, body, .site, .landing, .auth, .auth__main, .app, .ov-page, main#main,
 .auth__back:hover { transform: translateY(-2px) !important; box-shadow: 0 10px 22px rgba(23, 35, 61, 0.14) !important; }
 .auth__back:hover svg { transform: translateX(-2px); }
 .auth__back:active { transform: scale(0.95) !important; }
+
+/* Footer sharpness and vivid color */
+.site-footer__art img { opacity: 1 !important; filter: contrast(1.03) saturate(1.05); }
