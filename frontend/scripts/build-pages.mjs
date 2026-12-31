@@ -213,12 +213,93 @@ const RANK_TITLES = {
   "niche": { title: "Niche Best Colleges", text: "National universities inside Niche's 2026 top 100." }
 };
 
+// Real logo files available in /public/logos, keyed by a simplified school name.
+const RANKING_LOGO_FILES = {
+  "princeton university": "princeton",
+  "massachusetts institute of technology": "mit",
+  "harvard university": "harvard",
+  "stanford university": "stanford",
+  "california institute of technology": "caltech",
+  "cornell university": "cornell",
+  "university of california berkeley": "berkeley",
+  "uc berkeley": "berkeley",
+  "university of california los angeles": "ucla",
+  "new york university": "nyu",
+  "boston university": "bu",
+  "arizona state university": "asu",
+  "denison university": "denison",
+  "university of oxford": "oxford",
+  "oxford university": "oxford",
+  "university of cambridge": "cambridge",
+  "imperial college london": "imperial",
+  "ucl": "ucl",
+  "university college london": "ucl",
+  "university of edinburgh": "edinburgh",
+  "university of manchester": "manchester",
+  "queen mary university of london": "qmul",
+  "university of toronto": "toronto",
+  "university of british columbia": "ubc",
+  "mcgill university": "mcgill",
+  "university of waterloo": "waterloo",
+  "delft university of technology": "tudelft",
+  "tu delft": "tudelft",
+  "bocconi university": "bocconi",
+  "trinity college dublin": "trinity",
+  "technical university of munich": "tum",
+  "university of amsterdam": "uva"
+};
+
+const MONOGRAM_STOP = new Set([
+  "the", "of", "at", "in", "and", "for", "de", "du", "des", "der", "di", "del", "la", "le", "les", "el",
+  "university", "universite", "college", "institute", "school", "national", "federal", "federale", "polytechnic", "technology"
+]);
+const MONOGRAM_TINTS = [
+  ["#e7f5e9", "#2f7a3e"],
+  ["#e8f0fb", "#3f6ea8"],
+  ["#fdf1dd", "#8f6112"],
+  ["#fbe8e2", "#a04a33"],
+  ["#efe9fb", "#6b4fa3"],
+  ["#e3f3f1", "#2c7772"]
+];
+
+function schoolKey(name) {
+  return name
+    .replace(/\([^)]*\)/g, " ")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function schoolMonogram(name) {
+  const clean = name.replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ");
+  const all = clean.split(/[^A-Za-z0-9]+/).filter(Boolean);
+  const words = all.filter((word) => !MONOGRAM_STOP.has(word.toLowerCase()));
+  const base = words.length ? words : all;
+  if (!base.length) return "?";
+  if (base.length === 1) return base[0].slice(0, 2).toUpperCase();
+  return (base[0][0] + base[1][0]).toUpperCase();
+}
+
+function rankingMark(name) {
+  const logo = RANKING_LOGO_FILES[schoolKey(name)];
+  if (logo) {
+    return `<span class="rk-logo" aria-hidden="true"><img src="/logos/${logo}.png" width="28" height="28" alt="" loading="lazy" decoding="async" draggable="false" /></span>`;
+  }
+  const monogram = schoolMonogram(name);
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  const [bg, ink] = MONOGRAM_TINTS[hash % MONOGRAM_TINTS.length];
+  return `<span class="rk-logo rk-logo--letters" style="--rk-logo-bg:${bg};--rk-logo-ink:${ink}" aria-hidden="true">${monogram}</span>`;
+}
+
 function rankingPage(p) {
   const rows = p.rows
     .map(
       ([rank, name]) => `                <div class="rk-row">
                   <span class="rk-rank">${rank}</span>
-                  <span class="rk-name">${name}</span>
+                  <span class="rk-school">${rankingMark(name)}<span class="rk-name">${name}</span></span>
                 </div>`,
     )
     .join("\n");
@@ -272,20 +353,10 @@ ${rows}
 }
 
 function reviewsPage() {
-  const tones = ["green", "pink", "blue", "amber", "purple"];
   const cards = reviews
-    .map(([name, avatar, score, text], i) => {
-      const tone = tones[i % tones.length];
-      const scoreRow =
-        score === null
-          ? ""
-          : `              <div class="rv-score rv-tone--${tone}">
-                <span class="rv-pill">Guide Score <b>${score[0]} → ${score[1]}</b></span>
-                <span class="rv-delta">+${score[1] - score[0]} points</span>
-              </div>
-`;
-      return `            <article class="rv-card${score === null ? " rv-card--plain" : ""}" data-reveal>
-${scoreRow}              <div class="rv-person">
+    .map(([name, avatar, , text]) => {
+      return `            <article class="rv-card" data-reveal>
+              <div class="rv-person">
                 <img src="/images/pfps/${avatar}.webp" width="46" height="46" alt="" loading="lazy" draggable="false" />
                 <div><strong>${name}</strong><span>Arthic student</span></div>
               </div>
@@ -297,16 +368,14 @@ ${scoreRow}              <div class="rv-person">
           <div class="container" data-reveal>
             <p class="eyebrow">Reviews</p>
             <h1>What students say about [[mark:Arthic]].</h1>
-            <p>Honest notes about Guide Score, Final Read, the shortlist, costs and deadlines. Some loved it, some wanted more.</p>
+            <p>Honest notes about Final Read, the shortlist, costs and deadlines. Some loved it, some wanted more.</p>
             <a class="btn btn--primary btn--lg" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener">Join our Discord</a>
           </div>
         </section>
         <section class="fp-section" style="padding-top:10px">
           <div class="container">
-            <div class="rv-window" data-reveal>
-              <div class="rv-grid" aria-label="Student reviews">
+            <div class="rv-grid" aria-label="Student reviews">
 ${cards}
-              </div>
             </div>
           </div>
         </section>
@@ -315,7 +384,7 @@ ${faqBlock(
   "FAQ",
   [
     { q: "Are these reviews from real students?", a: "These notes are example feedback shared with Arthic. As more students send feedback in our Discord, we update this page." },
-    { q: "Why do some reviews have three stars?", a: "No tool is perfect. We mix honest notes, including critical ones, so new students can see what worked and what still needs work." },
+    { q: "Do you only show positive reviews?", a: "No. We mix honest notes, including critical ones, so new students can see what worked and what still needs work." },
     { q: "How can I share a review?", a: "Join our Discord and tell us what helped and what did not. We read every message." }
   ]
 )}
@@ -326,7 +395,7 @@ ${related("More from Arthic", [
 ])}
 ${CTA}`;
   return shell(
-    { slug: "reviews", title: "Reviews from students. — Arthic College Planning", desc: "Honest notes from students who used Arthic for their shortlist, essays, deadlines and costs. 40 reviews in one place." },
+    { slug: "reviews", title: "Reviews from students. — Arthic College Planning", desc: `Honest notes from students who used Arthic for their shortlist, essays, deadlines and costs. ${reviews.length} reviews in one place.` },
     main
   );
 }

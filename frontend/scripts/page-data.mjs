@@ -578,7 +578,7 @@ export const rankingPages = [
   }
 ];
 
-// ---------- Reviews (40) ----------
+// ---------- Reviews (60) ----------
 
 export const reviews = [
   ["Marcus Johnson", "owl-01", [55, 72], "Honestly cheaper and better than the private counselor my cousin used. Final Read caught stuff I missed."],
@@ -620,5 +620,25 @@ export const reviews = [
   ["Ayaan Siddiqui", "owl-01", [57, 72], "Applications kept my UCAS and US deadlines in one view. Nothing slipped after that."],
   ["Clara Dubois", "owl-02", null, "Final Read is direct without being rude. It told me my intro was generic, and it was right."],
   ["Mateo Ruiz", "owl-03", [68, 83], "Chance Me reads my profile the same way every time, so I can compare schools fairly. The labels stay honest."],
-  ["Hana Suzuki", "owl-04", null, "Started my shortlist from scratch in an hour. The compare view for three schools is clean and easy to read."]
+  ["Hana Suzuki", "owl-04", null, "Started my shortlist from scratch in an hour. The compare view for three schools is clean and easy to read."],
+  ["Ibrahim Toure", "owl-05", null, "Final Read helped me cut my essay by 150 words without losing the story. I did not agree with every note, but the draft got tighter."],
+  ["Ananya Rao", "owl-06", null, "Shortlist showed I had no true target schools. Added two and felt less nervous. The labels are a guide, not a promise, and the page says so."],
+  ["Mohammed Farooq", "owl-07", null, "Cost planner made it clear that one cheap option was not cheap after travel and housing. I wish it had more scholarship data for my country."],
+  ["Charlotte Evans", "owl-08", null, "Final Read flagged a cliché in my first sentence that I had not noticed after reading it ten times. That alone was worth it."],
+  ["Diego Herrera", "owl-09", null, "The scholarship list is easy to scan and the deadline reminders helped. A few links were for graduate programmes, so read carefully."],
+  ["Laila Hassan", "owl-10", null, "Guide Score gave me one clear next step instead of ten. I wanted more detail on how the bars are built, but the advice was fair."],
+  ["Ethan Brooks", "owl-11", null, "The applications checklist kept me on track during finals week. I would like a way to add my own tasks with notes, but it works."],
+  ["Nusrat Jahan", "owl-12", null, "Final Read told me my essay sounded like a list of achievements. Rewriting one paragraph as a small scene made a big difference."],
+  ["Aditya Sharma", "owl-01", null, "Comparing three UK universities side by side saved me hours. The page was slow on my old phone, though fine on my laptop."],
+  ["Chloé Martin", "owl-02", null, "Cost planner helped my parents see what we would really pay. We used estimates at first and updated them after the aid letter."],
+  ["Samuel Boateng", "owl-03", null, "Chance Me gave me a target label for a school I assumed was a reach. The reasons showed what was missing in my profile."],
+  ["Maira Siddiqui", "owl-04", null, "Final Read caught that I had written the wrong school name in my supplemental. I was embarrassed and very grateful."],
+  ["Jonas Lindqvist", "owl-05", null, "The shortlist balance view is the part I use most. It is simple and does not pretend a school is safe when it is not."],
+  ["Valeria Costa", "owl-06", null, "Saved scholarships and checked the official pages like the site says. One deadline had changed, so always verify."],
+  ["Tariq Mahmood", "owl-07", null, "I started with no idea where to apply. The university filters helped me build a first list in one evening."],
+  ["Sophie Turner", "owl-08", null, "Guide Score said my activities were thin. It was hard to hear, but the suggested fix was specific and doable."],
+  ["Kenji Watanabe", "owl-09", null, "Final Read's notes on repetition were sharp. The spelling check missed one name, so I still read it myself before submitting."],
+  ["Amna Riaz", "owl-10", null, "Applications kept my UCAS and Common App dates together. I stopped keeping a messy notes file on my phone."],
+  ["Lucas Ferreira", "owl-11", null, "The free plan has more than I expected. I would like more universities from Latin America, but the tools themselves are strong."],
+  ["Hira Zaman", "owl-12", null, "Final Read asked whether my essay answered the prompt. I had drifted from it, so I rewrote my last paragraph."]
 ];
