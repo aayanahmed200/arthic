@@ -57,47 +57,53 @@ function welcomeEmail(name: string, link: string): { subject: string; html: stri
   const safeName = escapeHtml(name);
   const safeLink = escapeHtml(link);
   const subject = "Welcome to Arthic — confirm your email";
+  const logoUrl = "https://www.arthic.tech/images/logo-owl.webp";
+  const mascotUrl = "https://www.arthic.tech/images/mascot.webp";
   const html = `<!doctype html>
 <html lang="en">
-  <body style="margin:0;padding:0;background-color:#fbfaf8;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fbfaf8;padding:28px 12px;">
+  <body style="margin:0;padding:0;background-color:transparent;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:transparent;">
       <tr>
-        <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#ffffff;border:1px solid #e9e5de;border-radius:18px;font-family:Arial,Helvetica,sans-serif;">
+        <td align="center" style="padding:24px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:transparent;font-family:Arial,Helvetica,sans-serif;">
             <tr>
-              <td style="padding:30px 32px 0;">
-                <span style="display:inline-block;padding:7px 12px;border-radius:999px;background-color:#fbf0ea;color:#b23c1d;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">Arthic</span>
-                <h1 style="margin:18px 0 10px;font-size:26px;line-height:1.25;color:#16171b;font-weight:700;">Welcome to Arthic.</h1>
-                <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#535760;">Hi ${safeName}, your free college planning workspace is almost ready. Confirm your email address to activate your account.</p>
+              <td align="center" style="padding:0;">
+                <a href="https://www.arthic.tech/" style="text-decoration:none;"><img src="${logoUrl}" width="64" height="64" alt="Arthic" style="display:block;width:64px;height:64px;border:0;outline:none;text-decoration:none;"></a>
               </td>
             </tr>
             <tr>
-              <td style="padding:2px 32px 8px;">
-                <a href="${safeLink}" style="display:inline-block;padding:14px 24px;border-radius:12px;background-color:#b23c1d;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">Confirm my email</a>
+              <td align="center" style="padding:8px 0 0;">
+                <img src="${mascotUrl}" width="230" alt="Arthic owl" style="display:block;width:230px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
               </td>
             </tr>
             <tr>
-              <td style="padding:14px 32px 0;">
-                <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#686c75;">If the button does not work, copy and paste this link into your browser:</p>
-                <p style="margin:0 0 20px;font-size:12px;line-height:1.6;word-break:break-all;"><a href="${safeLink}" style="color:#b23c1d;">${safeLink}</a></p>
+              <td align="center" style="padding:20px 0 0;">
+                <h1 style="margin:0;font-size:28px;line-height:1.2;color:#16171b;font-weight:700;">Welcome to Arthic.</h1>
               </td>
             </tr>
             <tr>
-              <td style="padding:0 32px 24px;">
-                <div style="padding:18px 20px;border-radius:14px;background-color:#f4f1ec;">
-                  <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#16171b;">While you are here, you can:</p>
-                  <p style="margin:0;font-size:13px;line-height:1.8;color:#535760;">Run your Guide Score &middot; Build a balanced shortlist &middot; Track applications and deadlines &middot; Plan yearly costs &middot; Check your essay with Final Read</p>
-                </div>
+              <td align="center" style="padding:10px 0 0;">
+                <p style="margin:0;font-size:15px;line-height:1.6;color:#535760;">Hi ${safeName}, confirm your email to activate your account.</p>
               </td>
             </tr>
             <tr>
-              <td style="padding:0 32px 26px;">
-                <p style="margin:0;font-size:12px;line-height:1.65;color:#686c75;">This link expires in 1 hour. If you did not create an Arthic account, you can safely ignore this email.</p>
+              <td align="center" style="padding:24px 0 0;">
+                <a href="${safeLink}" style="display:inline-block;padding:14px 28px;border-radius:12px;background-color:#b23c1d;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">Confirm my email</a>
               </td>
             </tr>
             <tr>
-              <td style="padding:18px 32px;background-color:#fbfaf8;border-top:1px solid #e9e5de;">
-                <p style="margin:0;font-size:12px;line-height:1.65;color:#686c75;">Arthic &middot; Free college planning workspace<br><a href="mailto:hello@arthic.tech" style="color:#b23c1d;text-decoration:none;">hello@arthic.tech</a> &middot; <a href="https://www.arthic.tech/" style="color:#b23c1d;text-decoration:none;">arthic.tech</a></p>
+              <td align="center" style="padding:14px 0 0;">
+                <p style="margin:0;font-size:12px;line-height:1.6;color:#686c75;">This link expires in 1 hour. Ignore this email if you did not sign up.</p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:18px 0 0;">
+                <p style="margin:0;font-size:12px;line-height:1.6;color:#686c75;">Button not working? <a href="${safeLink}" style="color:#b23c1d;">Open the link</a>.</p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:26px 0 4px;">
+                <p style="margin:0;font-size:12px;line-height:1.6;color:#686c75;"><a href="https://www.arthic.tech/" style="color:#b23c1d;text-decoration:none;">arthic.tech</a> &middot; <a href="mailto:hello@arthic.tech" style="color:#b23c1d;text-decoration:none;">hello@arthic.tech</a></p>
               </td>
             </tr>
           </table>
@@ -109,14 +115,12 @@ function welcomeEmail(name: string, link: string): { subject: string; html: stri
   const text = [
     `Welcome to Arthic, ${name}.`,
     "",
-    "Your free college planning workspace is almost ready. Confirm your email address to activate your account:",
+    "Confirm your email to activate your account:",
     link,
     "",
-    "While you are here, you can: run your Guide Score, build a balanced shortlist, track applications and deadlines, plan yearly costs, and check your essay with Final Read.",
+    "This link expires in 1 hour. Ignore this email if you did not sign up.",
     "",
-    "This link expires in 1 hour. If you did not create an Arthic account, you can ignore this email.",
-    "",
-    "Arthic · hello@arthic.tech · https://www.arthic.tech/",
+    "arthic.tech · hello@arthic.tech",
   ].join("\n");
   return { subject, html, text };
 }
