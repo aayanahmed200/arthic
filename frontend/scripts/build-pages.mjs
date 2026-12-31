@@ -239,9 +239,17 @@ function rankingPage(p) {
           <div class="container">
             <div class="rk-board" data-reveal>
               <div class="rk-board__head"><h2>${p.tableTitle}</h2><span>${p.rows.length} entries shown · not the complete list</span></div>
+              <div class="rk-search">
+                <label class="rk-search__field">
+                  <svg class="rk-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                  <input class="rk-search__input" type="search" placeholder="Find a school by name" aria-label="Find a school in this ranking table" autocomplete="off" autocapitalize="off" spellcheck="false" />
+                </label>
+                <span class="rk-search__status" role="status" aria-live="polite">${p.rows.length} schools</span>
+              </div>
               <div class="rk-list" role="list">
 ${rows}
               </div>
+              <p class="rk-empty" hidden>No school in this list matches “<span class="rk-empty__query"></span>”. Try a shorter name or check the spelling.</p>
             </div>
           </div>
         </section>`;

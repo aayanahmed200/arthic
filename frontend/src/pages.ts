@@ -64,3 +64,49 @@ function initPageMotion(): void {
 }
 
 initPageMotion();
+
+// ---------- Ranking table search ----------
+function normaliseText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
+function initRankingSearch(): void {
+  for (const board of Array.from(document.querySelectorAll<HTMLElement>(".rk-board"))) {
+    const input = board.querySelector<HTMLInputElement>(".rk-search__input");
+    const status = board.querySelector<HTMLElement>(".rk-search__status");
+    const empty = board.querySelector<HTMLElement>(".rk-empty");
+    const emptyQuery = board.querySelector<HTMLElement>(".rk-empty__query");
+    const rows = Array.from(board.querySelectorAll<HTMLElement>(".rk-row"));
+    if (!input || !status || !rows.length) continue;
+    const total = rows.length;
+    const names = rows.map((row) => normaliseText(row.querySelector(".rk-name")?.textContent ?? ""));
+    const update = (): void => {
+      const raw = input.value.trim();
+      const query = normaliseText(raw);
+      let shown = 0;
+      rows.forEach((row, index) => {
+        const match = !query || names[index].includes(query);
+        row.hidden = !match;
+        if (match) shown += 1;
+      });
+      status.textContent = query ? `${shown} of ${total} schools` : `${total} schools`;
+      if (empty) empty.hidden = shown > 0;
+      if (emptyQuery) emptyQuery.textContent = raw;
+    };
+    input.addEventListener("input", update);
+    input.addEventListener("search", update);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value) {
+        input.value = "";
+        update();
+      }
+    });
+    update();
+  }
+}
+
+initRankingSearch();
