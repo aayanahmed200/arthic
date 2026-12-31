@@ -57,8 +57,7 @@ function welcomeEmail(name: string, link: string): { subject: string; html: stri
   const safeName = escapeHtml(name);
   const safeLink = escapeHtml(link);
   const subject = "Welcome to Arthic — confirm your email";
-  const logoUrl = "https://www.arthic.tech/images/logo-owl.webp";
-  const mascotUrl = "https://www.arthic.tech/images/mascot.webp";
+  const graphicUrl = "https://www.arthic.tech/images/email-owl.png";
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:0;background-color:transparent;">
@@ -68,12 +67,7 @@ function welcomeEmail(name: string, link: string): { subject: string; html: stri
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:transparent;font-family:Arial,Helvetica,sans-serif;">
             <tr>
               <td align="center" style="padding:0;">
-                <a href="https://www.arthic.tech/" style="text-decoration:none;"><img src="${logoUrl}" width="64" height="64" alt="Arthic" style="display:block;width:64px;height:64px;border:0;outline:none;text-decoration:none;"></a>
-              </td>
-            </tr>
-            <tr>
-              <td align="center" style="padding:8px 0 0;">
-                <img src="${mascotUrl}" width="230" alt="Arthic owl" style="display:block;width:230px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
+                <img src="${graphicUrl}" width="260" height="238" alt="Arthic owl" style="display:block;width:260px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;">
               </td>
             </tr>
             <tr>
