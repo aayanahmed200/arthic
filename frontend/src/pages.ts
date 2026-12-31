@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./page-v2.css";
 import { setupSiteNav } from "./nav";
 
 setupSiteNav();
