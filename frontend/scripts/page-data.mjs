@@ -395,22 +395,23 @@ export const rankingPages = [
   {
     slug: "us-news",
     title: "U.S. News National Universities — Arthic College Planning",
-    desc: "U.S. News ranks national universities in the United States. Browse the top 100 from the 2026 edition and compare schools in Arthic.",
+    desc: "U.S. News ranks national universities in the United States. This page shows the top 100 from the 2026 edition, with a link to the complete official list.",
     eyebrow: "Rankings · U.S. News",
     heading: "U.S. News Best National Universities 2026",
-    lead: "U.S. News ranks national universities in the United States that award bachelor's, master's and doctoral degrees. Here is the top 100 from the 2026 edition, in one clean list.",
+    lead: "U.S. News ranks national universities in the United States that award bachelor's, master's and doctoral degrees. This page shows only the top 100 from the 2026 edition, not the complete ranking.",
     edition: "2026 edition",
-    tableTitle: "Top 100 national universities",
-    note: "<strong>Independent list.</strong> U.S. News publishes and owns this ranking. Arthic is not affiliated with or endorsed by U.S. News. This table shows the top 100 institutions from the 2026 edition. Open the official table for the full list and methodology.",
+    scopeLabel: "Top 100 only",
+    tableTitle: "Top 100 national universities · 2026",
+    note: "<strong>Top 100 only.</strong> This table shows the top 100 institutions from the 2026 edition, not the complete U.S. News ranking. U.S. News publishes and owns this ranking. Arthic is not affiliated with or endorsed by U.S. News. For the complete list and methodology, open the official U.S. News table:",
     official: "https://www.usnews.com/best-colleges/rankings/national-universities",
-    officialLabel: "Open the U.S. News table",
+    officialLabel: "Open the complete U.S. News list",
     steps: [
       { t: "Read the method first", d: "U.S. News publishes its own method and updates it over time. Read the official page before you compare ranks from different years." },
       { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
       { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy. Treat it as one input." }
     ],
     faqs: [
-      { q: "Is this the official U.S. News list?", a: "No. This table reproduces the top 100 from the 2026 edition for reference. Always confirm ranks, ties and method on the official U.S. News page." },
+      { q: "Is this the complete U.S. News ranking?", a: "No. This table shows only the top 100 from the 2026 edition. For the complete list, open the official U.S. News table linked on this page." },
       { q: "How is the ranking built?", a: "U.S. News publishes its own method and updates it over time. Check the official page for the current measures and weights." },
       { q: "Does a high rank mean the school fits me?", a: "No. Rankings measure different things from admissions and fit. Use them with your profile, budget and goals." },
       { q: "Where can I compare these schools in Arthic?", a: "Open Universities to search schools, or Shortlist & compare to view up to three side by side." }
@@ -441,22 +442,23 @@ export const rankingPages = [
   {
     slug: "qs",
     title: "QS World University Rankings — Arthic College Planning",
-    desc: "QS ranks universities around the world. Browse the top 100 from the 2026 QS World University Rankings and compare schools in Arthic.",
+    desc: "QS ranks universities around the world. This page shows the top 100 from the 2026 QS World University Rankings, with a link to the complete official list.",
     eyebrow: "Rankings · QS",
     heading: "QS World University Rankings 2026",
-    lead: "QS ranks universities around the world on academic reputation, employer reputation, research and international outlook. Here is the top 100 from the 2026 edition.",
+    lead: "QS ranks universities around the world on academic reputation, employer reputation, research and international outlook. This page shows only the top 100 from the 2026 edition, not the complete ranking.",
     edition: "2026 edition",
-    tableTitle: "Top 100 universities worldwide",
-    note: "<strong>Independent list.</strong> QS publishes and owns this ranking. Arthic is not affiliated with or endorsed by QS. This table shows the top 100 from the 2026 edition. Open the official QS table for the full ranking and methodology.",
+    scopeLabel: "Top 100 only",
+    tableTitle: "Top 100 universities worldwide · 2026",
+    note: "<strong>Top 100 only.</strong> This table shows the top 100 from the 2026 edition, not the complete QS ranking. QS publishes and owns this ranking. Arthic is not affiliated with or endorsed by QS. For the complete list and methodology, open the official QS table:",
     official: "https://www.topuniversities.com/world-university-rankings/2026",
-    officialLabel: "Open the QS table",
+    officialLabel: "Open the complete QS list",
     steps: [
       { t: "Read the method first", d: "QS explains how it weighs academic reputation, employer reputation, citations, international ratios and outcomes. The method can change between editions." },
       { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
       { t: "Use it with your own list", d: "A global rank says little about fit, cost or entry rules for your field. Treat it as one input." }
     ],
     faqs: [
-      { q: "Where does this list come from?", a: "It is the top 100 of the QS World University Rankings 2026. Always confirm ranks and ties on the official QS page." },
+      { q: "Where does this list come from?", a: "It shows only the top 100 of the QS World University Rankings 2026, not the complete ranking. Always confirm ranks and ties on the official QS page." },
       { q: "What does QS measure?", a: "QS uses measures including academic reputation, employer reputation, citations per faculty, international ratios, research network and employment outcomes. Check the official page for current weights." },
       { q: "Why do some universities share a rank?", a: "QS gives tied institutions the same rank when their scores are equal. The list continues after the tie without skipping a place for each tie." },
       { q: "Does a rank tell me my chances?", a: "No. Rankings measure the university, not your application. Use Chance Me and your own profile to see how a school might read." }
@@ -487,15 +489,16 @@ export const rankingPages = [
   {
     slug: "the",
     title: "Times Higher Education — Arthic College Planning",
-    desc: "Times Higher Education ranks universities around the world across teaching, research, citations, industry, and international outlook. Browse the top 100 from 2026.",
+    desc: "Times Higher Education ranks universities around the world across teaching, research, citations, industry and international outlook. This page shows the top 100 from 2026, with a link to the complete official list.",
     eyebrow: "Rankings · Times Higher Education",
     heading: "Times Higher Education World University Rankings 2026",
-    lead: "Times Higher Education ranks universities worldwide across teaching, research, citations, industry and international outlook. Here is the top 100 from the 2026 edition.",
+    lead: "Times Higher Education ranks universities worldwide across teaching, research, citations, industry and international outlook. This page shows only the top 100 from the 2026 edition, not the complete ranking.",
     edition: "2026 edition",
-    tableTitle: "Top 100 universities worldwide",
-    note: "<strong>Independent list.</strong> Times Higher Education publishes and owns this ranking. Arthic is not affiliated with or endorsed by THE. This table shows the top 100 institutions from the 2026 edition. Open the official THE table for the full list and methodology.",
+    scopeLabel: "Top 100 only",
+    tableTitle: "Top 100 universities worldwide · 2026",
+    note: "<strong>Top 100 only.</strong> This table shows the top 100 institutions from the 2026 edition, not the complete THE ranking. Times Higher Education publishes and owns this ranking. Arthic is not affiliated with or endorsed by THE. For the complete list and methodology, open the official THE table:",
     official: "https://www.timeshighereducation.com/world-university-rankings",
-    officialLabel: "Open the THE table",
+    officialLabel: "Open the complete THE list",
     steps: [
       { t: "Read the method first", d: "THE publishes how it weighs teaching, research environment, research quality, industry and international outlook. The method can change between editions." },
       { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
@@ -503,7 +506,7 @@ export const rankingPages = [
     ],
     faqs: [
       { q: "What does THE measure?", a: "Times Higher Education scores universities across teaching, research environment, research quality, industry and international outlook. Check the official page for the current method." },
-      { q: "Where can I find the full list?", a: "This table shows the top 100 from the 2026 edition. The official THE page has the complete ranking and methodology." },
+      { q: "Is this the complete THE ranking?", a: "No. This table shows only the top 100 from the 2026 edition. For the complete list, open the official THE table linked on this page." },
       { q: "Why are some ranks tied?", a: "THE gives tied institutions the same rank when their scores are equal. The next rank moves past the tie." },
       { q: "How should I use this with Arthic?", a: "Use the rank as one input, then check the school's profile in Arthic for fields, cost band, aid level and test policy." }
     ],
@@ -533,24 +536,25 @@ export const rankingPages = [
   {
     slug: "niche",
     title: "Niche — Arthic College Planning",
-    desc: "Niche ranks colleges in the United States with student reviews and school data. Browse the national universities in Niche's 2026 top 100 and compare schools in Arthic.",
+    desc: "Niche ranks colleges in the United States with student reviews and school data. This page shows 76 national universities from Niche's 2026 top 100, with a link to Niche's complete list.",
     eyebrow: "Rankings · Niche",
     heading: "Niche 2026 Best Colleges in America",
-    lead: "Niche ranks colleges in the United States using student reviews and school data. This table lists the national universities inside Niche's 2026 top 100, at their published overall ranks.",
+    lead: "Niche ranks colleges in the United States using student reviews and school data. This page shows only the 76 national universities inside Niche's 2026 top 100, at their published overall ranks. It is not Niche's complete list.",
     edition: "2026 edition",
-    tableTitle: "National universities in Niche's top 100",
-    note: "<strong>Independent list.</strong> Niche publishes and owns this ranking. Arthic is not affiliated with or endorsed by Niche. Niche's Best Colleges list includes national universities and liberal arts colleges. This table shows the 76 national universities from Niche's overall top 100, at Niche's published overall ranks. Open Niche for the full list and method.",
+    scopeLabel: "76 national universities only",
+    tableTitle: "76 national universities in Niche's top 100",
+    note: "<strong>76 national universities only.</strong> Niche's Best Colleges list includes both national universities and liberal arts colleges. This table shows the 76 national universities from Niche's overall top 100, at Niche's published overall ranks. It is not Niche's complete list. Niche publishes and owns this ranking. Arthic is not affiliated with or endorsed by Niche. For Niche's complete list and method, open the official Niche table:",
     official: "https://www.niche.com/colleges/search/best-colleges/",
-    officialLabel: "Open the Niche table",
+    officialLabel: "Open Niche's complete list",
     steps: [
       { t: "Read the method first", d: "Niche combines student reviews with school data such as academics, value, diversity and campus life. Check the official page for current weights." },
       { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
       { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy. Treat it as one input." }
     ],
     faqs: [
-      { q: "Why are there 76 schools, not 100?", a: "Niche's Best Colleges in America top 100 includes both national universities and liberal arts colleges. This table keeps only the national universities, at Niche's published overall ranks." },
+      { q: "Why are there 76 schools, not 100?", a: "Niche's Best Colleges in America top 100 includes both national universities and liberal arts colleges. This page keeps only the 76 national universities, at Niche's published overall ranks. It is not Niche's complete list." },
       { q: "Where do Niche's rankings come from?", a: "Niche combines student reviews with school data. Check the official Niche page for the current method and weights." },
-      { q: "Is this the official Niche list?", a: "No. This table reproduces the national universities from Niche's 2026 top 100 for reference. Always confirm ranks on the official Niche page." },
+      { q: "Is this the complete Niche ranking?", a: "No. This page shows only the 76 national universities from Niche's 2026 top 100. For Niche's complete list, open the official Niche table linked on this page." },
       { q: "Where can I compare these schools in Arthic?", a: "Open Universities to search schools, or Shortlist & compare to view up to three side by side." }
     ],
     rows: [

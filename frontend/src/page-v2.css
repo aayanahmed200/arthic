@@ -95,6 +95,8 @@
 .rk-meta span { display: inline-flex; align-items: center; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: 12px; font-weight: 500; }
 .rk-note { display: flex; gap: 10px; max-width: 860px; margin: 24px auto 0; padding: 14px 18px; border: 1px solid rgba(20, 30, 52, 0.05); border-radius: 18px; background: #fbf3e6; color: var(--body); font-size: 13px; line-height: 1.58; }
 .rk-note strong { color: var(--ink); font-weight: 600; }
+.rk-note a { color: var(--rust); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.rk-note a:hover { color: var(--rust-dark); }
 .rk-board { max-width: 860px; margin: 26px auto 0; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: #fff; box-shadow: 0 24px 48px rgba(23, 32, 52, 0.06); }
 .rk-board__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 26px; border-bottom: 1px solid var(--line); background: #fdfbf8; }
 .rk-board__head h2 { margin: 0; font-size: 18px; letter-spacing: -0.025em; }

@@ -231,14 +231,14 @@ function rankingPage(p) {
               <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
               <a class="btn btn--soft btn--lg" href="${p.official}" target="_blank" rel="noopener">${p.officialLabel}</a>
             </div>
-            <div class="rk-meta"><span>${p.edition}</span><span>Top 100 shown</span><span>Official source linked</span></div>
-            <div class="rk-note"><span aria-hidden="true">ⓘ</span><div>${p.note}</div></div>
+            <div class="rk-meta"><span>${p.edition}</span><span>${p.scopeLabel}</span><span>Complete list linked</span></div>
+            <div class="rk-note"><span aria-hidden="true">ⓘ</span><div>${p.note} <a href="${p.official}" target="_blank" rel="noopener">${p.officialLabel}</a></div></div>
           </div>
         </section>`;
   const board = `        <section class="fp-section" style="padding-top:28px">
           <div class="container">
             <div class="rk-board" data-reveal>
-              <div class="rk-board__head"><h2>${p.tableTitle}</h2><span>${p.rows.length} entries shown</span></div>
+              <div class="rk-board__head"><h2>${p.tableTitle}</h2><span>${p.rows.length} entries shown · not the complete list</span></div>
               <div class="rk-list" role="list">
 ${rows}
               </div>
