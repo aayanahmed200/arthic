@@ -4,26 +4,25 @@ export const featurePages = [
   {
     slug: "guide-score",
     title: "Guide Score — Arthic College Planning",
-    desc: "Seven areas, one clear score, and one next step. Guide Score turns the details you enter into a profile read you can act on.",
+    desc: "A 0 to 100 planning read across seven areas of your profile, with one next step to improve.",
     eyebrow: "Features · Guide Score",
     h1: "See your profile the way a [[mark:reader]] will.",
-    lead: "Guide Score reads the details you enter and shows where your application is strong, where it is thin, and the one change that helps most.",
+    lead: "Guide Score turns the details you enter into a 0 to 100 planning read. It shows what is strong, what is thin, and what to fix first.",
     points: ["0 to 100 planning score", "Seven scoring areas", "One next step"],
     art: { src: "/images/mascot-plan.webp", mode: "cover", tint: "#fbf3e6", alt: "Arthic owl checking a list on a clipboard" },
     steps: [
-      { t: "Enter your profile", d: "Grades, curriculum, class rank, SAT or ACT, English tests, intended field, activities, leadership, awards, projects, and your subject story." },
-      { t: "Read the breakdown", d: "Get a 0 to 100 score, six profile bars, a radar view, and a short archetype label that describes how the profile reads." },
-      { t: "Fix the biggest gap", d: "See the single next step that helps most. Update your profile and run it again to track what moved." }
+      { t: "Enter your profile", d: "Add grades, curriculum, class rank, tests, intended field, activities and your subject story." },
+      { t: "Read the breakdown", d: "See your 0 to 100 score, six profile bars, a radar view and an archetype label." },
+      { t: "Fix the biggest gap", d: "Start with the next step shown. Update your profile and run it again." }
     ],
     split: {
-      eyebrow: "Built for planning",
-      h2: "A read you can act on, not just a number",
-      p: "Guide Score is a planning guide based on the details you enter. It shows which area is strong, which is thin, and what to fix first.",
+      eyebrow: "Profile read",
+      h2: "A planning read, not a prediction",
+      p: "Guide Score is based on the details you enter. It is not official admissions data.",
       checks: [
-        "Seven areas, from academics to your subject story",
+        "Seven scoring areas",
         "Six profile bars and a radar view",
-        "A short archetype label that describes how the profile reads",
-        "Run it again after edits to see what moved"
+        "One next step, plus a label for how your profile reads"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -41,10 +40,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "What does Guide Score measure?", a: "It turns the details you enter into a planning read across seven areas, with a 0 to 100 score, six profile bars, and one suggested next step." },
-      { q: "Is Guide Score an admission chance?", a: "No. It is a planning tool based on your own data. It is not official admissions data and it does not promise admission." },
-      { q: "What should I fix first?", a: "Start with the next step shown in your read. Fix the biggest gap first, update your profile, then run the score again." },
-      { q: "Who can see my profile?", a: "Your profile is saved to your own account. Only you can open your data, and Arthic does not sell it." }
+      { q: "What does Guide Score measure?", a: "It gives a 0 to 100 score across seven areas, six profile bars and one next step." },
+      { q: "Is Guide Score an admission chance?", a: "No. It is a planning tool based on your own data, not an admission prediction." },
+      { q: "What should I fix first?", a: "Start with the next step shown, update your profile, then run the score again." },
+      { q: "Who can see my profile?", a: "Your profile is saved to your account. Only you can open it, and Arthic does not sell it." }
     ],
     related: [
       { href: "/pages/chance-me.html", title: "Chance Me", text: "See how your profile reads at each university." },
@@ -55,26 +54,25 @@ export const featurePages = [
   {
     slug: "chance-me",
     title: "Chance Me — Arthic College Planning",
-    desc: "Know where you stand before you apply. See how your profile reads at each university, with clear next steps to improve.",
+    desc: "See how your profile reads at each of 150 universities, with Reach, Target or Likely planning labels and the reasons behind them.",
     eyebrow: "Features · Chance Me",
     h1: "A second read on your list before you [[mark:apply]].",
-    lead: "Chance Me compares your profile with each school's planning baseline and gives a Reach, Target or Likely label, with the reasons behind it.",
+    lead: "Chance Me compares your profile with each school's planning baseline. You get a Reach, Target or Likely label and the reasons why.",
     points: ["150 universities", "Reach, Target, Likely labels", "Reasons behind each label"],
     art: { src: "/images/email-owl.png", mode: "contain", tint: "#f2e3cf", alt: "Arthic owl holding a score sheet marked 98" },
     steps: [
-      { t: "Pick a school", d: "Choose any of the 150 universities across Pakistan, the US, the UK, Canada and Europe, or start from your shortlist." },
-      { t: "Compare with the baseline", d: "Your grades, tests, activities and subject story are compared with the school's planning baseline." },
-      { t: "Read the reasons", d: "See what reads strongly, what is holding you back, and what to improve before you apply." }
+      { t: "Pick a school", d: "Choose one of the 150 universities in Arthic, or start from your shortlist." },
+      { t: "Compare with the baseline", d: "Chance Me compares your profile with the school's planning baseline." },
+      { t: "Read the reasons", d: "See what stands out, what to improve and what to check before you apply." }
     ],
     split: {
       eyebrow: "Planning labels",
-      h2: "Reach, Target, Likely — with the reasons why",
-      p: "Chance Me compares your profile with each school's planning baseline. The label comes with the parts that read strongly and the parts to improve.",
+      h2: "Reach, Target, Likely, with reasons",
+      p: "These are planning labels based on your profile and the school's baseline. They are not acceptance probabilities.",
       checks: [
-        "Planning labels, not acceptance probabilities",
-        "Works across all 150 universities in Arthic",
-        "See what stands out for that school",
-        "Short list of what to improve before you apply"
+        "Reasons for each label",
+        "Works across all 150 schools",
+        "A short list of what to improve"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -89,10 +87,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "Is Chance Me an acceptance prediction?", a: "No. It gives Reach, Target or Likely planning labels based on your profile and the school's baseline. It is not an admissions office." },
-      { q: "Does it work for UK and Canadian schools?", a: "Yes. You can pick from all 150 universities in Arthic, across Pakistan, the US, the UK, Canada and Europe." },
-      { q: "What do I need before I start?", a: "Fill in your profile with grades, tests, activities and your intended field. Chance Me uses those details for the read." },
-      { q: "What should I do with a Reach label?", a: "Read the what-to-improve list. You can still apply to reaches, but balance them with target and likely choices." }
+      { q: "Is Chance Me an acceptance prediction?", a: "No. It gives a Reach, Target or Likely planning label from your profile and the school's baseline." },
+      { q: "Does it work for UK and Canadian schools?", a: "Yes. Choose from all 150 universities across Pakistan, the US, the UK, Canada and Europe." },
+      { q: "What do I need before I start?", a: "Add your grades, tests, activities and intended field first. Chance Me uses those details." },
+      { q: "What should I do with a Reach label?", a: "Read the what-to-improve list. You can still apply to reaches, but balance them with target and likely schools." }
     ],
     related: [
       { href: "/pages/universities.html", title: "Universities", text: "Search 150 schools across five regions." },
@@ -103,26 +101,25 @@ export const featurePages = [
   {
     slug: "universities",
     title: "Universities — Arthic College Planning",
-    desc: "Search 150 universities across five regions and add the ones that fit. Every school has a profile with fields, cost band, aid level, and test policy.",
+    desc: "Search 150 universities across five regions. Each profile shows fields, cost band, aid level and test policy.",
     eyebrow: "Features · Universities",
     h1: "150 universities, one clear profile for [[mark:each]].",
-    lead: "Search universities across five regions. See fields, cost band, aid level and test policy before you add a school to your shortlist.",
+    lead: "Search 150 universities across five regions. See fields, cost band, aid level and test policy, then add schools to your shortlist.",
     points: ["150 universities", "Five regions", "Compare up to three"],
     art: { src: "/images/owl-camp-hero.webp", mode: "cover", tint: "#f2e3cf", alt: "Arthic owl reading a map at a campsite" },
     steps: [
-      { t: "Search and filter", d: "Filter by region and intended field across Pakistan, the US, the UK, Canada and Europe." },
-      { t: "Read the profile", d: "Check fields, cost band, aid level and test policy, then open the official website when you need details." },
-      { t: "Shortlist and compare", d: "Add schools to your shortlist and open up to three side by side to compare what matters." }
+      { t: "Search and filter", d: "Filter by region, field or name." },
+      { t: "Read the profile", d: "Check fields, cost band, aid level and test policy." },
+      { t: "Shortlist and compare", d: "Add schools to your shortlist and compare up to three." }
     ],
     split: {
       eyebrow: "University profiles",
-      h2: "What every school page shows you",
-      p: "Each profile gives you the details that change a plan, so you can compare schools without ten open tabs.",
+      h2: "What each school profile shows",
+      p: "The details that change a plan, without ten open tabs.",
       checks: [
-        "Fields offered, from CS and engineering to humanities",
+        "Fields offered",
         "Cost band and aid level",
-        "Test policy: SAT or ACT, tests optional, own entry test or grades",
-        "Region and a link to the official website"
+        "Test policy and a link to the official site"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -134,10 +131,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "How many universities are in Arthic?", a: "Arthic includes 150 universities across Pakistan, the US, the UK, Canada and Europe." },
-      { q: "Where does the school information come from?", a: "Profiles are short planning summaries. Always confirm fees, requirements and deadlines on the university's official website." },
-      { q: "Can I compare more than two schools?", a: "You can compare up to three universities side by side." },
-      { q: "Is Arthic free to use?", a: "Yes. Create a free account to search universities, save a shortlist and compare schools." }
+      { q: "How many universities are in Arthic?", a: "Arthic lists 150 universities across Pakistan, the US, the UK, Canada and Europe." },
+      { q: "Where does the school information come from?", a: "Profiles are short planning summaries. Confirm fees, requirements and deadlines on the university's official website." },
+      { q: "Can I compare more than two schools?", a: "You can compare up to three universities at once." },
+      { q: "Is Arthic free to use?", a: "Yes. A free account lets you search universities, save a shortlist and compare schools." }
     ],
     related: [
       { href: "/pages/shortlist.html", title: "Shortlist &amp; compare", text: "Check your balance and compare up to three schools." },
@@ -148,26 +145,25 @@ export const featurePages = [
   {
     slug: "shortlist",
     title: "Shortlist &amp; compare — Arthic College Planning",
-    desc: "Balance reach, target, and likely choices. Your shortlist shows whether your list is balanced and where it needs another school.",
+    desc: "See whether your shortlist is balanced across reach, target and likely choices, and compare up to three schools.",
     eyebrow: "Features · Shortlist",
     h1: "Build a list that is not all [[mark:reaches]].",
-    lead: "Add schools to your shortlist, see the balance across reach, target and likely choices, and compare up to three side by side.",
+    lead: "Add schools you would happily attend, see the balance across reach, target and likely, and compare up to three side by side.",
     points: ["Balance across reach, target and likely", "Compare up to three", "Saved to your account"],
     art: { src: "/images/mascot.webp", mode: "contain", tint: "#eaf2fa", alt: "Arthic owl holding a score sheet" },
     steps: [
-      { t: "Add schools", d: "Search universities and add the ones you would happily attend to your shortlist." },
-      { t: "Check the balance", d: "See how many choices are reaches, targets and likelies, and where your list needs another school." },
-      { t: "Compare side by side", d: "Open up to three schools together and compare fields, cost, aid level and test policy." }
+      { t: "Add schools", d: "Add schools you would happily attend." },
+      { t: "Check the balance", d: "See the reach, target and likely counts." },
+      { t: "Compare side by side", d: "Compare up to three schools on fit, cost, aid and tests." }
     ],
     split: {
       eyebrow: "List balance",
       h2: "See whether your list is top-heavy",
-      p: "A shortlist is not a ranking. It is a set of schools you would happily attend, with enough likely choices to protect your plan.",
+      p: "A balanced list has reach, target and likely schools, including at least one likely you would happily attend.",
       checks: [
-        "Counts reaches, targets and likelies at a glance",
-        "Compare up to three schools side by side",
-        "Check cost, aid, fields and test policy together",
-        "Change your list as your plans change"
+        "Reach, target and likely counts",
+        "Side-by-side compare for up to three schools",
+        "Cost, aid, fields and test policy in one view"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -183,10 +179,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "What is a balanced list?", a: "A list with a mix of reach, target and likely schools, including at least one likely school you would happily attend." },
-      { q: "How many schools can I compare?", a: "You can compare up to three universities side by side." },
-      { q: "Are Reach, Target and Likely predictions?", a: "No. They are planning labels from your profile and each school's baseline. They are not acceptance probabilities." },
-      { q: "Can I change my shortlist later?", a: "Yes. Add or remove schools whenever your plans change, and check the balance again." }
+      { q: "What is a balanced list?", a: "A mix of reach, target and likely schools, with at least one likely choice you would happily attend." },
+      { q: "How many schools can I compare?", a: "Up to three universities side by side." },
+      { q: "Are Reach, Target and Likely predictions?", a: "No. They are planning labels based on your profile and each school's baseline." },
+      { q: "Can I change my shortlist later?", a: "Yes. Add or remove schools whenever your plans change." }
     ],
     related: [
       { href: "/pages/universities.html", title: "Universities", text: "Search 150 schools across five regions." },
@@ -197,26 +193,25 @@ export const featurePages = [
   {
     slug: "applications",
     title: "Applications — Arthic College Planning",
-    desc: "Keep every application moving. Track deadlines, documents, and status for every school in one clean list.",
+    desc: "Track deadlines, documents and notes for every school in one checklist.",
     eyebrow: "Features · Applications",
     h1: "Every deadline and checklist in [[mark:one place]].",
-    lead: "Plan each application from the earliest deadline. Track tasks, documents and notes for every school without a spreadsheet.",
+    lead: "Plan back from your earliest deadline. Track tasks, documents and notes for every school.",
     points: ["Deadlines in one view", "Per-school checklists", "Notes and status"],
     art: { src: "/images/owl-camp.webp", mode: "cover", tint: "#f2e3cf", alt: "Arthic owl with a tent and a map at camp" },
     steps: [
-      { t: "Add your schools and dates", d: "Each university from Arthic, its deadline and the steps you need to finish." },
-      { t: "Work back from the earliest date", d: "The plan breaks the season into dated steps, so you always know what is coming next." },
-      { t: "Tick off tasks as you go", d: "Keep documents, essays and test scores in one checklist and see what is still open this week." }
+      { t: "Add your schools and dates", d: "Add each school and its deadline." },
+      { t: "Work back from the earliest date", d: "The plan breaks the season into dated steps from your earliest deadline." },
+      { t: "Tick off tasks as you go", d: "Tick off documents, essays and tests in one checklist." }
     ],
     split: {
       eyebrow: "Your application plan",
       h2: "Work back from the earliest deadline",
-      p: "When every deadline and document sits in one list, a long season turns into small weekly tasks.",
+      p: "One list for every deadline, document and note.",
       checks: [
-        "Each school with its deadline and status",
+        "Deadlines and status for each school",
         "Checklists for documents, essays and tests",
-        "Notes for requirements and next steps",
-        "A plan that starts from your earliest date"
+        "A dated plan from your earliest deadline"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -233,9 +228,9 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "Which applications can I track?", a: "Add any university from Arthic, set its deadline and track the steps you need for that application." },
-      { q: "Does Arthic submit my applications?", a: "No. You still apply on Common App, UCAS or each university's own portal. Arthic helps you plan and keep track." },
-      { q: "Can I change a deadline or add a task?", a: "Yes. Update deadlines and add the tasks that fit each school's requirements." },
+      { q: "Which applications can I track?", a: "Add any university from Arthic, set its deadline and track the steps for that application." },
+      { q: "Does Arthic submit my applications?", a: "No. You still apply on Common App, UCAS or each university's portal. Arthic helps you track the work." },
+      { q: "Can I change a deadline or add a task?", a: "Yes. Update deadlines and add the tasks each school needs." },
       { q: "Is the application tracker free?", a: "Yes. It is part of the free Arthic workspace." }
     ],
     related: [
@@ -247,26 +242,25 @@ export const featurePages = [
   {
     slug: "final-read",
     title: "Final Read — Arthic College Planning",
-    desc: "Catch the mistakes before you submit. Get a final read on your essay for clichés, repetition, and missing detail.",
+    desc: "Check your essay for clichés, repetition, missing detail and structure through three reader lenses.",
     eyebrow: "Features · Final Read",
     h1: "A last read before you press [[mark:submit]].",
-    lead: "Final Read checks your essay for clichés, repetition, missing detail and structure through three reader lenses. It shows what to fix. It does not write for you.",
+    lead: "Final Read checks your draft for clichés, repetition, missing detail and structure. It shows what to fix. It does not write for you.",
     points: ["Three reader lenses", "Version history", "School name check"],
     art: { src: "/images/mascot-essay.webp", mode: "cover", tint: "#eaf2fa", alt: "Arthic owl reading an essay with a pencil" },
     steps: [
-      { t: "Add your draft and essay type", d: "Common App essays, personal statements, supplemental essays, statements of purpose and scholarship essays are supported." },
-      { t: "Run the three readers", d: "Academic checks structure and detail. Community checks voice and named places. Critical checks clichés, hooks, repetition and spelling." },
-      { t: "Fix one thing and read again", d: "Edit one thing at a time, run another read, and restore an earlier version if a change does not feel right." }
+      { t: "Add your draft and essay type", d: "Add your draft and choose the essay type." },
+      { t: "Run the three readers", d: "Academic checks structure and detail. Community checks voice, names and places. Critical checks clichés, hooks, repetition and spelling." },
+      { t: "Fix one thing and read again", d: "Fix one thing, run another read, and restore an earlier version if you need to." }
     ],
     split: {
       eyebrow: "Three reader lenses",
       h2: "Structure, voice and the details that slip",
-      p: "Final Read does not rewrite your essay. It reads the draft the way three different readers would and shows what to fix.",
+      p: "It reads your draft the way three different readers would, and shows what to fix.",
       checks: [
-        "Academic: structure, sentence length, concrete detail and word range",
-        "Community: voice, named people and places, and the change you show",
-        "Critical: clichés, opening hook, repetition and spelling",
-        "Version history and a school name check"
+        "Academic: structure, sentence length and detail",
+        "Community: voice, named people and places",
+        "Critical: clichés, hooks, repetition and spelling"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -279,10 +273,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "Does Final Read write my essay?", a: "No. Arthic does not write or rewrite your essay. It shows what to fix and leaves the editing to you." },
+      { q: "Does Final Read write my essay?", a: "No. Arthic does not write or rewrite your essay. It shows what to fix, and you edit." },
       { q: "What essay types are supported?", a: "Common App essays, personal statements, supplemental essays, statements of purpose and scholarship essays." },
-      { q: "What is version history?", a: "Every final read saves a version of your draft, so you can restore an earlier version later." },
-      { q: "Is using AI allowed for college essays?", a: "Use AI as a thinking aid, not a ghostwriter. Check structure and mistakes, follow each school's rules, and make sure the work is your own." }
+      { q: "What is version history?", a: "Every final read saves a version of your draft, so you can restore an earlier one." },
+      { q: "Is using AI allowed for college essays?", a: "Use AI as a thinking aid, not a ghostwriter. Follow each school's rules and make the work your own." }
     ],
     related: [
       { href: "/pages/applications.html", title: "Applications", text: "Keep deadlines and checklists in one place." },
@@ -293,26 +287,25 @@ export const featurePages = [
   {
     slug: "cost-planner",
     title: "Cost planner — Arthic College Planning",
-    desc: "See what college could cost you. Start with the cost from an official page, add grants and scholarships, and plan your net price for every year.",
+    desc: "Compare cost of attendance, grants and scholarships, and see your net price per year and over four years.",
     eyebrow: "Features · Cost planner",
     h1: "The real yearly price, not the [[mark:sticker]] price.",
-    lead: "Compare cost of attendance, aid and net price over four years, with numbers you can show your family.",
+    lead: "Add costs from official pages, add grants and scholarships, and compare net price over four years.",
     points: ["Yearly cost after aid", "Four-year view", "Works with scholarships"],
     art: { src: "/images/mascot-costs.webp", mode: "cover", tint: "#fbf3e6", alt: "Arthic owl with a calculator and stacks of coins" },
     steps: [
-      { t: "Add one school's costs", d: "Start with tuition, housing, food and fees from the university's official page." },
-      { t: "Add aid and scholarships", d: "Enter grants, scholarships and other aid to see the net price for one year." },
-      { t: "Compare over four years", d: "Put two schools side by side and see what each could cost before you commit." }
+      { t: "Add one school's costs", d: "Add tuition, housing, food and fees from the official page." },
+      { t: "Add aid and scholarships", d: "Add grants and scholarships to see the net price." },
+      { t: "Compare over four years", d: "Compare schools and see the four-year total." }
     ],
     split: {
       eyebrow: "Real numbers",
       h2: "Plan with net price, not sticker price",
-      p: "Start with the cost of attendance from the school's official page. Add grants and scholarships. See what one year and four years could actually cost.",
+      p: "Start with the cost from the school's official page. Add aid. See what a year and four years could cost.",
       checks: [
-        "Enter tuition, housing, food and fees from official pages",
-        "Add grants and scholarships",
-        "Compare net price between schools",
-        "See the four-year total before you commit"
+        "Cost of attendance from official pages",
+        "Grants and scholarships",
+        "Yearly and four-year net price"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -328,10 +321,10 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "Where do the numbers come from?", a: "You enter them from each university's official cost and aid pages. Arthic does not guess your costs or your aid." },
-      { q: "What is net price?", a: "Net price is the cost of attendance minus grants and scholarships. It is usually closer to what your family pays each year." },
-      { q: "Does it include scholarships?", a: "Yes. Add the scholarships and grants in your offer or estimate to see the net price for one year and over four years." },
-      { q: "Is this financial aid advice?", a: "No. It is a planning tool. Confirm aid, fees and payment options with each school's financial aid office." }
+      { q: "Where do the numbers come from?", a: "You enter them from each university's official cost and aid pages. Arthic does not guess them." },
+      { q: "What is net price?", a: "Net price is the cost of attendance minus grants and scholarships." },
+      { q: "Does it include scholarships?", a: "Yes. Add the aid in your offer or estimate to see the net price." },
+      { q: "Is this financial aid advice?", a: "No. It is a planning tool. Confirm aid and fees with each school's financial aid office." }
     ],
     related: [
       { href: "/pages/scholarships.html", title: "Scholarships", text: "Explore 11 aid programmes and their official pages." },
@@ -342,26 +335,25 @@ export const featurePages = [
   {
     slug: "scholarships",
     title: "Scholarships — Arthic College Planning",
-    desc: "11 scholarship and aid programmes for Pakistani and international students. Filter, open the official page, and save what fits.",
+    desc: "Explore 11 scholarship and aid programmes for Pakistani and international students, with links to official pages.",
     eyebrow: "Features · Scholarships",
     h1: "11 aid programmes, with links to the [[mark:official]] pages.",
-    lead: "Explore scholarships for Pakistan, the UK, the US and Europe. Filter by level and region, then check the rules on the official site before you apply.",
+    lead: "Explore 11 aid programmes for Pakistan, the UK, the US and Europe. Filter by level and region, then check the rules on the official site.",
     points: ["11 programmes", "Pakistan, UK, US and Europe", "Official page links"],
     art: { src: "/images/mascot-compass.webp", mode: "cover", tint: "#eaf2fa", alt: "Arthic owl holding two compasses" },
     steps: [
-      { t: "Filter by region and level", d: "Pick Pakistan, the UK, the US or Europe, and undergraduate or postgraduate study." },
-      { t: "Read who can apply", d: "Each entry shows the provider, funding, eligibility and a short deadline note." },
-      { t: "Apply on the official page", d: "Open the provider's page to confirm rules, dates and documents before you apply." }
+      { t: "Filter by region and level", d: "Filter by region and study level." },
+      { t: "Read who can apply", d: "See the provider, funding, eligibility and deadline note." },
+      { t: "Apply on the official page", d: "Confirm rules and dates on the provider's official page." }
     ],
     split: {
       eyebrow: "Aid programmes",
-      h2: "Eleven programmes, one clear starting point",
-      p: "Arthic lists scholarship and aid programmes for Pakistan, the UK, the US and Europe, with a short note on who can apply and a link to the official page.",
+      h2: "11 programmes, with official links",
+      p: "Each entry shows who can apply and where to check the current rules.",
       checks: [
-        "Filter by region and by level",
-        "See funding, eligibility and deadline notes",
-        "Every entry links to the official page",
-        "Always confirm rules and dates on the official site"
+        "Filter by region and level",
+        "Funding, eligibility and deadline notes",
+        "A link to the official page on every entry"
       ],
       mock: `
         <div class="mock__backdrop"></div>
@@ -376,9 +368,9 @@ export const featurePages = [
         </div>`
     },
     faqs: [
-      { q: "How many scholarships are listed?", a: "Arthic lists 11 scholarship and aid programmes across Pakistan, the UK, the US and Europe." },
-      { q: "Are the deadlines live?", a: "The deadline notes are short guides only. Always check the official provider page for current dates and rules." },
-      { q: "Can I apply through Arthic?", a: "No. Arthic points you to the official page. You apply directly with the provider or university." },
+      { q: "How many scholarships are listed?", a: "Arthic lists 11 programmes across Pakistan, the UK, the US and Europe." },
+      { q: "Are the deadlines live?", a: "Deadline notes are short guides only. Check the official provider page for current dates." },
+      { q: "Can I apply through Arthic?", a: "No. You apply directly with the provider or university." },
       { q: "Which regions are covered?", a: "Pakistan, the UK, the US and Europe, for undergraduate and postgraduate study." }
     ],
     related: [
@@ -406,9 +398,9 @@ export const rankingPages = [
     official: "https://www.usnews.com/best-colleges/rankings/national-universities",
     officialLabel: "Open the complete U.S. News list",
     steps: [
-      { t: "Read the method first", d: "U.S. News publishes its own method and updates it over time. Read the official page before you compare ranks from different years." },
-      { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
-      { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy. Treat it as one input." }
+      { t: "Read the method first", d: "U.S. News updates its method over time. Read the official page before you compare ranks from different years." },
+      { t: "Check the school in Arthic", d: "Search the same university in Arthic for its fields, cost band, aid level and test policy." },
+      { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy." }
     ],
     faqs: [
       { q: "Is this the complete U.S. News ranking?", a: "No. This table shows only the top 100 from the 2026 edition. For the complete list, open the official U.S. News table linked on this page." },
@@ -453,9 +445,9 @@ export const rankingPages = [
     official: "https://www.topuniversities.com/world-university-rankings/2026",
     officialLabel: "Open the complete QS list",
     steps: [
-      { t: "Read the method first", d: "QS explains how it weighs academic reputation, employer reputation, citations, international ratios and outcomes. The method can change between editions." },
-      { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
-      { t: "Use it with your own list", d: "A global rank says little about fit, cost or entry rules for your field. Treat it as one input." }
+      { t: "Read the method first", d: "QS weighs academic reputation, employer reputation, citations, international ratios and outcomes. The method can change between editions." },
+      { t: "Check the school in Arthic", d: "Search the same university in Arthic for its fields, cost band, aid level and test policy." },
+      { t: "Use it with your own list", d: "A global rank says little about fit, cost or entry rules for your field." }
     ],
     faqs: [
       { q: "Where does this list come from?", a: "It shows only the top 100 of the QS World University Rankings 2026, not the complete ranking. Always confirm ranks and ties on the official QS page." },
@@ -500,9 +492,9 @@ export const rankingPages = [
     official: "https://www.timeshighereducation.com/world-university-rankings",
     officialLabel: "Open the complete THE list",
     steps: [
-      { t: "Read the method first", d: "THE publishes how it weighs teaching, research environment, research quality, industry and international outlook. The method can change between editions." },
-      { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
-      { t: "Use it with your own list", d: "A global rank says little about fit, cost or entry rules for your field. Treat it as one input." }
+      { t: "Read the method first", d: "THE weighs teaching, research environment, research quality, industry and international outlook. The method can change between editions." },
+      { t: "Check the school in Arthic", d: "Search the same university in Arthic for its fields, cost band, aid level and test policy." },
+      { t: "Use it with your own list", d: "A global rank says little about fit, cost or entry rules for your field." }
     ],
     faqs: [
       { q: "What does THE measure?", a: "Times Higher Education scores universities across teaching, research environment, research quality, industry and international outlook. Check the official page for the current method." },
@@ -548,8 +540,8 @@ export const rankingPages = [
     officialLabel: "Open Niche's complete list",
     steps: [
       { t: "Read the method first", d: "Niche combines student reviews with school data such as academics, value, diversity and campus life. Check the official page for current weights." },
-      { t: "Check the school in Arthic", d: "Search the same university in Arthic and view its fields, cost band, aid level and test policy." },
-      { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy. Treat it as one input." }
+      { t: "Check the school in Arthic", d: "Search the same university in Arthic for its fields, cost band, aid level and test policy." },
+      { t: "Use it with your own list", d: "A high rank does not tell you if a school fits your field, budget or test policy." }
     ],
     faqs: [
       { q: "Why are there 76 schools, not 100?", a: "Niche's Best Colleges in America top 100 includes both national universities and liberal arts colleges. This page keeps only the 76 national universities, at Niche's published overall ranks. It is not Niche's complete list." },

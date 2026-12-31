@@ -157,6 +157,215 @@ const HOW_HEADS = {
   "scholarships": ["How Scholarships works", "Filter the programmes, read who can apply, and open the official page."]
 };
 
+function dashPreview(label, body) {
+  return `            <div class="dv">
+              <div class="dv__bar"><span class="dv__tab"><img src="/images/logo-owl.webp" width="22" height="22" alt="" loading="lazy" />${label}</span><span class="dv__dots"><i></i><i></i><i></i></span></div>
+              <div class="dv__body">
+${body}
+              </div>
+            </div>`;
+}
+
+const PREVIEW_RADAR = `<svg class="radar" viewBox="0 0 220 200" role="img" aria-label="Profile dimensions radar"><line x1="110" y1="104" x2="110.0" y2="40.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><line x1="110" y1="104" x2="165.4" y2="72.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><line x1="110" y1="104" x2="165.4" y2="136.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><line x1="110" y1="104" x2="110.0" y2="168.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><line x1="110" y1="104" x2="54.6" y2="136.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><line x1="110" y1="104" x2="54.6" y2="72.0" stroke="rgba(255,255,255,.14)" stroke-width=".7"/><polygon points="110.0,40.0 165.4,72.0 165.4,136.0 110.0,168.0 54.6,136.0 54.6,72.0" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)" stroke-width=".7"/><polygon points="110.0,56.0 151.6,80.0 151.6,128.0 110.0,152.0 68.4,128.0 68.4,80.0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".7"/><polygon points="110.0,72.0 137.7,88.0 137.7,120.0 110.0,136.0 82.3,120.0 82.3,88.0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".7"/><polygon points="110.0,88.0 123.9,96.0 123.9,112.0 110.0,120.0 96.1,112.0 96.1,96.0" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".7"/><polygon points="110.0,50.2 158.2,76.2 165.4,136.0 110.0,168.0 93.4,113.6 69.5,80.6" fill="rgba(240,178,62,.26)" stroke="#f4c46f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="110.0" cy="50.2" r="1.7" fill="#fff"/><circle cx="158.2" cy="76.2" r="1.7" fill="#fff"/><circle cx="165.4" cy="136.0" r="1.7" fill="#fff"/><circle cx="110.0" cy="168.0" r="1.7" fill="#fff"/><circle cx="93.4" cy="113.6" r="1.7" fill="#fff"/><circle cx="69.5" cy="80.6" r="1.7" fill="#fff"/><text x="110.0" y="24.5" text-anchor="middle">Academic</text><text x="181.0" y="65.5" text-anchor="middle">Rigor</text><text x="181.0" y="147.5" text-anchor="middle">Activities</text><text x="110.0" y="188.5" text-anchor="middle">Leadership</text><text x="39.0" y="147.5" text-anchor="middle">Awards</text><text x="39.0" y="65.5" text-anchor="middle">Major fit</text></svg>`;
+
+function stackItem(name, label, value, dash) {
+  return `<div class="stack-item"><div><strong>${name}</strong><span>${label}</span></div><span class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring__track" cx="22" cy="22" r="18"/><circle class="ring__value" cx="22" cy="22" r="18" stroke-dasharray="${dash} 113.1"/></svg><span class="ring__text">${value}</span></span></div>`;
+}
+
+function featurePreview(slug) {
+  if (slug === "guide-score") {
+    return dashPreview("Guide Score", `                <div class="profile-card">
+                  <div class="profile-card__top"><span class="profile-card__kicker">My profile</span><span class="profile-card__badge">Guide score 80/100</span></div>
+                  <h3 class="profile-card__title">The Leader</h3>
+                  <p class="profile-card__line">Driven, collaborative, and already making things happen.</p>
+                  ${PREVIEW_RADAR}
+                  <div class="profile-card__bars">
+                    <div class="pbar"><div class="pbar__row"><span>Academic</span><strong>84</strong></div><div class="pbar__track"><span style="width:84%"></span></div></div>
+                    <div class="pbar"><div class="pbar__row"><span>Rigor</span><strong>87</strong></div><div class="pbar__track"><span style="width:87%"></span></div></div>
+                    <div class="pbar"><div class="pbar__row"><span>Activities</span><strong>100</strong></div><div class="pbar__track"><span style="width:100%"></span></div></div>
+                    <div class="pbar"><div class="pbar__row"><span>Leadership</span><strong>100</strong></div><div class="pbar__track"><span style="width:100%"></span></div></div>
+                    <div class="pbar"><div class="pbar__row"><span>Awards</span><strong>30</strong></div><div class="pbar__track"><span style="width:30%"></span></div></div>
+                    <div class="pbar"><div class="pbar__row"><span>Major fit</span><strong>73</strong></div><div class="pbar__track"><span style="width:73%"></span></div></div>
+                  </div>
+                  <p class="profile-card__foot"><span>Strong</span><span>Guide only</span></p>
+                </div>
+                <div class="card improvement-card">
+                  <h2>Biggest improvement</h2>
+                  <p class="improvement-card__label">Awards <span>· 3/10</span></p>
+                  <p class="muted small">Use one strong project to enter a regional or national competition or showcase.</p>
+                </div>`);
+  }
+  if (slug === "chance-me") {
+    return dashPreview("Chance Me", `                <div class="card chance-card">
+                  <div class="school-head">
+                    <img class="school-logo school-logo--lg" src="/logos/mit.png" width="54" height="54" alt="" loading="lazy" />
+                    <div><h2>MIT</h2><p>Cambridge, US · Guide line 92+</p></div>
+                    <span class="fit-pill fit-pill--reach">Reach</span>
+                  </div>
+                  <p class="chance-read">Your score is far below this guide line right now. A reach option.</p>
+                  <div class="chance-check-grid">
+                    <div>
+                      <p class="check-heading">What stands out</p>
+                      <ul class="check-list">
+                        <li><span class="check-icon check-icon--ok">✓</span><span>Guide score 80/100 against this school's 92+ guide line (−12).</span></li>
+                        <li><span class="check-icon check-icon--ok">✓</span><span>Offers your intended field: Computer science / Engineering.</span></li>
+                        <li><span class="check-icon check-icon--ok">✓</span><span>Your activities and leadership give you strong material for your application.</span></li>
+                      </ul>
+                    </div>
+                    <div>
+                      <p class="check-heading">What to improve</p>
+                      <ul class="check-list">
+                        <li><span class="check-icon check-icon--miss">×</span><span>Guide score is 12 points below this school's guide line.</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="card stack-card">
+                  <h2>How you stack up</h2>
+                  <div class="stack-grid">
+                    ${stackItem("Computer science / Engineering", "Intended major", 73, 82.6)}
+                    ${stackItem("Academics", "Grades, rank, curriculum", 84, 95.0)}
+                    ${stackItem("Activities", "Leadership and impact", 100, 113.1)}
+                  </div>
+                </div>`);
+  }
+  if (slug === "universities") {
+    return dashPreview("Universities", `                <div class="uni-toolbar card">
+                  <div class="search-wrap"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg><input type="search" placeholder="Search universities or places" tabindex="-1" aria-hidden="true" /></div>
+                  <div class="filter-pills"><span class="pill is-active">All</span><span class="pill">Pakistan</span><span class="pill">US</span><span class="pill">UK</span><span class="pill">Canada</span><span class="pill">Europe</span></div>
+                  <select tabindex="-1" aria-hidden="true"><option>All fields</option></select>
+                  <span class="muted small">150 schools</span>
+                </div>
+                <div class="uni-grid">
+                  <article class="uni-card">
+                    <div class="uni-card__top"><img class="school-logo" src="/logos/mit.png" width="40" height="40" alt="" loading="lazy" /><div class="uni-card__meta"><h3>MIT</h3><p>Cambridge, US</p></div><span class="fit-pill fit-pill--reach">Reach</span></div>
+                    <div class="uni-card__tags"><span>CS / Engineering</span><span>Sciences</span><span>High cost</span><span>Strong aid</span></div>
+                    <div class="uni-card__actions"><span class="btn btn--primary">Add</span><span class="btn btn--ghost">Chance Me</span></div>
+                  </article>
+                  <article class="uni-card">
+                    <div class="uni-card__top"><img class="school-logo" src="/logos/lums.png" width="40" height="40" alt="" loading="lazy" /><div class="uni-card__meta"><h3>LUMS</h3><p>Lahore, Pakistan</p></div><span class="fit-pill fit-pill--target">Target</span></div>
+                    <div class="uni-card__tags"><span>Business</span><span>CS / Engineering</span><span>Mid cost</span><span>Strong aid</span></div>
+                    <div class="uni-card__actions"><span class="btn btn--added">Added ✓</span><span class="btn btn--ghost">Chance Me</span></div>
+                  </article>
+                </div>`);
+  }
+  if (slug === "shortlist") {
+    const rows = [
+      ["mit", "MIT"],
+      ["toronto", "University of Toronto"],
+      ["lums", "LUMS"],
+      ["manchester", "University of Manchester"]
+    ];
+    const items = rows
+      .map(([logo, name]) => `<li><img src="/logos/${logo}.png" width="28" height="28" alt="" loading="lazy" /><strong>${name}</strong><span class="remove-btn" aria-hidden="true">×</span></li>`)
+      .join("\n                      ");
+    return dashPreview("Universities · My shortlist", `                <div class="card shortlist-card">
+                  <div class="card__head"><h2>My shortlist</h2><span class="count-badge">4</span></div>
+                  <ul class="balance-list">
+                    <li><span><i class="balance-dot balance-dot--reach"></i>Reach</span><strong>1</strong></li>
+                    <li><span><i class="balance-dot balance-dot--target"></i>Target</span><strong>2</strong></li>
+                    <li><span><i class="balance-dot balance-dot--likely"></i>Likely</span><strong>1</strong></li>
+                  </ul>
+                  <p class="muted small">Looks balanced. Keep checking each school's official requirements.</p>
+                  <div class="compare-wrap">
+                    <h3>Compare</h3>
+                    <table class="compare-table">
+                      <thead><tr><th></th><td><span class="compare-name"><img src="/logos/mit.png" width="18" height="18" alt="" />MIT</span></td><td><span class="compare-name"><img src="/logos/toronto.png" width="18" height="18" alt="" />Toronto</span></td><td><span class="compare-name"><img src="/logos/lums.png" width="18" height="18" alt="" />LUMS</span></td></tr></thead>
+                      <tbody>
+                        <tr><th>Fit</th><td>Reach</td><td>Target</td><td>Target</td></tr>
+                        <tr><th>Cost</th><td>High</td><td>High</td><td>Mid</td></tr>
+                        <tr><th>Aid</th><td>Strong aid</td><td>Some aid</td><td>Strong aid</td></tr>
+                        <tr><th>Tests</th><td>SAT/ACT expected</td><td>Grades-based</td><td>Own entry test</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <ul class="shortlist-items">
+                      ${items}
+                  </ul>
+                </div>`);
+  }
+  if (slug === "applications") {
+    const tasks = [
+      ["Aug 9", "Build a balanced shortlist", "Pick reach, target and likely schools.", true],
+      ["Aug 23", "Ask for recommendation letters", "Share your activity list with each teacher.", true],
+      ["Sep 6", "Draft your personal statement", "Tell one specific story. Then run a Final Read.", false],
+      ["Sep 20", "Tighten your activities list", "Say what you did, how long, and what changed.", false],
+      ["Oct 25", "Final check and submit", "Confirm fees, documents and answers. Submit early.", false]
+    ];
+    const items = tasks
+      .map(
+        ([date, title, detail, done]) => `<li${done ? ' class="is-done"' : ""}><input type="checkbox" ${done ? "checked " : ""}tabindex="-1" aria-hidden="true" /><div><strong>${title}</strong><p>${detail}</p></div><span class="task-date">${date}</span></li>`,
+      )
+      .join("\n                    ");
+    return dashPreview("Applications", `                <div class="card plan-card">
+                  <div class="card__head"><div><h2>Deadline plan</h2><p class="muted small">Set your earliest deadline. We back-plan the rest.</p></div><span class="count-badge">2/7 done</span></div>
+                  <div class="plan-summary">
+                    <div><strong>Earliest deadline · Nov 1, 2027</strong><p class="muted small">7 dated steps from your earliest deadline</p></div>
+                  </div>
+                  <ul class="task-list">
+                    ${items}
+                  </ul>
+                </div>`);
+  }
+  if (slug === "final-read") {
+    return dashPreview("Final Read", `                <div class="card essay-results">
+                  <p class="eyebrow">Final Read</p>
+                  <p class="essay-summary">The critical reader flagged 2 items to strengthen.</p>
+                  <div class="essay-stats">
+                    <div class="essay-stat"><strong>184</strong><span>words</span></div>
+                    <div class="essay-stat"><strong>15.3</strong><span>avg words / sentence</span></div>
+                    <div class="essay-stat"><strong>4</strong><span>paragraphs</span></div>
+                  </div>
+                  <div class="school-mentions"><strong>School mention check</strong><span>No shortlisted school names found.</span></div>
+                  <div class="reader-tabs" role="tablist" aria-label="Reader lens"><span class="reader-tab">Academic<span class="reader-tab__count">1</span></span><span class="reader-tab">Community</span><span class="reader-tab is-active">Critical<span class="reader-tab__count">2</span></span></div>
+                  <p class="reader-blurb">Clichés, opening hook, repetition, and spelling.</p>
+                  <ul class="essay-list">
+                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>2 generic phrases found</strong><span>Replace “ever since I was a child”, “dream school” with a specific moment or result.</span></div></li>
+                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>Some words repeat often</strong><span>“bridge” appears 4 times.</span></div></li>
+                    <li class="essay-item essay-item--ok"><span class="essay-item__dot">✓</span><div><strong>Opening length is easy to follow</strong><span>The first sentence has about 14 words.</span></div></li>
+                  </ul>
+                  <p class="essay-note">Rule-based checks only. Arthic does not rewrite your essay or predict admission.</p>
+                </div>`);
+  }
+  if (slug === "cost-planner") {
+    return dashPreview("College costs", `                <div class="cost-preview">
+                  <span class="cost-preview__eyebrow">Your cost plan</span>
+                  <div class="cost-school"><img src="/logos/mit.png" alt="" width="44" height="44" loading="lazy" /><div><strong>MIT</strong><span>Cambridge, US</span></div></div>
+                  <div class="cost-preview__price"><span>Net price per year</span><strong>$38,000</strong><em>4-years net total: $152,000</em></div>
+                  <div class="cost-breakdown">
+                    <div class="cost-line"><span>Cost of attendance</span><strong>$56,000</strong></div>
+                    <div class="cost-line"><span>Grants and scholarships</span><strong>− $18,000</strong></div>
+                    <div class="cost-line"><span>Aid over 4 years</span><strong>$72,000</strong></div>
+                    <div class="cost-line cost-line--total"><span>Total net for 4 years</span><strong>$152,000</strong></div>
+                  </div>
+                  <div class="cost-bar"><span class="cost-bar__aid" style="width: 32.1%"></span><span class="cost-bar__net" style="width: 67.9%"></span></div>
+                  <div class="cost-legend"><span><i class="cost-legend__aid"></i>Aid 32%</span><span><i class="cost-legend__net"></i>Net 68%</span></div>
+                  <p class="cost-disclaimer">Illustrative estimate based on the numbers you entered. Confirm current costs and aid rules on the school's official page.</p>
+                </div>`);
+  }
+  if (slug === "scholarships") {
+    return dashPreview("Scholarships", `                <div class="scholar-grid">
+                  <article class="scholar-card">
+                    <div class="scholar-card__tags"><span class="tag tag--region">UK</span><span class="tag">Postgraduate</span></div>
+                    <h3>Chevening Scholarships</h3>
+                    <p class="scholar-card__provider">UK Government</p>
+                    <p class="scholar-card__funding">Full tuition, living costs, return flights</p>
+                    <p class="scholar-card__deadline">One main application round each year, usually in the autumn.</p>
+                    <div class="scholar-card__actions"><a href="https://www.chevening.org/scholarships/" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
+                  </article>
+                  <article class="scholar-card">
+                    <div class="scholar-card__tags"><span class="tag tag--region">US</span><span class="tag">Postgraduate</span></div>
+                    <h3>Fulbright Foreign Student Program</h3>
+                    <p class="scholar-card__provider">USEFP / US Government</p>
+                    <p class="scholar-card__funding">Tuition, stipend, airfare, insurance</p>
+                    <p class="scholar-card__deadline">One annual cycle through USEFP.</p>
+                    <div class="scholar-card__actions"><a href="https://www.usefpakistan.org/" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
+                  </article>
+                </div>`);
+  }
+  return "";
+}
+
 function featurePage(p) {
   const points = p.points.map((point) => `<li>${point}</li>`).join("");
   const [howTitle, howSub] = HOW_HEADS[p.slug];
@@ -189,7 +398,8 @@ function featurePage(p) {
 ${p.split.checks.map((c) => `                <li>${c}</li>`).join("\n")}
               </ul>
             </div>
-            <div class="fp-panel" data-reveal style="--delay:100ms">${p.split.mock}
+            <div class="fp-panel" data-reveal style="--delay:100ms">
+${featurePreview(p.slug)}
             </div>
           </div>
         </section>`;
@@ -246,7 +456,26 @@ const RANKING_LOGO_FILES = {
   "bocconi university": "bocconi",
   "trinity college dublin": "trinity",
   "technical university of munich": "tum",
-  "university of amsterdam": "uva"
+  "university of amsterdam": "uva",
+  "brown university": "custom-01",
+  "dartmouth college": "custom-02",
+  "rice university": "custom-03",
+  "vanderbilt university": "custom-04",
+  "emory university": "custom-05",
+  "university of notre dame": "custom-06",
+  "georgetown university": "custom-07",
+  "tufts university": "custom-08",
+  "university of st andrews": "custom-09",
+  "st andrews university": "custom-09",
+  "durham university": "custom-10",
+  "university of bath": "custom-11",
+  "university of exeter": "custom-12",
+  "mcmaster university": "custom-13",
+  "university of alberta": "custom-14",
+  "university of ottawa": "custom-15",
+  "western university": "custom-16",
+  "queens university": "custom-17",
+  "university of calgary": "custom-18"
 };
 
 const MONOGRAM_STOP = new Set([
@@ -368,7 +597,7 @@ function reviewsPage() {
           <div class="container" data-reveal>
             <p class="eyebrow">Reviews</p>
             <h1>What students say about [[mark:Arthic]].</h1>
-            <p>Honest notes about Final Read, the shortlist, costs and deadlines. Some loved it, some wanted more.</p>
+            <p>Honest notes about Final Read, the shortlist, costs and deadlines.</p>
             <a class="btn btn--primary btn--lg" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener">Join our Discord</a>
           </div>
         </section>
@@ -385,7 +614,7 @@ ${faqBlock(
   [
     { q: "Are these reviews from real students?", a: "These notes are example feedback shared with Arthic. As more students send feedback in our Discord, we update this page." },
     { q: "Do you only show positive reviews?", a: "No. We mix honest notes, including critical ones, so new students can see what worked and what still needs work." },
-    { q: "How can I share a review?", a: "Join our Discord and tell us what helped and what did not. We read every message." }
+    { q: "How can I share a review?", a: "Join our Discord and tell us what helped and what did not." }
   ]
 )}
 ${related("More from Arthic", [
@@ -456,7 +685,7 @@ ${group.items
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">FAQ</p>
               <h1>Frequently asked [[mark:questions]].</h1>
-              <p class="fp-lead">Answers about the tools, your data and what Arthic is not. If your question is missing, ask us in Discord.</p>
+              <p class="fp-lead">Answers about the tools, your data and what Arthic is not.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener">Ask in Discord</a>
@@ -471,22 +700,22 @@ ${groupsHtml}
         </section>
         <section class="fp-section">
           <div class="container">
-            <div class="fp-head" data-reveal><p class="eyebrow">Still stuck?</p><h2>Talk to a person.</h2><p>We read every message. Discord is fastest, and email works too.</p></div>
+            <div class="fp-head" data-reveal><p class="eyebrow">Still stuck?</p><h2>Ask us directly.</h2><p>Discord is fastest. Email works too.</p></div>
             <div class="fp-contact">
               <a class="fp-contact__card" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener" data-reveal>
                 <img src="/images/discord.png" width="36" height="36" alt="" loading="lazy" />
-                <div><strong>Join our Discord</strong><span>Ask questions and share feedback with the team.</span></div>
+                <div><strong>Join our Discord</strong><span>Ask questions and share feedback.</span></div>
               </a>
               <a class="fp-contact__card" href="mailto:hello@arthic.tech" data-reveal style="--delay:80ms">
                 <img src="/images/gmail.svg?v=2" width="36" height="36" alt="" loading="lazy" />
-                <div><strong>Email hello@arthic.tech</strong><span>For account questions and anything private.</span></div>
+                <div><strong>Email hello@arthic.tech</strong><span>For account and private questions.</span></div>
               </a>
             </div>
           </div>
         </section>
 ${related("More from Arthic", [
   { href: "/pages/parents.html", title: "For parents", text: "What Arthic does for your child, and what it does not." },
-  { href: "/pages/reviews.html", title: "Reviews", text: "40 honest notes from students using Arthic." },
+  { href: "/pages/reviews.html", title: "Reviews", text: `${reviews.length} honest notes from students using Arthic.` },
   { href: "/pages/blog.html", title: "Blog", text: "Guides for shortlists, essays and deadlines." }
 ])}
 ${CTA}`;
@@ -502,7 +731,7 @@ function parentsPage() {
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">For parents</p>
               <h1>A clear view of the plan, without the [[mark:panic]].</h1>
-              <p class="fp-lead">Arthic gives your child one free workspace for universities, deadlines, costs and essays. It also gives you concrete things to talk about.</p>
+              <p class="fp-lead">Arthic gives your child one free workspace for universities, deadlines, costs and essays.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="/pages/cost-planner.html">See the cost planner</a>
@@ -516,9 +745,9 @@ function parentsPage() {
             </div>
           </div>
         </section>
-${stepsBlock("What Arthic does for your child", "One place for the plan, from the first shortlist to the last essay check.", [
-  { t: "One plan, not ten tabs", d: "Your child can search universities, build a shortlist, track deadlines and compare costs in one free workspace." },
-  { t: "Clear tools for hard decisions", d: "Chance Me shows how a profile reads at each school. Cost planner shows the real yearly price. Final Read checks the essay without writing it." },
+${stepsBlock("What Arthic does for your child", "One place for the plan, from first shortlist to final essay check.", [
+  { t: "One plan, not ten tabs", d: "Search universities, build a shortlist, track deadlines and compare costs in one free workspace." },
+  { t: "Clear tools for hard decisions", d: "Chance Me shows how a profile reads at each school. Cost planner shows the yearly price. Final Read checks the essay without writing it." },
   { t: "Honest about its limits", d: "Arthic does not make admission decisions or replace a counselor. It is a planning guide." }
 ])}
         <section class="fp-section">
@@ -526,7 +755,7 @@ ${stepsBlock("What Arthic does for your child", "One place for the plan, from th
             <div class="fp-split__copy" data-reveal>
               <p class="eyebrow">Together at home</p>
               <h2>What you can look at together</h2>
-              <p>The workspace is built for students, but the plan is easier when families can see the same facts.</p>
+              <p>The workspace is for students. The plan is easier when families can see the same facts.</p>
               <ul class="fp-checks">
                 <li>The balance of the shortlist: reaches, targets and likelies</li>
                 <li>The real yearly cost after aid, and the four-year total</li>
@@ -535,30 +764,29 @@ ${stepsBlock("What Arthic does for your child", "One place for the plan, from th
               </ul>
             </div>
             <div class="fp-panel" data-reveal style="--delay:100ms">
-              <div class="mock__backdrop"></div>
-              <div class="mock">
-                <div class="mock__top"><span class="mock__label">This week</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-                <p class="mock__title">Three things to look at</p>
-                <p class="mock__sub">Saved to your child's account</p>
-                <div class="mock-row"><span>Shortlist</span><span>8 schools · 2 likely</span></div>
-                <div class="mock-row"><span>Net price</span><span>2 schools compared</span></div>
-                <div class="mock-row"><span>Next deadline</span><span>Nov 1 · Early action</span></div>
-                <div class="mock-note" style="margin-top:12px">Ask your child to show you their screen rather than sharing a login.</div>
-              </div>
+${dashPreview("For parents", `                <div class="card">
+                  <div class="card__head"><div><h2>Three things to look at</h2><p class="muted small">Saved to your child's account</p></div></div>
+                  <ul class="balance-list">
+                    <li><span>Shortlist</span><strong>8 schools · 2 likely</strong></li>
+                    <li><span>Net price</span><strong>2 schools compared</strong></li>
+                    <li><span>Next deadline</span><strong>Nov 1 · Early action</strong></li>
+                  </ul>
+                  <p class="muted small">Ask your child to show you their screen rather than sharing a login.</p>
+                </div>`)}
             </div>
           </div>
         </section>
 ${faqBlock("Common questions", "FAQ", [
-  { q: "How much does Arthic cost?", a: "Arthic is free for students. There are no paid tiers for the tools." },
-  { q: "Can parents see my child's data?", a: "Data is saved to your child's account. Ask your child to show you their screen rather than sharing a login." },
+  { q: "How much does Arthic cost?", a: "Arthic is free for students. There are no paid tiers." },
+  { q: "Can parents see my child's data?", a: "Data is saved to your child's account. Ask your child to show you their screen." },
   { q: "Does Arthic guarantee admission?", a: "No. Arthic is a planning guide. It does not make admission decisions and is not linked to any university." },
-  { q: "Is AI writing my child's essay?", a: "No. Final Read does not write or rewrite the essay. It shows what to fix and leaves the edit to the student." },
-  { q: "Where do costs and deadlines come from?", a: "Cost and deadline tools use numbers you enter from official university pages. Always confirm on the university's website." }
+  { q: "Is AI writing my child's essay?", a: "No. Final Read does not write or rewrite the essay. It shows what to fix, and the student edits." },
+  { q: "Where do costs and deadlines come from?", a: "Cost and deadline tools use numbers you enter from official university pages. Confirm them on the university's website." }
 ])}
 ${related("More from Arthic", [
   { href: "/pages/cost-planner.html", title: "Cost planner", text: "See the real yearly price after aid." },
   { href: "/pages/shortlist.html", title: "Shortlist &amp; compare", text: "Check the balance of your child's list." },
-  { href: "/pages/final-read.html", title: "Final Read", text: "Understand what the essay check does, and what it does not." }
+  { href: "/pages/final-read.html", title: "Final Read", text: "See what the essay check does and does not do." }
 ])}
 ${CTA}`;
   return shell(
@@ -569,12 +797,12 @@ ${CTA}`;
 
 function blogPage() {
   const guides = [
-    { tag: "Shortlist", title: "Build a balanced shortlist", text: "How reach, target and likely choices work together, how many schools to consider, and how to spot a top-heavy list.", tool: "Shortlist &amp; compare", href: "/pages/shortlist.html" },
-    { tag: "Essays", title: "Write an essay that sounds like you", text: "How to pick a small moment, add real detail, and cut clichés without losing your voice.", tool: "Final Read", href: "/pages/final-read.html" },
-    { tag: "Deadlines", title: "Plan deadlines without panic", text: "How to back-plan from your earliest deadline and keep every school on track week by week.", tool: "Applications", href: "/pages/applications.html" },
+    { tag: "Shortlist", title: "Build a balanced shortlist", text: "How reach, target and likely choices work together, and how to spot a top-heavy list.", tool: "Shortlist &amp; compare", href: "/pages/shortlist.html" },
+    { tag: "Essays", title: "Write an essay that sounds like you", text: "Pick one small moment, add real detail, and cut clichés without losing your voice.", tool: "Final Read", href: "/pages/final-read.html" },
+    { tag: "Deadlines", title: "Plan deadlines without panic", text: "Back-plan from your earliest deadline and keep every school on track.", tool: "Applications", href: "/pages/applications.html" },
     { tag: "Costs", title: "Understand the real cost", text: "How to read cost of attendance, add aid, and compare net price over four years.", tool: "Cost planner", href: "/pages/cost-planner.html" },
-    { tag: "Scholarships", title: "Find scholarships that fit", text: "How to filter programmes by region and level, and why you should always verify rules on the official page.", tool: "Scholarships", href: "/pages/scholarships.html" },
-    { tag: "Parents", title: "Talk about the plan at home", text: "A simple checklist for parents and students to discuss balance, deadlines and net price together.", tool: "For parents", href: "/pages/parents.html" }
+    { tag: "Scholarships", title: "Find scholarships that fit", text: "How to filter programmes by region and level, and why you should check the official page.", tool: "Scholarships", href: "/pages/scholarships.html" },
+    { tag: "Parents", title: "Talk about the plan at home", text: "A simple checklist for parents and students to talk through balance, deadlines and net price.", tool: "For parents", href: "/pages/parents.html" }
   ];
   const cards = guides
     .map(
@@ -591,29 +819,29 @@ function blogPage() {
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">Blog</p>
               <h1>Guides for your [[mark:application]].</h1>
-              <p class="fp-lead">Short, practical guides on shortlists, essays, deadlines, costs and scholarships. Here is what we are writing first, and the Arthic tool that goes with each one.</p>
+              <p class="fp-lead">Short, practical guides on shortlists, essays, deadlines, costs and scholarships. Each one links to the Arthic tool for it.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="/pages/faq.html">Read the FAQ</a>
               </div>
-              <ul class="fp-points"><li>Short guides</li><li>Free to read</li><li>Tied to each tool</li></ul>
+              <ul class="fp-points"><li>Short guides</li><li>Free to read</li><li>Linked to each tool</li></ul>
             </div>
           </div>
         </section>
         <section class="fp-section" style="padding-top:14px">
           <div class="container">
-            <div class="fp-head" data-reveal><p class="eyebrow">In progress</p><h2>What we are writing first</h2><p>Each guide explains one part of the process and points to the tool that does the heavy lifting.</p></div>
+            <div class="fp-head" data-reveal><p class="eyebrow">In progress</p><h2>What we are writing first</h2><p>Each guide explains one part of the process and points to the tool for it.</p></div>
             <div class="fp-guides">
 ${cards}
             </div>
-            <p class="fp-note" data-reveal>These guides are in progress. We publish them here as they finish. For answers now, the FAQ covers the common questions, or ask us in Discord.</p>
+            <p class="fp-note" data-reveal>These guides are in progress. For answers now, check the FAQ or ask in Discord.</p>
           </div>
         </section>
 ${faqBlock("Common questions", "FAQ", [
-  { q: "Are full guides live yet?", a: "Not yet. These are the guides we are writing first. Join our Discord or check the FAQ for detailed answers in the meantime." },
+  { q: "Are full guides live yet?", a: "Not yet. These are the guides we are writing first. Join our Discord or check the FAQ in the meantime." },
   { q: "Can I suggest a guide topic?", a: "Yes. Join our Discord and tell us what you want help with." },
   { q: "Will the guides be free?", a: "Yes. Arthic and its guides are free to use." },
-  { q: "Where should I start?", a: "Start with the balanced shortlist guide if you are choosing schools, or the cost guide if your family is comparing budgets." }
+  { q: "Where should I start?", a: "Start with the balanced shortlist guide, or the cost guide if you are comparing budgets." }
 ])}
 ${related("More from Arthic", [
   { href: "/pages/faq.html", title: "FAQ", text: "Answers on tools, privacy and AI use." },

@@ -47,6 +47,44 @@
 .fp-panel .mock { animation: none; }
 .fp-panel .mock__backdrop { animation: none; }
 
+/* Dashboard-style feature previews */
+.dv { position: relative; z-index: 1; width: min(100%, 500px); overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--paper, #f7f5f1); box-shadow: 0 28px 60px rgba(23, 32, 52, 0.12); }
+.dv__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: #fff; }
+.dv__tab { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: -0.01em; }
+.dv__tab img { width: 22px; height: 22px; padding: 2px; border-radius: 7px; background: #f7f0e4; object-fit: contain; }
+.dv__dots { display: flex; gap: 5px; }
+.dv__dots i { width: 7px; height: 7px; border-radius: 50%; background: #ddd6cb; }
+.dv__body { display: grid; gap: 12px; padding: 14px; }
+.dv input, .dv select, .dv textarea, .dv button { pointer-events: none; }
+.dv .card { padding: 16px; border-radius: 16px; }
+.dv .profile-card { padding: 18px; border-radius: 18px; }
+.dv .radar { max-width: 210px; }
+.dv .chance-card { padding: 16px; }
+.dv .chance-check-grid { gap: 14px; margin-top: 12px; padding-top: 12px; }
+.dv .stack-item strong { white-space: normal; overflow: visible; }
+.dv .school-head h2 { font-size: 17px; }
+.dv .uni-toolbar { margin-bottom: 0; padding: 10px; }
+.dv .uni-toolbar .search-wrap { flex: 1 1 100%; min-width: 100%; }
+.dv .uni-toolbar .search-wrap input { height: 34px; font-size: 12px; }
+.dv .uni-toolbar select { min-width: 110px; height: 32px; }
+.dv .pill { height: 28px; padding: 0 9px; font-size: 10.5px; }
+.dv .uni-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dv .uni-card { padding: 12px; gap: 8px; }
+.dv .uni-card__meta h3 { font-size: 12.5px; }
+.dv .uni-card__meta p { font-size: 10.5px; }
+.dv .uni-card__tags { gap: 4px; }
+.dv .uni-card__tags span { font-size: 9.5px; }
+.dv .uni-card__actions .btn { min-height: 30px; padding: 0 10px; font-size: 11px; }
+.dv .shortlist-card { padding: 16px; }
+.dv .compare-table th, .dv .compare-table td { font-size: 9px; }
+.dv .plan-card, .dv .essay-results { padding: 18px; }
+.dv .plan-summary { margin-bottom: 4px; }
+.dv .essay-results { padding: 18px; }
+.dv .cost-preview { min-height: 0; padding: 20px; }
+.dv .cost-preview__price strong { font-size: 34px; }
+.dv .scholar-grid { grid-template-columns: 1fr; gap: 10px; }
+.dv .scholar-card { padding: 14px; }
+
 .fp-faq { max-width: 800px; margin: 0 auto; }
 .fp-faq .faq-list { display: grid; gap: 10px; max-width: none; border-top: 0; }
 .fp-faq .faq-list details { padding: 0 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(20, 18, 16, 0.03); }
@@ -161,4 +199,11 @@
   .rk-search__icon { left: 14px; }
   .rk-empty { padding: 20px 16px 24px; }
   .fp-hero h1 { font-size: clamp(2rem, 9vw, 2.35rem); }
+  .dv { border-radius: 22px; }
+  .dv__body { padding: 10px; gap: 10px; }
+  .dv .uni-grid { grid-template-columns: 1fr; }
+  .dv .profile-card, .dv .card { padding: 15px; }
+  .dv .chance-check-grid { grid-template-columns: 1fr; }
+  .dv .cost-preview { padding: 17px; }
+  .dv .cost-preview__price strong { font-size: 30px; }
 }
