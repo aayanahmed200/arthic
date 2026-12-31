@@ -60,7 +60,7 @@ export const featurePages = [
     h1: "A second read on your list before you [[mark:apply]].",
     lead: "Chance Me compares your profile with each school's planning baseline and gives a Reach, Target or Likely label, with the reasons behind it.",
     points: ["150 universities", "Reach, Target, Likely labels", "Reasons behind each label"],
-    art: { src: "/images/owl-hero.webp", mode: "contain", tint: "#f2e3cf", alt: "Arthic owl holding a score sheet marked 98" },
+    art: { src: "/images/email-owl.png", mode: "contain", tint: "#f2e3cf", alt: "Arthic owl holding a score sheet marked 98" },
     steps: [
       { t: "Pick a school", d: "Choose any of the 150 universities across Pakistan, the US, the UK, Canada and Europe, or start from your shortlist." },
       { t: "Compare with the baseline", d: "Your grades, tests, activities and subject story are compared with the school's planning baseline." },
