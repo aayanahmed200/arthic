@@ -9,7 +9,7 @@ export const featurePages = [
     h1: "See your profile the way a [[mark:reader]] will.",
     lead: "Guide Score turns the details you enter into a 0 to 100 planning read. It shows what is strong, what is thin, and what to fix first.",
     points: ["0 to 100 planning score", "Seven scoring areas", "One next step"],
-    art: { src: "/images/mascot-plan.webp", mode: "cover", tint: "#fbf3e6", alt: "Arthic owl checking a list on a clipboard" },
+    art: { src: "/images/features/guide-score.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl in a graduation cap reading a book at a classroom desk" },
     steps: [
       { t: "Enter your profile", d: "Add grades, curriculum, class rank, tests, intended field, activities and your subject story." },
       { t: "Read the breakdown", d: "See your 0 to 100 score, six profile bars, a radar view and an archetype label." },
@@ -59,7 +59,7 @@ export const featurePages = [
     h1: "A second read on your list before you [[mark:apply]].",
     lead: "Chance Me compares your profile with each school's planning baseline. You get a Reach, Target or Likely label and the reasons why.",
     points: ["150 universities", "Reach, Target, Likely labels", "Reasons behind each label"],
-    art: { src: "/images/email-owl.png", mode: "contain", tint: "#f2e3cf", alt: "Arthic owl holding a score sheet marked 98" },
+    art: { src: "/images/features/chance-me.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl in safari gear looking through binoculars" },
     steps: [
       { t: "Pick a school", d: "Choose one of the 150 universities in Arthic, or start from your shortlist." },
       { t: "Compare with the baseline", d: "Chance Me compares your profile with the school's planning baseline." },
@@ -106,7 +106,7 @@ export const featurePages = [
     h1: "150 universities, one clear profile for [[mark:each]].",
     lead: "Search 150 universities across five regions. See fields, cost band, aid level and test policy, then add schools to your shortlist.",
     points: ["150 universities", "Five regions", "Compare up to three"],
-    art: { src: "/images/owl-camp-hero.webp", mode: "cover", tint: "#f2e3cf", alt: "Arthic owl reading a map at a campsite" },
+    art: { src: "/images/features/universities.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl with sunglasses holding a map in New York" },
     steps: [
       { t: "Search and filter", d: "Filter by region, field or name." },
       { t: "Read the profile", d: "Check fields, cost band, aid level and test policy." },
@@ -150,7 +150,7 @@ export const featurePages = [
     h1: "Build a list that is not all [[mark:reaches]].",
     lead: "Add schools you would happily attend, see the balance across reach, target and likely, and compare up to three side by side.",
     points: ["Balance across reach, target and likely", "Compare up to three", "Saved to your account"],
-    art: { src: "/images/mascot.webp", mode: "contain", tint: "#eaf2fa", alt: "Arthic owl holding a score sheet" },
+    art: { src: "/images/features/shortlist.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl in scuba gear diving near a turtle and a coral reef" },
     steps: [
       { t: "Add schools", d: "Add schools you would happily attend." },
       { t: "Check the balance", d: "See the reach, target and likely counts." },
@@ -198,7 +198,7 @@ export const featurePages = [
     h1: "Every deadline and checklist in [[mark:one place]].",
     lead: "Plan back from your earliest deadline. Track tasks, documents and notes for every school.",
     points: ["Deadlines in one view", "Per-school checklists", "Notes and status"],
-    art: { src: "/images/owl-camp.webp", mode: "cover", tint: "#f2e3cf", alt: "Arthic owl with a tent and a map at camp" },
+    art: { src: "/images/features/applications.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl racing a go-kart toward a checkered flag" },
     steps: [
       { t: "Add your schools and dates", d: "Add each school and its deadline." },
       { t: "Work back from the earliest date", d: "The plan breaks the season into dated steps from your earliest deadline." },
@@ -247,7 +247,7 @@ export const featurePages = [
     h1: "A last read before you press [[mark:submit]].",
     lead: "Final Read checks your draft for clichés, repetition, missing detail and structure. It shows what to fix. It does not write for you.",
     points: ["Three reader lenses", "Version history", "School name check"],
-    art: { src: "/images/mascot-essay.webp", mode: "cover", tint: "#eaf2fa", alt: "Arthic owl reading an essay with a pencil" },
+    art: { src: "/images/features/final-read.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl in 3D glasses watching a film with popcorn" },
     steps: [
       { t: "Add your draft and essay type", d: "Add your draft and choose the essay type." },
       { t: "Run the three readers", d: "Academic checks structure and detail. Community checks voice, names and places. Critical checks clichés, hooks, repetition and spelling." },
@@ -292,7 +292,7 @@ export const featurePages = [
     h1: "The real yearly price, not the [[mark:sticker]] price.",
     lead: "Add costs from official pages, add grants and scholarships, and compare net price over four years.",
     points: ["Yearly cost after aid", "Four-year view", "Works with scholarships"],
-    art: { src: "/images/mascot-costs.webp", mode: "cover", tint: "#fbf3e6", alt: "Arthic owl with a calculator and stacks of coins" },
+    art: { src: "/images/features/cost-planner.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl eating noodles at a restaurant table" },
     steps: [
       { t: "Add one school's costs", d: "Add tuition, housing, food and fees from the official page." },
       { t: "Add aid and scholarships", d: "Add grants and scholarships to see the net price." },
@@ -340,7 +340,7 @@ export const featurePages = [
     h1: "11 aid programmes, with links to the [[mark:official]] pages.",
     lead: "Explore 11 aid programmes for Pakistan, the UK, the US and Europe. Filter by level and region, then check the rules on the official site.",
     points: ["11 programmes", "Pakistan, UK, US and Europe", "Official page links"],
-    art: { src: "/images/mascot-compass.webp", mode: "cover", tint: "#eaf2fa", alt: "Arthic owl holding two compasses" },
+    art: { src: "/images/features/scholarships.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl in a space suit holding a graduation flag on the moon" },
     steps: [
       { t: "Filter by region and level", d: "Filter by region and study level." },
       { t: "Read who can apply", d: "See the provider, funding, eligibility and deadline note." },

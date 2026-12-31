@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { featurePages, rankingPages, reviews } from "./page-data.mjs";
+import { posts, readMinutes } from "./blog-data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const frontend = path.resolve(here, "..");
@@ -511,10 +512,15 @@ function schoolMonogram(name) {
   return (base[0][0] + base[1][0]).toUpperCase();
 }
 
+const RANKING_FETCHED_LOGOS = JSON.parse(readFileSync(path.join(here, "ranking-logos.json"), "utf8"));
+
 function rankingMark(name) {
-  const logo = RANKING_LOGO_FILES[schoolKey(name)];
-  if (logo) {
-    return `<span class="rk-logo" aria-hidden="true"><img src="/logos/${logo}.png" width="28" height="28" alt="" loading="lazy" decoding="async" draggable="false" /></span>`;
+  const key = schoolKey(name);
+  const fetched = RANKING_FETCHED_LOGOS[key];
+  const local = RANKING_LOGO_FILES[key];
+  const src = fetched || (local ? `/logos/${local}.png` : "");
+  if (src) {
+    return `<span class="rk-logo" aria-hidden="true"><img src="${src}" width="28" height="28" alt="" loading="lazy" decoding="async" draggable="false" /></span>`;
   }
   const monogram = schoolMonogram(name);
   let hash = 0;
@@ -581,14 +587,42 @@ ${rows}
   );
 }
 
+const HOME_REVIEW_META = {
+  "Marcus Johnson": ["2029", 5], "Ayesha Khan": ["2029", 4], "Daniyal Raza": ["2030", 3], "Sofia Martinez": ["2029", 5],
+  "Tobi Adeyemi": ["2030", 4], "Lina Haddad": ["2029", 4], "Arjun Mehta": ["2030", 4], "Emily Carter": ["2029", 5],
+  "Hamza Sheikh": ["2029", 3], "Grace Kim": ["2030", 4], "Zainab Ali": ["2029", 4], "Noah Williams": ["2029", 3],
+  "Fatima Noor": ["2030", 5], "Lucas Silva": ["2029", 4], "Mena Soliman": ["2030", 3], "Aisha Bello": ["2029", 4],
+  "Rohan Patel": ["2029", 5], "Sara Qureshi": ["2029", 4], "Daniel Okafor": ["2030", 4], "Mei Chen": ["2029", 3],
+  "Bilal Ahmed": ["2030", 5], "Hannah Weber": ["2029", 4], "Ibrahim Al-Sayed": ["2030", 3], "Priya Nair": ["2029", 5],
+  "Omar Khalid": ["2029", 4], "Camille Laurent": ["2030", 4], "Yusuf Rahman": ["2029", 3], "Zara Hussain": ["2030", 5],
+  "Kelvin Mensah": ["2029", 4], "Elena Rossi": ["2030", 5]
+};
+const FALLBACK_CLASSES = ["2029", "2030", "2029", "2030", "2028", "2029"];
+const REVIEW_STAR_PATH = "M12 2.4c.4 0 .8.2 1 .6l2.5 5 5.5.8c.9.1 1.3 1.3.6 1.9l-4 3.9.9 5.5c.2.9-.8 1.6-1.6 1.2L12 18.5l-4.9 2.8c-.8.4-1.8-.3-1.6-1.2l.9-5.5-4-3.9c-.7-.6-.3-1.8.6-1.9l5.5-.8 2.5-5c.2-.4.6-.6 1-.6z";
+
+function reviewStars(rating) {
+  return Array.from({ length: 5 }, (_, i) =>
+    `<svg class="review-star ${i < rating ? "is-on" : "is-off"}" viewBox="0 0 24 24" aria-hidden="true"><path d="${REVIEW_STAR_PATH}"/></svg>`
+  ).join("");
+}
+
+function reviewRating(text) {
+  const critical = /but |wish|was a bit|a bit|a little|a moment|slow|missed one|missed|outdated|generic|took me a while|disagree|harsh|hard to hear|only used half|expected|rather|not sure|confus|crowded|too |little|less /i.test(text);
+  return critical ? 4 : 5;
+}
+
 function reviewsPage() {
   const cards = reviews
-    .map(([name, avatar, , text]) => {
+    .map(([name, avatar, , text], i) => {
+      const meta = HOME_REVIEW_META[name];
+      const gradYear = meta ? meta[0] : FALLBACK_CLASSES[i % FALLBACK_CLASSES.length];
+      const rating = meta ? meta[1] : reviewRating(text);
       return `            <article class="rv-card" data-reveal>
               <div class="rv-person">
                 <img src="/images/pfps/${avatar}.webp" width="46" height="46" alt="" loading="lazy" draggable="false" />
-                <div><strong>${name}</strong><span>Arthic student</span></div>
+                <div><strong>${name}</strong><span>Class of ${gradYear}</span></div>
               </div>
+              <div class="rv-rating review-card__rating" data-rating="${rating}" aria-label="${rating} out of 5 stars">${reviewStars(rating)}</div>
               <p class="rv-text">${text}</p>
             </article>`;
     })
@@ -795,54 +829,39 @@ ${CTA}`;
   );
 }
 
+function blogCard(post, i) {
+  return `              <a class="fp-guide fp-guide--link" href="/pages/blog-${post.slug}.html" data-reveal style="--delay:${i * 60}ms">
+                <span class="fp-guide__meta"><span class="fp-guide__tag">${post.tag}</span><span class="fp-guide__time">${readMinutes(post)} min read</span></span>
+                <h3>${post.title}</h3>
+                <p>${post.excerpt}</p>
+                <span class="fp-guide__foot"><span>Read guide</span><span aria-hidden="true">→</span></span>
+              </a>`;
+}
+
 function blogPage() {
-  const guides = [
-    { tag: "Shortlist", title: "Build a balanced shortlist", text: "How reach, target and likely choices work together, and how to spot a top-heavy list.", tool: "Shortlist &amp; compare", href: "/pages/shortlist.html" },
-    { tag: "Essays", title: "Write an essay that sounds like you", text: "Pick one small moment, add real detail, and cut clichés without losing your voice.", tool: "Final Read", href: "/pages/final-read.html" },
-    { tag: "Deadlines", title: "Plan deadlines without panic", text: "Back-plan from your earliest deadline and keep every school on track.", tool: "Applications", href: "/pages/applications.html" },
-    { tag: "Costs", title: "Understand the real cost", text: "How to read cost of attendance, add aid, and compare net price over four years.", tool: "Cost planner", href: "/pages/cost-planner.html" },
-    { tag: "Scholarships", title: "Find scholarships that fit", text: "How to filter programmes by region and level, and why you should check the official page.", tool: "Scholarships", href: "/pages/scholarships.html" },
-    { tag: "Parents", title: "Talk about the plan at home", text: "A simple checklist for parents and students to talk through balance, deadlines and net price.", tool: "For parents", href: "/pages/parents.html" }
-  ];
-  const cards = guides
-    .map(
-      (g, i) => `              <article class="fp-guide" data-reveal style="--delay:${i * 60}ms">
-                <span class="fp-guide__tag">${g.tag}</span>
-                <h3>${g.title}</h3>
-                <p>${g.text}</p>
-                <a class="fp-guide__foot" href="${g.href}"><span>Tool: ${g.tool}</span><span aria-hidden="true">→</span></a>
-              </article>`,
-    )
-    .join("\n");
+  const cards = posts.map(blogCard).join("\n");
   const main = `        <section class="fp-hero fp-hero--center">
           <div class="container">
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">Blog</p>
               <h1>Guides for your [[mark:application]].</h1>
-              <p class="fp-lead">Short, practical guides on shortlists, essays, deadlines, costs and scholarships. Each one links to the Arthic tool for it.</p>
+              <p class="fp-lead">Full guides on shortlists, essays, deadlines, costs, scholarships and family talks. Written in plain English, with no filler.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="/pages/faq.html">Read the FAQ</a>
               </div>
-              <ul class="fp-points"><li>Short guides</li><li>Free to read</li><li>Linked to each tool</li></ul>
+              <ul class="fp-points"><li>${posts.length} full guides</li><li>Free to read</li><li>Each links to a tool</li></ul>
             </div>
           </div>
         </section>
         <section class="fp-section" style="padding-top:14px">
           <div class="container">
-            <div class="fp-head" data-reveal><p class="eyebrow">In progress</p><h2>What we are writing first</h2><p>Each guide explains one part of the process and points to the tool for it.</p></div>
+            <div class="fp-head" data-reveal><p class="eyebrow">All guides</p><h2>Start with the part you need</h2><p>Each guide is a full article. Use the tool at the end when you want to put it to work.</p></div>
             <div class="fp-guides">
 ${cards}
             </div>
-            <p class="fp-note" data-reveal>These guides are in progress. For answers now, check the FAQ or ask in Discord.</p>
           </div>
         </section>
-${faqBlock("Common questions", "FAQ", [
-  { q: "Are full guides live yet?", a: "Not yet. These are the guides we are writing first. Join our Discord or check the FAQ in the meantime." },
-  { q: "Can I suggest a guide topic?", a: "Yes. Join our Discord and tell us what you want help with." },
-  { q: "Will the guides be free?", a: "Yes. Arthic and its guides are free to use." },
-  { q: "Where should I start?", a: "Start with the balanced shortlist guide, or the cost guide if you are comparing budgets." }
-])}
 ${related("More from Arthic", [
   { href: "/pages/faq.html", title: "FAQ", text: "Answers on tools, privacy and AI use." },
   { href: "/pages/cost-planner.html", title: "Cost planner", text: "Compare the real yearly price at each school." },
@@ -850,7 +869,53 @@ ${related("More from Arthic", [
 ])}
 ${CTA}`;
   return shell(
-    { slug: "blog", title: "Guides for your application. — Arthic College Planning", desc: "Short guides on shortlists, essays, deadlines, and costs are on the way. Here is what we are writing first." },
+    { slug: "blog", title: "Guides for your application. — Arthic College Planning", desc: "Practical full guides on balanced shortlists, essays, deadlines, real costs, scholarships and talking about the plan at home." },
+    main
+  );
+}
+
+function blogPostPage(post) {
+  const sections = post.sections
+    .map(
+      (sec) => `        <section class="article-block" data-reveal>
+          <h2>${sec.h}</h2>
+${sec.p.map((p) => `          <p>${p}</p>`).join("\n")}
+${sec.ul ? `          <ul>\n${sec.ul.map((li) => `            <li>${li}</li>`).join("\n")}\n          </ul>` : ""}
+        </section>`,
+    )
+    .join("\n");
+  const main = `        <article class="article">
+          <div class="container">
+            <a class="article-back" href="/pages/blog.html">← All guides</a>
+            <header class="article-head" data-reveal>
+              <p class="eyebrow">${post.tag}</p>
+              <h1>${post.title}</h1>
+              <p class="article-lead">${post.excerpt}</p>
+              <p class="article-meta">${readMinutes(post)} min read</p>
+            </header>
+            <div class="article-body">
+${sections}
+              <aside class="article-tool" data-reveal>
+                <div>
+                  <p class="eyebrow">Tool</p>
+                  <h2>${post.tool.label}</h2>
+                  <p>${post.tool.text}</p>
+                </div>
+                <a class="btn btn--primary" href="${post.tool.href}">${post.tool.label}</a>
+              </aside>
+            </div>
+          </div>
+        </article>
+${related(
+  "Keep reading",
+  posts
+    .filter((other) => other.slug !== post.slug)
+    .slice(0, 3)
+    .map((other) => ({ href: `/pages/blog-${other.slug}.html`, title: other.title, text: other.excerpt }))
+)}
+${CTA}`;
+  return shell(
+    { slug: `blog-${post.slug}`, title: `${post.title} — Arthic Guides`, desc: post.excerpt },
     main
   );
 }
@@ -863,6 +928,7 @@ outputs.push(["reviews", reviewsPage()]);
 outputs.push(["faq", faqPage()]);
 outputs.push(["parents", parentsPage()]);
 outputs.push(["blog", blogPage()]);
+for (const post of posts) outputs.push([`blog-${post.slug}`, blogPostPage(post)]);
 
 for (const [slug, html] of outputs) {
   writeFileSync(path.join(pagesDir, `${slug}.html`), html, "utf8");
