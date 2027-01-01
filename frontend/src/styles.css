@@ -8305,7 +8305,7 @@ html[data-theme="dark"] .uni-modal .btn--soft:hover {
   overflow: hidden !important;
   pointer-events: none !important;
   background-color: transparent !important;
-  background-image: url("/images/footer-campus-panorama.webp?v=1") !important;
+  background-image: url("/images/footer-campus-panorama.svg?v=2") !important;
   background-repeat: no-repeat !important;
   background-position: center bottom !important;
   background-size: 100% auto !important;
@@ -8351,7 +8351,7 @@ html[data-theme="dark"] .uni-modal .btn--soft:hover {
   object-fit: contain !important;
 }
 @media (max-width: 560px) {
-  .site-footer { min-height: 126px !important; }
+  .site-footer { min-height: clamp(126px, 32.32vw, 181px) !important; }
   .site-footer__inner {
     flex-wrap: wrap !important;
     justify-content: center !important;
