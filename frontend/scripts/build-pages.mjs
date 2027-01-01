@@ -465,7 +465,11 @@ const RANKING_LOGO_FILES = {
   "bocconi university": "bocconi",
   "trinity college dublin": "trinity",
   "technical university of munich": "tum",
-  "university of amsterdam": "uva"
+  "university of amsterdam": "uva",
+  "vanderbilt university": "vanderbilt",
+  "college of william mary": "wm",
+  "william mary": "wm",
+  "uppsala university": "uppsala"
 };
 
 const MONOGRAM_STOP = new Set([
@@ -528,6 +532,7 @@ function dashboardUniId(name) {
     "delft university of technology": "tudelft",
     "technical university of munich": "tum",
     "university of michigan ann arbor": "umich",
+    "college of william mary": "wm",
     "pennsylvania state university": "penn-state",
     "ohio state university": "osu",
     "london school of economics and political science": "lse",

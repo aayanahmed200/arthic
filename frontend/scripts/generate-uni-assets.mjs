@@ -24,6 +24,11 @@ const LOCAL_LOGOS = new Set([
   "denison", "edinburgh", "fast", "giki", "habib", "harvard", "iba", "imperial", "lums", "manchester",
   "mcgill", "mit", "ned", "nust", "nyu", "oxford", "princeton", "pu", "qmul", "stanford", "toronto",
   "trinity", "tudelft", "tum", "ubc", "ucl", "ucla", "uet", "uva", "waterloo",
+  "quaid-i-azam", "pieas", "bahria", "uok", "uhs", "dow", "riphah", "cust", "ist", "bzu", "uop", "fccu", "gcuf", "uos",
+  "vanderbilt", "wm", "st-andrews", "bath", "york-uk", "qub", "cardiff", "newcastle", "lancaster", "exeter",
+  "sussex", "reading", "liverpool", "loughborough", "heriot-watt",
+  "mcmaster", "ottawa", "western", "queens", "calgary", "dalhousie", "sfu", "uvic", "york-ca", "montreal", "laval", "usask", "umanitoba",
+  "epfl", "uppsala", "aarhus", "helsinki", "aalto", "sciences-po", "polytechnique", "freiburg",
 ]);
 const ALIASES = {
   mit: ["massachusetts institute of technology"],

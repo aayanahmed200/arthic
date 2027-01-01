@@ -1921,7 +1921,7 @@
     "name": "Quaid-i-Azam University",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/quaid-i-azam.png",
     "website": "https://www.qau.edu.pk",
     "fields": [
       "Computer science / Engineering",
@@ -1973,7 +1973,7 @@
     "name": "PIEAS",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/pieas.png",
     "website": "https://www.pieas.edu.pk",
     "fields": [
       "Business / Economics",
@@ -2025,7 +2025,7 @@
     "name": "Bahria University",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/bahria.png",
     "website": "https://www.bahria.edu.pk",
     "fields": [
       "Natural sciences",
@@ -2077,7 +2077,7 @@
     "name": "University of Karachi",
     "place": "Karachi, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/uok.png",
     "website": "https://www.uok.edu.pk",
     "fields": [
       "Humanities / Law",
@@ -2129,7 +2129,7 @@
     "name": "University of Health Sciences",
     "place": "Lahore, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/uhs.png",
     "website": "https://www.uhs.edu.pk",
     "fields": [
       "Computer science / Engineering",
@@ -2182,7 +2182,7 @@
     "name": "Dow University of Health Sciences",
     "place": "Karachi, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/dow.png",
     "website": "https://www.duhs.edu.pk",
     "fields": [
       "Computer science / Engineering",
@@ -2234,7 +2234,7 @@
     "name": "Riphah International University",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/riphah.png",
     "website": "https://www.riphah.edu.pk",
     "fields": [
       "Business / Economics",
@@ -2286,7 +2286,7 @@
     "name": "Capital University of Science and Technology",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/cust.png",
     "website": "https://www.cust.edu.pk",
     "fields": [
       "Natural sciences",
@@ -2338,7 +2338,7 @@
     "name": "Institute of Space Technology",
     "place": "Islamabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/ist.png",
     "website": "https://www.ist.edu.pk",
     "fields": [
       "Humanities / Law",
@@ -2390,7 +2390,7 @@
     "name": "Bahauddin Zakariya University",
     "place": "Multan, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/bzu.png",
     "website": "https://www.bzu.edu.pk",
     "fields": [
       "Computer science / Engineering",
@@ -2443,7 +2443,7 @@
     "name": "University of Peshawar",
     "place": "Peshawar, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/uop.png",
     "website": "https://www.uop.edu.pk",
     "fields": [
       "Computer science / Engineering",
@@ -2495,7 +2495,7 @@
     "name": "Forman Christian College",
     "place": "Lahore, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/fccu.png",
     "website": "https://www.fccollege.edu.pk",
     "fields": [
       "Business / Economics",
@@ -2547,7 +2547,7 @@
     "name": "Government College University Faisalabad",
     "place": "Faisalabad, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/gcuf.png",
     "website": "https://www.gcuf.edu.pk",
     "fields": [
       "Natural sciences",
@@ -2599,7 +2599,7 @@
     "name": "University of Sargodha",
     "place": "Sargodha, Pakistan",
     "region": "Pakistan",
-    "logo": "",
+    "logo": "/logos/uos.png",
     "website": "https://www.uos.edu.pk",
     "fields": [
       "Humanities / Law",
@@ -3069,7 +3069,7 @@
     "name": "Vanderbilt University",
     "place": "Nashville, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/vanderbilt.png",
     "website": "https://www.vanderbilt.edu",
     "fields": [
       "Natural sciences",
@@ -4060,7 +4060,7 @@
     "name": "William & Mary",
     "place": "Williamsburg, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/wm.png",
     "website": "https://www.wm.edu",
     "fields": [
       "Business / Economics",
@@ -5156,7 +5156,7 @@
     "name": "University of St Andrews",
     "place": "St Andrews, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/st-andrews.png",
     "website": "https://www.st-andrews.ac.uk",
     "fields": [
       "Natural sciences",
@@ -5208,7 +5208,7 @@
     "name": "University of Bath",
     "place": "Bath, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/bath.png",
     "website": "https://www.bath.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -5469,7 +5469,7 @@
     "name": "University of York",
     "place": "York, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/york-uk.png",
     "website": "https://www.york.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -5626,7 +5626,7 @@
     "name": "Queen's University Belfast",
     "place": "Belfast, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/qub.png",
     "website": "https://www.qub.ac.uk",
     "fields": [
       "Business / Economics",
@@ -5678,7 +5678,7 @@
     "name": "Cardiff University",
     "place": "Cardiff, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/cardiff.png",
     "website": "https://www.cardiff.ac.uk",
     "fields": [
       "Natural sciences",
@@ -5730,7 +5730,7 @@
     "name": "Newcastle University",
     "place": "Newcastle, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/newcastle.png",
     "website": "https://www.ncl.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -5782,7 +5782,7 @@
     "name": "Lancaster University",
     "place": "Lancaster, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/lancaster.png",
     "website": "https://www.lancaster.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5835,7 +5835,7 @@
     "name": "University of Exeter",
     "place": "Exeter, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/exeter.png",
     "website": "https://www.exeter.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5887,7 +5887,7 @@
     "name": "University of Sussex",
     "place": "Brighton, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/sussex.png",
     "website": "https://www.sussex.ac.uk",
     "fields": [
       "Business / Economics",
@@ -5939,7 +5939,7 @@
     "name": "University of Reading",
     "place": "Reading, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/reading.png",
     "website": "https://www.reading.ac.uk",
     "fields": [
       "Natural sciences",
@@ -5991,7 +5991,7 @@
     "name": "University of Liverpool",
     "place": "Liverpool, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/liverpool.png",
     "website": "https://www.liverpool.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -6043,7 +6043,7 @@
     "name": "Loughborough University",
     "place": "Loughborough, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/loughborough.png",
     "website": "https://www.lboro.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -6096,7 +6096,7 @@
     "name": "Heriot-Watt University",
     "place": "Edinburgh, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/heriot-watt.png",
     "website": "https://www.hw.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -6148,7 +6148,7 @@
     "name": "McMaster University",
     "place": "Hamilton, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/mcmaster.png",
     "website": "https://www.mcmaster.ca",
     "fields": [
       "Business / Economics",
@@ -6252,7 +6252,7 @@
     "name": "University of Ottawa",
     "place": "Ottawa, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/ottawa.png",
     "website": "https://www.uottawa.ca",
     "fields": [
       "Humanities / Law",
@@ -6304,7 +6304,7 @@
     "name": "Western University",
     "place": "London, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/western.png",
     "website": "https://www.uwo.ca",
     "fields": [
       "Computer science / Engineering",
@@ -6357,7 +6357,7 @@
     "name": "Queen's University",
     "place": "Kingston, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/queens.png",
     "website": "https://www.queensu.ca",
     "fields": [
       "Computer science / Engineering",
@@ -6409,7 +6409,7 @@
     "name": "University of Calgary",
     "place": "Calgary, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/calgary.png",
     "website": "https://www.ucalgary.ca",
     "fields": [
       "Business / Economics",
@@ -6461,7 +6461,7 @@
     "name": "Dalhousie University",
     "place": "Halifax, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/dalhousie.png",
     "website": "https://www.dal.ca",
     "fields": [
       "Natural sciences",
@@ -6513,7 +6513,7 @@
     "name": "Simon Fraser University",
     "place": "Burnaby, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/sfu.png",
     "website": "https://www.sfu.ca",
     "fields": [
       "Humanities / Law",
@@ -6565,7 +6565,7 @@
     "name": "University of Victoria",
     "place": "Victoria, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/uvic.png",
     "website": "https://www.uvic.ca",
     "fields": [
       "Computer science / Engineering",
@@ -6618,7 +6618,7 @@
     "name": "York University",
     "place": "Toronto, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/york-ca.png",
     "website": "https://www.yorku.ca",
     "fields": [
       "Computer science / Engineering",
@@ -6670,7 +6670,7 @@
     "name": "Université de Montréal",
     "place": "Montreal, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/montreal.png",
     "website": "https://www.umontreal.ca",
     "fields": [
       "Business / Economics",
@@ -6722,7 +6722,7 @@
     "name": "Université Laval",
     "place": "Quebec City, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/laval.png",
     "website": "https://www.ulaval.ca",
     "fields": [
       "Natural sciences",
@@ -6774,7 +6774,7 @@
     "name": "University of Saskatchewan",
     "place": "Saskatoon, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/usask.png",
     "website": "https://www.usask.ca",
     "fields": [
       "Humanities / Law",
@@ -6826,7 +6826,7 @@
     "name": "University of Manitoba",
     "place": "Winnipeg, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/umanitoba.png",
     "website": "https://umanitoba.ca",
     "fields": [
       "Computer science / Engineering",
@@ -6931,7 +6931,7 @@
     "name": "EPFL",
     "place": "Lausanne, Switzerland",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/epfl.png",
     "website": "https://www.epfl.ch",
     "fields": [
       "Business / Economics",
@@ -6983,7 +6983,7 @@
     "name": "Uppsala University",
     "place": "Uppsala, Sweden",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/uppsala.png",
     "website": "https://www.uu.se",
     "fields": [
       "Natural sciences",
@@ -7192,7 +7192,7 @@
     "name": "Aarhus University",
     "place": "Aarhus, Denmark",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/aarhus.png",
     "website": "https://www.au.dk",
     "fields": [
       "Business / Economics",
@@ -7244,7 +7244,7 @@
     "name": "University of Helsinki",
     "place": "Helsinki, Finland",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/helsinki.png",
     "website": "https://www.helsinki.fi",
     "fields": [
       "Natural sciences",
@@ -7296,7 +7296,7 @@
     "name": "Aalto University",
     "place": "Espoo, Finland",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/aalto.png",
     "website": "https://www.aalto.fi",
     "fields": [
       "Humanities / Law",
@@ -7348,7 +7348,7 @@
     "name": "Sciences Po",
     "place": "Paris, France",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/sciences-po.png",
     "website": "https://www.sciencespo.fr",
     "fields": [
       "Computer science / Engineering",
@@ -7505,7 +7505,7 @@
     "name": "École Polytechnique",
     "place": "Palaiseau, France",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/polytechnique.png",
     "website": "https://www.polytechnique.edu",
     "fields": [
       "Natural sciences",
@@ -7766,7 +7766,7 @@
     "name": "University of Freiburg",
     "place": "Freiburg, Germany",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/freiburg.png",
     "website": "https://uni-freiburg.de",
     "fields": [
       "Natural sciences",
