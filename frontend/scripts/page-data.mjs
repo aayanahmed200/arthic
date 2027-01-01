@@ -23,21 +23,7 @@ export const featurePages = [
         "Seven scoring areas",
         "Six profile bars and a radar view",
         "One next step, plus a label for how your profile reads"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Guide Score</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <div class="mock-ring"><span>79</span></div>
-          <p class="mock__sub" style="text-align:center">Out of 100 · Builder</p>
-          <div class="mock-row"><span>Academics</span><span class="mock-bar"><i style="--w:82%"></i></span></div>
-          <div class="mock-row"><span>Tests</span><span class="mock-bar"><i style="--w:74%"></i></span></div>
-          <div class="mock-row"><span>Activities</span><span class="mock-bar"><i style="--w:68%"></i></span></div>
-          <div class="mock-row"><span>Leadership</span><span class="mock-bar"><i style="--w:61%"></i></span></div>
-          <div class="mock-row"><span>Awards</span><span class="mock-bar"><i style="--w:55%"></i></span></div>
-          <div class="mock-row"><span>Subject story</span><span class="mock-bar"><i style="--w:71%"></i></span></div>
-          <div class="mock-note" style="margin-top:12px">Next step: add two concrete results to your leadership role.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "What does Guide Score measure?", a: "It gives a 0 to 100 score across seven areas, six profile bars and one next step." },
@@ -73,18 +59,7 @@ export const featurePages = [
         "Reasons for each label",
         "Works across all 150 schools",
         "A short list of what to improve"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Chance Me</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">Three schools on your list</p>
-          <p class="mock__sub">Planning labels, not probabilities</p>
-          <div class="mock-row"><span>MIT</span><span class="mock-chip mock-chip--reach">Reach</span></div>
-          <div class="mock-row"><span>University of Toronto</span><span class="mock-chip mock-chip--target">Target</span></div>
-          <div class="mock-row"><span>LUMS</span><span class="mock-chip mock-chip--likely">Likely</span></div>
-          <div class="mock-note" style="margin-top:12px">Each label comes with the reasons: what reads strongly and what to improve.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "Is Chance Me an acceptance prediction?", a: "No. It gives a Reach, Target or Likely planning label from your profile and the school's baseline." },
@@ -120,15 +95,7 @@ export const featurePages = [
         "Fields offered",
         "Cost band and aid level",
         "Test policy and a link to the official site"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Universities</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <div class="mock-search">Search 150 universities…</div>
-          <div class="mock-crests"><img src="/images/crests/crest-01.webp" alt="" /><img src="/images/crests/crest-02.webp" alt="" /><img src="/images/crests/crest-03.webp" alt="" /><img src="/images/crests/crest-04.webp" alt="" /><img src="/images/crests/crest-11.webp" alt="" /><img src="/images/crests/crest-12.webp" alt="" /><img src="/images/crests/crest-08.webp" alt="" /><img src="/images/crests/crest-17.webp" alt="" /></div>
-          <div class="mock-row" style="margin-top:12px"><span>Regions</span><span class="mock-chip mock-chip--target">Pakistan · US · UK · Canada · Europe</span></div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "How many universities are in Arthic?", a: "Arthic lists 150 universities across Pakistan, the US, the UK, Canada and Europe." },
@@ -164,19 +131,7 @@ export const featurePages = [
         "Reach, target and likely counts",
         "Side-by-side compare for up to three schools",
         "Cost, aid, fields and test policy in one view"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Shortlist</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">8 schools</p>
-          <p class="mock__sub">4 target · 2 likely · 2 reach</p>
-          <div class="mock-row"><span>LUMS</span><span class="mock-chip mock-chip--likely">Likely</span></div>
-          <div class="mock-row"><span>University of Toronto</span><span class="mock-chip mock-chip--target">Target</span></div>
-          <div class="mock-row"><span>University of Manchester</span><span class="mock-chip mock-chip--target">Target</span></div>
-          <div class="mock-row"><span>MIT</span><span class="mock-chip mock-chip--reach">Reach</span></div>
-          <div class="mock-note" style="margin-top:12px">Add one more likely school you would happily attend.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "What is a balanced list?", a: "A mix of reach, target and likely schools, with at least one likely choice you would happily attend." },
@@ -212,20 +167,7 @@ export const featurePages = [
         "Deadlines and status for each school",
         "Checklists for documents, essays and tests",
         "A dated plan from your earliest deadline"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Applications</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">Next 30 days</p>
-          <p class="mock__sub">Seven dated steps from your earliest deadline</p>
-          <div class="mock-timeline">
-            <div class="mock-event"><i></i><span>Nov 1 · Early action deadline: send test scores and school forms</span></div>
-            <div class="mock-event"><i></i><span>Nov 8 · Request one recommendation letter</span></div>
-            <div class="mock-event"><i></i><span>Nov 15 · Financial aid form due</span></div>
-            <div class="mock-event"><i></i><span>Dec 1 · Scholarship application closes</span></div>
-          </div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "Which applications can I track?", a: "Add any university from Arthic, set its deadline and track the steps for that application." },
@@ -261,16 +203,7 @@ export const featurePages = [
         "Academic: structure, sentence length and detail",
         "Community: voice, named people and places",
         "Critical: clichés, hooks, repetition and spelling"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Final Read</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">Personal statement · Draft 3</p>
-          <p class="mock__sub">Three readers · Version history saved</p>
-          <div class="mock-draft">When I was twelve, I built a <span class="mock-highlight">bridge out of popsicle sticks</span>. It kept falling down, so I rebuilt it again and again.</div>
-          <div class="mock-note" style="margin-top:12px">Critical: the opening explains what you made, but not why it mattered to you.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "Does Final Read write my essay?", a: "No. Arthic does not write or rewrite your essay. It shows what to fix, and you edit." },
@@ -306,19 +239,7 @@ export const featurePages = [
         "Cost of attendance from official pages",
         "Grants and scholarships",
         "Yearly and four-year net price"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Cost planner</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">Sample school</p>
-          <p class="mock__sub">Illustrative numbers · use your own from official pages</p>
-          <div class="mock-row"><span>Tuition and fees</span><span>$42,000</span></div>
-          <div class="mock-row"><span>Housing and food</span><span>$14,000</span></div>
-          <div class="mock-row"><span>Scholarship aid</span><span>−$18,000</span></div>
-          <div class="mock-row"><span><strong>Net price per year</strong></span><span><strong>$38,000</strong></span></div>
-          <div class="mock-note" style="margin-top:12px">Four-year estimate at this net price: $152,000. Confirm all aid with the school's financial aid office.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "Where do the numbers come from?", a: "You enter them from each university's official cost and aid pages. Arthic does not guess them." },
@@ -354,18 +275,7 @@ export const featurePages = [
         "Filter by region and level",
         "Funding, eligibility and deadline notes",
         "A link to the official page on every entry"
-      ],
-      mock: `
-        <div class="mock__backdrop"></div>
-        <div class="mock">
-          <div class="mock__top"><span class="mock__label">Scholarships</span><span class="mock__dots"><i></i><i></i><i></i></span></div>
-          <p class="mock__title">Programmes to explore</p>
-          <p class="mock__sub">Region and level filters</p>
-          <div class="mock-row"><span>LUMS National Outreach Programme</span><span class="mock-chip mock-chip--target">Pakistan</span></div>
-          <div class="mock-row"><span>Chevening Scholarships</span><span class="mock-chip mock-chip--likely">UK</span></div>
-          <div class="mock-row"><span>Fulbright Foreign Student Program</span><span class="mock-chip mock-chip--reach">US</span></div>
-          <div class="mock-note" style="margin-top:12px">Deadlines and eligibility change. Confirm on the official page before you apply.</div>
-        </div>`
+      ]
     },
     faqs: [
       { q: "How many scholarships are listed?", a: "Arthic lists 11 programmes across Pakistan, the UK, the US and Europe." },

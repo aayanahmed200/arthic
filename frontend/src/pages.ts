@@ -110,3 +110,48 @@ function initRankingSearch(): void {
 }
 
 initRankingSearch();
+
+// ---------- FAQ search ----------
+function initFaqSearch(): void {
+  const input = document.getElementById("faq-search") as HTMLInputElement | null;
+  const status = document.getElementById("faq-status");
+  const empty = document.getElementById("faq-empty");
+  const emptyQuery = document.getElementById("faq-empty-query");
+  if (!input) return;
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-faq-item]"));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>("[data-faq-group]"));
+  if (!items.length) return;
+  const total = items.length;
+  const texts = items.map((item) => {
+    const groupTitle = item.closest("[data-faq-group]")?.querySelector(".fp-group__title")?.textContent ?? "";
+    return normaliseText(`${groupTitle} ${item.textContent ?? ""}`);
+  });
+  const update = (): void => {
+    const raw = input.value.trim();
+    const query = normaliseText(raw);
+    let shown = 0;
+    items.forEach((item, index) => {
+      const match = !query || texts[index].includes(query);
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+    groups.forEach((group) => {
+      const visible = Array.from(group.querySelectorAll<HTMLElement>("[data-faq-item]")).some((item) => !item.hidden);
+      group.hidden = !visible;
+    });
+    if (status) status.textContent = query ? `${shown} of ${total} answers` : `${total} answers`;
+    if (empty) empty.hidden = shown > 0;
+    if (emptyQuery) emptyQuery.textContent = raw;
+  };
+  input.addEventListener("input", update);
+  input.addEventListener("search", update);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && input.value) {
+      input.value = "";
+      update();
+    }
+  });
+  update();
+}
+
+initFaqSearch();

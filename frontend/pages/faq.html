@@ -72,98 +72,117 @@
   </div>
 </header>
       <main id="main">
-        <section class="fp-hero fp-hero--center">
-          <div class="container">
+        <section class="fp-hero">
+          <div class="container fp-hero__grid">
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">FAQ</p>
-              <h1>Frequently asked <span class="mark">questions<svg class="mark__line" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M5 10C62 3 154 4 215 8" fill="none" stroke="#e3a33a" stroke-width="7" stroke-linecap="round" /></svg></span>.</h1>
-              <p class="fp-lead">Answers about the tools, your data and what Arthic is not.</p>
+              <h1>Questions students actually <span class="mark">ask<svg class="mark__line" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M5 10C62 3 154 4 215 8" fill="none" stroke="#e3a33a" stroke-width="7" stroke-linecap="round" /></svg></span>.</h1>
+              <p class="fp-lead">Short answers about the tools, your data and what Arthic does not do.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener">Ask in Discord</a>
               </div>
+              <ul class="fp-points"><li>Free for students</li><li>No paid tiers</li><li>Clear limits on AI</li></ul>
+            </div>
+            <div class="fp-art" data-reveal style="--delay:90ms">
+              <div class="fp-art__frame" style="--frame:#fbf3e6">
+                <img src="/images/features/guide-score.webp" alt="Arthic owl reading a book in a classroom" loading="eager" decoding="async" draggable="false" />
+              </div>
             </div>
           </div>
         </section>
-        <section class="fp-section" style="padding-top:6px">
+        <section class="fp-section" style="padding-top:10px">
           <div class="container">
-            <div class="fp-group">
-              <p class="fp-group__title">Using Arthic</p>
+            <div class="faq-toolbar" data-reveal>
+              <label class="faq-search">
+                <svg class="faq-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+                <input id="faq-search" class="faq-search__input" type="search" placeholder="Search questions, e.g. privacy, essays, cost" autocomplete="off" aria-label="Search frequently asked questions" />
+              </label>
+              <nav class="faq-chips" aria-label="FAQ topics">
+                <a href="#faq-using">Using Arthic</a>
+                <a href="#faq-tools">Tools and limits</a>
+                <a href="#faq-privacy">Privacy and AI</a>
+              </nav>
+            </div>
+            <p class="faq-status" id="faq-status" role="status" aria-live="polite">14 answers</p>
+            <div class="fp-group" id="faq-using" data-faq-group>
+              <p class="fp-group__title"><span class="fp-group__num">01</span>Using Arthic<span class="fp-group__count">5 answers</span></p>
               <div class="fp-faq">
                 <div class="faq-list">
-                  <details data-reveal style="--delay:0ms">
+                  <details data-faq-item data-reveal style="--delay:0ms">
                     <summary>Is Arthic free?</summary>
                     <p>Yes. The tools and your account are free for students. There are no paid tiers.</p>
                   </details>
-                  <details data-reveal style="--delay:50ms">
+                  <details data-faq-item data-reveal style="--delay:50ms">
                     <summary>Which universities can I explore?</summary>
                     <p>Arthic includes 150 universities across Pakistan, the US, the UK, Canada and Europe.</p>
                   </details>
-                  <details data-reveal style="--delay:100ms">
+                  <details data-faq-item data-reveal style="--delay:100ms">
                     <summary>Can I use Arthic outside Pakistan?</summary>
                     <p>Yes. The tools work for students applying in any country, with schools and scholarships across five regions.</p>
                   </details>
-                  <details data-reveal style="--delay:150ms">
+                  <details data-faq-item data-reveal style="--delay:150ms">
                     <summary>Do I need an account?</summary>
                     <p>You can browse the public pages without one. Create a free account to save your profile, shortlist, applications and essay checks.</p>
                   </details>
-                  <details data-reveal style="--delay:200ms">
+                  <details data-faq-item data-reveal style="--delay:200ms">
                     <summary>How do I delete my account?</summary>
                     <p>Email hello@arthic.tech from the address on your account and ask us to remove it. We delete the account and its saved data.</p>
                   </details>
                 </div>
               </div>
             </div>
-            <div class="fp-group">
-              <p class="fp-group__title">Tools and limits</p>
+            <div class="fp-group" id="faq-tools" data-faq-group>
+              <p class="fp-group__title"><span class="fp-group__num">02</span>Tools and limits<span class="fp-group__count">5 answers</span></p>
               <div class="fp-faq">
                 <div class="faq-list">
-                  <details data-reveal style="--delay:0ms">
+                  <details data-faq-item data-reveal style="--delay:0ms">
                     <summary>Is Chance Me an acceptance prediction?</summary>
                     <p>No. It gives Reach, Target or Likely planning labels from your profile and the school's baseline. It is not an admissions office.</p>
                   </details>
-                  <details data-reveal style="--delay:50ms">
+                  <details data-faq-item data-reveal style="--delay:50ms">
                     <summary>Does Guide Score promise admission?</summary>
                     <p>No. Guide Score is a planning read based on the details you enter. It is not official admissions data.</p>
                   </details>
-                  <details data-reveal style="--delay:100ms">
+                  <details data-faq-item data-reveal style="--delay:100ms">
                     <summary>Does Final Read write my essay?</summary>
                     <p>No. It shows what to fix, such as clichés, repetition and missing detail. The edit is yours.</p>
                   </details>
-                  <details data-reveal style="--delay:150ms">
+                  <details data-faq-item data-reveal style="--delay:150ms">
                     <summary>Are the ranking pages official?</summary>
                     <p>No. They show the top 100 from each publisher for reference and link to the official table. Arthic is not affiliated with U.S. News, QS, THE or Niche.</p>
                   </details>
-                  <details data-reveal style="--delay:200ms">
+                  <details data-faq-item data-reveal style="--delay:200ms">
                     <summary>Where do costs and deadlines come from?</summary>
                     <p>University profiles are short planning summaries, and the cost planner uses numbers you enter from official pages. Always confirm fees, requirements and deadlines on the university's website.</p>
                   </details>
                 </div>
               </div>
             </div>
-            <div class="fp-group">
-              <p class="fp-group__title">Privacy and AI</p>
+            <div class="fp-group" id="faq-privacy" data-faq-group>
+              <p class="fp-group__title"><span class="fp-group__num">03</span>Privacy and AI<span class="fp-group__count">4 answers</span></p>
               <div class="fp-faq">
                 <div class="faq-list">
-                  <details data-reveal style="--delay:0ms">
+                  <details data-faq-item data-reveal style="--delay:0ms">
                     <summary>Who can see my profile?</summary>
                     <p>Your profile is saved to your own account. Other students cannot open it.</p>
                   </details>
-                  <details data-reveal style="--delay:50ms">
+                  <details data-faq-item data-reveal style="--delay:50ms">
                     <summary>Does Arthic sell my data?</summary>
                     <p>No. Arthic does not sell your data.</p>
                   </details>
-                  <details data-reveal style="--delay:100ms">
+                  <details data-faq-item data-reveal style="--delay:100ms">
                     <summary>Where is my data stored?</summary>
                     <p>Your account data is stored with Supabase, our database provider.</p>
                   </details>
-                  <details data-reveal style="--delay:150ms">
+                  <details data-faq-item data-reveal style="--delay:150ms">
                     <summary>Is using AI for college essays okay?</summary>
                     <p>Use AI as a thinking aid, not a ghostwriter. Check each school's rules and make sure the work is your own.</p>
                   </details>
                 </div>
               </div>
             </div>
+            <p class="faq-empty" id="faq-empty" hidden>No answers match “<span id="faq-empty-query"></span>”. Try another word or <a href="mailto:hello@arthic.tech">email us</a>.</p>
           </div>
         </section>
         <section class="fp-section">

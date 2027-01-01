@@ -175,7 +175,7 @@ function stackItem(name, label, value, dash) {
 
 function featurePreview(slug) {
   if (slug === "guide-score") {
-    return dashPreview("Guide Score", `                <div class="profile-card">
+    return dashPreview("Profile", `                <div class="profile-card">
                   <div class="profile-card__top"><span class="profile-card__kicker">My profile</span><span class="profile-card__badge">Guide score 80/100</span></div>
                   <h3 class="profile-card__title">The Leader</h3>
                   <p class="profile-card__line">Driven, collaborative, and already making things happen.</p>
@@ -208,7 +208,7 @@ function featurePreview(slug) {
                     <div>
                       <p class="check-heading">What stands out</p>
                       <ul class="check-list">
-                        <li><span class="check-icon check-icon--ok">✓</span><span>Guide score 80/100 against this school's 92+ guide line (−12).</span></li>
+                        <li><span class="check-icon check-icon--ok">✓</span><span>Guide score 80/100 against this school's 92+ guide line (-12).</span></li>
                         <li><span class="check-icon check-icon--ok">✓</span><span>Offers your intended field: Computer science / Engineering.</span></li>
                         <li><span class="check-icon check-icon--ok">✓</span><span>Your activities and leadership give you strong material for your application.</span></li>
                       </ul>
@@ -221,6 +221,11 @@ function featurePreview(slug) {
                     </div>
                   </div>
                 </div>
+                <div class="card improvement-card">
+                  <h2>Biggest improvement</h2>
+                  <p class="improvement-card__label">Awards <span>· 3/10</span></p>
+                  <p class="muted small">Use one strong project to enter a regional or national competition or showcase.</p>
+                </div>
                 <div class="card stack-card">
                   <h2>How you stack up</h2>
                   <div class="stack-grid">
@@ -228,6 +233,13 @@ function featurePreview(slug) {
                     ${stackItem("Academics", "Grades, rank, curriculum", 84, 95.0)}
                     ${stackItem("Activities", "Leadership and impact", 100, 113.1)}
                   </div>
+                </div>
+                <div class="chance-actions">
+                  <span class="btn btn--added">On your shortlist ✓</span>
+                  <span class="btn btn--soft">Estimate cost</span>
+                  <span class="btn btn--ghost">Official site ↗</span>
+                  <span class="btn btn--ghost">Update profile</span>
+                  <span class="muted">A guide for planning, not an admission probability.</span>
                 </div>`);
   }
   if (slug === "universities") {
@@ -235,7 +247,7 @@ function featurePreview(slug) {
                   <div class="search-wrap"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg><input type="search" placeholder="Search universities or places" tabindex="-1" aria-hidden="true" /></div>
                   <div class="filter-pills"><span class="pill is-active">All</span><span class="pill">Pakistan</span><span class="pill">US</span><span class="pill">UK</span><span class="pill">Canada</span><span class="pill">Europe</span></div>
                   <select tabindex="-1" aria-hidden="true"><option>All fields</option></select>
-                  <span class="muted small">150 schools</span>
+                  <span class="muted small">150 of 150</span>
                 </div>
                 <div class="uni-grid">
                   <article class="uni-card">
@@ -260,7 +272,7 @@ function featurePreview(slug) {
     const items = rows
       .map(([logo, name]) => `<li><img src="/logos/${logo}.png" width="28" height="28" alt="" loading="lazy" /><strong>${name}</strong><span class="remove-btn" aria-hidden="true">×</span></li>`)
       .join("\n                      ");
-    return dashPreview("Universities · My shortlist", `                <div class="card shortlist-card">
+    return dashPreview("Universities", `                <div class="card shortlist-card">
                   <div class="card__head"><h2>My shortlist</h2><span class="count-badge">4</span></div>
                   <ul class="balance-list">
                     <li><span><i class="balance-dot balance-dot--reach"></i>Reach</span><strong>1</strong></li>
@@ -286,22 +298,31 @@ function featurePreview(slug) {
                 </div>`);
   }
   if (slug === "applications") {
-    const tasks = [
-      ["Aug 9", "Build a balanced shortlist", "Pick reach, target and likely schools.", true],
-      ["Aug 23", "Ask for recommendation letters", "Share your activity list with each teacher.", true],
-      ["Sep 6", "Draft your personal statement", "Tell one specific story. Then run a Final Read.", false],
-      ["Sep 20", "Tighten your activities list", "Say what you did, how long, and what changed.", false],
-      ["Oct 25", "Final check and submit", "Confirm fees, documents and answers. Submit early.", false]
+    const deadline = new Date("2027-11-01T23:59:59");
+    const daysLeft = Math.max(0, Math.ceil((deadline.getTime() - Date.now()) / 86_400_000));
+    const planSteps = [
+      [12, "list", "Build a balanced shortlist", "Pick reach, target and likely schools."],
+      [10, "recs", "Ask for recommendation letters", "Share your activity list with each teacher."],
+      [8, "draft", "Draft your personal statement", "Tell one specific story. Then run a Final Read."],
+      [6, "activities", "Tighten your activities list", "Say what you did, how long, and what changed."],
+      [4, "tests", "Finalise tests and documents", "Check test scores, transcripts and official pages."],
+      [2, "forms", "Fill forms and supplements", "Check names, dates, and every short answer."],
+      [1, "submit", "Final check and submit", "Confirm fees, documents and answers. Submit early."]
     ];
-    const items = tasks
-      .map(
-        ([date, title, detail, done]) => `<li${done ? ' class="is-done"' : ""}><input type="checkbox" ${done ? "checked " : ""}tabindex="-1" aria-hidden="true" /><div><strong>${title}</strong><p>${detail}</p></div><span class="task-date">${date}</span></li>`,
-      )
+    const items = planSteps
+      .map(([weeks, id, title, detail]) => {
+        const date = new Date("2027-11-01T12:00:00");
+        date.setDate(date.getDate() - weeks * 7);
+        const label = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const done = id === "list" || id === "recs";
+        return `<li${done ? ' class="is-done"' : ""}><input type="checkbox" ${done ? "checked " : ""}tabindex="-1" aria-hidden="true" /><div><strong>${title}</strong><p>${detail}</p></div><span class="task-date">${label}</span></li>`;
+      })
       .join("\n                    ");
     return dashPreview("Applications", `                <div class="card plan-card">
-                  <div class="card__head"><div><h2>Deadline plan</h2><p class="muted small">Set your earliest deadline. We back-plan the rest.</p></div><span class="count-badge">2/7 done</span></div>
+                  <div class="card__head"><div><h2>Deadline plan</h2><p class="muted small">Set your earliest deadline. We back-plan the rest.</p></div></div>
                   <div class="plan-summary">
-                    <div><strong>Earliest deadline · Nov 1, 2027</strong><p class="muted small">7 dated steps from your earliest deadline</p></div>
+                    <div><strong>Earliest deadline · Nov 1, 2027</strong><p class="muted small">${daysLeft} days left · ${planSteps.length} steps</p></div>
+                    <span class="count-badge">2/7 done</span>
                   </div>
                   <ul class="task-list">
                     ${items}
@@ -321,9 +342,9 @@ function featurePreview(slug) {
                   <div class="reader-tabs" role="tablist" aria-label="Reader lens"><span class="reader-tab">Academic<span class="reader-tab__count">1</span></span><span class="reader-tab">Community</span><span class="reader-tab is-active">Critical<span class="reader-tab__count">2</span></span></div>
                   <p class="reader-blurb">Clichés, opening hook, repetition, and spelling.</p>
                   <ul class="essay-list">
-                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>2 generic phrases found</strong><span>Replace “ever since I was a child”, “dream school” with a specific moment or result.</span></div></li>
-                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>Some words repeat often</strong><span>“bridge” appears 4 times.</span></div></li>
+                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>2 generic phrases found</strong><span>Replace “ever since i was a child”, “dream school” with a specific moment or result.</span></div></li>
                     <li class="essay-item essay-item--ok"><span class="essay-item__dot">✓</span><div><strong>Opening length is easy to follow</strong><span>The first sentence has about 14 words.</span></div></li>
+                    <li class="essay-item essay-item--warn"><span class="essay-item__dot">!</span><div><strong>Some words repeat often</strong><span>“bridge” appears 4 times.</span></div></li>
                   </ul>
                   <p class="essay-note">Rule-based checks only. Arthic does not rewrite your essay or predict admission.</p>
                 </div>`);
@@ -345,22 +366,27 @@ function featurePreview(slug) {
                 </div>`);
   }
   if (slug === "scholarships") {
-    return dashPreview("Scholarships", `                <div class="scholar-grid">
+    return dashPreview("Scholarships", `                <div class="scholar-toolbar">
+                  <select tabindex="-1" aria-hidden="true"><option>All regions</option></select>
+                  <select tabindex="-1" aria-hidden="true"><option>All levels</option></select>
+                  <span class="muted small">11 of 11</span>
+                </div>
+                <div class="scholar-grid">
                   <article class="scholar-card">
-                    <div class="scholar-card__tags"><span class="tag tag--region">UK</span><span class="tag">Postgraduate</span></div>
-                    <h3>Chevening Scholarships</h3>
-                    <p class="scholar-card__provider">UK Government</p>
-                    <p class="scholar-card__funding">Full tuition, living costs, return flights</p>
-                    <p class="scholar-card__deadline">One main application round each year, usually in the autumn.</p>
-                    <div class="scholar-card__actions"><a href="https://www.chevening.org/scholarships/" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
+                    <div class="scholar-card__tags"><span class="tag tag--region">Pakistan</span><span class="tag">Undergraduate</span></div>
+                    <h3>LUMS National Outreach Programme</h3>
+                    <p class="scholar-card__provider">LUMS</p>
+                    <p class="scholar-card__funding">Full tuition and support for eligible students</p>
+                    <p class="scholar-card__deadline">Applications open each cycle.</p>
+                    <div class="scholar-card__actions"><a href="https://lums.edu.pk/nop" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
                   </article>
                   <article class="scholar-card">
-                    <div class="scholar-card__tags"><span class="tag tag--region">US</span><span class="tag">Postgraduate</span></div>
-                    <h3>Fulbright Foreign Student Program</h3>
-                    <p class="scholar-card__provider">USEFP / US Government</p>
-                    <p class="scholar-card__funding">Tuition, stipend, airfare, insurance</p>
-                    <p class="scholar-card__deadline">One annual cycle through USEFP.</p>
-                    <div class="scholar-card__actions"><a href="https://www.usefpakistan.org/" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
+                    <div class="scholar-card__tags"><span class="tag tag--region">Pakistan</span><span class="tag">Undergraduate</span></div>
+                    <h3>Ehsaas Undergraduate Scholarship</h3>
+                    <p class="scholar-card__provider">HEC Pakistan</p>
+                    <p class="scholar-card__funding">Tuition and a monthly stipend</p>
+                    <p class="scholar-card__deadline">Announced by HEC through participating universities.</p>
+                    <div class="scholar-card__actions"><a href="https://www.hec.gov.pk/" target="_blank" rel="noopener noreferrer">Official page ↗</a><span class="btn btn--ghost">Save</span></div>
                   </article>
                 </div>`);
   }
@@ -457,26 +483,7 @@ const RANKING_LOGO_FILES = {
   "bocconi university": "bocconi",
   "trinity college dublin": "trinity",
   "technical university of munich": "tum",
-  "university of amsterdam": "uva",
-  "brown university": "custom-01",
-  "dartmouth college": "custom-02",
-  "rice university": "custom-03",
-  "vanderbilt university": "custom-04",
-  "emory university": "custom-05",
-  "university of notre dame": "custom-06",
-  "georgetown university": "custom-07",
-  "tufts university": "custom-08",
-  "university of st andrews": "custom-09",
-  "st andrews university": "custom-09",
-  "durham university": "custom-10",
-  "university of bath": "custom-11",
-  "university of exeter": "custom-12",
-  "mcmaster university": "custom-13",
-  "university of alberta": "custom-14",
-  "university of ottawa": "custom-15",
-  "western university": "custom-16",
-  "queens university": "custom-17",
-  "university of calgary": "custom-18"
+  "university of amsterdam": "uva"
 };
 
 const MONOGRAM_STOP = new Set([
@@ -695,15 +702,17 @@ function faqPage() {
       ]
     }
   ];
+  const groupSlugs = ["using", "tools", "privacy"];
+  const totalItems = groups.reduce((total, group) => total + group.items.length, 0);
   const groupsHtml = groups
     .map(
-      (group, gi) => `            <div class="fp-group">
-              <p class="fp-group__title">${group.title}</p>
+      (group, gi) => `            <div class="fp-group" id="faq-${groupSlugs[gi]}" data-faq-group>
+              <p class="fp-group__title"><span class="fp-group__num">0${gi + 1}</span>${group.title}<span class="fp-group__count">${group.items.length} answers</span></p>
               <div class="fp-faq">
                 <div class="faq-list">
 ${group.items
   .map(
-    (item, i) => `                  <details data-reveal style="--delay:${i * 50}ms">
+    (item, i) => `                  <details data-faq-item data-reveal style="--delay:${i * 50}ms">
                     <summary>${item.q}</summary>
                     <p>${item.a}</p>
                   </details>`,
@@ -714,22 +723,41 @@ ${group.items
             </div>`,
     )
     .join("\n");
-  const main = `        <section class="fp-hero fp-hero--center">
-          <div class="container">
+  const main = `        <section class="fp-hero">
+          <div class="container fp-hero__grid">
             <div class="fp-hero__copy" data-reveal>
               <p class="eyebrow">FAQ</p>
-              <h1>Frequently asked [[mark:questions]].</h1>
-              <p class="fp-lead">Answers about the tools, your data and what Arthic is not.</p>
+              <h1>Questions students actually [[mark:ask]].</h1>
+              <p class="fp-lead">Short answers about the tools, your data and what Arthic does not do.</p>
               <div class="fp-actions">
                 <a class="btn btn--primary btn--lg" href="/#/signup">Start for free</a>
                 <a class="btn btn--soft btn--lg" href="https://discord.gg/Ercenz4v8u" target="_blank" rel="noopener">Ask in Discord</a>
               </div>
+              <ul class="fp-points"><li>Free for students</li><li>No paid tiers</li><li>Clear limits on AI</li></ul>
+            </div>
+            <div class="fp-art" data-reveal style="--delay:90ms">
+              <div class="fp-art__frame" style="--frame:#fbf3e6">
+                <img src="/images/features/guide-score.webp" alt="Arthic owl reading a book in a classroom" loading="eager" decoding="async" draggable="false" />
+              </div>
             </div>
           </div>
         </section>
-        <section class="fp-section" style="padding-top:6px">
+        <section class="fp-section" style="padding-top:10px">
           <div class="container">
+            <div class="faq-toolbar" data-reveal>
+              <label class="faq-search">
+                <svg class="faq-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+                <input id="faq-search" class="faq-search__input" type="search" placeholder="Search questions, e.g. privacy, essays, cost" autocomplete="off" aria-label="Search frequently asked questions" />
+              </label>
+              <nav class="faq-chips" aria-label="FAQ topics">
+                <a href="#faq-using">Using Arthic</a>
+                <a href="#faq-tools">Tools and limits</a>
+                <a href="#faq-privacy">Privacy and AI</a>
+              </nav>
+            </div>
+            <p class="faq-status" id="faq-status" role="status" aria-live="polite">${totalItems} answers</p>
 ${groupsHtml}
+            <p class="faq-empty" id="faq-empty" hidden>No answers match “<span id="faq-empty-query"></span>”. Try another word or <a href="mailto:hello@arthic.tech">email us</a>.</p>
           </div>
         </section>
         <section class="fp-section">
