@@ -759,7 +759,7 @@ ${group.items
             <div class="faq-toolbar" data-reveal>
               <label class="faq-search">
                 <svg class="faq-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
-                <input id="faq-search" class="faq-search__input" type="search" placeholder="Search questions, e.g. privacy, essays, cost" autocomplete="off" aria-label="Search frequently asked questions" />
+                <input id="faq-search" class="faq-search__input" type="search" placeholder="Search questions" autocomplete="off" aria-label="Search frequently asked questions" />
               </label>
               <nav class="faq-chips" aria-label="FAQ topics">
                 <a href="#faq-using">Using Arthic</a>

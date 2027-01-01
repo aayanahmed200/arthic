@@ -52,9 +52,113 @@ function openSiteMenu(menu: HTMLElement, trigger: HTMLElement): void {
   hideMenusLater();
 }
 
+function closeMobileNav(): void {
+  const panel = document.getElementById("site-mobile-nav");
+  const toggle = document.querySelector<HTMLButtonElement>(".site-nav__toggle");
+  const header = document.querySelector<HTMLElement>(".landing-header");
+  if (!panel || !toggle) return;
+  panel.hidden = true;
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Open menu");
+  header?.classList.remove("is-mobile-nav-open");
+}
+
+function openMobileNav(): void {
+  const panel = document.getElementById("site-mobile-nav");
+  const toggle = document.querySelector<HTMLButtonElement>(".site-nav__toggle");
+  const header = document.querySelector<HTMLElement>(".landing-header");
+  if (!panel || !toggle) return;
+  closeSiteMenus(true);
+  panel.hidden = false;
+  toggle.setAttribute("aria-expanded", "true");
+  toggle.setAttribute("aria-label", "Close menu");
+  header?.classList.add("is-mobile-nav-open");
+}
+
+function buildMobileNav(): void {
+  const header = document.querySelector<HTMLElement>(".landing-header");
+  const inner = header?.querySelector<HTMLElement>(".landing-header__inner");
+  const nav = inner?.querySelector<HTMLElement>(".site-nav");
+  if (!header || !inner || !nav || inner.querySelector(".site-nav__toggle")) return;
+
+  const toggle = document.createElement("button");
+  toggle.className = "site-nav__toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "site-mobile-nav");
+  toggle.setAttribute("aria-label", "Open menu");
+  toggle.innerHTML = '<span class="site-nav__toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+  inner.appendChild(toggle);
+
+  const panel = document.createElement("div");
+  panel.className = "site-mobile-nav";
+  panel.id = "site-mobile-nav";
+  panel.hidden = true;
+  const wrap = document.createElement("nav");
+  wrap.className = "site-mobile-nav__inner";
+  wrap.setAttribute("aria-label", "Mobile");
+
+  for (const child of Array.from(nav.children)) {
+    if (child instanceof HTMLElement && child.classList.contains("site-nav__item--menu")) {
+      const trigger = child.querySelector(".site-nav__trigger");
+      const group = document.createElement("div");
+      group.className = "site-mobile-nav__group";
+      const label = document.createElement("p");
+      label.className = "site-mobile-nav__label";
+      label.textContent = (trigger?.textContent ?? "").replace(/\s+/g, " ").trim();
+      group.appendChild(label);
+      const links = document.createElement("div");
+      links.className = "site-mobile-nav__links";
+      child.querySelectorAll<HTMLAnchorElement>(".site-mega__link").forEach((orig) => {
+        const link = document.createElement("a");
+        link.className = "site-mobile-nav__link";
+        link.href = orig.getAttribute("href") ?? "#";
+        const icon = orig.querySelector<HTMLElement>(".site-mega__icon");
+        if (icon) link.appendChild(icon.cloneNode(true));
+        const text = document.createElement("span");
+        text.textContent = (orig.textContent ?? "").trim();
+        link.appendChild(text);
+        links.appendChild(link);
+      });
+      group.appendChild(links);
+      wrap.appendChild(group);
+    } else if (child instanceof HTMLAnchorElement && child.classList.contains("site-nav__link")) {
+      const link = document.createElement("a");
+      link.className = "site-mobile-nav__single";
+      link.href = child.getAttribute("href") ?? "#";
+      const text = document.createElement("span");
+      text.textContent = (child.textContent ?? "").trim();
+      link.appendChild(text);
+      wrap.appendChild(link);
+    }
+  }
+  panel.appendChild(wrap);
+  header.appendChild(panel);
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (panel.hidden) openMobileNav();
+    else closeMobileNav();
+  });
+
+  panel.addEventListener("click", (event) => {
+    if ((event.target as Element | null)?.closest("a")) closeMobileNav();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!panel.hidden && event.target instanceof Node && !header.contains(event.target)) closeMobileNav();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1060 && !panel.hidden) closeMobileNav();
+  });
+}
+
 export function setupSiteNav(): void {
   if (document.documentElement.dataset.arthicNav === "1") return;
   document.documentElement.dataset.arthicNav = "1";
+
+  buildMobileNav();
 
   document.addEventListener("click", (event) => {
     const target = event.target as Element | null;
@@ -73,7 +177,10 @@ export function setupSiteNav(): void {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeSiteMenus();
+    if (event.key === "Escape") {
+      closeSiteMenus();
+      closeMobileNav();
+    }
   });
 
   // Soft page fade when moving between internal pages.
@@ -88,6 +195,7 @@ export function setupSiteNav(): void {
     if (prefersReduced() || document.documentElement.classList.contains("page-leaving")) return;
     event.preventDefault();
     closeSiteMenus(true);
+    closeMobileNav();
     document.documentElement.classList.add("page-leaving");
     window.setTimeout(() => {
       window.location.href = link.href;
