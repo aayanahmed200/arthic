@@ -8281,14 +8281,14 @@ html[data-theme="dark"] .uni-modal .btn--soft:hover {
 }
 
 
-/* Footer restoration: show the original uploaded forest panorama at its natural ratio. */
+/* Footer artwork: use the new vector forest illustration. */
 .site-footer {
   position: relative !important;
   isolation: isolate !important;
   display: block !important;
   overflow: hidden !important;
   aspect-ratio: auto !important;
-  min-height: clamp(120px, 19.63vw, 500px) !important;
+  min-height: clamp(120px, 12.36vw, 320px) !important;
   padding: 0 !important;
   border: 0 !important;
   background: var(--paper, #fbf6ef) !important;
@@ -8305,7 +8305,7 @@ html[data-theme="dark"] .uni-modal .btn--soft:hover {
   overflow: hidden !important;
   pointer-events: none !important;
   background-color: transparent !important;
-  background-image: url("/images/footer-forest-hd.webp?v=2") !important;
+  background-image: url("/images/footer-forest-hd.svg?v=2") !important;
   background-repeat: no-repeat !important;
   background-position: center bottom !important;
   background-size: 100% auto !important;
