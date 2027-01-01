@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { featurePages, rankingPages, reviews } from "./page-data.mjs";
 import { posts, readMinutes } from "./blog-data.mjs";
+import { UNIVERSITIES } from "../src/universities.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const frontend = path.resolve(here, "..");
@@ -85,25 +86,6 @@ __MAIN__
 
 function shell(page, main) {
   return head(page).replace("__MAIN__", tokens(main));
-}
-
-function related(heading, items) {
-  const links = items
-    .map(
-      (item, i) => `              <a class="fp-related__link" href="${item.href}" data-reveal style="--delay:${i * 80}ms">
-                <strong>${item.title}</strong>
-                <span>${item.text}</span>
-              </a>`,
-    )
-    .join("\n");
-  return `        <section class="fp-related">
-          <div class="container">
-            <div class="fp-head" data-reveal><p class="eyebrow">Keep going</p><h2>${heading}</h2></div>
-            <div class="fp-related__grid">
-${links}
-            </div>
-          </div>
-        </section>`;
 }
 
 function faqBlock(heading, eyebrow, items) {
@@ -247,18 +229,19 @@ function featurePreview(slug) {
                   <div class="search-wrap"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg><input type="search" placeholder="Search universities or places" tabindex="-1" aria-hidden="true" /></div>
                   <div class="filter-pills"><span class="pill is-active">All</span><span class="pill">Pakistan</span><span class="pill">US</span><span class="pill">UK</span><span class="pill">Canada</span><span class="pill">Europe</span></div>
                   <select tabindex="-1" aria-hidden="true"><option>All fields</option></select>
+                  <select tabindex="-1" aria-hidden="true"><option>All costs</option></select>
                   <span class="muted small">150 of 150</span>
                 </div>
                 <div class="uni-grid">
                   <article class="uni-card">
                     <div class="uni-card__top"><img class="school-logo" src="/logos/mit.png" width="40" height="40" alt="" loading="lazy" /><div class="uni-card__meta"><h3>MIT</h3><p>Cambridge, US</p></div><span class="fit-pill fit-pill--reach">Reach</span></div>
                     <div class="uni-card__tags"><span>CS / Engineering</span><span>Sciences</span><span>High cost</span><span>Strong aid</span></div>
-                    <div class="uni-card__actions"><span class="btn btn--primary">Add</span><span class="btn btn--ghost">Chance Me</span></div>
+                    <div class="uni-card__actions"><span class="btn btn--primary">Add</span><span class="btn btn--ghost">Chance Me</span><span class="uni-card__hint">Profile →</span></div>
                   </article>
                   <article class="uni-card">
-                    <div class="uni-card__top"><img class="school-logo" src="/logos/lums.png" width="40" height="40" alt="" loading="lazy" /><div class="uni-card__meta"><h3>LUMS</h3><p>Lahore, Pakistan</p></div><span class="fit-pill fit-pill--target">Target</span></div>
+                    <div class="uni-card__top"><img class="school-logo" src="/logos/lums.png" width="48" height="48" alt="" loading="lazy" /><div class="uni-card__meta"><h3>LUMS</h3><p>Lahore, Pakistan</p></div><span class="fit-pill fit-pill--target">Target</span></div>
                     <div class="uni-card__tags"><span>Business</span><span>CS / Engineering</span><span>Mid cost</span><span>Strong aid</span></div>
-                    <div class="uni-card__actions"><span class="btn btn--added">Added ✓</span><span class="btn btn--ghost">Chance Me</span></div>
+                    <div class="uni-card__actions"><span class="btn btn--added">Added ✓</span><span class="btn btn--ghost">Chance Me</span><span class="uni-card__hint">Profile →</span></div>
                   </article>
                 </div>`);
   }
@@ -437,7 +420,6 @@ ${featurePreview(p.slug)}
       stepsBlock(howTitle, howSub, p.steps),
       split,
       faqBlock("Common questions", "FAQ", p.faqs),
-      related(`More from Arthic`, p.related),
       CTA
     ].join("\n")
   );
@@ -536,14 +518,39 @@ function rankingMark(name) {
   return `<span class="rk-logo rk-logo--letters" style="--rk-logo-bg:${bg};--rk-logo-ink:${ink}" aria-hidden="true">${monogram}</span>`;
 }
 
+function dashboardUniId(name) {
+  const key = schoolKey(name).replace(/^the /, "");
+  const aliases = {
+    "massachusetts institute of technology": "mit",
+    "university of california berkeley": "berkeley",
+    "university of california los angeles": "ucla",
+    "trinity college dublin the university of dublin": "trinity",
+    "delft university of technology": "tudelft",
+    "technical university of munich": "tum",
+    "university of michigan ann arbor": "umich",
+    "pennsylvania state university": "penn-state",
+    "ohio state university": "osu",
+    "london school of economics and political science": "lse",
+    "university of warwick": "warwick",
+    "university of nottingham": "nottingham",
+    "university of sheffield": "sheffield"
+  };
+  if (aliases[key]) return aliases[key];
+  const match = UNIVERSITIES.find((u) => schoolKey(u.name).replace(/^the /, "") === key);
+  return match ? match.id : "";
+}
+
 function rankingPage(p) {
   const rows = p.rows
-    .map(
-      ([rank, name]) => `                <div class="rk-row">
+    .map(([rank, name]) => {
+      const uniId = dashboardUniId(name);
+      const attrName = name.replace(/"/g, "&quot;");
+      return `                <div class="rk-row" role="button" tabindex="0" data-uni-profile="" data-uni-id="${uniId}" data-uni-name="${attrName}" data-uni-rank="${rank}" data-uni-source="${p.tableTitle}" aria-label="Open profile for ${attrName}">
                   <span class="rk-rank">${rank}</span>
                   <span class="rk-school">${rankingMark(name)}<span class="rk-name">${name}</span></span>
-                </div>`,
-    )
+                  <span class="rk-open" aria-hidden="true">Profile →</span>
+                </div>`;
+    })
     .join("\n");
   const hero = `        <section class="rk-hero">
           <div class="container rk-hero__inner" data-reveal>
@@ -576,11 +583,6 @@ ${rows}
             </div>
           </div>
         </section>`;
-  const otherKeys = Object.keys(RANK_TITLES).filter((key) => key !== p.slug);
-  const rel = [
-    ...otherKeys.map((key) => ({ href: `/pages/${key}.html`, title: RANK_TITLES[key].title, text: RANK_TITLES[key].text })),
-    { href: "/pages/universities.html", title: "Universities", text: "Search 150 schools and compare what fits you." }
-  ].slice(0, 3);
   return shell(
     p,
     [
@@ -588,7 +590,6 @@ ${rows}
       board,
       stepsBlock("How to use a ranking", "Three habits that keep a ranking useful without letting it decide for you.", p.steps),
       faqBlock("Common questions", "FAQ", p.faqs),
-      related("More rankings", rel),
       CTA
     ].join("\n")
   );
@@ -624,7 +625,7 @@ function reviewsPage() {
       const meta = HOME_REVIEW_META[name];
       const gradYear = meta ? meta[0] : FALLBACK_CLASSES[i % FALLBACK_CLASSES.length];
       const rating = meta ? meta[1] : reviewRating(text);
-      return `            <article class="rv-card" data-reveal>
+      return `            <article class="rv-card" data-reveal data-review-rating="${rating}" data-review-year="${gradYear}">
               <div class="rv-person">
                 <img src="/images/pfps/${avatar}.webp" width="46" height="46" alt="" loading="lazy" draggable="false" />
                 <div><strong>${name}</strong><span>Class of ${gradYear}</span></div>
@@ -644,9 +645,25 @@ function reviewsPage() {
         </section>
         <section class="fp-section" style="padding-top:10px">
           <div class="container">
+            <div class="rv-toolbar" data-reveal>
+              <div class="rv-filters" role="group" aria-label="Filter reviews by rating">
+                <button class="pill is-active" type="button" data-review-rating-filter="All">All</button>
+                <button class="pill" type="button" data-review-rating-filter="5">5 stars</button>
+                <button class="pill" type="button" data-review-rating-filter="4">4 stars</button>
+                <button class="pill" type="button" data-review-rating-filter="3">3 stars</button>
+              </div>
+              <select id="review-year" aria-label="Filter reviews by class year">
+                <option value="All">All classes</option>
+                <option value="2030">Class of 2030</option>
+                <option value="2029">Class of 2029</option>
+                <option value="2028">Class of 2028</option>
+              </select>
+              <span class="rv-status muted small" id="review-count" role="status" aria-live="polite">${reviews.length} reviews</span>
+            </div>
             <div class="rv-grid" aria-label="Student reviews">
 ${cards}
             </div>
+            <p class="rv-empty" id="review-empty" hidden>No reviews match these filters.</p>
           </div>
         </section>
 ${faqBlock(
@@ -658,11 +675,6 @@ ${faqBlock(
     { q: "How can I share a review?", a: "Join our Discord and tell us what helped and what did not." }
   ]
 )}
-${related("More from Arthic", [
-  { href: "/pages/faq.html", title: "FAQ", text: "Answers on tools, privacy and AI use." },
-  { href: "/pages/guide-score.html", title: "Guide Score", text: "See how your profile reads across seven areas." },
-  { href: "/pages/final-read.html", title: "Final Read", text: "Get a last read on your essay before you submit." }
-])}
 ${CTA}`;
   return shell(
     { slug: "reviews", title: "Reviews from students. — Arthic College Planning", desc: `Honest notes from students who used Arthic for their shortlist, essays, deadlines and costs. ${reviews.length} reviews in one place.` },
@@ -775,11 +787,6 @@ ${groupsHtml}
             </div>
           </div>
         </section>
-${related("More from Arthic", [
-  { href: "/pages/parents.html", title: "For parents", text: "What Arthic does for your child, and what it does not." },
-  { href: "/pages/reviews.html", title: "Reviews", text: `${reviews.length} honest notes from students using Arthic.` },
-  { href: "/pages/blog.html", title: "Blog", text: "Guides for shortlists, essays and deadlines." }
-])}
 ${CTA}`;
   return shell(
     { slug: "faq", title: "Frequently asked questions. — Arthic College Planning", desc: "Answers to the questions students and parents ask most about Arthic, its tools, privacy and limits." },
@@ -845,11 +852,6 @@ ${faqBlock("Common questions", "FAQ", [
   { q: "Is AI writing my child's essay?", a: "No. Final Read does not write or rewrite the essay. It shows what to fix, and the student edits." },
   { q: "Where do costs and deadlines come from?", a: "Cost and deadline tools use numbers you enter from official university pages. Confirm them on the university's website." }
 ])}
-${related("More from Arthic", [
-  { href: "/pages/cost-planner.html", title: "Cost planner", text: "See the real yearly price after aid." },
-  { href: "/pages/shortlist.html", title: "Shortlist &amp; compare", text: "Check the balance of your child's list." },
-  { href: "/pages/final-read.html", title: "Final Read", text: "See what the essay check does and does not do." }
-])}
 ${CTA}`;
   return shell(
     { slug: "parents", title: "For parents — Arthic College Planning", desc: "Clear planning, at no cost. Here is what Arthic does for your child, and what it does not do." },
@@ -890,11 +892,6 @@ ${cards}
             </div>
           </div>
         </section>
-${related("More from Arthic", [
-  { href: "/pages/faq.html", title: "FAQ", text: "Answers on tools, privacy and AI use." },
-  { href: "/pages/cost-planner.html", title: "Cost planner", text: "Compare the real yearly price at each school." },
-  { href: "/pages/final-read.html", title: "Final Read", text: "Get a last read on your essay before you submit." }
-])}
 ${CTA}`;
   return shell(
     { slug: "blog", title: "Guides for your application. — Arthic College Planning", desc: "Practical full guides on balanced shortlists, essays, deadlines, real costs, scholarships and talking about the plan at home." },
@@ -934,13 +931,6 @@ ${sections}
             </div>
           </div>
         </article>
-${related(
-  "Keep reading",
-  posts
-    .filter((other) => other.slug !== post.slug)
-    .slice(0, 3)
-    .map((other) => ({ href: `/pages/blog-${other.slug}.html`, title: other.title, text: other.excerpt }))
-)}
 ${CTA}`;
   return shell(
     { slug: `blog-${post.slug}`, title: `${post.title} — Arthic Guides`, desc: post.excerpt },

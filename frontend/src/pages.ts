@@ -1,8 +1,10 @@
 import "./styles.css";
 import "./page-v2.css";
 import { setupSiteNav } from "./nav";
+import { initUniProfileModal } from "./uni-profile";
 
 setupSiteNav();
+initUniProfileModal();
 
 // ---------- Page motion: scroll reveals + count-up facts ----------
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -155,3 +157,39 @@ function initFaqSearch(): void {
 }
 
 initFaqSearch();
+
+// ---------- Reviews filters ----------
+function initReviewFilters(): void {
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-review-rating]"));
+  if (!cards.length) return;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-review-rating-filter]"));
+  const yearSelect = document.getElementById("review-year") as HTMLSelectElement | null;
+  const status = document.getElementById("review-count");
+  const empty = document.getElementById("review-empty");
+  const total = cards.length;
+  let rating = "All";
+  const update = (): void => {
+    const year = yearSelect?.value ?? "All";
+    let shown = 0;
+    for (const card of cards) {
+      const matchRating = rating === "All" || card.dataset.reviewRating === rating;
+      const matchYear = year === "All" || card.dataset.reviewYear === year;
+      const match = matchRating && matchYear;
+      card.hidden = !match;
+      if (match) shown += 1;
+    }
+    for (const button of buttons) button.classList.toggle("is-active", button.dataset.reviewRatingFilter === rating);
+    if (status) status.textContent = rating === "All" && year === "All" ? `${total} reviews` : `${shown} of ${total} reviews`;
+    if (empty) empty.hidden = shown > 0;
+  };
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      rating = button.dataset.reviewRatingFilter ?? "All";
+      update();
+    });
+  }
+  yearSelect?.addEventListener("change", update);
+  update();
+}
+
+initReviewFilters();

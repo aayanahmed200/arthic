@@ -1,4 +1,5 @@
 import { FIELD_LABELS, FIELD_SHORT, type FieldKey, type ProfileInput } from "./profile";
+import UNI_LOGOS from "./uni-logos.json";
 
 export type Region = "Pakistan" | "US" | "UK" | "Canada" | "Europe";
 export type FitKey = "reach" | "target" | "likely" | "unknown";
@@ -27,20 +28,42 @@ export interface FitInfo {
   text: string;
 }
 
-const CUSTOM_LOGO_BY_ID: Record<string, string> = {"cornell":"cornell","princeton":"princeton","caltech":"caltech","denison":"denison","brown":"custom-01","dartmouth":"custom-02","rice":"custom-03","vanderbilt":"custom-04","emory":"custom-05","notre-dame":"custom-06","georgetown":"custom-07","tufts":"custom-08","st-andrews":"custom-09","durham":"custom-10","bath":"custom-11","exeter":"custom-12","mcmaster":"custom-13","alberta":"custom-14","ottawa":"custom-15","western":"custom-16","queens":"custom-17","calgary":"custom-18"};
-const WALL_LOGOS: string[] = ["lums","nust","fast","giki","iba","habib","aku","comsats","uet","pu","air","ned","mit","stanford","harvard","berkeley","ucla","nyu","bu","asu","oxford","cambridge","imperial","ucl","edinburgh","manchester","qmul","toronto","ubc","mcgill","waterloo","tudelft","bocconi","trinity","tum","uva","custom-01","custom-02","custom-03","custom-04","custom-05","custom-06","custom-07","custom-08","custom-09","custom-10","custom-11","custom-12","custom-13","custom-14","custom-15","custom-16","custom-17","custom-18","cornell","princeton","caltech","denison"];
+const LOGO_MAP = UNI_LOGOS as Record<string, string>;
+const BADGE_TINTS: Array<[string, string]> = [
+  ["#f6e7c8", "#7a5516"],
+  ["#e6ecfa", "#385187"],
+  ["#f8e3dc", "#8f442d"],
+  ["#e5f2e9", "#2f684b"],
+  ["#f1e8fb", "#61408e"],
+  ["#fbeedf", "#8c5522"],
+];
 
-export function logoFor(id: string): string {
-  const custom = CUSTOM_LOGO_BY_ID[id];
-  if (custom) return `/logos/${custom}.png`;
-  if (WALL_LOGOS.includes(id)) return `/logos/${id}.png`;
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return `/logos/${WALL_LOGOS[hash % WALL_LOGOS.length]}.png`;
+function badgeInitials(name: string): string {
+  const clean = name.replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['\u2019`]/g, "").replace(/&/g, " and ");
+  const words = clean.split(/[^A-Za-z0-9]+/).filter(Boolean);
+  const stop = new Set(["university", "of", "the", "college", "institute", "technology", "school", "and", "for", "de", "du", "la"]);
+  const base = words.filter((word) => !stop.has(word.toLowerCase()));
+  const source = base.length ? base : words;
+  if (!source.length) return "?";
+  if (source.length === 1) return source[0].length <= 4 ? source[0].toUpperCase() : source[0].slice(0, 2).toUpperCase();
+  return (source[0][0] + source[1][0]).toUpperCase();
 }
 
-export function wallLogos(): string[] {
-  return WALL_LOGOS.filter((value, index, list) => list.indexOf(value) === index);
+function badgeDataUri(name: string): string {
+  const initials = badgeInitials(name);
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  const [bg, ink] = BADGE_TINTS[hash % BADGE_TINTS.length];
+  const size = initials.length > 4 ? 14 : initials.length > 3 ? 17 : initials.length > 2 ? 21 : 26;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="${size}" fill="${ink}">${initials}</text></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+export function logoFor(id: string): string {
+  const mapped = LOGO_MAP[id];
+  if (mapped) return mapped;
+  const school = UNIVERSITIES.find((item) => item.id === id);
+  return badgeDataUri(school?.name ?? id);
 }
 
 export const REGIONS: Array<"All" | Region> = ["All", "Pakistan", "US", "UK", "Canada", "Europe"];

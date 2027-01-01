@@ -90,12 +90,6 @@
 .fp-faq .faq-list summary { padding: 17px 0; font-size: 14.5px; font-weight: 500; }
 .fp-faq .faq-list details p { max-width: none; padding: 0 0 17px; color: var(--body); font-size: 14px; line-height: 1.65; }
 
-.fp-related { padding: clamp(52px, 6vw, 78px) 0 4px; }
-.fp-related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.fp-related__link { display: block; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 10px 24px rgba(23, 32, 52, 0.04); transition: transform 0.22s ease, border-color 0.22s ease; }
-.fp-related__link:hover { transform: translateY(-3px); border-color: rgba(227, 163, 58, 0.55); }
-.fp-related__link strong { display: block; margin-bottom: 4px; font-size: 15px; letter-spacing: -0.015em; }
-.fp-related__link span { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 
 /* Blog article pages */
 .article { padding: clamp(40px, 5vw, 68px) 0 0; }
@@ -120,6 +114,15 @@
   .article-tool { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px; }
   .article-block p { font-size: 15.5px; }
 }
+
+/* Reviews toolbar and filters */
+.rv-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 18px; }
+.rv-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.rv-filters .pill { cursor: pointer; }
+.rv-toolbar select { width: auto; min-width: 150px; height: 36px; padding: 0 28px 0 12px; border: 1px solid var(--line); border-radius: 999px; background-color: #fff; color: var(--ink); font: inherit; font-size: 12.5px; }
+.rv-status { margin-left: auto; }
+.rv-empty { margin: 22px 0 0; padding: 28px; border: 1px dashed #d9d3c8; border-radius: 22px; background: #fdfbf8; color: var(--body); font-size: 14px; text-align: center; }
+.rv-empty[hidden], .rv-card[hidden] { display: none; }
 
 /* FAQ page groups and contact cards */
 .faq-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; max-width: 860px; margin: 0 auto 10px; }
@@ -190,17 +193,21 @@
 .rk-list { display: flex; flex-direction: column; }
 .rk-empty { margin: 0; padding: 26px 26px 30px; color: var(--body); font-size: 14px; line-height: 1.65; }
 .rk-empty__query { color: var(--ink); font-weight: 600; }
-.rk-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 26px; border-bottom: 1px solid #f2efe9; }
+.rk-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 26px; border-bottom: 1px solid #f2efe9; cursor: pointer; transition: background 0.15s ease; }
+.rk-row:hover { background: #fdfbf8; }
+.rk-row:focus-visible { outline: 2px solid rgba(182, 88, 49, 0.35); outline-offset: -2px; background: #fdfbf8; }
 .rk-row[hidden] { display: none; }
 .rk-row:last-child { border-bottom: 0; }
+.rk-open { color: #8a5a2b; font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity 0.15s ease; }
+.rk-row:hover .rk-open, .rk-row:focus-visible .rk-open { opacity: 1; }
 .rk-rank { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 14px; background: #f4f1ec; color: var(--ink); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .rk-row:nth-child(1) .rk-rank { background: #f6e7c8; color: #7a5516; }
 .rk-row:nth-child(2) .rk-rank { background: #eceef2; color: #4f5870; }
 .rk-row:nth-child(3) .rk-rank { background: #f4e3d7; color: #8a4a2c; }
 .rk-school { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.rk-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; overflow: hidden; border: 1px solid #ece8e2; border-radius: 11px; background: #fff; }
-.rk-logo img { width: 27px; height: 27px; object-fit: contain; }
-.rk-logo--letters { border-color: transparent; background: var(--rk-logo-bg, #f4f1ec); color: var(--rk-logo-ink, var(--ink)); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.rk-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 46px; overflow: hidden; border: 0; background: transparent; }
+.rk-logo img { width: 60px; height: 42px; object-fit: contain; }
+.rk-logo--letters { width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--rk-logo-bg, #f4f1ec); color: var(--rk-logo-ink, var(--ink)); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
 .rk-name { color: var(--ink); font-size: 14.5px; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
 .rk-use { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
@@ -226,16 +233,19 @@
   .rv-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
 }
 @media (max-width: 680px) {
-  .fp-steps, .fp-guides, .rk-use, .fp-related__grid, .fp-contact { grid-template-columns: minmax(0, 1fr); }
+  .fp-steps, .fp-guides, .rk-use, .fp-contact { grid-template-columns: minmax(0, 1fr); }
+  .rv-toolbar { align-items: flex-start; }
+  .rv-status { margin-left: 0; width: 100%; }
+  .rk-open { display: none; }
   .faq-search { flex-basis: 100%; max-width: none; }
   .faq-search__input { height: 48px; font-size: 16px; }
   .faq-chips a { padding: 7px 12px; font-size: 12px; }
   .rv-grid { grid-template-columns: minmax(0, 1fr); }
-  .rk-row { padding: 11px 16px; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; }
+  .rk-row { padding: 11px 16px; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; }
   .rk-school { gap: 10px; }
-  .rk-logo { width: 34px; height: 34px; border-radius: 10px; }
-  .rk-logo img { width: 24px; height: 24px; }
-  .rk-logo--letters { font-size: 11px; }
+  .rk-logo { width: 54px; height: 40px; }
+  .rk-logo img { width: 50px; height: 36px; }
+  .rk-logo--letters { width: 38px; height: 38px; font-size: 12px; }
   .rk-rank { width: 38px; height: 38px; border-radius: 12px; font-size: 13.5px; }
   .rk-board { border-radius: 22px; }
   .rk-board__head { padding: 16px; }

@@ -83,22 +83,24 @@ export const featurePages = [
     points: ["150 universities", "Five regions", "Compare up to three"],
     art: { src: "/images/features/universities.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl with sunglasses holding a map in New York" },
     steps: [
-      { t: "Search and filter", d: "Filter by region, field or name." },
-      { t: "Read the profile", d: "Check fields, cost band, aid level and test policy." },
+      { t: "Search and filter", d: "Filter by region, field, cost band or name." },
+      { t: "Open the profile", d: "Click any school for fields, cost, aid, tests, Arthic ratings and example admitted profiles." },
       { t: "Shortlist and compare", d: "Add schools to your shortlist and compare up to three." }
     ],
     split: {
       eyebrow: "University profiles",
       h2: "What each school profile shows",
-      p: "The details that change a plan, without ten open tabs.",
+      p: "The details that change a plan, plus Arthic ratings and example admitted profiles, without ten open tabs.",
       checks: [
-        "Fields offered",
-        "Cost band and aid level",
-        "Test policy and a link to the official site"
+        "Fields offered, cost band, aid level and test policy",
+        "Arthic ratings for student life, dorms, food, location, value and support",
+        "Example admitted profiles for planning",
+        "A link to the official website"
       ]
     },
     faqs: [
       { q: "How many universities are in Arthic?", a: "Arthic lists 150 universities across Pakistan, the US, the UK, Canada and Europe." },
+      { q: "What are Arthic ratings and admitted profiles?", a: "Arthic ratings are our own planning scores across student life, dorms, food, location, value and support. Admitted profiles are examples for planning, not official averages." },
       { q: "Where does the school information come from?", a: "Profiles are short planning summaries. Confirm fees, requirements and deadlines on the university's official website." },
       { q: "Can I compare more than two schools?", a: "You can compare up to three universities at once." },
       { q: "Is Arthic free to use?", a: "Yes. A free account lets you search universities, save a shortlist and compare schools." }

@@ -37,6 +37,7 @@ import {
   type University,
 } from "./universities";
 import { LEVEL_LABELS, SCHOLARSHIPS, type ScholarshipLevel, type ScholarshipRegion } from "./scholarships";
+import { initUniProfileModal } from "./uni-profile";
 import {
   AuthError,
   clearSession,
@@ -212,6 +213,7 @@ let assessedId: string | null = null;
 let authMode: AuthMode = "login";
 let activeRegion: "All" | Region = "All";
 let activeField: "All" | FieldKey = "All";
+let activeCost: "All" | CostBand = "All";
 let searchQuery = "";
 let scholarshipRegion: "All" | ScholarshipRegion = "All";
 let scholarshipLevel: "All" | ScholarshipLevel = "All";
@@ -610,9 +612,9 @@ function uniCardHTML(school: University, score: number | null): string {
   const fit = getFit(score, school.baseline);
   const added = shortlist.includes(school.id);
   const tags = [...school.fields.slice(0, 2).map((field) => FIELD_SHORT[field]), `${COST_LABELS[school.cost]} cost`, AID_LABELS[school.aid]];
-  return `<article class="uni-card">
+  return `<article class="uni-card" data-uni-profile="${school.id}" tabindex="0" role="button" aria-label="Open profile for ${escapeHtml(school.name)}">
     <div class="uni-card__top">
-      <img class="school-logo" src="${logoFor(school.id)}" width="40" height="40" alt="" loading="lazy" />
+      <img class="school-logo" src="${logoFor(school.id)}" width="48" height="48" alt="" loading="lazy" />
       <div class="uni-card__meta"><h3>${escapeHtml(school.name)}</h3><p>${escapeHtml(school.place)}</p></div>
       <span class="fit-pill fit-pill--${fit.key}">${fitLabel(fit)}</span>
     </div>
@@ -620,6 +622,7 @@ function uniCardHTML(school: University, score: number | null): string {
     <div class="uni-card__actions">
       <button class="btn ${added ? "btn--added" : "btn--primary"}" type="button" data-toggle-shortlist="${school.id}">${added ? "Added ✓" : "Add"}</button>
       <button class="btn btn--ghost" type="button" data-chance="${school.id}">Chance Me</button>
+      <span class="uni-card__hint">Profile →</span>
     </div>
   </article>`;
 }
@@ -640,6 +643,11 @@ function prepareAppLists(): void {
     `<option value="All">All fields</option>` +
     (Object.keys(FIELD_SHORT) as FieldKey[]).map((key) => `<option value="${key}">${escapeHtml(FIELD_SHORT[key])}</option>`).join("");
   fieldSelect.value = activeField;
+  const costSelect = byId<HTMLSelectElement>("uni-cost");
+  costSelect.innerHTML =
+    `<option value="All">All costs</option>` +
+    (["low", "mid", "high"] as CostBand[]).map((band) => `<option value="${band}">${escapeHtml(COST_LABELS[band])} cost</option>`).join("");
+  costSelect.value = activeCost;
   byId<HTMLInputElement>("uni-search").value = searchQuery;
 
   const chanceSelect = byId<HTMLSelectElement>("chance-uni");
@@ -748,6 +756,7 @@ function renderUniversities(): void {
     (school) =>
       (activeRegion === "All" || school.region === activeRegion) &&
       (activeField === "All" || school.fields.includes(activeField)) &&
+      (activeCost === "All" || school.cost === activeCost) &&
       (!query || `${school.name} ${school.place} ${school.region}`.toLowerCase().includes(query)),
   );
   byId("uni-count").textContent = `${filtered.length} of ${UNIVERSITIES.length}`;
@@ -1777,6 +1786,7 @@ function hydrateState(record: Awaited<ReturnType<typeof loadCloudData>>): void {
       : [];
   activeRegion = prefs.region;
   activeField = "All";
+  activeCost = "All";
   searchQuery = "";
   scholarshipRegion = "All";
   scholarshipLevel = "All";
@@ -1952,6 +1962,7 @@ function resetStateForSignOut(): void {
   assessedId = null;
   activeRegion = "All";
   activeField = "All";
+  activeCost = "All";
   searchQuery = "";
   scholarshipRegion = "All";
   scholarshipLevel = "All";
@@ -2587,6 +2598,11 @@ function bindEvents(): void {
       renderUniversities();
       return;
     }
+    if (target.id === "uni-cost") {
+      activeCost = target.value as "All" | CostBand;
+      renderUniversities();
+      return;
+    }
     if (target.id === "chance-uni") {
       assessedId = target.value || null;
       if (assessedId) void trackStat("ai_chats");
@@ -2747,6 +2763,7 @@ function renderLogoWall(): void {
 
 async function init(): Promise<void> {
   setupSiteNav();
+  initUniProfileModal();
   bindEvents();
   renderLogoWall();
   setupReviews();
