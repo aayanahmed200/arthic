@@ -8279,3 +8279,84 @@ html[data-theme="dark"] .uni-modal .btn--soft:hover {
 @media (max-width: 680px) {
   .cta-section { padding: 24px 0 56px; }
 }
+
+
+/* Footer restoration: show the original uploaded forest panorama at its natural ratio. */
+.site-footer {
+  position: relative !important;
+  isolation: isolate !important;
+  display: block !important;
+  overflow: hidden !important;
+  aspect-ratio: auto !important;
+  min-height: clamp(120px, 19.63vw, 500px) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: var(--paper, #fbf6ef) !important;
+}
+.site-footer__art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  background-image: url("/images/footer-forest-hd.webp?v=2") !important;
+  background-repeat: no-repeat !important;
+  background-position: center bottom !important;
+  background-size: 100% auto !important;
+}
+.site-footer__art img {
+  display: none !important;
+}
+.site-footer__inner {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: clamp(10px, 1.2vw, 18px) !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(18px, 2.5vw, 40px) !important;
+  visibility: visible !important;
+}
+.site-footer__copy,
+.site-footer__social,
+.site-footer__icon {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.site-footer__social {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.site-footer__icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.site-footer__icon img {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+}
+@media (max-width: 560px) {
+  .site-footer { min-height: 120px !important; }
+  .site-footer__inner {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 16px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
