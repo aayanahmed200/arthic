@@ -3068,7 +3068,7 @@
     "name": "Columbia University",
     "place": "New York, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/columbia-university.png",
     "website": "https://www.columbia.edu",
     "fields": [
       "Business / Economics",
@@ -3126,7 +3126,7 @@
     "name": "Yale University",
     "place": "New Haven, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/yale-university.png",
     "website": "https://www.yale.edu",
     "fields": [
       "Natural sciences",
@@ -3184,7 +3184,7 @@
     "name": "Duke University",
     "place": "Durham, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/duke-university.png",
     "website": "https://www.duke.edu",
     "fields": [
       "Humanities / Law",
@@ -3242,7 +3242,7 @@
     "name": "Northwestern University",
     "place": "Evanston, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/northwestern-university.png",
     "website": "https://www.northwestern.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3475,7 +3475,7 @@
     "name": "University of Notre Dame",
     "place": "Notre Dame, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-notre-dame.png",
     "website": "https://www.nd.edu",
     "fields": [
       "Humanities / Law",
@@ -3533,7 +3533,7 @@
     "name": "Georgetown University",
     "place": "Washington, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/georgetown-university.png",
     "website": "https://www.georgetown.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3650,7 +3650,7 @@
     "name": "Georgia Institute of Technology",
     "place": "Atlanta, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/georgia-institute-of-technology.png",
     "website": "https://www.gatech.edu",
     "fields": [
       "Business / Economics",
@@ -3708,7 +3708,7 @@
     "name": "University of Texas at Austin",
     "place": "Austin, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/the-university-of-texas-at-austin.png",
     "website": "https://www.utexas.edu",
     "fields": [
       "Natural sciences",
@@ -3766,7 +3766,7 @@
     "name": "University of Illinois Urbana-Champaign",
     "place": "Urbana, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-illinois-urbana-champaign.png",
     "website": "https://illinois.edu",
     "fields": [
       "Humanities / Law",
@@ -3824,7 +3824,7 @@
     "name": "University of Michigan",
     "place": "Ann Arbor, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-michigan-ann-arbor.png",
     "website": "https://umich.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3941,7 +3941,7 @@
     "name": "University of Wisconsin-Madison",
     "place": "Madison, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-wisconsin-madison.png",
     "website": "https://www.wisc.edu",
     "fields": [
       "Business / Economics",
@@ -3999,7 +3999,7 @@
     "name": "University of Pennsylvania",
     "place": "Philadelphia, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-pennsylvania.png",
     "website": "https://www.upenn.edu",
     "fields": [
       "Natural sciences",
@@ -4347,7 +4347,7 @@
     "name": "Tufts University",
     "place": "Medford, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/tufts-university.png",
     "website": "https://www.tufts.edu",
     "fields": [
       "Humanities / Law",
@@ -4405,7 +4405,7 @@
     "name": "University of North Carolina at Chapel Hill",
     "place": "Chapel Hill, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-north-carolina-at-chapel-hill.png",
     "website": "https://www.unc.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4464,7 +4464,7 @@
     "name": "University of Virginia",
     "place": "Charlottesville, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-virginia.png",
     "website": "https://www.virginia.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4755,7 +4755,7 @@
     "name": "Ohio State University",
     "place": "Columbus, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/the-ohio-state-university.png",
     "website": "https://www.osu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4813,7 +4813,7 @@
     "name": "University of Southern California",
     "place": "Los Angeles, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-southern-california.png",
     "website": "https://www.usc.edu",
     "fields": [
       "Business / Economics",
@@ -5046,7 +5046,7 @@
     "name": "Tulane University",
     "place": "New Orleans, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/tulane-university.png",
     "website": "https://tulane.edu",
     "fields": [
       "Computer science / Engineering",
@@ -5220,7 +5220,7 @@
     "name": "Brandeis University",
     "place": "Waltham, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/brandeis-university.png",
     "website": "https://www.brandeis.edu",
     "fields": [
       "Humanities / Law",
@@ -5337,7 +5337,7 @@
     "name": "Northeastern University",
     "place": "Boston, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/northeastern-university.png",
     "website": "https://www.northeastern.edu",
     "fields": [
       "Computer science / Engineering",
@@ -5453,7 +5453,7 @@
     "name": "London School of Economics",
     "place": "London, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/london-school-of-economics-and-political-science.png",
     "website": "https://www.lse.ac.uk",
     "fields": [
       "Natural sciences",
@@ -5569,7 +5569,7 @@
     "name": "University of Warwick",
     "place": "Coventry, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/the-university-of-warwick.png",
     "website": "https://warwick.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5628,7 +5628,7 @@
     "name": "University of Bristol",
     "place": "Bristol, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-bristol.png",
     "website": "https://bristol.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5686,7 +5686,7 @@
     "name": "Durham University",
     "place": "Durham, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/durham-university.png",
     "website": "https://www.durham.ac.uk",
     "fields": [
       "Business / Economics",
@@ -5919,7 +5919,7 @@
     "name": "University of Birmingham",
     "place": "Birmingham, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-birmingham.png",
     "website": "https://www.birmingham.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5977,7 +5977,7 @@
     "name": "University of Leeds",
     "place": "Leeds, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-leeds.png",
     "website": "https://leeds.ac.uk",
     "fields": [
       "Business / Economics",
@@ -6035,7 +6035,7 @@
     "name": "University of Southampton",
     "place": "Southampton, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-southampton.png",
     "website": "https://www.southampton.ac.uk",
     "fields": [
       "Natural sciences",
@@ -6151,7 +6151,7 @@
     "name": "University of Nottingham",
     "place": "Nottingham, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/the-university-of-nottingham.png",
     "website": "https://www.nottingham.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -6210,7 +6210,7 @@
     "name": "University of Sheffield",
     "place": "Sheffield, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/the-university-of-sheffield.png",
     "website": "https://www.sheffield.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -6908,7 +6908,7 @@
     "name": "University of Alberta",
     "place": "Edmonton, Canada",
     "region": "Canada",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-alberta.png",
     "website": "https://www.ualberta.ca",
     "fields": [
       "Natural sciences",
@@ -7956,7 +7956,7 @@
     "name": "University of Copenhagen",
     "place": "Copenhagen, Denmark",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-copenhagen.png",
     "website": "https://www.ku.dk",
     "fields": [
       "Computer science / Engineering",
@@ -8305,7 +8305,7 @@
     "name": "PSL University",
     "place": "Paris, France",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/psl-university.png",
     "website": "https://psl.eu",
     "fields": [
       "Business / Economics",
@@ -8421,7 +8421,7 @@
     "name": "Heidelberg University",
     "place": "Heidelberg, Germany",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/ruprecht-karls-universitat-heidelberg.png",
     "website": "https://www.uni-heidelberg.de",
     "fields": [
       "Humanities / Law",
@@ -8538,7 +8538,7 @@
     "name": "Humboldt University of Berlin",
     "place": "Berlin, Germany",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/humboldt-university-of-berlin.png",
     "website": "https://www.hu-berlin.de",
     "fields": [
       "Computer science / Engineering",
@@ -8596,7 +8596,7 @@
     "name": "RWTH Aachen University",
     "place": "Aachen, Germany",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/rwth-aachen-university.png",
     "website": "https://www.rwth-aachen.de",
     "fields": [
       "Business / Economics",
@@ -8712,7 +8712,7 @@
     "name": "University of Vienna",
     "place": "Vienna, Austria",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-vienna.png",
     "website": "https://www.univie.ac.at",
     "fields": [
       "Humanities / Law",

@@ -137,12 +137,13 @@ function hashText(value: string): number {
 function initialsFor(name: string): string {
   const clean = name.replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['\u2019`]/g, "").replace(/&/g, " and ");
   const words = clean.split(/[^A-Za-z0-9]+/).filter(Boolean);
-  const stop = new Set(["university", "of", "the", "college", "institute", "technology", "school", "and", "for", "de", "du", "la"]);
+  if (words[0] && /^[A-Z]{2,5}$/.test(words[0])) return words[0];
+  const stop = new Set(["of", "the", "and", "for", "de", "du", "des", "der", "di", "del", "la", "le", "les", "el"]);
   const base = words.filter((word) => !stop.has(word.toLowerCase()));
   const source = base.length ? base : words;
   if (!source.length) return "?";
   if (source.length === 1) return source[0].length <= 4 ? source[0].toUpperCase() : source[0].slice(0, 2).toUpperCase();
-  return (source[0][0] + source[1][0]).toUpperCase();
+  return source.slice(0, 5).map((word) => word[0].toUpperCase()).join("");
 }
 
 function badgeDataUri(name: string): string {

@@ -472,9 +472,22 @@ const RANKING_LOGO_FILES = {
   "uppsala university": "uppsala"
 };
 
+const RANKING_PNG_LOGOS = (() => {
+  try {
+    const map = JSON.parse(readFileSync(path.join(here, "ranking-logos.json"), "utf8"));
+    const out = {};
+    for (const [key, value] of Object.entries(map)) {
+      if (typeof value !== "string" || !/\.png$/i.test(value)) continue;
+      if (existsSync(path.join(frontend, "public", value.replace(/^\//, "")))) out[key] = value;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+})();
+
 const MONOGRAM_STOP = new Set([
-  "the", "of", "at", "in", "and", "for", "de", "du", "des", "der", "di", "del", "la", "le", "les", "el",
-  "university", "universite", "college", "institute", "school", "national", "federal", "federale", "polytechnic", "technology"
+  "the", "of", "at", "in", "and", "for", "de", "du", "des", "der", "di", "del", "la", "le", "les", "el"
 ]);
 const MONOGRAM_TINTS = [
   ["#e7f5e9", "#2f7a3e"],
@@ -496,13 +509,15 @@ function schoolKey(name) {
 }
 
 function schoolMonogram(name) {
-  const clean = name.replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ");
+  const clean = name.replace(/\([^)]*\)/g, " ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['\u2019`]/g, "").replace(/&/g, " and ");
   const all = clean.split(/[^A-Za-z0-9]+/).filter(Boolean);
+  const first = all[0];
+  if (first && /^[A-Z]{2,5}$/.test(first)) return first;
   const words = all.filter((word) => !MONOGRAM_STOP.has(word.toLowerCase()));
   const base = words.length ? words : all;
   if (!base.length) return "?";
-  if (base.length === 1) return base[0].slice(0, 2).toUpperCase();
-  return (base[0][0] + base[1][0]).toUpperCase();
+  if (base.length === 1) return base[0].length <= 4 ? base[0].toUpperCase() : base[0].slice(0, 2).toUpperCase();
+  return base.slice(0, 5).map((word) => word[0].toUpperCase()).join("");
 }
 
 const RANKING_LABELS = { "us-news": "U.S. News", qs: "QS", the: "THE", niche: "Niche" };
@@ -526,10 +541,15 @@ function schoolBadgeDataUri(name) {
 }
 
 function rankingLogoSrc(name, uniId) {
-  if (uniId) return logoFor(uniId);
   const key = schoolKey(name);
   const local = RANKING_LOGO_FILES[key];
   if (local && existsSync(path.join(frontend, "public/logos", `${local}.png`))) return `/logos/${local}.png`;
+  const ranked = RANKING_PNG_LOGOS[key] || RANKING_PNG_LOGOS[`the ${key}`] || (key.startsWith("the ") ? RANKING_PNG_LOGOS[key.slice(4)] : "");
+  if (ranked) return ranked;
+  if (uniId) {
+    const own = logoFor(uniId);
+    if (own.startsWith("/logos/")) return own;
+  }
   return schoolBadgeDataUri(name);
 }
 

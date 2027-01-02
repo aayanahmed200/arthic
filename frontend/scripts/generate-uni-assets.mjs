@@ -1,4 +1,4 @@
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { UNIVERSITIES } from "../src/universities.ts";
@@ -40,11 +40,43 @@ const ALIASES = {
   sheffield: ["the university of sheffield"],
 };
 
+const RANKING_PNG_LOGOS = (() => {
+  try {
+    const map = JSON.parse(readFileSync(path.join(here, "ranking-logos.json"), "utf8"));
+    const out = {};
+    for (const [key, value] of Object.entries(map)) {
+      if (typeof value !== "string" || !/\.png$/i.test(value)) continue;
+      if (existsSync(path.join(frontend, "public", value.replace(/^\//, "")))) out[key] = value;
+    }
+    return out;
+  } catch {
+    return {};
+  }
+})();
+
+const RANKING_LOGO_ALIASES = {
+  "london school of economics": "london school of economics and political science",
+  "university of michigan": "university of michigan ann arbor",
+  "epfl": "ecole polytechnique federale de lausanne",
+};
+
+function normalizeSchoolName(name) {
+  return name
+    .replace(/\([^)]*\)/g, " ")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 function logoForUniversity(u) {
   if (existsSync(path.join(frontend, "public/logos", `${u.id}.png`))) {
     return `/logos/${u.id}.png`;
   }
-  return "";
+  const key = normalizeSchoolName(u.name);
+  const aliased = RANKING_LOGO_ALIASES[key] || key;
+  return RANKING_PNG_LOGOS[aliased] || RANKING_PNG_LOGOS[`the ${aliased}`] || (aliased.startsWith("the ") ? RANKING_PNG_LOGOS[aliased.slice(4)] : "") || "";
 }
 
 function hash(text) {
