@@ -37,7 +37,7 @@ import {
   type University,
 } from "./universities";
 import { LEVEL_LABELS, SCHOLARSHIPS, type ScholarshipLevel, type ScholarshipRegion } from "./scholarships";
-import { initUniProfileModal } from "./uni-profile";
+import { configureUniProfileModal, initUniProfileModal } from "./uni-profile";
 import {
   AuthError,
   clearSession,
@@ -727,6 +727,8 @@ function renderShortlistSide(result: ProfileResult | null): void {
           <tr><th>Tests</th>${columns.map((school) => `<td>${escapeHtml(TEST_POLICY_LABELS[school.testPolicy])}</td>`).join("")}</tr>
         </tbody>
       </table>`;
+  } else if (selected.length === 1) {
+    compare.innerHTML = `<h3>Compare</h3><p class="muted small">Add one more school to compare up to three side by side.</p>`;
   } else {
     compare.innerHTML = "";
   }
@@ -2763,6 +2765,34 @@ function renderLogoWall(): void {
 
 async function init(): Promise<void> {
   setupSiteNav();
+  configureUniProfileModal({
+    isSignedIn: () => Boolean(session),
+    isShortlisted: (id) => shortlist.includes(id),
+    onToggleShortlist: (id) => toggleShortlist(id),
+    onChance: (id) => {
+      assessedId = id;
+      void trackStat("ai_chats");
+      switchTab("chance");
+    },
+    onCost: (id) => {
+      activeCostSchool = id;
+      switchTab("costs");
+    },
+    onCompare: (id) => {
+      if (!shortlist.includes(id)) toggleShortlist(id);
+      if (session) switchTab("universities");
+      window.setTimeout(() => {
+        const card = document.querySelector<HTMLElement>(".shortlist-card");
+        if (!card) return;
+        card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        card.classList.add("is-highlight");
+        window.setTimeout(() => card.classList.remove("is-highlight"), 1600);
+        const target = card.querySelector<HTMLElement>("#compare-wrap") || card;
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }, 80);
+    },
+  });
   initUniProfileModal();
   bindEvents();
   renderLogoWall();

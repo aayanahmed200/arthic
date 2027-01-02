@@ -152,7 +152,7 @@ export const featurePages = [
     title: "Applications — Arthic College Planning",
     desc: "Track deadlines, documents and notes for every school in one checklist.",
     eyebrow: "Features · Applications",
-    h1: "Every deadline and checklist in [[mark:one place]].",
+    h1: "Every deadline and checklist in [[mark:one place.]]",
     lead: "Plan back from your earliest deadline. Track tasks, documents and notes for every school.",
     points: ["Deadlines in one view", "Per-school checklists", "Notes and status"],
     art: { src: "/images/features/applications.webp", mode: "cover", tint: "#ffffff", alt: "Arthic owl racing a go-kart toward a checkered flag" },

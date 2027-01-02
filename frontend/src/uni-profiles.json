@@ -17,6 +17,12 @@
     "entryTest": "SAT or LUMS own test",
     "testPolicy": "entry",
     "note": "Selective liberal arts and business. Strong grades, tests and activities matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.9,
@@ -69,6 +75,12 @@
     "entryTest": "NUST NET (own test)",
     "testPolicy": "entry",
     "note": "Strong maths and science. The NUST entry test (NET) carries heavy weight.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -120,6 +132,12 @@
     "entryTest": "FAST entry test",
     "testPolicy": "entry",
     "note": "Known for computing. The FAST entry test and maths grades matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4.2,
@@ -171,6 +189,12 @@
     "entryTest": "GIKI test + interview",
     "testPolicy": "entry",
     "note": "Engineering and sciences with a residential campus. Own test and interview.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -222,6 +246,12 @@
     "entryTest": "IBA test or SAT",
     "testPolicy": "entry",
     "note": "Business and economics. Entry test, grades and interviews matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4,
@@ -275,6 +305,12 @@
     "entryTest": "Habib test + interview + grades",
     "testPolicy": "entry",
     "note": "Liberal arts and engineering. Interviews and a clear story help.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.8,
@@ -326,6 +362,12 @@
     "entryTest": "AKU entry test + interview",
     "testPolicy": "entry",
     "note": "Very selective medicine and health. Strong science grades and the AKU test.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.8,
@@ -378,6 +420,12 @@
     "entryTest": "NTS or COMSATS test",
     "testPolicy": "entry",
     "note": "Broad computing and science options across several campuses.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 4.1,
@@ -429,6 +477,12 @@
     "entryTest": "ECAT / UET test",
     "testPolicy": "entry",
     "note": "Public engineering university. ECAT or UET test plus FSc marks.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.2,
@@ -482,6 +536,12 @@
     "entryTest": "Merit and programme test",
     "testPolicy": "grades",
     "note": "Wide range of programmes and a large campus. Merit cut-offs vary by course.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 4.1,
@@ -533,6 +593,12 @@
     "entryTest": "Air University test or SAT",
     "testPolicy": "entry",
     "note": "Computing, engineering and business with a growing Islamabad campus.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4,
@@ -584,6 +650,12 @@
     "entryTest": "NED test / ECAT",
     "testPolicy": "entry",
     "note": "Engineering and architecture in Karachi. Test and FSc marks matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.8,
@@ -636,6 +708,12 @@
     "entryTest": "SAT/ACT + English required",
     "testPolicy": "sat",
     "note": "Very selective. Strong grades, tests and independent projects.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4,
@@ -691,6 +769,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Very selective. Strong academics plus a clear personal story.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.6,
       "dorms": 4.5,
@@ -746,6 +830,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Very selective. Strong all-round profile and essays.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.5,
@@ -799,6 +889,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Selective public university. Strong grades and course rigor matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.6,
       "dorms": 4.4,
@@ -854,6 +950,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Selective. Grades, activities and essays all count.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.5,
@@ -909,6 +1011,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Selective. Strong grades and a clear major fit.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.4,
@@ -964,6 +1072,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Selective. Solid academics and activities.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.4,
@@ -1019,6 +1133,12 @@
     "entryTest": "SAT/ACT optional; English required",
     "testPolicy": "optional",
     "note": "Broad access. A useful likely option for many profiles.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -1073,6 +1193,12 @@
     "entryTest": "UCAS grades + admissions test and interview",
     "testPolicy": "grades",
     "note": "Very selective. Strong grades and deep subject interest.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.3,
@@ -1128,6 +1254,12 @@
     "entryTest": "UCAS grades + admissions test and interview",
     "testPolicy": "grades",
     "note": "Very selective. Strong grades and subject depth.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4,
@@ -1181,6 +1313,12 @@
     "entryTest": "UCAS grades + admissions test for some courses",
     "testPolicy": "grades",
     "note": "Very selective. Strong maths and science background.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 3.8,
@@ -1221,7 +1359,7 @@
     "name": "University College London",
     "place": "London, UK",
     "region": "UK",
-    "logo": "/logos/rankings/ucl.ico",
+    "logo": "/logos/ucl.png",
     "website": "https://www.ucl.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -1236,6 +1374,12 @@
     "entryTest": "UCAS grades + English",
     "testPolicy": "grades",
     "note": "Selective. Strong grades and a clear subject match.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4,
@@ -1291,6 +1435,12 @@
     "entryTest": "UCAS grades + English",
     "testPolicy": "grades",
     "note": "Selective. Good grades and subject fit.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4,
@@ -1346,6 +1496,12 @@
     "entryTest": "UCAS grades + English",
     "testPolicy": "grades",
     "note": "Selective. Solid grades and a clear course choice.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -1401,6 +1557,12 @@
     "entryTest": "UCAS grades + English",
     "testPolicy": "grades",
     "note": "More accessible. A useful likely option in London.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -1456,6 +1618,12 @@
     "entryTest": "Grades + English; some courses need supplements",
     "testPolicy": "grades",
     "note": "Selective. Strong grades and course rigor.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.4,
@@ -1511,6 +1679,12 @@
     "entryTest": "Grades + English; personal profile for some courses",
     "testPolicy": "grades",
     "note": "Selective. Strong grades and activities.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 3.9,
@@ -1566,6 +1740,12 @@
     "entryTest": "Grades + English; test scores can help",
     "testPolicy": "optional",
     "note": "Selective. Grades and test scores carry weight.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.4,
@@ -1618,6 +1798,12 @@
     "entryTest": "Grades + English; some programmes need supplements",
     "testPolicy": "grades",
     "note": "Strong co-op culture and computing. Maths grades matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.1,
@@ -1669,6 +1855,12 @@
     "entryTest": "Maths and physics grades + English",
     "testPolicy": "grades",
     "note": "Selective. Strong maths and science grades.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.8,
@@ -1720,6 +1912,12 @@
     "entryTest": "SAT/ACT or Bocconi own test",
     "testPolicy": "optional",
     "note": "Selective business and economics school. Tests and grades matter.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4,
@@ -1775,6 +1973,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Selective. Good grades and a clear course match.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -1826,6 +2030,12 @@
     "entryTest": "Recognised school-leaving diploma + English or German",
     "testPolicy": "grades",
     "note": "Low tuition for many programmes. Check diploma recognition and language rules.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.9,
@@ -1881,6 +2091,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Selective. Good grades and a clear programme match.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -1933,6 +2149,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.7,
@@ -1985,6 +2207,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.8,
@@ -2037,6 +2265,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 4.1,
@@ -2089,6 +2323,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 4.1,
@@ -2142,6 +2382,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 3.7,
@@ -2194,6 +2440,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4,
@@ -2246,6 +2498,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.2,
@@ -2298,6 +2556,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.7,
@@ -2350,6 +2614,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 3.9,
       "dorms": 3.9,
@@ -2403,6 +2673,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4.1,
@@ -2455,6 +2731,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -2507,6 +2789,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 3.7,
@@ -2559,6 +2847,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.9,
@@ -2611,6 +2905,12 @@
     "entryTest": "Grades + own entry test",
     "testPolicy": "entry",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.8,
@@ -2651,7 +2951,7 @@
     "name": "Brown University",
     "place": "Providence, US",
     "region": "US",
-    "logo": "/logos/rankings/brown-university.ico",
+    "logo": "",
     "website": "https://www.brown.edu",
     "fields": [
       "Computer science / Engineering",
@@ -2664,6 +2964,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.5,
@@ -2704,7 +3010,7 @@
     "name": "Dartmouth College",
     "place": "Hanover, US",
     "region": "US",
-    "logo": "/logos/rankings/dartmouth-college.ico",
+    "logo": "",
     "website": "https://home.dartmouth.edu",
     "fields": [
       "Computer science / Engineering",
@@ -2716,6 +3022,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.6,
       "dorms": 4,
@@ -2756,7 +3068,7 @@
     "name": "Columbia University",
     "place": "New York, US",
     "region": "US",
-    "logo": "/logos/rankings/columbia-university.png",
+    "logo": "",
     "website": "https://www.columbia.edu",
     "fields": [
       "Business / Economics",
@@ -2768,6 +3080,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -2808,7 +3126,7 @@
     "name": "Yale University",
     "place": "New Haven, US",
     "region": "US",
-    "logo": "/logos/rankings/yale-university.png",
+    "logo": "",
     "website": "https://www.yale.edu",
     "fields": [
       "Natural sciences",
@@ -2820,6 +3138,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.5,
@@ -2860,7 +3184,7 @@
     "name": "Duke University",
     "place": "Durham, US",
     "region": "US",
-    "logo": "/logos/rankings/duke-university.png",
+    "logo": "",
     "website": "https://www.duke.edu",
     "fields": [
       "Humanities / Law",
@@ -2872,6 +3196,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.6,
       "dorms": 4,
@@ -2912,7 +3242,7 @@
     "name": "Northwestern University",
     "place": "Evanston, US",
     "region": "US",
-    "logo": "/logos/rankings/northwestern-university.png",
+    "logo": "",
     "website": "https://www.northwestern.edu",
     "fields": [
       "Computer science / Engineering",
@@ -2925,6 +3255,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -2965,7 +3301,7 @@
     "name": "Johns Hopkins University",
     "place": "Baltimore, US",
     "region": "US",
-    "logo": "/logos/rankings/johns-hopkins-university.ico",
+    "logo": "",
     "website": "https://www.jhu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -2977,6 +3313,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.5,
@@ -3017,7 +3359,7 @@
     "name": "Rice University",
     "place": "Houston, US",
     "region": "US",
-    "logo": "/logos/rankings/rice-university.ico",
+    "logo": "",
     "website": "https://www.rice.edu",
     "fields": [
       "Business / Economics",
@@ -3029,6 +3371,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -3081,6 +3429,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.5,
@@ -3121,7 +3475,7 @@
     "name": "University of Notre Dame",
     "place": "Notre Dame, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-notre-dame.png",
+    "logo": "",
     "website": "https://www.nd.edu",
     "fields": [
       "Humanities / Law",
@@ -3133,6 +3487,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.3,
@@ -3173,7 +3533,7 @@
     "name": "Georgetown University",
     "place": "Washington, US",
     "region": "US",
-    "logo": "/logos/rankings/georgetown-university.png",
+    "logo": "",
     "website": "https://www.georgetown.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3186,6 +3546,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.5,
@@ -3226,7 +3592,7 @@
     "name": "Carnegie Mellon University",
     "place": "Pittsburgh, US",
     "region": "US",
-    "logo": "/logos/rankings/carnegie-mellon-university.ico",
+    "logo": "",
     "website": "https://www.cmu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3238,6 +3604,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.2,
@@ -3278,7 +3650,7 @@
     "name": "Georgia Institute of Technology",
     "place": "Atlanta, US",
     "region": "US",
-    "logo": "/logos/rankings/georgia-institute-of-technology.png",
+    "logo": "",
     "website": "https://www.gatech.edu",
     "fields": [
       "Business / Economics",
@@ -3290,6 +3662,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.1,
@@ -3330,7 +3708,7 @@
     "name": "University of Texas at Austin",
     "place": "Austin, US",
     "region": "US",
-    "logo": "/logos/rankings/the-university-of-texas-at-austin.png",
+    "logo": "",
     "website": "https://www.utexas.edu",
     "fields": [
       "Natural sciences",
@@ -3342,6 +3720,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.2,
@@ -3382,7 +3766,7 @@
     "name": "University of Illinois Urbana-Champaign",
     "place": "Urbana, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-illinois-urbana-champaign.png",
+    "logo": "",
     "website": "https://illinois.edu",
     "fields": [
       "Humanities / Law",
@@ -3394,6 +3778,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -3434,7 +3824,7 @@
     "name": "University of Michigan",
     "place": "Ann Arbor, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-michigan-ann-arbor.png",
+    "logo": "",
     "website": "https://umich.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3447,6 +3837,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.3,
@@ -3487,7 +3883,7 @@
     "name": "University of Washington",
     "place": "Seattle, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-washington.ico",
+    "logo": "",
     "website": "https://www.washington.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3499,6 +3895,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.4,
@@ -3539,7 +3941,7 @@
     "name": "University of Wisconsin-Madison",
     "place": "Madison, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-wisconsin-madison.png",
+    "logo": "",
     "website": "https://www.wisc.edu",
     "fields": [
       "Business / Economics",
@@ -3551,6 +3953,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.4,
@@ -3591,7 +3999,7 @@
     "name": "University of Pennsylvania",
     "place": "Philadelphia, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-pennsylvania.png",
+    "logo": "",
     "website": "https://www.upenn.edu",
     "fields": [
       "Natural sciences",
@@ -3603,6 +4011,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.3,
@@ -3655,6 +4069,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -3707,6 +4127,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.4,
@@ -3759,6 +4185,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -3799,7 +4231,7 @@
     "name": "University of Chicago",
     "place": "Chicago, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-chicago.ico",
+    "logo": "",
     "website": "https://www.uchicago.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3811,6 +4243,12 @@
     "entryTest": "SAT/ACT expected",
     "testPolicy": "sat",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.3,
@@ -3851,7 +4289,7 @@
     "name": "Emory University",
     "place": "Atlanta, US",
     "region": "US",
-    "logo": "/logos/rankings/emory-university.ico",
+    "logo": "",
     "website": "https://www.emory.edu",
     "fields": [
       "Natural sciences",
@@ -3863,6 +4301,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -3903,7 +4347,7 @@
     "name": "Tufts University",
     "place": "Medford, US",
     "region": "US",
-    "logo": "/logos/rankings/tufts-university.png",
+    "logo": "",
     "website": "https://www.tufts.edu",
     "fields": [
       "Humanities / Law",
@@ -3915,6 +4359,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -3955,7 +4405,7 @@
     "name": "University of North Carolina at Chapel Hill",
     "place": "Chapel Hill, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-north-carolina-at-chapel-hill.png",
+    "logo": "",
     "website": "https://www.unc.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3968,6 +4418,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.4,
@@ -4008,7 +4464,7 @@
     "name": "University of Virginia",
     "place": "Charlottesville, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-virginia.png",
+    "logo": "",
     "website": "https://www.virginia.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4020,6 +4476,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4,
@@ -4072,6 +4534,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.4,
@@ -4112,7 +4580,7 @@
     "name": "University of Florida",
     "place": "Gainesville, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-florida.ico",
+    "logo": "",
     "website": "https://www.ufl.edu",
     "fields": [
       "Natural sciences",
@@ -4124,6 +4592,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -4164,7 +4638,7 @@
     "name": "Penn State University",
     "place": "State College, US",
     "region": "US",
-    "logo": "/logos/rankings/the-pennsylvania-state-university.ico",
+    "logo": "",
     "website": "https://www.psu.edu",
     "fields": [
       "Humanities / Law",
@@ -4176,6 +4650,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.5,
@@ -4216,7 +4696,7 @@
     "name": "Purdue University",
     "place": "West Lafayette, US",
     "region": "US",
-    "logo": "/logos/rankings/purdue-university.ico",
+    "logo": "",
     "website": "https://www.purdue.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4229,6 +4709,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -4269,7 +4755,7 @@
     "name": "Ohio State University",
     "place": "Columbus, US",
     "region": "US",
-    "logo": "/logos/rankings/the-ohio-state-university.png",
+    "logo": "",
     "website": "https://www.osu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4281,6 +4767,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4,
@@ -4321,7 +4813,7 @@
     "name": "University of Southern California",
     "place": "Los Angeles, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-southern-california.png",
+    "logo": "",
     "website": "https://www.usc.edu",
     "fields": [
       "Business / Economics",
@@ -4333,6 +4825,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.4,
@@ -4373,7 +4871,7 @@
     "name": "Washington University in St. Louis",
     "place": "St. Louis, US",
     "region": "US",
-    "logo": "/logos/rankings/washington-university-in-st-louis.ico",
+    "logo": "",
     "website": "https://washu.edu",
     "fields": [
       "Natural sciences",
@@ -4385,6 +4883,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.4,
@@ -4437,6 +4941,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -4477,7 +4987,7 @@
     "name": "Baylor University",
     "place": "Waco, US",
     "region": "US",
-    "logo": "/logos/rankings/baylor-university.ico",
+    "logo": "",
     "website": "https://www.baylor.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4490,6 +5000,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.5,
@@ -4530,7 +5046,7 @@
     "name": "Tulane University",
     "place": "New Orleans, US",
     "region": "US",
-    "logo": "/logos/rankings/tulane-university.png",
+    "logo": "",
     "website": "https://tulane.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4542,6 +5058,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4,
@@ -4582,7 +5104,7 @@
     "name": "Case Western Reserve University",
     "place": "Cleveland, US",
     "region": "US",
-    "logo": "/logos/rankings/case-western-reserve-university.ico",
+    "logo": "",
     "website": "https://case.edu",
     "fields": [
       "Business / Economics",
@@ -4594,6 +5116,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.2,
@@ -4634,7 +5162,7 @@
     "name": "Lehigh University",
     "place": "Bethlehem, US",
     "region": "US",
-    "logo": "/logos/rankings/lehigh-university.ico",
+    "logo": "",
     "website": "https://www2.lehigh.edu",
     "fields": [
       "Natural sciences",
@@ -4646,6 +5174,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.1,
@@ -4686,7 +5220,7 @@
     "name": "Brandeis University",
     "place": "Waltham, US",
     "region": "US",
-    "logo": "/logos/rankings/brandeis-university.png",
+    "logo": "",
     "website": "https://www.brandeis.edu",
     "fields": [
       "Humanities / Law",
@@ -4698,6 +5232,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.3,
@@ -4738,7 +5278,7 @@
     "name": "University of Rochester",
     "place": "Rochester, US",
     "region": "US",
-    "logo": "/logos/rankings/university-of-rochester.ico",
+    "logo": "",
     "website": "https://www.rochester.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4751,6 +5291,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.2,
@@ -4791,7 +5337,7 @@
     "name": "Northeastern University",
     "place": "Boston, US",
     "region": "US",
-    "logo": "/logos/rankings/northeastern-university.png",
+    "logo": "",
     "website": "https://www.northeastern.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4803,6 +5349,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.6,
@@ -4843,7 +5395,7 @@
     "name": "Fordham University",
     "place": "New York, US",
     "region": "US",
-    "logo": "/logos/rankings/fordham-university.ico",
+    "logo": "",
     "website": "https://www.fordham.edu",
     "fields": [
       "Business / Economics",
@@ -4855,6 +5407,12 @@
     "entryTest": "Tests optional",
     "testPolicy": "optional",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4,
@@ -4895,7 +5453,7 @@
     "name": "London School of Economics",
     "place": "London, UK",
     "region": "UK",
-    "logo": "/logos/rankings/london-school-of-economics-and-political-science.png",
+    "logo": "",
     "website": "https://www.lse.ac.uk",
     "fields": [
       "Natural sciences",
@@ -4907,6 +5465,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.1,
@@ -4947,7 +5511,7 @@
     "name": "King's College London",
     "place": "London, UK",
     "region": "UK",
-    "logo": "/logos/rankings/king-s-college-london.ico",
+    "logo": "",
     "website": "https://www.kcl.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -4959,6 +5523,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -4999,7 +5569,7 @@
     "name": "University of Warwick",
     "place": "Coventry, UK",
     "region": "UK",
-    "logo": "/logos/rankings/the-university-of-warwick.png",
+    "logo": "",
     "website": "https://warwick.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5012,6 +5582,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4,
@@ -5052,7 +5628,7 @@
     "name": "University of Bristol",
     "place": "Bristol, UK",
     "region": "UK",
-    "logo": "/logos/rankings/university-of-bristol.png",
+    "logo": "",
     "website": "https://bristol.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5064,6 +5640,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4,
@@ -5104,7 +5686,7 @@
     "name": "Durham University",
     "place": "Durham, UK",
     "region": "UK",
-    "logo": "/logos/rankings/durham-university.png",
+    "logo": "",
     "website": "https://www.durham.ac.uk",
     "fields": [
       "Business / Economics",
@@ -5116,6 +5698,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.2,
@@ -5168,6 +5756,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.3,
@@ -5220,6 +5814,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.2,
@@ -5260,7 +5860,7 @@
     "name": "University of Glasgow",
     "place": "Glasgow, UK",
     "region": "UK",
-    "logo": "/logos/rankings/university-of-glasgow.ico",
+    "logo": "",
     "website": "https://www.gla.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5273,6 +5873,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.3,
@@ -5313,7 +5919,7 @@
     "name": "University of Birmingham",
     "place": "Birmingham, UK",
     "region": "UK",
-    "logo": "/logos/rankings/university-of-birmingham.png",
+    "logo": "",
     "website": "https://www.birmingham.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5325,6 +5931,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4,
@@ -5365,7 +5977,7 @@
     "name": "University of Leeds",
     "place": "Leeds, UK",
     "region": "UK",
-    "logo": "/logos/rankings/university-of-leeds.png",
+    "logo": "",
     "website": "https://leeds.ac.uk",
     "fields": [
       "Business / Economics",
@@ -5377,6 +5989,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.1,
@@ -5417,7 +6035,7 @@
     "name": "University of Southampton",
     "place": "Southampton, UK",
     "region": "UK",
-    "logo": "/logos/rankings/university-of-southampton.png",
+    "logo": "",
     "website": "https://www.southampton.ac.uk",
     "fields": [
       "Natural sciences",
@@ -5429,6 +6047,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -5481,6 +6105,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.2,
@@ -5521,7 +6151,7 @@
     "name": "University of Nottingham",
     "place": "Nottingham, UK",
     "region": "UK",
-    "logo": "/logos/rankings/the-university-of-nottingham.png",
+    "logo": "",
     "website": "https://www.nottingham.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5534,6 +6164,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.3,
@@ -5574,7 +6210,7 @@
     "name": "University of Sheffield",
     "place": "Sheffield, UK",
     "region": "UK",
-    "logo": "/logos/rankings/the-university-of-sheffield.png",
+    "logo": "",
     "website": "https://www.sheffield.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -5586,6 +6222,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.3,
@@ -5638,6 +6280,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.9,
@@ -5690,6 +6338,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.1,
@@ -5742,6 +6396,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4,
@@ -5795,6 +6455,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4,
@@ -5847,6 +6513,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 4.4,
@@ -5899,6 +6571,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.8,
@@ -5951,6 +6629,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4,
@@ -6003,6 +6687,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.1,
@@ -6056,6 +6746,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.3,
@@ -6108,6 +6804,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.5,
       "dorms": 3.9,
@@ -6160,6 +6862,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.4,
@@ -6200,7 +6908,7 @@
     "name": "University of Alberta",
     "place": "Edmonton, Canada",
     "region": "Canada",
-    "logo": "/logos/rankings/university-of-alberta.png",
+    "logo": "",
     "website": "https://www.ualberta.ca",
     "fields": [
       "Natural sciences",
@@ -6212,6 +6920,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.1,
@@ -6264,6 +6978,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 3.9,
@@ -6317,6 +7037,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -6369,6 +7095,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -6421,6 +7153,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.3,
@@ -6473,6 +7211,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.1,
@@ -6525,6 +7269,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.4,
@@ -6578,6 +7328,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.1,
@@ -6630,6 +7386,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.4,
@@ -6682,6 +7444,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4,
@@ -6734,6 +7502,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.1,
@@ -6786,6 +7560,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.9,
@@ -6839,6 +7619,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.9,
@@ -6879,7 +7665,7 @@
     "name": "ETH Zurich",
     "place": "Zurich, Switzerland",
     "region": "Europe",
-    "logo": "/logos/rankings/eth-zurich.ico",
+    "logo": "",
     "website": "https://ethz.ch",
     "fields": [
       "Computer science / Engineering",
@@ -6891,6 +7677,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.8,
@@ -6943,6 +7735,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.2,
@@ -6995,6 +7793,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.2,
@@ -7035,7 +7839,7 @@
     "name": "Lund University",
     "place": "Lund, Sweden",
     "region": "Europe",
-    "logo": "/logos/rankings/lund-university.ico",
+    "logo": "",
     "website": "https://www.lunduniversity.lu.se",
     "fields": [
       "Humanities / Law",
@@ -7047,6 +7851,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 3.8,
@@ -7087,7 +7897,7 @@
     "name": "KTH Royal Institute of Technology",
     "place": "Stockholm, Sweden",
     "region": "Europe",
-    "logo": "/logos/rankings/kth-royal-institute-of-technology.ico",
+    "logo": "",
     "website": "https://www.kth.se",
     "fields": [
       "Computer science / Engineering",
@@ -7100,6 +7910,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 3.9,
@@ -7140,7 +7956,7 @@
     "name": "University of Copenhagen",
     "place": "Copenhagen, Denmark",
     "region": "Europe",
-    "logo": "/logos/rankings/university-of-copenhagen.png",
+    "logo": "",
     "website": "https://www.ku.dk",
     "fields": [
       "Computer science / Engineering",
@@ -7152,6 +7968,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4.2,
@@ -7204,6 +8026,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.1,
@@ -7256,6 +8084,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.1,
@@ -7308,6 +8142,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4.2,
@@ -7361,6 +8201,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 4.3,
@@ -7401,7 +8247,7 @@
     "name": "Sorbonne University",
     "place": "Paris, France",
     "region": "Europe",
-    "logo": "/logos/rankings/sorbonne-university.ico",
+    "logo": "",
     "website": "https://www.sorbonne-universite.fr",
     "fields": [
       "Computer science / Engineering",
@@ -7413,6 +8259,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4.1,
@@ -7453,7 +8305,7 @@
     "name": "PSL University",
     "place": "Paris, France",
     "region": "Europe",
-    "logo": "/logos/rankings/psl-university.png",
+    "logo": "",
     "website": "https://psl.eu",
     "fields": [
       "Business / Economics",
@@ -7465,6 +8317,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 3.8,
@@ -7517,6 +8375,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.4,
       "dorms": 3.9,
@@ -7557,7 +8421,7 @@
     "name": "Heidelberg University",
     "place": "Heidelberg, Germany",
     "region": "Europe",
-    "logo": "/logos/rankings/ruprecht-karls-universitat-heidelberg.png",
+    "logo": "",
     "website": "https://www.uni-heidelberg.de",
     "fields": [
       "Humanities / Law",
@@ -7569,6 +8433,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.3,
       "dorms": 4,
@@ -7609,7 +8479,7 @@
     "name": "LMU Munich",
     "place": "Munich, Germany",
     "region": "Europe",
-    "logo": "/logos/rankings/lmu-munich.ico",
+    "logo": "",
     "website": "https://www.lmu.de",
     "fields": [
       "Computer science / Engineering",
@@ -7622,6 +8492,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4.2,
@@ -7662,7 +8538,7 @@
     "name": "Humboldt University of Berlin",
     "place": "Berlin, Germany",
     "region": "Europe",
-    "logo": "/logos/rankings/humboldt-university-of-berlin.png",
+    "logo": "",
     "website": "https://www.hu-berlin.de",
     "fields": [
       "Computer science / Engineering",
@@ -7674,6 +8550,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4,
@@ -7714,7 +8596,7 @@
     "name": "RWTH Aachen University",
     "place": "Aachen, Germany",
     "region": "Europe",
-    "logo": "/logos/rankings/rwth-aachen-university.png",
+    "logo": "",
     "website": "https://www.rwth-aachen.de",
     "fields": [
       "Business / Economics",
@@ -7726,6 +8608,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.1,
       "dorms": 4.3,
@@ -7778,6 +8666,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4,
       "dorms": 4.2,
@@ -7818,7 +8712,7 @@
     "name": "University of Vienna",
     "place": "Vienna, Austria",
     "region": "Europe",
-    "logo": "/logos/rankings/university-of-vienna.png",
+    "logo": "",
     "website": "https://www.univie.ac.at",
     "fields": [
       "Humanities / Law",
@@ -7830,6 +8724,12 @@
     "entryTest": "Grades + English",
     "testPolicy": "grades",
     "note": "Planning guide based on our starter data. Confirm courses, costs, and deadlines on the official page.",
+    "lastChecked": "2027-01-01",
+    "sources": {
+      "profile": "Arthic planning summary and the university official website",
+      "ratings": "Arthic planning guide (not official rankings or student surveys)",
+      "admitted": "Illustrative examples (not official admitted averages)"
+    },
     "ratings": {
       "studentLife": 4.2,
       "dorms": 4,

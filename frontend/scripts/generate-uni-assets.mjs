@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { UNIVERSITIES } from "../src/universities.ts";
@@ -6,19 +6,13 @@ import { FIELD_LABELS } from "../src/profile.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const frontend = path.join(here, "..");
-const rankingLogos = JSON.parse(readFileSync(path.join(here, "ranking-logos.json"), "utf8"));
+const LAST_CHECKED = "2027-01-01";
+const SOURCES = {
+  profile: "Arthic planning summary and the university official website",
+  ratings: "Arthic planning guide (not official rankings or student surveys)",
+  admitted: "Illustrative examples (not official admitted averages)",
+};
 
-const norm = (value) =>
-  value
-    .replace(/\([^)]*\)/g, " ")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .replace(/^the /, "")
-    .trim();
-
-const rankingByNorm = new Map(Object.entries(rankingLogos).map(([key, value]) => [norm(key), value]));
 const LOCAL_LOGOS = new Set([
   "air", "aku", "asu", "berkeley", "bocconi", "bu", "caltech", "cambridge", "comsats", "cornell",
   "denison", "edinburgh", "fast", "giki", "habib", "harvard", "iba", "imperial", "lums", "manchester",
@@ -47,13 +41,8 @@ const ALIASES = {
 };
 
 function logoForUniversity(u) {
-  if (u.id !== "ucl" && LOCAL_LOGOS.has(u.id) && existsSync(path.join(frontend, "public/logos", `${u.id}.png`))) {
+  if (existsSync(path.join(frontend, "public/logos", `${u.id}.png`))) {
     return `/logos/${u.id}.png`;
-  }
-  const candidates = [norm(u.name), ...(ALIASES[u.id] ?? []).map(norm)];
-  for (const key of candidates) {
-    const found = rankingByNorm.get(key);
-    if (found) return found;
   }
   return "";
 }
@@ -159,6 +148,8 @@ for (const u of UNIVERSITIES) {
     entryTest: u.entryTest,
     testPolicy: u.testPolicy,
     note: u.note,
+    lastChecked: LAST_CHECKED,
+    sources: SOURCES,
     ratings: ratingsFor(u),
     admitted: admittedFor(u),
   };

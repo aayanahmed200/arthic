@@ -1,12 +1,12 @@
 // Rebuilds all static menu pages with a shared layout, header and footer.
 // Run from frontend/: bun scripts/build-pages.mjs
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { featurePages, rankingPages, reviews } from "./page-data.mjs";
 import { posts, readMinutes } from "./blog-data.mjs";
-import { UNIVERSITIES } from "../src/universities.ts";
+import { UNIVERSITIES, logoFor } from "../src/universities.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const frontend = path.resolve(here, "..");
@@ -505,21 +505,37 @@ function schoolMonogram(name) {
   return (base[0][0] + base[1][0]).toUpperCase();
 }
 
-const RANKING_FETCHED_LOGOS = JSON.parse(readFileSync(path.join(here, "ranking-logos.json"), "utf8"));
+const RANKING_LABELS = { "us-news": "U.S. News", qs: "QS", the: "THE", niche: "Niche" };
+const RANKING_BADGE_TINTS = [
+  ["#e7f5e9", "#2f7a3e"],
+  ["#e8f0fb", "#3f6ea8"],
+  ["#fdf1dd", "#8f6112"],
+  ["#fbe8e2", "#a04a33"],
+  ["#efe9fb", "#6b4fa3"],
+  ["#e3f3f1", "#2c7772"],
+];
 
-function rankingMark(name) {
-  const key = schoolKey(name);
-  const fetched = RANKING_FETCHED_LOGOS[key];
-  const local = RANKING_LOGO_FILES[key];
-  const src = fetched || (local ? `/logos/${local}.png` : "");
-  if (src) {
-    return `<span class="rk-logo" aria-hidden="true"><img src="${src}" width="28" height="28" alt="" loading="lazy" decoding="async" draggable="false" /></span>`;
-  }
-  const monogram = schoolMonogram(name);
+function schoolBadgeDataUri(name) {
+  const initials = schoolMonogram(name);
   let hash = 0;
   for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-  const [bg, ink] = MONOGRAM_TINTS[hash % MONOGRAM_TINTS.length];
-  return `<span class="rk-logo rk-logo--letters" style="--rk-logo-bg:${bg};--rk-logo-ink:${ink}" aria-hidden="true">${monogram}</span>`;
+  const [bg, ink] = RANKING_BADGE_TINTS[hash % RANKING_BADGE_TINTS.length];
+  const size = initials.length > 4 ? 14 : initials.length > 3 ? 17 : initials.length > 2 ? 21 : 26;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${bg}"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="${size}" fill="${ink}">${initials}</text></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+function rankingLogoSrc(name, uniId) {
+  if (uniId) return logoFor(uniId);
+  const key = schoolKey(name);
+  const local = RANKING_LOGO_FILES[key];
+  if (local && existsSync(path.join(frontend, "public/logos", `${local}.png`))) return `/logos/${local}.png`;
+  return schoolBadgeDataUri(name);
+}
+
+function rankingMark(name, uniId) {
+  const src = rankingLogoSrc(name, uniId);
+  return `<span class="rk-logo uni-logo-tile" aria-hidden="true"><img src="${src}" width="64" height="48" alt="" loading="lazy" decoding="async" draggable="false" /></span>`;
 }
 
 function dashboardUniId(name) {
@@ -527,32 +543,96 @@ function dashboardUniId(name) {
   const aliases = {
     "massachusetts institute of technology": "mit",
     "university of california berkeley": "berkeley",
+    "uc berkeley": "berkeley",
     "university of california los angeles": "ucla",
+    "ucla": "ucla",
     "trinity college dublin the university of dublin": "trinity",
+    "trinity college dublin": "trinity",
     "delft university of technology": "tudelft",
+    "tu delft": "tudelft",
     "technical university of munich": "tum",
+    "tu munich": "tum",
     "university of michigan ann arbor": "umich",
+    "university of michigan": "umich",
     "college of william mary": "wm",
+    "william mary": "wm",
     "pennsylvania state university": "penn-state",
+    "penn state university": "penn-state",
     "ohio state university": "osu",
     "london school of economics and political science": "lse",
+    "london school of economics": "lse",
+    "lse": "lse",
     "university of warwick": "warwick",
     "university of nottingham": "nottingham",
-    "university of sheffield": "sheffield"
+    "university of sheffield": "sheffield",
+    "ucl": "ucl",
+    "university college london": "ucl",
+    "psl research university paris": "psl",
+    "psl university": "psl",
+    "ecole polytechnique federale de lausanne": "epfl",
+    "epfl": "epfl",
+    "university of illinois at urbana champaign": "uiuc",
+    "university of illinois urbana champaign": "uiuc",
+    "university of st andrews": "st-andrews",
+    "university of texas at austin": "ut-austin"
   };
   if (aliases[key]) return aliases[key];
   const match = UNIVERSITIES.find((u) => schoolKey(u.name).replace(/^the /, "") === key);
   return match ? match.id : "";
 }
 
+function buildRankingIndex() {
+  const byId = {};
+  const byName = {};
+  const add = (list, entry) => {
+    if (!list.some((item) => item.key === entry.key)) list.push(entry);
+  };
+  for (const page of rankingPages) {
+    const counts = new Map();
+    for (const [rank] of page.rows) counts.set(rank, (counts.get(rank) ?? 0) + 1);
+    for (const [rank, name] of page.rows) {
+      const uniId = dashboardUniId(name);
+      const key = schoolKey(name);
+      const anchor = `rk-${uniId || key.replace(/\s+/g, "-")}`;
+      const year = page.edition.match(/\d{4}/)?.[0] ?? "2026";
+      const entry = {
+        key: page.slug,
+        label: RANKING_LABELS[page.slug] ?? page.slug,
+        name,
+        rank,
+        edition: page.edition,
+        year,
+        tied: (counts.get(rank) ?? 0) > 1,
+        url: `/pages/${page.slug}.html#${anchor}`,
+        official: page.official,
+      };
+      for (const nameKey of [key, key.replace(/^the /, "")]) {
+        if (!byName[nameKey]) byName[nameKey] = [];
+        add(byName[nameKey], entry);
+      }
+      if (uniId) {
+        if (!byId[uniId]) byId[uniId] = [];
+        add(byId[uniId], entry);
+      }
+    }
+  }
+  return { byId, byName };
+}
+
 function rankingPage(p) {
+  const counts = new Map();
+  for (const [rank] of p.rows) counts.set(rank, (counts.get(rank) ?? 0) + 1);
   const rows = p.rows
     .map(([rank, name]) => {
       const uniId = dashboardUniId(name);
+      const tied = (counts.get(rank) ?? 0) > 1;
+      const anchor = `rk-${uniId || schoolKey(name).replace(/\s+/g, "-")}`;
       const attrName = name.replace(/"/g, "&quot;");
-      return `                <div class="rk-row" role="button" tabindex="0" data-uni-profile="" data-uni-id="${uniId}" data-uni-name="${attrName}" data-uni-rank="${rank}" data-uni-source="${p.tableTitle}" aria-label="Open profile for ${attrName}">
-                  <span class="rk-rank">${rank}</span>
-                  <span class="rk-school">${rankingMark(name)}<span class="rk-name">${name}</span></span>
+      const rankLabel = tied ? `T${rank}` : `${rank}`;
+      const rowLabel = `Open profile for ${attrName}, ${tied ? `tied at rank ${rank}` : `rank ${rank}`}`;
+      return `                <div class="rk-row" id="${anchor}" role="button" tabindex="0" data-uni-profile="" data-uni-id="${uniId}" data-uni-name="${attrName}" data-uni-rank="${rank}" data-uni-source="${p.tableTitle}" data-uni-ranking="${p.slug}" data-uni-edition="${p.edition}" aria-label="${rowLabel}">
+                  <span class="rk-rank${tied ? " rk-rank--tied" : ""}" title="${tied ? `Tied at rank ${rank}` : `Rank ${rank}`}">${rankLabel}</span>
+                  <span class="rk-school">${rankingMark(name, uniId)}<span class="rk-name">${name}</span></span>
                   <span class="rk-open" aria-hidden="true">Profile →</span>
                 </div>`;
     })
@@ -945,6 +1025,8 @@ ${CTA}`;
 
 // Write all pages
 const outputs = [];
+writeFileSync(path.join(frontend, "src/uni-rankings.json"), JSON.stringify(buildRankingIndex(), null, 2) + "\n");
+
 for (const page of featurePages) outputs.push([page.slug, featurePage(page)]);
 for (const page of rankingPages) outputs.push([page.slug, rankingPage(page)]);
 outputs.push(["reviews", reviewsPage()]);

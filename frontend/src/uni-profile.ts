@@ -1,4 +1,5 @@
 import rawProfiles from "./uni-profiles.json";
+import rawRankings from "./uni-rankings.json";
 
 export interface UniRatings {
   studentLife: number;
@@ -18,6 +19,12 @@ export interface UniAdmittedProfile {
   standout: string[];
 }
 
+export interface UniProfileSources {
+  profile: string;
+  ratings: string;
+  admitted: string;
+}
+
 export interface UniProfile {
   id: string;
   name: string;
@@ -31,11 +38,58 @@ export interface UniProfile {
   entryTest: string;
   testPolicy: string;
   note: string;
+  lastChecked?: string;
+  sources?: UniProfileSources;
   ratings: UniRatings;
   admitted: UniAdmittedProfile[];
 }
 
+interface UniRankingEntry {
+  key: string;
+  label: string;
+  name: string;
+  rank: number;
+  edition: string;
+  year: string;
+  tied?: boolean;
+  url: string;
+  official?: string;
+}
+
+interface UniRankingIndex {
+  byId: Record<string, UniRankingEntry[]>;
+  byName: Record<string, UniRankingEntry[]>;
+}
+
+export interface UniProfileModalOptions {
+  id?: string;
+  name?: string;
+  rank?: string | number;
+  source?: string;
+  logo?: string;
+  rankingKey?: string;
+  edition?: string;
+  rankingHref?: string;
+}
+
+export interface UniProfileActionHandlers {
+  isSignedIn?: () => boolean;
+  isShortlisted?: (id: string) => boolean;
+  onToggleShortlist?: (id: string) => void;
+  onChance?: (id: string) => void;
+  onCost?: (id: string) => void;
+  onCompare?: (id: string) => void;
+}
+
 const UNI_PROFILES = rawProfiles as Record<string, UniProfile>;
+const UNI_RANKINGS = rawRankings as unknown as UniRankingIndex;
+
+const RANKING_TABS: Array<{ key: string; label: string; edition: string }> = [
+  { key: "us-news", label: "U.S. News", edition: "2026 edition" },
+  { key: "qs", label: "QS", edition: "2026 edition" },
+  { key: "the", label: "THE", edition: "2026 edition" },
+  { key: "niche", label: "Niche", edition: "2026 edition" },
+];
 
 const RATING_ROWS: Array<{ key: keyof UniRatings; label: string }> = [
   { key: "studentLife", label: "Student life" },
@@ -53,6 +107,13 @@ const TEST_TEXT: Record<string, string> = {
   optional: "Tests optional",
   entry: "Own entry test",
   grades: "Grades-based",
+};
+
+const DEFAULT_CHECKED = "2027-01-01";
+const DEFAULT_SOURCES: UniProfileSources = {
+  profile: "Arthic planning summary and the university official website",
+  ratings: "Arthic planning guide (not official rankings or student surveys)",
+  admitted: "Illustrative examples (not official admitted averages)",
 };
 
 const BADGE_TINTS: Array<[string, string]> = [
@@ -96,7 +157,7 @@ function one(value: number): number {
   return Math.round(Math.min(4.9, Math.max(3.0, value)) * 10) / 10;
 }
 
-function fallbackProfile(name: string, rank?: string | number, source?: string): UniProfile {
+function fallbackProfile(name: string, rank?: string | number, source?: string, logo?: string): UniProfile {
   const seed = hashText(name);
   const jitter = (offset: number, spread: number): number => (((seed >>> offset) % 100) / 100 - 0.5) * spread;
   const ratings: UniRatings = {
@@ -113,7 +174,7 @@ function fallbackProfile(name: string, rank?: string | number, source?: string):
     name,
     place,
     region: "",
-    logo: "",
+    logo: logo ?? "",
     website: "",
     fields: [],
     cost: "",
@@ -121,6 +182,8 @@ function fallbackProfile(name: string, rank?: string | number, source?: string):
     entryTest: "",
     testPolicy: "",
     note: "",
+    lastChecked: DEFAULT_CHECKED,
+    sources: DEFAULT_SOURCES,
     ratings,
     admitted: [
       {
@@ -147,8 +210,96 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
 }
 
-function renderProfile(profile: UniProfile): string {
+function normaliseName(value: string): string {
+  return value
+    .replace(/\([^)]*\)/g, " ")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function formatChecked(value?: string): string {
+  const raw = value || DEFAULT_CHECKED;
+  const date = new Date(`${raw}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "January 1, 2027";
+  return date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+
+function rankingsFor(profile: UniProfile, options: UniProfileModalOptions): UniRankingEntry[] {
+  const list = profile.id ? [...(UNI_RANKINGS.byId[profile.id] ?? [])] : [];
+  if (!list.length) {
+    const key = normaliseName(profile.name);
+    const byName = UNI_RANKINGS.byName[key] ?? UNI_RANKINGS.byName[key.replace(/^the /, "")] ?? [];
+    for (const entry of byName) {
+      if (!list.some((item) => item.key === entry.key)) list.push(entry);
+    }
+  }
+  if (options.rankingKey && options.rank !== undefined && !list.some((item) => item.key === options.rankingKey)) {
+    const tab = RANKING_TABS.find((item) => item.key === options.rankingKey);
+    const rank = Number(options.rank);
+    if (tab && Number.isFinite(rank)) {
+      list.push({
+        key: tab.key,
+        label: tab.label,
+        name: profile.name,
+        rank,
+        edition: options.edition ?? tab.edition,
+        year: "2026",
+        tied: false,
+        url: options.rankingHref ?? `/pages/${tab.key}.html`,
+      });
+    }
+  }
+  return list;
+}
+
+function renderActions(profile: UniProfile): string {
+  const website = profile.website
+    ? `<a class="btn btn--soft btn--sm" href="${escapeHtml(profile.website)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`
+    : "";
+  const signedIn = Boolean(actionHandlers.isSignedIn?.());
+  if (signedIn && profile.id && actionHandlers.isShortlisted) {
+    const added = actionHandlers.isShortlisted(profile.id);
+    return `<div class="uni-modal__actions uni-modal__actions--member">
+      <button class="btn ${added ? "btn--added" : "btn--primary"} btn--sm" type="button" data-uni-action="shortlist" data-uni-id="${escapeHtml(profile.id)}">${added ? "On shortlist ✓" : "Add to shortlist"}</button>
+      <button class="btn btn--soft btn--sm" type="button" data-uni-action="chance" data-uni-id="${escapeHtml(profile.id)}">Chance Me</button>
+      <button class="btn btn--soft btn--sm" type="button" data-uni-action="cost" data-uni-id="${escapeHtml(profile.id)}">Estimate cost</button>
+      <button class="btn btn--ghost btn--sm" type="button" data-uni-action="compare" data-uni-id="${escapeHtml(profile.id)}">Compare schools</button>
+      ${website}
+      <p class="uni-modal__shortlist-status">${added ? "Already on your shortlist." : "Not on your shortlist yet."}</p>
+    </div>`;
+  }
+  return `<div class="uni-modal__actions">
+      <a class="btn btn--primary btn--sm" href="/#/signup">Start for free</a>
+      ${website}
+    </div>`;
+}
+
+function renderRankingSection(rankings: UniRankingEntry[]): string {
+  const byKey = new Map(rankings.map((entry) => [entry.key, entry]));
+  const items = RANKING_TABS.map((tab) => {
+    const entry = byKey.get(tab.key);
+    if (!entry) {
+      return `<li class="uni-rank-item"><a href="/pages/${tab.key}.html"><span class="uni-rank-item__source"><strong>${tab.label}</strong><span>${tab.edition}</span></span><span class="uni-rank-item__pos uni-rank-item__pos--none">Not listed</span><span class="uni-rank-item__link">Open list →</span></a></li>`;
+    }
+    const position = `#${entry.rank}${entry.tied ? " (tie)" : ""}`;
+    return `<li class="uni-rank-item"><a href="${escapeHtml(entry.url)}"><span class="uni-rank-item__source"><strong>${escapeHtml(entry.label)}</strong><span>${escapeHtml(entry.edition)}</span></span><span class="uni-rank-item__pos">${position}</span><span class="uni-rank-item__link">View position →</span></a></li>`;
+  }).join("");
+  return `<section class="uni-modal__section uni-modal__section--rankings">
+      <div class="uni-modal__section-head">
+        <div><h3>Ranking context</h3><p>Published positions with links back to the full ranking page. Rankings are not Arthic scores.</p></div>
+      </div>
+      <ul class="uni-rank-list">${items}</ul>
+      <p class="uni-modal__source">Source: U.S. News, QS, THE and Niche ranking tables. Confirm ranks on each publisher's official page.</p>
+    </section>`;
+}
+
+function renderProfile(profile: UniProfile, rankings: UniRankingEntry[]): string {
   const logo = profile.logo || badgeDataUri(profile.name);
+  const sources = profile.sources ?? DEFAULT_SOURCES;
+  const checked = formatChecked(profile.lastChecked);
   const ratingValues = Object.values(profile.ratings);
   const overall = Math.round((ratingValues.reduce((sum, value) => sum + value, 0) / ratingValues.length) * 10) / 10;
   const facts: Array<[string, string]> = [];
@@ -184,13 +335,11 @@ function renderProfile(profile: UniProfile): string {
         <h3>School profile</h3>
         <dl class="uni-modal__facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
         ${profile.note ? `<p class="uni-modal__note">${escapeHtml(profile.note)}</p>` : ""}
+        <p class="uni-modal__source">Source: ${escapeHtml(sources.profile)}.</p>
       </section>`
     : "";
-  const website = profile.website
-    ? `<a class="btn btn--soft btn--sm" href="${escapeHtml(profile.website)}" target="_blank" rel="noopener noreferrer">Official website ↗</a>`
-    : "";
   return `<div class="uni-modal__head">
-      <span class="uni-modal__logo"><img src="${escapeHtml(logo)}" width="64" height="64" alt="" /></span>
+      <span class="uni-modal__logo uni-logo-tile"><img src="${escapeHtml(logo)}" width="64" height="48" alt="" /></span>
       <div class="uni-modal__title">
         <p class="eyebrow">University profile</p>
         <h2 id="uni-modal-title">${escapeHtml(profile.name)}</h2>
@@ -198,10 +347,9 @@ function renderProfile(profile: UniProfile): string {
       </div>
       <button class="uni-modal__close" type="button" data-uni-modal-close aria-label="Close profile">×</button>
     </div>
-    <div class="uni-modal__actions">
-      <a class="btn btn--primary btn--sm" href="/#/signup">Start for free</a>
-      ${website}
-    </div>
+    ${renderActions(profile)}
+    <p class="uni-modal__freshness"><span><strong>Last checked:</strong> ${checked}.</span> <span>This is a planning summary, not official admissions data. Confirm fees, deadlines and requirements on the official website.</span></p>
+    ${renderRankingSection(rankings)}
     ${overview}
     <section class="uni-modal__section">
       <div class="uni-modal__section-head">
@@ -210,6 +358,7 @@ function renderProfile(profile: UniProfile): string {
       </div>
       <div class="uni-ratings">${ratingHtml}</div>
       <p class="uni-modal__fine">Arthic ratings are our own planning guide. They are not official rankings or student surveys.</p>
+      <p class="uni-modal__source">Source: ${escapeHtml(sources.ratings)}.</p>
     </section>
     <section class="uni-modal__section">
       <div class="uni-modal__section-head">
@@ -217,12 +366,74 @@ function renderProfile(profile: UniProfile): string {
       </div>
       <div class="uni-admits">${admittedHtml}</div>
       <p class="uni-modal__fine">Examples are illustrative planning profiles. Always check current requirements on the official website.</p>
+      <p class="uni-modal__source">Source: ${escapeHtml(sources.admitted)}.</p>
     </section>`;
 }
 
 let modalEl: HTMLElement | null = null;
 let lastFocus: HTMLElement | null = null;
 let triggersBound = false;
+let activeOptions: UniProfileModalOptions | null = null;
+let modalStatePushed = false;
+let actionHandlers: UniProfileActionHandlers = {};
+let backgroundState: Array<{ el: HTMLElement; inert: boolean; ariaHidden: string | null }> = [];
+
+interface CloseModalOptions {
+  fromHistory?: boolean;
+  navigate?: boolean;
+  restoreFocus?: boolean;
+}
+
+function setBackgroundInert(active: boolean): void {
+  if (active) {
+    backgroundState = [];
+    if (!modalEl) return;
+    for (const child of Array.from(document.body.children)) {
+      if (child === modalEl || !(child instanceof HTMLElement)) continue;
+      backgroundState.push({ el: child, inert: child.inert, ariaHidden: child.getAttribute("aria-hidden") });
+      child.inert = true;
+      child.setAttribute("aria-hidden", "true");
+    }
+    return;
+  }
+  for (const item of backgroundState) {
+    if (!item.el.isConnected) continue;
+    item.el.inert = item.inert;
+    if (item.ariaHidden === null) item.el.removeAttribute("aria-hidden");
+    else item.el.setAttribute("aria-hidden", item.ariaHidden);
+  }
+  backgroundState = [];
+}
+
+function trapFocus(event: KeyboardEvent): void {
+  const panel = modalEl?.querySelector<HTMLElement>(".uni-modal__panel");
+  if (!panel) return;
+  const focusables = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(
+    (el) => !el.hasAttribute("hidden") && el.getClientRects().length > 0,
+  );
+  if (!focusables.length) {
+    event.preventDefault();
+    panel.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (active === panel || !panel.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+  if (event.shiftKey) {
+    if (active === first) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (active === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
 
 function ensureModal(): HTMLElement {
   if (modalEl) return modalEl;
@@ -235,28 +446,117 @@ function ensureModal(): HTMLElement {
     </div>`;
   el.addEventListener("click", (event) => {
     const target = event.target as HTMLElement;
+    const actionEl = target.closest<HTMLElement>("[data-uni-action]");
+    if (actionEl) {
+      event.preventDefault();
+      handleProfileAction(actionEl.dataset.uniAction ?? "", actionEl.dataset.uniId || activeOptions?.id || "");
+      return;
+    }
     if (target.closest("[data-uni-modal-close]")) closeUniProfileModal();
   });
   modalEl = el;
   return el;
 }
 
-function closeUniProfileModal(): void {
-  if (!modalEl || modalEl.hidden) return;
-  modalEl.hidden = true;
-  document.body.classList.remove("uni-modal-open");
-  lastFocus?.focus();
-  lastFocus = null;
+function handleProfileAction(action: string, id: string): void {
+  if (!id) return;
+  if (action === "shortlist") {
+    actionHandlers.onToggleShortlist?.(id);
+    const scroll = modalEl?.querySelector<HTMLElement>(".uni-modal__scroll");
+    const top = scroll?.scrollTop ?? 0;
+    renderActiveProfile();
+    if (scroll) scroll.scrollTop = top;
+    modalEl?.querySelector<HTMLElement>('[data-uni-action="shortlist"]')?.focus({ preventScroll: true });
+    return;
+  }
+  if (action === "chance" || action === "cost" || action === "compare") {
+    closeUniProfileModal({ navigate: true, restoreFocus: false });
+    if (action === "chance") actionHandlers.onChance?.(id);
+    else if (action === "cost") actionHandlers.onCost?.(id);
+    else actionHandlers.onCompare?.(id);
+  }
 }
 
-export function initUniProfileModal(): void {
+function closeUniProfileModal(options: CloseModalOptions = {}): void {
+  if (!modalEl || modalEl.hidden) {
+    activeOptions = null;
+    return;
+  }
+  const focusTarget = lastFocus;
+  modalEl.hidden = true;
+  document.body.classList.remove("uni-modal-open");
+  setBackgroundInert(false);
+  lastFocus = null;
+  activeOptions = null;
+  if (options.restoreFocus !== false && focusTarget?.isConnected) focusTarget.focus({ preventScroll: true });
+  if (modalStatePushed) {
+    modalStatePushed = false;
+    if (options.fromHistory) {
+      // The browser has already moved back.
+    } else if (options.navigate) {
+      try {
+        history.replaceState({ ...(history.state && typeof history.state === "object" ? history.state : {}), uniProfileModal: false }, "");
+      } catch {
+        // Keep the current URL if the browser blocks state changes.
+      }
+    } else {
+      try {
+        history.back();
+      } catch {
+        // Keep the modal closed if history is unavailable.
+      }
+    }
+  }
+}
+
+function renderActiveProfile(): void {
+  if (!modalEl || !activeOptions) return;
+  const options = activeOptions;
+  const profile =
+    options.id && UNI_PROFILES[options.id]
+      ? UNI_PROFILES[options.id]
+      : fallbackProfile(options.name ?? "University", options.rank, options.source, options.logo);
+  const rankings = rankingsFor(profile, options);
+  const content = modalEl.querySelector<HTMLElement>("#uni-modal-content");
+  if (content) content.innerHTML = renderProfile(profile, rankings);
+}
+
+function openFromTrigger(trigger: HTMLElement): void {
+  const rawId = trigger.dataset.uniId || trigger.dataset.uniProfile || "";
+  const name = trigger.dataset.uniName || undefined;
+  const rank = trigger.dataset.uniRank;
+  const source = trigger.dataset.uniSource;
+  const logo = trigger.querySelector<HTMLImageElement>("img")?.getAttribute("src") || undefined;
+  openUniProfileModal({
+    id: rawId || undefined,
+    name,
+    rank,
+    source,
+    logo,
+    rankingKey: trigger.dataset.uniRanking,
+    edition: trigger.dataset.uniEdition,
+    rankingHref: trigger.dataset.uniRankingHref,
+  });
+}
+
+export function configureUniProfileModal(handlers: UniProfileActionHandlers): void {
+  actionHandlers = handlers;
+}
+
+export function initUniProfileModal(handlers?: UniProfileActionHandlers): void {
+  if (handlers) configureUniProfileModal(handlers);
   ensureModal();
   if (!document.body.contains(modalEl)) document.body.appendChild(modalEl as Node);
   if (triggersBound) return;
   triggersBound = true;
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeUniProfileModal();
+    if (modalEl && !modalEl.hidden) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeUniProfileModal();
+        return;
+      }
+      if (event.key === "Tab") trapFocus(event);
       return;
     }
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -276,25 +576,34 @@ export function initUniProfileModal(): void {
       openFromTrigger(trigger);
     }
   });
+  window.addEventListener("popstate", () => {
+    if (modalEl && !modalEl.hidden) {
+      modalStatePushed = false;
+      closeUniProfileModal({ fromHistory: true });
+    }
+  });
 }
 
-function openFromTrigger(trigger: HTMLElement): void {
-  const id = trigger.dataset.uniId || trigger.dataset.uniProfile || undefined;
-  const name = trigger.dataset.uniName || undefined;
-  const rank = trigger.dataset.uniRank;
-  const source = trigger.dataset.uniSource;
-  openUniProfileModal({ id, name, rank, source });
-}
-
-export function openUniProfileModal(options: { id?: string; name?: string; rank?: string; source?: string }): void {
-  const profile = options.id && UNI_PROFILES[options.id] ? UNI_PROFILES[options.id] : fallbackProfile(options.name ?? "University", options.rank, options.source);
+export function openUniProfileModal(options: UniProfileModalOptions): void {
   const el = ensureModal();
   if (!document.body.contains(el)) document.body.appendChild(el);
-  const content = el.querySelector<HTMLElement>("#uni-modal-content");
-  if (content) content.innerHTML = renderProfile(profile);
-  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-  el.hidden = false;
-  document.body.classList.add("uni-modal-open");
+  const wasHidden = el.hidden;
+  activeOptions = options;
+  renderActiveProfile();
+  if (wasHidden) {
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    el.hidden = false;
+    document.body.classList.add("uni-modal-open");
+    setBackgroundInert(true);
+    if (!modalStatePushed) {
+      try {
+        history.pushState({ ...(history.state && typeof history.state === "object" ? history.state : {}), uniProfileModal: true }, "");
+        modalStatePushed = true;
+      } catch {
+        modalStatePushed = false;
+      }
+    }
+  }
   const panel = el.querySelector<HTMLElement>(".uni-modal__panel");
-  panel?.focus();
+  panel?.focus({ preventScroll: true });
 }
