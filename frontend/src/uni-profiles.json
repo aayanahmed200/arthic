@@ -2951,7 +2951,7 @@
     "name": "Brown University",
     "place": "Providence, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/brown-university.png",
     "website": "https://www.brown.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3010,7 +3010,7 @@
     "name": "Dartmouth College",
     "place": "Hanover, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/dartmouth-college.png",
     "website": "https://home.dartmouth.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3301,7 +3301,7 @@
     "name": "Johns Hopkins University",
     "place": "Baltimore, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/johns-hopkins-university.png",
     "website": "https://www.jhu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3359,7 +3359,7 @@
     "name": "Rice University",
     "place": "Houston, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/rice-university.png",
     "website": "https://www.rice.edu",
     "fields": [
       "Business / Economics",
@@ -3592,7 +3592,7 @@
     "name": "Carnegie Mellon University",
     "place": "Pittsburgh, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/carnegie-mellon-university.png",
     "website": "https://www.cmu.edu",
     "fields": [
       "Computer science / Engineering",
@@ -3883,7 +3883,7 @@
     "name": "University of Washington",
     "place": "Seattle, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-washington.png",
     "website": "https://www.washington.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4231,7 +4231,7 @@
     "name": "University of Chicago",
     "place": "Chicago, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-chicago.png",
     "website": "https://www.uchicago.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4289,7 +4289,7 @@
     "name": "Emory University",
     "place": "Atlanta, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/emory-university.png",
     "website": "https://www.emory.edu",
     "fields": [
       "Natural sciences",
@@ -4580,7 +4580,7 @@
     "name": "University of Florida",
     "place": "Gainesville, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-florida.png",
     "website": "https://www.ufl.edu",
     "fields": [
       "Natural sciences",
@@ -4638,7 +4638,7 @@
     "name": "Penn State University",
     "place": "State College, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/pennsylvania-state-university.png",
     "website": "https://www.psu.edu",
     "fields": [
       "Humanities / Law",
@@ -4696,7 +4696,7 @@
     "name": "Purdue University",
     "place": "West Lafayette, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/purdue-university.png",
     "website": "https://www.purdue.edu",
     "fields": [
       "Computer science / Engineering",
@@ -4871,7 +4871,7 @@
     "name": "Washington University in St. Louis",
     "place": "St. Louis, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/washington-university-in-st-louis.png",
     "website": "https://washu.edu",
     "fields": [
       "Natural sciences",
@@ -4987,7 +4987,7 @@
     "name": "Baylor University",
     "place": "Waco, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/baylor-university.png",
     "website": "https://www.baylor.edu",
     "fields": [
       "Computer science / Engineering",
@@ -5104,7 +5104,7 @@
     "name": "Case Western Reserve University",
     "place": "Cleveland, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/case-western-reserve-university.png",
     "website": "https://case.edu",
     "fields": [
       "Business / Economics",
@@ -5162,7 +5162,7 @@
     "name": "Lehigh University",
     "place": "Bethlehem, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/lehigh-university.png",
     "website": "https://www2.lehigh.edu",
     "fields": [
       "Natural sciences",
@@ -5278,7 +5278,7 @@
     "name": "University of Rochester",
     "place": "Rochester, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-rochester.png",
     "website": "https://www.rochester.edu",
     "fields": [
       "Computer science / Engineering",
@@ -5395,7 +5395,7 @@
     "name": "Fordham University",
     "place": "New York, US",
     "region": "US",
-    "logo": "",
+    "logo": "/logos/rankings/fordham-university.png",
     "website": "https://www.fordham.edu",
     "fields": [
       "Business / Economics",
@@ -5511,7 +5511,7 @@
     "name": "King's College London",
     "place": "London, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/kings-college-london.png",
     "website": "https://www.kcl.ac.uk",
     "fields": [
       "Humanities / Law",
@@ -5860,7 +5860,7 @@
     "name": "University of Glasgow",
     "place": "Glasgow, UK",
     "region": "UK",
-    "logo": "",
+    "logo": "/logos/rankings/university-of-glasgow.png",
     "website": "https://www.gla.ac.uk",
     "fields": [
       "Computer science / Engineering",
@@ -7665,7 +7665,7 @@
     "name": "ETH Zurich",
     "place": "Zurich, Switzerland",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/eth-zurich.png",
     "website": "https://ethz.ch",
     "fields": [
       "Computer science / Engineering",
@@ -7839,7 +7839,7 @@
     "name": "Lund University",
     "place": "Lund, Sweden",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/lund-university.png",
     "website": "https://www.lunduniversity.lu.se",
     "fields": [
       "Humanities / Law",
@@ -7897,7 +7897,7 @@
     "name": "KTH Royal Institute of Technology",
     "place": "Stockholm, Sweden",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/kth-royal-institute-of-technology.png",
     "website": "https://www.kth.se",
     "fields": [
       "Computer science / Engineering",
@@ -8247,7 +8247,7 @@
     "name": "Sorbonne University",
     "place": "Paris, France",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/sorbonne-university.png",
     "website": "https://www.sorbonne-universite.fr",
     "fields": [
       "Computer science / Engineering",
@@ -8479,7 +8479,7 @@
     "name": "LMU Munich",
     "place": "Munich, Germany",
     "region": "Europe",
-    "logo": "",
+    "logo": "/logos/rankings/lmu-munich.png",
     "website": "https://www.lmu.de",
     "fields": [
       "Computer science / Engineering",
